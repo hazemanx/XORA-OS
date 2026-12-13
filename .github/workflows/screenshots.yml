@@ -1,0 +1,204 @@
+---
+# Boots the newest XORA image in a virtual machine on GitHub's servers,
+# signs in, takes screenshots, and records the speed numbers.
+# Results: the "xora-screenshots" artifact on the run, and the
+# screenshots/ folder on the ci-logs branch.
+name: Screenshots and speed check
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - screenshots
+    paths:
+      - '.github/workflows/screenshots.yml'
+  workflow_run:
+    workflows: ["Build container image"]
+    types:
+      - completed
+    branches:
+      - main
+
+env:
+  IMAGE: "ghcr.io/hazemanx/xora-os-pc:latest"
+  BIB_IMAGE: "quay.io/centos-bootc/bootc-image-builder:latest"
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+jobs:
+  screenshots:
+    name: Boot XORA (pc) and take screenshots
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    # Same runner as the disk builds (see build-disk.yml).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    permissions:
+      contents: write
+      packages: read
+      id-token: write
+
+    steps:
+      - name: Maximize build space
+        uses: ublue-os/remove-unwanted-software@695eb75bc387dbcd9685a8e72d23439d8686cba6
+        with:
+          remove-codeql: true
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Install QEMU
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-system-x86 qemu-utils ovmf socat openssh-client
+          # Let the runner user use hardware virtualization.
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+
+      - name: Login to GitHub Container Registry
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | sudo podman login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Pull the XORA image
+        run: sudo podman pull "${IMAGE}"
+
+      # Test-only disk settings: a throwaway user and an SSH key so the
+      # check can sign in and measure. Never used for the real ISOs.
+      - name: Write test disk settings
+        run: |
+          echo "USER_UID=$(id -u)" >> "${GITHUB_ENV}"
+          echo "USER_GID=$(id -g)" >> "${GITHUB_ENV}"
+          mkdir -p test
+          ssh-keygen -q -t ed25519 -N "" -f test/key
+          {
+            cat disk_config/disk.toml
+            echo
+            echo '[[customizations.user]]'
+            echo 'name = "xora"'
+            echo 'password = "xora"'
+            echo "key = \"$(cat test/key.pub)\""
+            echo 'groups = ["wheel"]'
+            echo
+            echo '[customizations.kernel]'
+            echo 'append = "systemd.wants=sshd.service"'
+          } > test/test.toml
+          cat test/test.toml
+
+      - name: Build a test disk
+        id: build
+        uses: osbuild/bootc-image-builder-action@8661cd3832544ad68c12dcde8681b13ab0f56a8d # main
+        with:
+          builder-image: ${{ env.BIB_IMAGE }}
+          config-file: ./test/test.toml
+          image: ${{ env.IMAGE }}
+          chown: ${{ env.USER_UID }}:${{ env.USER_GID }}
+          types: qcow2
+          additional-args: --use-librepo=True --rootfs=btrfs
+
+      - name: Boot, sign in, take screenshots
+        env:
+          OUT: ${{ steps.build.outputs.output-directory }}
+        run: |
+          set -x
+          mkdir -p shots
+          DISK="$(find "${OUT}" -name '*.qcow2' | head -n 1)"
+          sudo chown "$(id -u)" "${DISK}"
+          cp /usr/share/OVMF/OVMF_VARS_4M.fd vars.fd
+
+          START="$(date +%s)"
+          qemu-system-x86_64 \
+            -enable-kvm -cpu host -smp 4 -m 4096 -machine q35 \
+            -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd \
+            -drive if=pflash,format=raw,file=vars.fd \
+            -drive file="${DISK}",if=virtio \
+            -device virtio-vga,xres=1440,yres=900 \
+            -display none \
+            -nic user,model=virtio-net-pci,hostfwd=tcp::2222-:22 \
+            -monitor unix:/tmp/mon.sock,server,nowait \
+            -serial file:shots/serial.log \
+            -daemonize
+
+          mon() { echo "$1" | socat - UNIX-CONNECT:/tmp/mon.sock > /dev/null; }
+          shot() { mon "screendump -f png shots/$1.png"; sleep 1; }
+          vm() { ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost "$@"; }
+
+          # A frame every 15 seconds while it boots.
+          for i in $(seq -w 1 12); do sleep 15; shot "boot-${i}"; done
+
+          # Wait for the machine to answer.
+          for i in $(seq 1 40); do
+            vm true && break
+            sleep 15
+          done
+          READY="$(( $(date +%s) - START ))"
+          echo "Seconds from power-on until the VM answered: ${READY}" > shots/metrics.txt
+
+          sleep 30
+          shot "1-login"
+
+          # Type the test password at the login screen.
+          for k in x o r a ret; do mon "sendkey ${k}"; sleep 0.3; done
+          sleep 60
+          shot "2-desktop"
+
+          # Open the file manager and settings in the signed-in session.
+          RUN='export XDG_RUNTIME_DIR=/run/user/$(id -u) WAYLAND_DISPLAY=wayland-0 QT_QPA_PLATFORM=wayland;'
+          vm "${RUN} nohup dolphin >/dev/null 2>&1 &" || true
+          sleep 20
+          shot "3-files"
+          vm "pkill dolphin" || true
+          vm "${RUN} nohup systemsettings >/dev/null 2>&1 &" || true
+          sleep 20
+          shot "4-settings"
+          vm "pkill systemsettings" || true
+          sleep 60
+          shot "5-desktop-idle"
+
+          # Speed numbers, measured after a minute of sitting idle.
+          {
+            echo
+            echo "== Boot time =="; vm "systemd-analyze" || true
+            echo; echo "== Slowest startup items =="; vm "systemd-analyze blame | head -15" || true
+            echo; echo "== Memory (MB) =="; vm "free -m" || true
+            echo; echo "== Load and CPU =="; vm "cat /proc/loadavg; top -bn1 | head -15" || true
+            echo; echo "== Biggest programs by memory (KB) =="; vm "ps -eo rss,comm --sort=-rss | head -20" || true
+            echo; echo "== Running background services =="; vm "systemctl list-units --type=service --state=running --no-legend | wc -l; systemctl list-units --type=service --state=running --no-legend | awk '{print \$1}'" || true
+            echo; echo "== Installed packages =="; vm "rpm -qa | wc -l" || true
+            echo; echo "== Flatpak apps =="; vm "flatpak list --app --columns=application" || true
+            echo; echo "== Disk used =="; vm "df -h / /var" || true
+            echo; echo "== Version =="; vm "cat /etc/os-release | head -5" || true
+          } >> shots/metrics.txt 2>&1
+          cat shots/metrics.txt
+          ls -l shots
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: xora-screenshots
+          path: shots/
+          retention-days: 30
+
+      - name: Publish to the ci-logs branch
+        if: always()
+        run: |
+          REMOTE="https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git"
+          WORK="$(mktemp -d)"
+          for attempt in 1 2 3 4 5; do
+            rm -rf "${WORK}/branch"
+            git clone -q --depth 1 --branch ci-logs "${REMOTE}" "${WORK}/branch"
+            rm -rf "${WORK}/branch/screenshots"
+            mkdir -p "${WORK}/branch/screenshots"
+            cp -r shots/. "${WORK}/branch/screenshots/" || true
+            echo "run: ${GITHUB_RUN_NUMBER} sha: ${GITHUB_SHA} at $(date -u +%Y-%m-%dT%H:%M:%SZ)" > "${WORK}/branch/screenshots/run.txt"
+            git -C "${WORK}/branch" add -A
+            git -C "${WORK}/branch" -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "screenshots: run ${GITHUB_RUN_NUMBER}" || true
+            git -C "${WORK}/branch" push -q origin ci-logs && exit 0
+            sleep $((attempt * 5))
+          done
+          exit 1
