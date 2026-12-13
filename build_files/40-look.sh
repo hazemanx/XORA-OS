@@ -37,7 +37,8 @@ $KW --file /etc/xdg/kdeglobals --group General --key menuFont "Manrope,10,-1,5,4
 $KW --file /etc/xdg/kdeglobals --group General --key toolBarFont "Manrope,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
 $KW --file /etc/xdg/kdeglobals --group General --key smallestReadableFont "Manrope,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
 $KW --file /etc/xdg/kdeglobals --group WM --key activeFont "Manrope,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1"
-$KW --file /etc/xdg/kdeglobals --group Icons --key Theme breeze-dark
+$KW --file /etc/xdg/kdeglobals --group Icons --key Theme XORA
+gtk-update-icon-cache -f /usr/share/icons/XORA || true
 $KW --file /etc/xdg/plasmarc --group Theme --key name breeze-dark
 
 # Apps read colors straight from kdeglobals, so copy the scheme's color groups in.
@@ -58,6 +59,13 @@ for sec in src.sections():
 with open(sys.argv[2], "w") as f:
     dst.write(f, space_around_delimiters=False)
 PY
+
+# KDE's Welcome Center (KDE mascot, "running KDE Plasma") does not open at sign-in.
+rm -f /etc/xdg/autostart/org.kde.plasma-welcome.desktop /etc/xdg/autostart/*plasma-welcome*.desktop
+$KW --file /etc/xdg/plasma-welcomerc --group General --key ShouldShow false
+
+# Sign-in screen (Plasma Login Manager) uses the XORA wallpaper.
+$KW --file /etc/plasmalogin.conf --group Greeter --group Wallpaper --group org.kde.image --group General --key Image "file:///usr/share/wallpapers/XORA/contents/images/3840x2400.png"
 
 # Lock screen uses the XORA wallpaper too.
 $KW --file /etc/xdg/kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General --key Image "file:///usr/share/wallpapers/XORA/"
