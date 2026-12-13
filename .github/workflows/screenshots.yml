@@ -176,6 +176,13 @@ jobs:
           sleep 60
           shot "5-desktop-idle"
 
+          # Super+Space: search, which should pop up in the middle like Spotlight.
+          mon "sendkey meta_l-spc"; sleep 4
+          for k in f i l e s; do mon "sendkey ${k}"; sleep 0.2; done
+          sleep 3
+          shot "6-search"
+          mon "sendkey esc"; sleep 2
+
           # Speed numbers, measured after a minute of sitting idle.
           {
             echo
