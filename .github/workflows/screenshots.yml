@@ -18,6 +18,8 @@ on:
       - 'hardware/pc/**'
       - 'features/**'
       - 'budget.json'
+      - 'tests/**'
+      - '.github/scripts/vmctl.py'
   workflow_run:
     workflows: ["Build container image"]
     types:
@@ -135,6 +137,8 @@ jobs:
             -display none \
             -nic user,model=virtio-net-pci,hostfwd=tcp::2222-:22 \
             -monitor unix:/tmp/mon.sock,server,nowait \
+            -qmp unix:/tmp/qmp.sock,server,nowait \
+            -device qemu-xhci -device usb-tablet \
             -serial file:"${SHOTS}/serial.log" \
             -daemonize
 
@@ -224,6 +228,12 @@ jobs:
           sleep 3
           shot "6-search"
           mon "sendkey esc"; sleep 2
+
+          # Test drive: pointer, clicks and menus, like a person using it.
+          mkdir -p shots/tour
+          python3 .github/scripts/vmctl.py tests/tour.txt "${SHOTS}/tour" || true
+          for f in shots/tour/*.ppm; do convert "$f" "${f%.ppm}.png" && rm -f "$f"; done
+          ls shots/tour
 
           cat shots/metrics.txt
           ls -l shots

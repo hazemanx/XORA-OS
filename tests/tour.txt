@@ -1,0 +1,117 @@
+# XORA test drive: use it like a first-time Mac user would.
+# Screen is 1440x900. Dock icons sit at y=856: Hub 608, Browser 688, Files 768, Apps 845.
+# Top bar at y=14: XORA 46, File 90, Edit 128, View 170, Go 209; clock 1360; status arrow 1268.
+
+move 1000 500
+wait 1
+shot t01-desktop
+
+# Dock: does an icon grow when the pointer is over it (Mac magnification)?
+move 608 856
+wait 1.5
+shot t02-hover-hub
+move 688 856
+wait 1.5
+shot t03-hover-browser
+move 768 856
+wait 1.5
+shot t04-hover-files
+
+# Open Files from the dock.
+click 768 856
+wait 4
+shot t05-files-open
+
+# Top-left menus, like the Mac menu bar.
+click 46 14
+wait 1.5
+shot t06-xora-menu
+key esc
+wait 1
+click 90 14
+wait 1.5
+shot t07-file-menu
+key esc
+wait 0.8
+click 128 14
+wait 1.5
+shot t08-edit-menu
+key esc
+wait 0.8
+click 170 14
+wait 1.5
+shot t09-view-menu
+key esc
+wait 0.8
+
+# Right-click a folder, and a dock icon.
+click 718 296 right
+wait 1.5
+shot t10-rightclick-folder
+key esc
+wait 0.8
+click 768 856 right
+wait 1.5
+shot t11-rightclick-dock
+key esc
+wait 0.8
+
+# Drag the window by its title, then double-click the title to zoom.
+down 720 189
+move 760 220
+move 800 245
+move 820 260
+wait 0.3
+shot t12-dragging
+up 820 260
+wait 0.8
+dclick 820 260
+wait 1.2
+shot t13-zoomed
+dclick 720 42
+wait 1.2
+shot t14-after-zoom
+
+# Minimize (genie into the dock) and bring it back from the dock.
+key meta_l pgdn
+wait 0.12
+shot t15-minimizing
+wait 1.2
+shot t16-minimized
+click 768 856
+wait 1.2
+shot t17-restored
+
+# Clock and status area.
+click 1360 14
+wait 1.5
+shot t18-clock
+key esc
+wait 0.8
+click 1268 14
+wait 1.5
+shot t19-status
+key esc
+wait 0.8
+
+# App grid button at the end of the dock.
+click 845 856
+wait 2
+shot t20-app-grid
+key esc
+wait 1
+
+# Switch apps like Cmd+Tab: hold Super, tap Tab, look, let go.
+hold meta_l
+key tab
+wait 1
+shot t21-app-switcher
+release meta_l
+wait 1
+
+# Quit Files the Mac way (Ctrl+Q here) and check it is really gone.
+click 768 856
+wait 1.2
+key ctrl q
+wait 1.5
+shot t22-quit

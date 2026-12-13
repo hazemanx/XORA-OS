@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Drive the test machine like a person: move the pointer, click, type, and
+take a picture after each step. Reads a tour file (tests/tour.txt).
+
+Tour lines (coordinates are screen pixels on the 1440x900 test screen):
+  move X Y            point at X,Y
+  click X Y [right]   click there (left unless 'right')
+  dclick X Y          double-click
+  down X Y / up X Y   press / release the left button (for dragging)
+  key K [K...]        press keys together, e.g. 'key esc', 'key ctrl q'
+  hold K / release K  keep a key down (e.g. hold meta_l ... release meta_l)
+  wait S              pause S seconds
+  shot NAME           save a picture as NAME.ppm
+  # ...               comment
+"""
+import json, socket, sys, time
+
+W, H = 1440, 900
+sock = socket.socket(socket.AF_UNIX)
+sock.connect("/tmp/qmp.sock")
+f = sock.makefile("rw")
+
+def qmp(cmd, **args):
+    f.write(json.dumps({"execute": cmd, "arguments": args} if args else {"execute": cmd}) + "\n")
+    f.flush()
+    while True:
+        r = json.loads(f.readline())
+        if "return" in r or "error" in r:
+            if "error" in r:
+                print("QMP error:", r["error"], file=sys.stderr)
+            return r
+
+f.readline()  # greeting
+qmp("qmp_capabilities")
+
+def pos(x, y):
+    qmp("input-send-event", events=[
+        {"type": "abs", "data": {"axis": "x", "value": int(int(x) * 32767 / (W - 1))}},
+        {"type": "abs", "data": {"axis": "y", "value": int(int(y) * 32767 / (H - 1))}}])
+
+def btn(down, which="left"):
+    qmp("input-send-event", events=[{"type": "btn", "data": {"down": down, "button": which}}])
+
+def keys(names, down):
+    qmp("input-send-event", events=[{"type": "key", "data": {"down": down, "key": {"type": "qcode", "data": k}}} for k in names])
+
+shots_dir = sys.argv[2]
+for line in open(sys.argv[1]):
+    p = line.split()
+    if not p or p[0].startswith("#"):
+        continue
+    c, a = p[0], p[1:]
+    print(">", line.strip(), flush=True)
+    if c == "move":
+        pos(*a); time.sleep(0.15)
+    elif c in ("click", "dclick"):
+        pos(a[0], a[1]); time.sleep(0.2)
+        which = a[2] if len(a) > 2 else "left"
+        for _ in range(2 if c == "dclick" else 1):
+            btn(True, which); time.sleep(0.06); btn(False, which); time.sleep(0.08)
+    elif c == "down":
+        pos(*a); time.sleep(0.1); btn(True)
+    elif c == "up":
+        pos(*a); time.sleep(0.1); btn(False)
+    elif c == "key":
+        keys(a, True); time.sleep(0.08); keys(list(reversed(a)), False)
+    elif c == "hold":
+        keys(a, True)
+    elif c == "release":
+        keys(a, False)
+    elif c == "wait":
+        time.sleep(float(a[0]))
+    elif c == "shot":
+        qmp("screendump", filename=f"{shots_dir}/{a[0]}.ppm")
+        time.sleep(0.3)
