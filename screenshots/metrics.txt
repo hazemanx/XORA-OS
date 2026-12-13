@@ -1,33 +1,33 @@
-Seconds from power-on until the VM answered: 192
+Seconds from power-on until the VM answered: 193
 + echo
 
 + echo '== Boot time =='
 == Boot time ==
 + vm systemd-analyze
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost systemd-analyze
-Startup finished in 1.014s (kernel) + 2.560s (initrd) + 19.987s (userspace) = 23.562s 
-graphical.target reached after 19.987s in userspace.
+Startup finished in 1.251s (kernel) + 2.344s (initrd) + 19.174s (userspace) = 22.770s 
+graphical.target reached after 19.173s in userspace.
 + echo
 
 + echo '== Slowest startup items =='
 == Slowest startup items ==
 + vm 'systemd-analyze blame | head -15'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-analyze blame | head -15'
-12.612s fedora-atomic-desktop-mandb-update.service
- 4.226s sys-devices-platform-serial8250-serial8250:0-serial8250:0.2-tty-ttyS2.device
- 4.226s dev-ttyS2.device
- 4.206s sys-devices-platform-serial8250-serial8250:0-serial8250:0.1-tty-ttyS1.device
- 4.206s dev-ttyS1.device
- 4.205s sys-devices-pci0000:00-0000:00:1f.2-ata3-host2-target2:0:0-2:0:0:0-block-sr0.device
- 4.205s dev-disk-by\x2dpath-pci\x2d0000:00:1f.2\x2data\x2d3.device
- 4.205s dev-disk-by\x2dpath-pci\x2d0000:00:1f.2\x2data\x2d3.0.device
- 4.205s dev-cdrom.device
- 4.205s dev-disk-by\x2ddiskseq-3.device
- 4.205s dev-sr0.device
- 4.205s dev-disk-by\x2did-ata\x2dQEMU_DVD\x2dROM_QM00005.device
- 4.204s dev-ttyS3.device
- 4.204s sys-devices-platform-serial8250-serial8250:0-serial8250:0.3-tty-ttyS3.device
- 4.191s dev-ttyS0.device
+11.967s fedora-atomic-desktop-mandb-update.service
+ 5.766s flatpak-system-update.service
+ 3.984s dev-disk-by\x2dpath-pci\x2d0000:00:1f.2\x2data\x2d3.0.device
+ 3.984s sys-devices-pci0000:00-0000:00:1f.2-ata3-host2-target2:0:0-2:0:0:0-block-sr0.device
+ 3.984s dev-cdrom.device
+ 3.984s dev-disk-by\x2did-ata\x2dQEMU_DVD\x2dROM_QM00005.device
+ 3.984s dev-disk-by\x2ddiskseq-3.device
+ 3.984s dev-disk-by\x2dpath-pci\x2d0000:00:1f.2\x2data\x2d3.device
+ 3.984s dev-sr0.device
+ 3.980s dev-ttyS0.device
+ 3.980s sys-devices-pnp0-00:03-00:03:0-00:03:0.0-tty-ttyS0.device
+ 3.979s dev-disk-by\x2dpath-pci\x2d0000:00:03.0\x2dpart-by\x2dpartuuid-0bdee596\x2d804e\x2d43cf\x2dafae\x2d5061eaa44a45.device
+ 3.979s dev-disk-by\x2dpartuuid-0bdee596\x2d804e\x2d43cf\x2dafae\x2d5061eaa44a45.device
+ 3.979s dev-disk-by\x2dpath-pci\x2d0000:00:03.0\x2dpart-by\x2dlabel-root.device
+ 3.979s dev-disk-by\x2ddesignator-root.device
 + echo
 
 + echo '== Memory (MB) =='
@@ -35,7 +35,7 @@ graphical.target reached after 19.987s in userspace.
 + vm 'free -m'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'free -m'
                total        used        free      shared  buff/cache   available
-Mem:            3892        1762         661          98        1809        2130
+Mem:            3892        1785         414         103        2060        2106
 Swap:           3891           0        3891
 + echo
 
@@ -43,22 +43,22 @@ Swap:           3891           0        3891
 == Load and CPU ==
 + vm 'cat /proc/loadavg; top -bn1 | head -15'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'cat /proc/loadavg; top -bn1 | head -15'
-0.03 0.13 0.08 1/464 4028
-top - 02:14:24 up 6 min,  2 users,  load average: 0.03, 0.13, 0.08
-Tasks: 220 total, 1 running, 219 sleep, 0 d-sleep, 0 stopped, 0 zombie
-%Cpu(s):  0.0 us,  2.3 sy,  0.0 ni, 97.7 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
-MiB Mem :   3892.5 total,    658.2 free,   1765.4 used,   1810.4 buff/cache     
-MiB Swap:   3892.0 total,   3892.0 free,      0.0 used.   2127.1 avail Mem 
+0.12 0.20 0.11 1/476 4063
+top - 02:31:00 up 6 min,  2 users,  load average: 0.12, 0.20, 0.11
+Tasks: 227 total, 1 running, 226 sleep, 0 d-sleep, 0 stopped, 0 zombie
+%Cpu(s):  0.0 us,  1.2 sy,  0.0 ni, 98.8 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :   3892.6 total,    413.6 free,   1785.9 used,   2061.3 buff/cache     
+MiB Swap:   3892.0 total,   3892.0 free,      0.0 used.   2106.7 avail Mem 
 
     PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
-      1 root      20   0   43196  22368  12088 S   0.0   0.6   0:04.63 systemd
-      2 root      20   0       0      0      0 S   0.0   0.0   0:00.00 kthreadd
+     15 root      20   0       0      0      0 I   4.8   0.0   0:00.54 kworker+
+      1 root      20   0   43180  22540  12232 S   0.0   0.6   0:03.31 systemd
+      2 root      20   0       0      0      0 S   0.0   0.0   0:00.01 kthreadd
       3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_wo+
       4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
       5 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
       6 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
       7 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
-      8 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
 + echo
 
 + echo '== Biggest programs by memory (KB) =='
@@ -66,32 +66,32 @@ MiB Swap:   3892.0 total,   3892.0 free,      0.0 used.   2127.1 avail Mem
 + vm 'ps -eo rss,comm --sort=-rss | head -20'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'ps -eo rss,comm --sort=-rss | head -20'
   RSS COMMAND
-536524 plasmashell
-473220 plasma-setup
-328172 kwin_wayland
-272212 plasma-keyboard
-126576 xwaylandvideobr
-87056 kded6
-62868 kdeconnectd
-58624 org_kde_powerde
-58408 xdg-desktop-por
-58280 DiscoverNotifie
-54608 polkit-kde-auth
-53648 Xwayland
-53372 firewalld
-53332 kaccess
-43572 tuned
-41576 kactivitymanage
-40016 tuned-ppd
-36628 startplasma-way
-31720 plasmalogin-hel
+541800 plasmashell
+473652 plasma-setup
+329700 kwin_wayland
+273556 plasma-keyboard
+126380 xwaylandvideobr
+87384 kded6
+63164 kdeconnectd
+58828 org_kde_powerde
+58168 xdg-desktop-por
+58136 DiscoverNotifie
+54504 polkit-kde-auth
+53788 kaccess
+53564 Xwayland
+53180 firewalld
+43284 tuned
+41424 kactivitymanage
+40168 tuned-ppd
+36472 startplasma-way
+31768 plasmalogin-hel
 + echo
 
 + echo '== Running background services =='
 == Running background services ==
 + vm 'systemctl list-units --type=service --state=running --no-legend | wc -l; systemctl list-units --type=service --state=running --no-legend | awk '\''{print $1}'\'''
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemctl list-units --type=service --state=running --no-legend | wc -l; systemctl list-units --type=service --state=running --no-legend | awk '\''{print $1}'\'''
-31
+32
 accounts-daemon.service
 auditd.service
 avahi-daemon.service
@@ -100,6 +100,7 @@ cups.service
 dbus-broker.service
 firewalld.service
 gssproxy.service
+mcelog.service
 ModemManager.service
 NetworkManager.service
 plasmalogin.service
@@ -144,7 +145,7 @@ user@968.service
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'df -h / /var'
 Filesystem      Size  Used Avail Use% Mounted on
 composefs        32M   32M     0 100% /
-/dev/vda4        20G  5.3G   14G  28% /var
+/dev/vda4        20G  5.4G   14G  29% /var
 + echo
 
 + echo '== Version =='
