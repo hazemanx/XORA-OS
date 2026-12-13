@@ -51,7 +51,7 @@ jobs:
       - name: Install QEMU
         run: |
           sudo apt-get update
-          sudo apt-get install -y qemu-system-x86 qemu-utils ovmf socat openssh-client
+          sudo apt-get install -y qemu-system-x86 qemu-utils ovmf socat openssh-client imagemagick
           # Let the runner user use hardware virtualization.
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
@@ -122,8 +122,8 @@ jobs:
             -serial file:"${SHOTS}/serial.log" \
             -daemonize
 
-          mon() { echo "$1" | socat - UNIX-CONNECT:/tmp/mon.sock > /dev/null; }
-          shot() { mon "screendump -f png ${SHOTS}/$1.png"; sleep 1; }
+          mon() { echo "$1" | socat -t 5 - UNIX-CONNECT:/tmp/mon.sock | tr -d '\r' | grep -v "^(qemu)\|QEMU .* monitor" || true; }
+          shot() { mon "screendump ${SHOTS}/$1.ppm"; sleep 2; convert "${SHOTS}/$1.ppm" "${SHOTS}/$1.png" && rm -f "${SHOTS}/$1.ppm"; }
           vm() { ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost "$@"; }
 
           # A frame every 15 seconds while it boots.
