@@ -16,6 +16,7 @@ on:
       - 'build_files/**'
       - 'system_files/**'
       - 'hardware/pc/**'
+      - 'features/**'
   workflow_run:
     workflows: ["Build container image"]
     types:

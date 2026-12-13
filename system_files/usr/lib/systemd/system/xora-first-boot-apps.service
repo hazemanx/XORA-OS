@@ -1,0 +1,14 @@
+[Unit]
+Description=XORA: install default apps once
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=!/var/lib/xora/first-boot-apps.done
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/xora/first-boot-apps
+Nice=10
+IOSchedulingClass=idle
+
+[Install]
+WantedBy=multi-user.target

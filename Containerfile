@@ -6,6 +6,7 @@ FROM scratch AS ctx
 COPY build_files /
 COPY hardware /hardware
 COPY system_files /system_files
+COPY features /features
 
 # Base Image
 # Prebuilt kernel drivers from Universal Blue, matched to the same Fedora release.

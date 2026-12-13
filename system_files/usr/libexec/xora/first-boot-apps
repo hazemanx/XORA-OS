@@ -1,0 +1,13 @@
+#!/bin/bash
+# Installs the "default" features from features/catalog.json once, on first boot.
+# Runs one time and exits; nothing stays running.
+set -uo pipefail
+flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+ok=1
+for app in $(cat /usr/share/xora/default-flatpaks.txt); do
+    flatpak install --system --noninteractive -y flathub "${app}" || ok=0
+done
+# Only mark done when everything installed, so a failed try repeats next boot.
+if [[ "${ok}" == 1 ]]; then
+    mkdir -p /var/lib/xora && touch /var/lib/xora/first-boot-apps.done
+fi

@@ -1,0 +1,37 @@
+{
+  "about": "XORA features. 'base' ships with the system. 'default' installs once on first boot. 'addon' is chosen by the user in the Features hub and removes cleanly.",
+  "features": [
+    {
+      "id": "localsend",
+      "name": "Nearby Share",
+      "what": "Send files to any phone or computer nearby, no account, no cloud (AirDrop-style)",
+      "repo": "https://github.com/localsend/localsend",
+      "license": "Apache-2.0",
+      "install": {"type": "flatpak", "id": "org.localsend.localsend_app"},
+      "approx_size_mb": 35,
+      "tier": "default"
+    },
+    {
+      "id": "upscayl",
+      "name": "Image Upscaler",
+      "what": "Enlarge and sharpen photos on this computer with AI",
+      "repo": "https://github.com/upscayl/upscayl",
+      "license": "AGPL-3.0",
+      "install": {"type": "flatpak", "id": "org.upscayl.Upscayl"},
+      "approx_size_mb": 613,
+      "needs": "A graphics card with Vulkan support; does not run on processor graphics alone",
+      "tier": "addon",
+      "category": "Photo & Design"
+    }
+  ],
+  "ideas_only": [
+    {
+      "repo": "https://github.com/crafter-station/Muelle",
+      "why": "Windows-only dock (Rust, Windows shell APIs, MIT). Borrow ideas for the XORA dock: magnification, window previews, jump lists, grouping."
+    },
+    {
+      "repo": "https://github.com/renzyxreal/WacOS",
+      "why": "macOS-style shell for Windows 11, source-available. Ideas only: Game Mode that turns off glass, effects and indexing while a game is in front; memory-pressure handling."
+    }
+  ]
+}
