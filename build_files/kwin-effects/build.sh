@@ -15,24 +15,29 @@ mkdir -p /out/usr/share/xora
 LIST=/out/usr/share/xora/kwin-effects.txt
 : > "${LIST}"
 
-KWIN="$(rpm -q --qf '%{VERSION}-%{RELEASE}' kwin)"
-QT="$(rpm -q --qf '%{VERSION}-%{RELEASE}' qt6-qtbase)"
-echo "Building against kwin ${KWIN}, qt6-qtbase ${QT}"
+# The developer files only exist for the newest Qt and KWin updates, so bring
+# this stage up to date first. The final image does the same upgrade
+# (build_files/05-match-kwin.sh) and checks the versions recorded here.
+dnf5 -y upgrade 'qt6-*' 'kwin*' || true
 
 DEPS=(git cmake gcc-c++ extra-cmake-modules libepoxy-devel wayland-devel libdrm-devel
       qt6-qtbase-devel qt6-qtbase-private-devel
       kf6-kconfigwidgets-devel kf6-kcmutils-devel kf6-ki18n-devel kf6-kwindowsystem-devel
       kf6-knotifications-devel kf6-kio-devel kf6-kcrash-devel kf6-kguiaddons-devel
       kf6-kglobalaccel-devel kf6-kdeclarative-devel kdecoration-devel
-      plasma-workspace-devel libplasma-devel)
-dnf5 -y install "${DEPS[@]}" "kwin-devel-${KWIN}" || dnf5 -y install "${DEPS[@]}" kwin-devel || true
+      plasma-workspace-devel libplasma-devel kwin-devel)
+dnf5 -y install "${DEPS[@]}" || true
 
+KWIN="$(rpm -q --qf '%{VERSION}-%{RELEASE}' kwin)"
+QT="$(rpm -q --qf '%{VERSION}-%{RELEASE}' qt6-qtbase)"
+echo "Building against kwin ${KWIN}, qt6-qtbase ${QT}"
 COMPILED=1
 if [[ "$(rpm -q --qf '%{VERSION}-%{RELEASE}' kwin-devel 2>/dev/null)" != "${KWIN}" ]] ||
-   [[ "$(rpm -q --qf '%{VERSION}-%{RELEASE}' qt6-qtbase)" != "${QT}" ]]; then
-    echo "WARNING: build headers do not match the image's KWin/Qt; skipping compiled plugins"
+   [[ "$(rpm -q --qf '%{VERSION}-%{RELEASE}' qt6-qtbase-private-devel 2>/dev/null)" != "${QT}" ]]; then
+    echo "WARNING: developer files do not match KWin/Qt; skipping compiled plugins"
     COMPILED=0
 fi
+printf 'kwin=%s\nqt6-qtbase=%s\n' "${KWIN}" "${QT}" > /out/usr/share/xora/kwin-effects-built-against.txt
 
 build() {
     local name="$1" url="$2"; shift 2
@@ -65,6 +70,9 @@ if git clone -q --depth 1 https://github.com/peterfajdiga/kwin4_effect_geometry_
         echo "WARNING: geometry change package not found"
     fi
 fi
+
+# Every compiled file, so the final image can drop them if versions differ.
+find /out -name '*.so' -printf '/%P\n' > /out/usr/share/xora/kwin-effects-compiled-files.txt
 
 # Record the compiled effect ids so the look script can turn them on.
 find /out -path '*kwin/effects/plugins/*.so' -printf '%f\n' 2>/dev/null | sed 's/\.so$//' >> "${LIST}"
