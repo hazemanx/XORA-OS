@@ -61,6 +61,8 @@ with open(sys.argv[2], "w") as f:
 PY
 
 # KDE's Welcome Center (KDE mascot, "running KDE Plasma") does not open at sign-in.
+# It is started from more than one place, so remove the app itself.
+rpm -e --nodeps plasma-welcome || true
 rm -f /etc/xdg/autostart/org.kde.plasma-welcome.desktop /etc/xdg/autostart/*plasma-welcome*.desktop
 $KW --file /etc/xdg/plasma-welcomerc --group General --key ShouldShow false
 

@@ -25,7 +25,7 @@ if (home) {
     bigClock.writeConfig("dateFormat", "custom");
     bigClock.writeConfig("customDateFormat", "dddd, MMMM d");
     // Phone card (KDE Connect: clipboard, send file, find phone)
-    home.addWidget("org.kde.kdeconnect", gu * 2.5, gu * 15.5, gu * 24, gu * 11);
+    home.addWidget("org.kde.kdeconnect", gu * 2.5, gu * 15.5, gu * 24, gu * 14);
 }
 
 // Top bar: XORA wordmark (opens the menu), the app's own menus,
@@ -49,7 +49,8 @@ clock.writeConfig("dateFormat", "custom");
 clock.writeConfig("customDateFormat", "ddd MMM d");
 
 // Dock: centered, floating, sized to its icons, steps aside for windows.
-// Messages, Browser, Music, Files, then a divider and the app grid.
+// Messages, Browser, Files, then a divider and the app grid.
+// Music joins when XORA Music ships.
 var dock = new Panel;
 dock.location = "bottom";
 dock.height = Math.round(gu * 4);
@@ -62,7 +63,6 @@ tasks.currentConfigGroup = ["General"];
 tasks.writeConfig("launchers", [
     "applications:org.kde.kdeconnect.sms.desktop",
     "preferred://browser",
-    "applications:org.kde.elisa.desktop",
     "preferred://filemanager"
 ]);
 tasks.writeConfig("showOnlyCurrentDesktop", "false");

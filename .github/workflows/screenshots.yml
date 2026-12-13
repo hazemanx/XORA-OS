@@ -165,11 +165,11 @@ jobs:
 
           # Open the file manager and settings in the signed-in session.
           RUN='export XDG_RUNTIME_DIR=/run/user/$(id -u) WAYLAND_DISPLAY=wayland-0 QT_QPA_PLATFORM=wayland DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/bus;'
-          vm "${RUN} ls \$XDG_RUNTIME_DIR; setsid -f dolphin >/tmp/files.log 2>&1 </dev/null; sleep 8; tail -5 /tmp/files.log" || true
+          vm "systemd-run --user --quiet dolphin" || true
           sleep 20
           shot "3-files"
           vm "pkill dolphin" || true
-          vm "${RUN} setsid -f systemsettings >/tmp/settings.log 2>&1 </dev/null; sleep 8; tail -5 /tmp/settings.log" || true
+          vm "systemd-run --user --quiet systemsettings" || true
           sleep 20
           shot "4-settings"
           vm "pkill systemsettings" || true
