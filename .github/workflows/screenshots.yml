@@ -12,6 +12,10 @@ on:
       - screenshots
     paths:
       - '.github/workflows/screenshots.yml'
+      - 'Containerfile'
+      - 'build_files/**'
+      - 'system_files/**'
+      - 'hardware/pc/**'
   workflow_run:
     workflows: ["Build container image"]
     types:
@@ -36,7 +40,7 @@ jobs:
     timeout-minutes: 75
     permissions:
       contents: write
-      packages: read
+      packages: write
       id-token: write
 
     steps:
@@ -62,8 +66,18 @@ jobs:
         run: |
           echo "${{ secrets.GITHUB_TOKEN }}" | sudo podman login ghcr.io -u "${{ github.actor }}" --password-stdin
 
-      - name: Pull the XORA image
-        run: sudo podman pull "${IMAGE}"
+      # On main, test the published image. On any other branch, build
+      # that branch's image first so its changes show up in the screenshots.
+      - name: Get the XORA image
+        run: |
+          if [[ "${GITHUB_REF}" == "refs/heads/main" || "${GITHUB_EVENT_NAME}" == "workflow_run" ]]; then
+            sudo podman pull "${IMAGE}"
+          else
+            TEST_IMAGE="ghcr.io/hazemanx/xora-os-pc:test-${GITHUB_REF_NAME//\//-}"
+            sudo podman build --pull=newer --build-arg HARDWARE=pc -t "${TEST_IMAGE}" .
+            sudo podman push "${TEST_IMAGE}"
+            echo "IMAGE=${TEST_IMAGE}" >> "${GITHUB_ENV}"
+          fi
 
       # Test-only disk settings: a throwaway user and an SSH key so the
       # check can sign in and measure. Never used for the real ISOs.
@@ -137,7 +151,11 @@ jobs:
           READY="$(( $(date +%s) - START ))"
           echo "Seconds from power-on until the VM answered: ${READY}" > shots/metrics.txt
 
-          sleep 30
+          # The first-boot setup wizard is for real installs. Record it,
+          # then mark it done for this test machine and go to the login screen.
+          shot "0-setup-wizard"
+          vm "echo xora | sudo -S sh -c 'touch /etc/plasma-setup-done; systemctl disable plasma-setup.service; systemctl restart plasmalogin'" || true
+          sleep 45
           shot "1-login"
 
           # Type the test password at the login screen.
@@ -146,7 +164,7 @@ jobs:
           shot "2-desktop"
 
           # Open the file manager and settings in the signed-in session.
-          RUN='export XDG_RUNTIME_DIR=/run/user/$(id -u) WAYLAND_DISPLAY=wayland-0 QT_QPA_PLATFORM=wayland;'
+          RUN='export XDG_RUNTIME_DIR=/run/user/$(id -u) WAYLAND_DISPLAY=wayland-0 QT_QPA_PLATFORM=wayland DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/bus;'
           vm "${RUN} nohup dolphin >/dev/null 2>&1 &" || true
           sleep 20
           shot "3-files"
