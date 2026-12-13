@@ -123,7 +123,7 @@ jobs:
             -daemonize
 
           mon() { echo "$1" | socat -t 5 - UNIX-CONNECT:/tmp/mon.sock | tr -d '\r' | grep -v "^(qemu)\|QEMU .* monitor" || true; }
-          shot() { mon "screendump ${SHOTS}/$1.ppm"; sleep 2; convert "${SHOTS}/$1.ppm" "${SHOTS}/$1.png" && rm -f "${SHOTS}/$1.ppm"; }
+          shot() { mon "screendump ${SHOTS}/$1.ppm"; sleep 2; convert "${SHOTS}/$1.ppm" "${SHOTS}/$1.png" && rm -f "${SHOTS}/$1.ppm" || true; }
           vm() { ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost "$@"; }
 
           # A frame every 15 seconds while it boots.
