@@ -19,7 +19,9 @@ systemctl disable avahi-daemon.service avahi-daemon.socket || true
 systemctl mask fedora-atomic-desktop-mandb-update.service || true
 
 # Enterprise network logins (Kerberos): not used on personal computers.
-systemctl disable gssproxy.service sssd-kcm.service sssd-kcm.socket || true
+systemctl disable sssd-kcm.service sssd-kcm.socket || true
+# gssproxy is started on demand by other parts of the system, so mask it.
+systemctl mask gssproxy.service || true
 
 # Hardware-error logging daemon: the kernel already records these in the system log.
 systemctl disable mcelog.service || true

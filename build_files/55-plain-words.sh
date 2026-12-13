@@ -23,7 +23,9 @@ name org.kde.dolphin.desktop        "Files"        "Browse your files"
 name firefox.desktop                "Browser"      "Browse the web"
 name org.mozilla.firefox.desktop    "Browser"      "Browse the web"
 name org.kde.kdeconnect.sms.desktop "Messages"     "Texts from your phone"
+sed -i -E '0,/^Icon=.*/s//Icon=org.kde.kdeconnect.sms/' "${A}/org.kde.kdeconnect.sms.desktop" || true
 name org.kde.kdeconnect.app.desktop "Phone"        "Your paired phone"
+sed -i -E '0,/^Icon=.*/s//Icon=xora-phone/' "${A}/org.kde.kdeconnect.app.desktop" || true
 name org.kde.discover.desktop       "App Store"    "Get apps and updates"
 name systemsettings.desktop         "Settings"     "Change how XORA works"
 name org.kde.elisa.desktop          "Music"        "Play your music"
@@ -31,10 +33,12 @@ name org.kde.gwenview.desktop       "Photos"       "View pictures"
 name org.kde.okular.desktop         "Preview"      "Open PDFs and documents"
 name org.kde.kwrite.desktop         "Text Edit"    "Write plain text"
 
-# Terminal stays installed for troubleshooting, but out of menus and search.
-for f in org.kde.konsole.desktop; do
-    [[ -f "${A}/${f}" ]] && echo "NoDisplay=true" >> "${A}/${f}"
-done
+# Terminal: not part of the base (it showed up in favorites even when hidden).
+# A terminal becomes an add-on for people who want one. If something needs
+# Konsole, it stays installed but hidden.
+if ! rpm -e konsole; then
+    [[ -f "${A}/org.kde.konsole.desktop" ]] && echo "NoDisplay=true" >> "${A}/org.kde.konsole.desktop"
+fi
 
 # Tools a terminal-free OS doesn't put in front of people:
 #   kio-admin  -> "Act as Administrator" in Files

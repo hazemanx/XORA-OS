@@ -13,6 +13,20 @@
       },
       "approx_size_mb": 35,
       "tier": "default"
+    },
+    {
+      "id": "terminal",
+      "name": "Terminal",
+      "what": "A command line for people who want one. Not part of the base system.",
+      "repo": "https://invent.kde.org/utilities/konsole",
+      "license": "GPL-2.0-or-later",
+      "install": {
+        "type": "flatpak",
+        "id": "org.kde.konsole"
+      },
+      "approx_size_mb": 40,
+      "tier": "addon",
+      "category": "Tools"
     }
   ],
   "ideas_only": [
