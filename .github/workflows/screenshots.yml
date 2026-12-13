@@ -104,6 +104,7 @@ jobs:
         run: |
           set -x
           mkdir -p shots
+          SHOTS="$(pwd)/shots"
           DISK="$(find "${OUT}" -name '*.qcow2' | head -n 1)"
           sudo chown "$(id -u)" "${DISK}"
           cp /usr/share/OVMF/OVMF_VARS_4M.fd vars.fd
@@ -118,11 +119,11 @@ jobs:
             -display none \
             -nic user,model=virtio-net-pci,hostfwd=tcp::2222-:22 \
             -monitor unix:/tmp/mon.sock,server,nowait \
-            -serial file:shots/serial.log \
+            -serial file:"${SHOTS}/serial.log" \
             -daemonize
 
           mon() { echo "$1" | socat - UNIX-CONNECT:/tmp/mon.sock > /dev/null; }
-          shot() { mon "screendump -f png shots/$1.png"; sleep 1; }
+          shot() { mon "screendump -f png ${SHOTS}/$1.png"; sleep 1; }
           vm() { ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost "$@"; }
 
           # A frame every 15 seconds while it boots.
@@ -173,6 +174,7 @@ jobs:
           } >> shots/metrics.txt 2>&1
           cat shots/metrics.txt
           ls -l shots
+          ls shots/*.png > /dev/null || { echo "No screenshots were saved"; exit 1; }
 
       - name: Upload screenshots
         if: always()
