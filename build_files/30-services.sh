@@ -17,3 +17,12 @@ systemctl disable avahi-daemon.service avahi-daemon.socket || true
 # Rebuilding the manual-page index cost 12.6 seconds at boot.
 # XORA is terminal-free, so nobody reads man pages on it.
 systemctl mask fedora-atomic-desktop-mandb-update.service || true
+
+# Enterprise network logins (Kerberos): not used on personal computers.
+systemctl disable gssproxy.service sssd-kcm.service sssd-kcm.socket || true
+
+# Hardware-error logging daemon: the kernel already records these in the system log.
+systemctl disable mcelog.service || true
+
+# Portable home folders (systemd-homed): XORA uses regular user folders.
+systemctl disable systemd-homed.service systemd-homed-activate.service || true

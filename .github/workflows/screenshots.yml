@@ -192,6 +192,7 @@ jobs:
             echo; echo "== Disk used =="; vm "df -h / /var" || true
             echo; echo "== Window effects built in =="; vm "cat /usr/share/xora/kwin-effects.txt" || true
             echo; echo "== Light mode (user kwinrc) =="; vm "grep -A8 -E '^\[(Plugins|XORA)\]' ~/.config/kwinrc" || true
+            echo; echo "== Crashes =="; vm "coredumpctl list --no-pager 2>/dev/null | tail -5" || true
             echo; echo "== Kernel =="; vm "uname -r" || true
             echo; echo "== First-boot apps service =="; vm "systemctl status xora-first-boot-apps.service --no-pager | head -8" || true
             echo; echo "== Version =="; vm "cat /etc/os-release | head -5" || true
@@ -200,7 +201,7 @@ jobs:
           MEM=$(vm "free -m | awk '/^Mem:/{print \$3}'")
           CPU=$(vm "read -r _ a b c d e f g h _ < /proc/stat; sleep 30; read -r _ A B C D E F G H _ < /proc/stat; awk -v t=\$(( (A+B+C+D+E+F+G+H)-(a+b+c+d+e+f+g+h) )) -v i=\$(( (D+E)-(d+e) )) 'BEGIN{printf \"%.2f\", 100*(t-i)/t}'")
           BOOT=$(vm "systemd-analyze | head -1 | sed -E 's/.*= ([0-9.]+)s.*/\1/'")
-          SVC=$(vm "systemctl list-units --type=service --state=running --no-legend | wc -l")
+          SVC=$(vm "systemctl list-units --type=service --state=running --no-legend | grep -v -E '^ *(sshd|serial-getty@)' | wc -l")
           DISK=$(vm "df -BM --output=used /var | tail -1 | tr -dc 0-9")
           DISK=$(awk -v m="${DISK}" 'BEGIN{printf "%.1f", m/1024}')
           python3 - "${MEM}" "${CPU}" "${BOOT}" "${SVC}" "${DISK}" > shots/budget.txt <<'PY' || BUDGET_FAILED=1
