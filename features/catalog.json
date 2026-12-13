@@ -13,60 +13,6 @@
       },
       "approx_size_mb": 35,
       "tier": "default"
-    },
-    {
-      "id": "upscayl",
-      "name": "Image Upscaler",
-      "what": "Enlarge and sharpen photos on this computer with AI",
-      "repo": "https://github.com/upscayl/upscayl",
-      "license": "AGPL-3.0",
-      "install": {
-        "type": "flatpak",
-        "id": "org.upscayl.Upscayl"
-      },
-      "approx_size_mb": 613,
-      "needs": "A graphics card with Vulkan support; does not run on processor graphics alone",
-      "tier": "addon",
-      "category": "Photo & Design"
-    },
-    {
-      "id": "mac-apps",
-      "name": "Mac Apps (experimental)",
-      "what": "Run real Mac apps in their own windows, inside a macOS virtual machine with graphics-card acceleration. The user downloads macOS from Apple; XORA ships no Apple software.",
-      "repo": "https://github.com/steelbrain/reims-vgpu",
-      "also_uses": [
-        "https://github.com/qemus/qemu-macos"
-      ],
-      "license": "GPL-2.0-or-later OR LGPL-3.0-or-later (reims-vgpu); MIT (qemu-macos)",
-      "install": {
-        "type": "system-extension",
-        "status": "planned"
-      },
-      "only_on": [
-        "mac-intel"
-      ],
-      "why_only_mac": "Apple's macOS license allows macOS virtual machines only on Apple hardware, so this add-on is offered only on XORA for Intel Macs. Not legal advice: confirm with a lawyer before shipping.",
-      "needs": "Linux kernel 7.2 or later, a Vulkan 1.2 graphics card, about 16 GB of memory and over 100 GB of free disk. Older Macs with Haswell graphics (2013-2014) will not qualify.",
-      "ux_ideas_from": [
-        "https://github.com/mxhm11cr/WSM",
-        "https://github.com/HemantKArya/WSM",
-        "https://github.com/Nwflower/Reims-Go"
-      ],
-      "tier": "addon",
-      "category": "Compatibility"
-    },
-    {
-      "id": "darling",
-      "name": "Mac Command-Line Tools (experimental)",
-      "what": "Run Mac command-line programs directly, no virtual machine. Graphical Mac apps mostly do not work yet.",
-      "repo": "https://github.com/darlinghq/darling",
-      "license": "GPL-3.0",
-      "install": {
-        "type": "system-extension",
-        "status": "planned"
-      },
-      "tier": "addon",
-      "category": "Compatibility"
     }
   ],
   "ideas_only": [
@@ -81,18 +27,52 @@
     {
       "repo": "https://github.com/seanpm2001/WacOS",
       "why": "GPL-3 planning project for a Mac-like Linux OS; mostly documents and Apple artwork (1.6 GB). Use for feature checklists only; never ship its Apple-derived artwork."
+    }
+  ],
+  "rule": "Every feature must run on any computer, including ones with no graphics card, and stay light. Nothing that needs a dedicated GPU or emulates another platform.",
+  "not_doing": [
+    {
+      "id": "upscayl",
+      "repo": "https://github.com/upscayl/upscayl",
+      "why": "Needs a Vulkan graphics card and is about 613 MB."
     },
     {
-      "repo": "https://github.com/mxhm11cr/WSM",
-      "why": "Windows-only (Apache-2.0). Model for the Mac Apps add-on: apps in their own windows, pause the VM when idle, shared clipboard and drive access."
+      "id": "mac-apps",
+      "repo": "https://github.com/steelbrain/reims-vgpu",
+      "also": [
+        "https://github.com/qemus/qemu-macos",
+        "https://github.com/mxhm11cr/WSM",
+        "https://github.com/HemantKArya/WSM",
+        "https://github.com/Nwflower/Reims-Go"
+      ],
+      "why": "Runs a whole macOS virtual machine: needs a graphics card, about 16 GB of memory and 100+ GB of disk, and Apple's license limits it to Apple hardware."
     },
     {
-      "repo": "https://github.com/HemantKArya/WSM",
-      "why": "Windows-only (MIT, per Cargo.toml). Model: one command to start, whole VM saved to a file, back in about two seconds."
+      "id": "darling",
+      "repo": "https://github.com/darlinghq/darling",
+      "why": "Emulates another platform; experimental and large. Parked."
+    }
+  ],
+  "mac_behaviors_planned": [
+    {
+      "name": "Game and full-screen mode",
+      "from": "https://github.com/renzyxreal/WacOS",
+      "what": "When a game or full-screen video is in front, turn off glass, extra animations and file indexing until it closes."
     },
     {
-      "repo": "https://github.com/Nwflower/Reims-Go",
-      "why": "Windows-only VM manager (Go/Wails, Apache-2.0). Model for a friendly setup screen; its own docs ask for 16 GB of memory and 150 GB free."
+      "name": "Rest apps in the background",
+      "from": "macOS App Nap",
+      "what": "Apps hidden behind others or minimized get less processor time, saving battery."
+    },
+    {
+      "name": "Memory pressure",
+      "from": "https://github.com/renzyxreal/WacOS",
+      "what": "When memory runs low, close idle background helpers first and warn before anything the user is working on is affected."
+    },
+    {
+      "name": "Glass picks itself",
+      "from": "XORA plan",
+      "what": "No graphics card or a weak one: glass switches to Solid and animations shorten automatically."
     }
   ]
 }

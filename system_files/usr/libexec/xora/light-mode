@@ -1,0 +1,33 @@
+#!/bin/bash
+# Glass picks itself. Runs once at sign-in, then exits.
+# No real graphics chip (virtual or basic display only): the screen is drawn
+# by the processor, so glass, blur, rounded corners and the genie effect are
+# turned off and animations get shorter. With a real chip, XORA's defaults stay.
+# A user who sets glass by hand (~/.config/xora/glass-manual) is left alone.
+
+set -u
+[[ -e "${HOME}/.config/xora/glass-manual" ]] && exit 0
+
+real_gpu=0
+for drv in /sys/class/drm/card*/device/driver; do
+    [[ -e "${drv}" ]] || continue
+    case "$(basename "$(readlink -f "${drv}")")" in
+        i915|xe|amdgpu|radeon|nouveau|nvidia) real_gpu=1 ;;
+    esac
+done
+
+KW=kwriteconfig6
+EFFECTS=(glass blur kwin4_effect_shapecorners magiclamp contrast)
+if [[ "${real_gpu}" == 0 ]]; then
+    for e in "${EFFECTS[@]}"; do $KW --file kwinrc --group Plugins --key "${e}Enabled" false; done
+    $KW --file kdeglobals --group KDE --key AnimationDurationFactor 0.35
+    $KW --file kwinrc --group XORA --key LightMode true
+elif [[ "$(kreadconfig6 --file kwinrc --group XORA --key LightMode)" == "true" ]]; then
+    # Back on real hardware: hand control back to XORA's system defaults.
+    for e in "${EFFECTS[@]}"; do $KW --file kwinrc --group Plugins --key "${e}Enabled" --delete; done
+    $KW --file kdeglobals --group KDE --key AnimationDurationFactor --delete
+    $KW --file kwinrc --group XORA --key LightMode --delete
+else
+    exit 0
+fi
+dbus-send --session --dest=org.kde.KWin --type=method_call /KWin org.kde.KWin.reconfigure 2>/dev/null || true
