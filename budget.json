@@ -1,0 +1,22 @@
+{
+  "about": "XORA's hard limits. A build over any ceiling fails. Ceilings only ever go down: when a build beats one by 5% or more, lower it to the new number in the same change. Measured on GitHub's test machine (4 CPUs, 4 GB, no graphics chip), signed in, after sitting idle.",
+  "ceilings": {
+    "idle_memory_used_mb": 1450,
+    "idle_cpu_percent": 2.0,
+    "boot_seconds": 20,
+    "running_services": 27,
+    "disk_used_gb": 8.5
+  },
+  "targets": {
+    "idle_memory_used_mb": {"end_of_phase_2": 1000, "own_shell": 600},
+    "idle_cpu_percent": 1.0,
+    "boot_seconds": 10,
+    "disk_used_gb": 4.0,
+    "smallest_supported_machine": "2 GB of memory, 2 CPU cores, no graphics chip, runs smoothly"
+  },
+  "rules": [
+    "XORA adds no always-running background programs. If one is ever unavoidable, it gets 15 MB of memory and must show in this check.",
+    "Anything that runs on a schedule starts, does its job, and exits.",
+    "Widgets refresh at most once a minute and pause when hidden."
+  ]
+}

@@ -17,6 +17,7 @@ on:
       - 'system_files/**'
       - 'hardware/pc/**'
       - 'features/**'
+      - 'budget.json'
   workflow_run:
     workflows: ["Build container image"]
     types:
@@ -177,13 +178,6 @@ jobs:
           sleep 60
           shot "5-desktop-idle"
 
-          # Super+Space: search, which should pop up in the middle like Spotlight.
-          mon "sendkey meta_l-spc"; sleep 4
-          for k in f i l e s; do mon "sendkey ${k}"; sleep 0.2; done
-          sleep 3
-          shot "6-search"
-          mon "sendkey esc"; sleep 2
-
           # Speed numbers, measured after a minute of sitting idle.
           {
             echo
@@ -202,9 +196,38 @@ jobs:
             echo; echo "== First-boot apps service =="; vm "systemctl status xora-first-boot-apps.service --no-pager | head -8" || true
             echo; echo "== Version =="; vm "cat /etc/os-release | head -5" || true
           } >> shots/metrics.txt 2>&1
+          # Budget check, on the same idle machine (before search is opened).
+          MEM=$(vm "free -m | awk '/^Mem:/{print \$3}'")
+          CPU=$(vm "read -r _ a b c d e f g h _ < /proc/stat; sleep 30; read -r _ A B C D E F G H _ < /proc/stat; awk -v t=\$(( (A+B+C+D+E+F+G+H)-(a+b+c+d+e+f+g+h) )) -v i=\$(( (D+E)-(d+e) )) 'BEGIN{printf \"%.2f\", 100*(t-i)/t}'")
+          BOOT=$(vm "systemd-analyze | head -1 | sed -E 's/.*= ([0-9.]+)s.*/\1/'")
+          SVC=$(vm "systemctl list-units --type=service --state=running --no-legend | wc -l")
+          DISK=$(vm "df -BM --output=used /var | tail -1 | tr -dc 0-9")
+          DISK=$(awk -v m="${DISK}" 'BEGIN{printf "%.1f", m/1024}')
+          python3 - "${MEM}" "${CPU}" "${BOOT}" "${SVC}" "${DISK}" > shots/budget.txt <<'PY' || BUDGET_FAILED=1
+          import json, sys
+          c = json.load(open("budget.json"))["ceilings"]
+          got = dict(zip(["idle_memory_used_mb", "idle_cpu_percent", "boot_seconds", "running_services", "disk_used_gb"],
+                         [float(x) for x in sys.argv[1:6]]))
+          bad = 0
+          for k, v in got.items():
+              ok = v <= c[k]
+              bad |= not ok
+              print(f"{'PASS' if ok else 'OVER'}  {k}: {v:g} (ceiling {c[k]:g})")
+          sys.exit(1 if bad else 0)
+          PY
+          cat shots/budget.txt
+
+          # Super+Space: search, which should pop up in the middle like Spotlight.
+          mon "sendkey meta_l-spc"; sleep 4
+          for k in f i l e s; do mon "sendkey ${k}"; sleep 0.2; done
+          sleep 3
+          shot "6-search"
+          mon "sendkey esc"; sleep 2
+
           cat shots/metrics.txt
           ls -l shots
           ls shots/*.png > /dev/null || { echo "No screenshots were saved"; exit 1; }
+          echo "BUDGET_FAILED=${BUDGET_FAILED:-0}" >> "${GITHUB_ENV}"
 
       - name: Upload screenshots
         if: always()
@@ -233,4 +256,11 @@ jobs:
             git -C "${WORK}/branch" push -q origin ci-logs && exit 0
             sleep $((attempt * 5))
           done
+          exit 1
+
+      - name: Enforce the budget
+        if: env.BUDGET_FAILED == '1'
+        run: |
+          cat shots/budget.txt
+          echo "::error::Over XORA's budget (see budget.json)."
           exit 1
