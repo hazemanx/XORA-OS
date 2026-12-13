@@ -11,4 +11,4 @@ open("/usr/share/xora/default-flatpaks.txt", "w").write("\n".join(ids) + "\n")
 cp = "/usr/share/xora/features.json"
 json.dump(c, open(cp, "w"), indent=2)
 PY
-systemctl enable xora-first-boot-apps.service
+systemctl enable xora-first-boot-apps.timer

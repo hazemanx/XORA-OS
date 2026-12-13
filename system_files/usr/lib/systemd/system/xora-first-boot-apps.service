@@ -1,5 +1,5 @@
 [Unit]
-Description=XORA: install default apps once
+Description=XORA: install default apps once (started by its timer, never during boot)
 Wants=network-online.target
 After=network-online.target
 ConditionPathExists=!/var/lib/xora/first-boot-apps.done
@@ -10,5 +10,3 @@ ExecStart=/usr/libexec/xora/first-boot-apps
 Nice=10
 IOSchedulingClass=idle
 
-[Install]
-WantedBy=multi-user.target

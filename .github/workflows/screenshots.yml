@@ -197,6 +197,8 @@ jobs:
             echo; echo "== Flatpak apps =="; vm "flatpak list --app --columns=application" || true
             echo; echo "== Disk used =="; vm "df -h / /var" || true
             echo; echo "== Window effects built in =="; vm "cat /usr/share/xora/kwin-effects.txt" || true
+            echo; echo "== Kernel =="; vm "uname -r" || true
+            echo; echo "== First-boot apps service =="; vm "systemctl status xora-first-boot-apps.service --no-pager | head -8" || true
             echo; echo "== Version =="; vm "cat /etc/os-release | head -5" || true
           } >> shots/metrics.txt 2>&1
           cat shots/metrics.txt

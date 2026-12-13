@@ -1,0 +1,10 @@
+[Unit]
+Description=XORA: install default apps two minutes after start-up
+ConditionPathExists=!/var/lib/xora/first-boot-apps.done
+
+[Timer]
+OnBootSec=2min
+Unit=xora-first-boot-apps.service
+
+[Install]
+WantedBy=timers.target

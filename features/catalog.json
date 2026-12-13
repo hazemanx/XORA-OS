@@ -7,7 +7,10 @@
       "what": "Send files to any phone or computer nearby, no account, no cloud (AirDrop-style)",
       "repo": "https://github.com/localsend/localsend",
       "license": "Apache-2.0",
-      "install": {"type": "flatpak", "id": "org.localsend.localsend_app"},
+      "install": {
+        "type": "flatpak",
+        "id": "org.localsend.localsend_app"
+      },
       "approx_size_mb": 35,
       "tier": "default"
     },
@@ -17,21 +20,79 @@
       "what": "Enlarge and sharpen photos on this computer with AI",
       "repo": "https://github.com/upscayl/upscayl",
       "license": "AGPL-3.0",
-      "install": {"type": "flatpak", "id": "org.upscayl.Upscayl"},
+      "install": {
+        "type": "flatpak",
+        "id": "org.upscayl.Upscayl"
+      },
       "approx_size_mb": 613,
       "needs": "A graphics card with Vulkan support; does not run on processor graphics alone",
       "tier": "addon",
       "category": "Photo & Design"
+    },
+    {
+      "id": "mac-apps",
+      "name": "Mac Apps (experimental)",
+      "what": "Run real Mac apps in their own windows, inside a macOS virtual machine with graphics-card acceleration. The user downloads macOS from Apple; XORA ships no Apple software.",
+      "repo": "https://github.com/steelbrain/reims-vgpu",
+      "also_uses": [
+        "https://github.com/qemus/qemu-macos"
+      ],
+      "license": "GPL-2.0-or-later OR LGPL-3.0-or-later (reims-vgpu); MIT (qemu-macos)",
+      "install": {
+        "type": "system-extension",
+        "status": "planned"
+      },
+      "only_on": [
+        "mac-intel"
+      ],
+      "why_only_mac": "Apple's macOS license allows macOS virtual machines only on Apple hardware, so this add-on is offered only on XORA for Intel Macs. Not legal advice: confirm with a lawyer before shipping.",
+      "needs": "Linux kernel 7.2 or later, a Vulkan 1.2 graphics card, about 16 GB of memory and over 100 GB of free disk. Older Macs with Haswell graphics (2013-2014) will not qualify.",
+      "ux_ideas_from": [
+        "https://github.com/mxhm11cr/WSM",
+        "https://github.com/HemantKArya/WSM",
+        "https://github.com/Nwflower/Reims-Go"
+      ],
+      "tier": "addon",
+      "category": "Compatibility"
+    },
+    {
+      "id": "darling",
+      "name": "Mac Command-Line Tools (experimental)",
+      "what": "Run Mac command-line programs directly, no virtual machine. Graphical Mac apps mostly do not work yet.",
+      "repo": "https://github.com/darlinghq/darling",
+      "license": "GPL-3.0",
+      "install": {
+        "type": "system-extension",
+        "status": "planned"
+      },
+      "tier": "addon",
+      "category": "Compatibility"
     }
   ],
   "ideas_only": [
     {
       "repo": "https://github.com/crafter-station/Muelle",
-      "why": "Windows-only dock (Rust, Windows shell APIs, MIT). Borrow ideas for the XORA dock: magnification, window previews, jump lists, grouping."
+      "why": "Windows-only dock (Rust, MIT). Ideas for the XORA dock: magnification, window previews, jump lists, grouping."
     },
     {
       "repo": "https://github.com/renzyxreal/WacOS",
-      "why": "macOS-style shell for Windows 11, source-available. Ideas only: Game Mode that turns off glass, effects and indexing while a game is in front; memory-pressure handling."
+      "why": "macOS-style shell for Windows 11, source-available. Ideas: Game Mode that turns off glass, effects and indexing while a game is in front; memory-pressure handling."
+    },
+    {
+      "repo": "https://github.com/seanpm2001/WacOS",
+      "why": "GPL-3 planning project for a Mac-like Linux OS; mostly documents and Apple artwork (1.6 GB). Use for feature checklists only; never ship its Apple-derived artwork."
+    },
+    {
+      "repo": "https://github.com/mxhm11cr/WSM",
+      "why": "Windows-only (Apache-2.0). Model for the Mac Apps add-on: apps in their own windows, pause the VM when idle, shared clipboard and drive access."
+    },
+    {
+      "repo": "https://github.com/HemantKArya/WSM",
+      "why": "Windows-only (MIT, per Cargo.toml). Model: one command to start, whole VM saved to a file, back in about two seconds."
+    },
+    {
+      "repo": "https://github.com/Nwflower/Reims-Go",
+      "why": "Windows-only VM manager (Go/Wails, Apache-2.0). Model for a friendly setup screen; its own docs ask for 16 GB of memory and 150 GB free."
     }
   ]
 }
