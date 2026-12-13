@@ -48,7 +48,7 @@ clock.writeConfig("dateDisplayFormat", "BesideTime");
 clock.writeConfig("dateFormat", "custom");
 clock.writeConfig("customDateFormat", "ddd MMM d");
 
-// Dock: centered, floating, sized to its icons, steps aside for windows.
+// Dock: centered, floating, sized to its icons, always visible (like a Mac).
 // Messages, Browser, Files, then a divider and the app grid.
 // Music joins when XORA Music ships.
 var dock = new Panel;
@@ -57,7 +57,7 @@ dock.height = Math.round(gu * 4);
 dock.lengthMode = "fit";
 dock.alignment = "center";
 dock.floating = true;
-dock.hiding = "dodgewindows";
+dock.hiding = "none";
 var tasks = dock.addWidget("org.kde.plasma.icontasks");
 tasks.currentConfigGroup = ["General"];
 tasks.writeConfig("launchers", [
@@ -72,3 +72,6 @@ var grid = dock.addWidget("org.kde.plasma.kickerdash");
 grid.currentConfigGroup = ["General"];
 grid.writeConfig("useCustomButtonImage", "true");
 grid.writeConfig("customButtonImage", "/usr/share/icons/XORA/scalable/apps/xora-apps.svg");
+
+// Lock the layout so right-click menus stay short; Edit Mode still unlocks it.
+locked = true;

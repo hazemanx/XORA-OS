@@ -111,7 +111,9 @@ wait 1
 
 # Quit Files the Mac way (Ctrl+Q here) and check it is really gone.
 click 768 856
-wait 1.2
+wait 1.5
+click 720 189
+wait 0.5
 key ctrl q
 wait 1.5
 shot t22-quit
