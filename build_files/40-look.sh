@@ -71,3 +71,19 @@ $KW --file /etc/plasmalogin.conf --group Greeter --group Wallpaper --group org.k
 
 # Lock screen uses the XORA wallpaper too.
 $KW --file /etc/xdg/kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General --key Image "file:///usr/share/wallpapers/XORA/"
+
+# Motion: a little quicker than KDE's default, closer to a Mac.
+$KW --file /etc/xdg/kdeglobals --group KDE --key AnimationDurationFactor 0.7
+
+# Window effects built into this image (see build_files/kwin-effects/).
+# Glass replaces the standard blur when it is present.
+if [[ -s /usr/share/xora/kwin-effects.txt ]]; then
+    while read -r id; do
+        [[ -n "${id}" ]] && $KW --file /etc/xdg/kwinrc --group Plugins --key "${id}Enabled" true
+        if [[ "${id}" == *glass* ]]; then
+            $KW --file /etc/xdg/kwinrc --group Plugins --key blurEnabled false
+        fi
+    done < /usr/share/xora/kwin-effects.txt
+fi
+# Wobbly windows stay off: they blur windows on scaled screens.
+$KW --file /etc/xdg/kwinrc --group Plugins --key wobblywindowsEnabled false

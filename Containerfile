@@ -12,8 +12,16 @@ COPY system_files /system_files
 # Only mounted during the build; a product's hardware script decides what to install.
 FROM ghcr.io/ublue-os/akmods:main-${FEDORA_VERSION} AS akmods
 
+# Window effects (glass, rounded corners, smooth resizing), compiled against the
+# same base image's KWin so they always match. Only the results are kept.
+FROM ghcr.io/ublue-os/kinoite-main:${FEDORA_VERSION} AS kwin-effects
+RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
+    --mount=type=tmpfs,dst=/tmp \
+    /ctx/kwin-effects/build.sh
+
 # Fedora Atomic Kinoite (KDE Plasma) with Universal Blue's codec and hardware fixes.
 FROM ghcr.io/ublue-os/kinoite-main:${FEDORA_VERSION}
+COPY --from=kwin-effects /out/ /
 
 # Which XORA product this image is for. One folder per product in hardware/.
 # Set by the build workflow: pc, mac-intel (more to come).
