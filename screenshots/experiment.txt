@@ -1,0 +1,8 @@
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'echo xora | sudo -S sh -c '\''bootc usroverlay >/dev/null 2>&1 || ostree admin unlock >/dev/null 2>&1; while read -r f; do [ -n "$f" ] && rm -f "$f" && echo removed $f; done < /usr/share/xora/kwin-effects-compiled-files.txt; systemctl restart plasmalogin'\'''
+[sudo] password for xora: removed /usr/lib64/qt6/plugins/kwin/effects/plugins/kwin4_effect_shapecorners.so
+removed /usr/lib64/qt6/plugins/kwin/effects/plugins/glass.so
+removed /usr/lib64/qt6/plugins/kwin/effects/configs/kwin_shapecorners_config.so
+removed /usr/lib64/qt6/plugins/kwin/effects/configs/kwin_glass_config.so
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'pgrep -a -u plasmalogin kwin_wayland; pgrep -a kwin_wayland'
+6524 /usr/bin/kwin_wayland_wrapper --xwayland
+6533 /usr/bin/kwin_wayland --wayland-fd 7 --socket wayland-1 --xwayland-fd 8 --xwayland-fd 9 --xwayland-display :0 --xwayland-initfd 11 --xwayland-init-display :1 --xwayland-xauthority /run/user/968/xauth_TGRyRL --xwayland
