@@ -16,9 +16,9 @@ LIST=/out/usr/share/xora/kwin-effects.txt
 : > "${LIST}"
 
 # The developer files only exist for the newest Qt and KWin updates, so bring
-# this stage up to date first. The final image does the same upgrade
+# this stage fully up to date first (everything but the kernel). The final image does the same upgrade
 # (build_files/05-match-kwin.sh) and checks the versions recorded here.
-dnf5 -y upgrade 'qt6-*' 'kwin*' || true
+dnf5 -y upgrade --exclude='kernel*' || true
 
 DEPS=(git cmake gcc-c++ extra-cmake-modules libepoxy-devel wayland-devel libdrm-devel
       qt6-qtbase-devel qt6-qtbase-private-devel

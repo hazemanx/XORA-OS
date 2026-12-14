@@ -202,6 +202,14 @@ jobs:
             echo; echo "== First-boot apps service =="; vm "systemctl status xora-first-boot-apps.service --no-pager | head -8" || true
             echo; echo "== Version =="; vm "cat /etc/os-release | head -5" || true
           } >> shots/metrics.txt 2>&1
+          # Health: the desktop and the window manager must be running.
+          HEALTH=ok
+          for p in plasmashell kwin_wayland; do
+            vm "pgrep -x ${p}" > /dev/null || { HEALTH="${p} is not running"; break; }
+          done
+          echo "desktop health: ${HEALTH}" > shots/health.txt
+          [[ "${HEALTH}" == ok ]] || BUDGET_FAILED=1
+
           # Budget check, on the same idle machine (before search is opened).
           MEM=$(vm "free -m | awk '/^Mem:/{print \$3}'")
           CPU=$(vm "read -r _ a b c d e f g h _ < /proc/stat; sleep 30; read -r _ A B C D E F G H _ < /proc/stat; awk -v t=\$(( (A+B+C+D+E+F+G+H)-(a+b+c+d+e+f+g+h) )) -v i=\$(( (D+E)-(d+e) )) 'BEGIN{printf \"%.2f\", 100*(t-i)/t}'")
@@ -291,6 +299,6 @@ jobs:
       - name: Enforce the budget
         if: env.BUDGET_FAILED == '1'
         run: |
-          cat shots/budget.txt
-          echo "::error::Over XORA's budget (see budget.json)."
+          cat shots/health.txt shots/budget.txt
+          echo "::error::Desktop not healthy or over XORA's budget (see health.txt and budget.json)."
           exit 1
