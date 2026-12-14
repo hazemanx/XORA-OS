@@ -2,9 +2,8 @@ accounts-daemon.service
 auditd.service
 chronyd.service
 dbus-broker.service
-drkonqi-coredump-processor@2-4098-4135_1217-0.service
+drkonqi-coredump-processor@0-1-4086_931-0.service
 firewalld.service
-gssproxy.service
 NetworkManager.service
 plasmalogin.service
 polkit.service
@@ -12,6 +11,7 @@ power-profiles-daemon.service
 rtkit-daemon.service
 switcheroo-control.service
 systemd-journald.service
+systemd-localed.service
 systemd-logind.service
 systemd-nsresourced.service
 systemd-oomd.service
