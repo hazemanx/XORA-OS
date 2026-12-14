@@ -199,7 +199,9 @@ jobs:
             echo; echo "== Disk used =="; vm "df -h / /var" || true
             echo; echo "== Window effects built in =="; vm "cat /usr/share/xora/kwin-effects.txt" || true
             echo; echo "== Light mode (user kwinrc) =="; vm "grep -A8 -E '^\[(Plugins|XORA)\]' ~/.config/kwinrc" || true
-            echo; echo "== Crashes =="; vm "coredumpctl list --no-pager 2>/dev/null | tail -5; coredumpctl info --no-pager 2>/dev/null | grep -E 'Command Line|Executable|^ *#[0-9]+ ' | head -25" || true
+            echo; echo "== Crashes =="; vm "coredumpctl list --no-pager 2>/dev/null" || true
+            for c in plasmashell kwin_wayland plasmalogin; do echo; echo "== Crash: ${c} =="; vm "coredumpctl info --no-pager COREDUMP_COMM=${c} 2>/dev/null | grep -E 'Command Line|Signal|^ *#[0-9]+ ' | grep -v 'n/a' | head -30" || true; done
+            echo; echo "== Fatal messages =="; vm "echo xora | sudo -S journalctl -b --no-pager -o short-monotonic 2>/dev/null | grep -iE 'fatal|qml:|\.qml:[0-9]+|segfault|core dumped|plasmalogin|Cannot load|not installed' | grep -v '^ *Module ' | head -120" || true
             echo; echo "== Kernel =="; vm "uname -r" || true
             echo; echo "== First-boot apps service =="; vm "systemctl status xora-first-boot-apps.service --no-pager | head -8" || true
             echo; echo "== Version =="; vm "cat /etc/os-release | head -5" || true
