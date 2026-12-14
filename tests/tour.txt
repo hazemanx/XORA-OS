@@ -6,6 +6,18 @@ move 1000 500
 wait 1
 shot t01-desktop
 
+# Now Playing card: pause, then skip to the next song.
+move 225 385
+wait 1
+click 225 385
+wait 1.2
+shot t01b-card-paused
+click 287 385
+wait 1.2
+shot t01c-card-next
+click 225 385
+wait 0.8
+
 # Dock: does an icon grow when the pointer is over it (Mac magnification)?
 move 608 856
 wait 1.5

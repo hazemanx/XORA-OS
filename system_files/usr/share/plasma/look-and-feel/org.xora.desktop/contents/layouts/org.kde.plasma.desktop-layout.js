@@ -17,15 +17,10 @@ for (var i = 0; i < all.length; i++) {
 }
 var home = all[0];
 if (home) {
-    // Clock card
-    var bigClock = home.addWidget("org.kde.plasma.digitalclock", gu * 2.5, gu * 6, gu * 24, gu * 8);
-    bigClock.currentConfigGroup = ["Appearance"];
-    bigClock.writeConfig("showDate", "true");
-    bigClock.writeConfig("dateDisplayFormat", "AboveTime");
-    bigClock.writeConfig("dateFormat", "custom");
-    bigClock.writeConfig("customDateFormat", "dddd, MMMM d");
-    // Phone card (KDE Connect: clipboard, send file, find phone)
-    home.addWidget("org.kde.kdeconnect", gu * 2.5, gu * 15.5, gu * 24, gu * 14);
+    // XORA cards down the left: clock, now playing, phone.
+    home.addWidget("org.xora.clock", gu * 2.5, gu * 5, gu * 20, gu * 8.5);
+    home.addWidget("org.xora.nowplaying", gu * 2.5, gu * 14.5, gu * 20, gu * 9);
+    home.addWidget("org.kde.kdeconnect", gu * 2.5, gu * 25, gu * 20, gu * 12);
 }
 
 // Top bar: XORA wordmark (opens the menu), the app's own menus,

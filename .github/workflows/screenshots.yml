@@ -19,6 +19,7 @@ on:
       - 'features/**'
       - 'budget.json'
       - 'tests/**'
+      - 'system_files/**'
       - '.github/scripts/vmctl.py'
   workflow_run:
     workflows: ["Build container image"]
@@ -234,6 +235,18 @@ jobs:
           sleep 3
           shot "6-search"
           mon "sendkey esc"; sleep 2
+
+          # The cards report problems to the desktop's log; keep those lines.
+          vm "journalctl --user -b --no-pager 2>/dev/null | grep -i -E 'org.xora|org/xora|qml' | tail -40" > shots/card-errors.txt || true
+
+          # A stand-in music player (test only) so Now Playing has a song.
+          convert -size 240x240 gradient:'#7C3AED'-'#1E1B4B' -fill '#F4F2FA' -gravity center -pointsize 30 -annotate 0 'XORA' /tmp/xora-test-art.png
+          SCP="scp -q -i test/key -P 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
+          ${SCP} tests/fake-player.py /tmp/xora-test-art.png xora@localhost:/tmp/ || true
+          vm "systemd-run --user --quiet python3 /tmp/fake-player.py" || true
+          sleep 4
+          shot "7-cards-playing"
+          convert "${SHOTS}/7-cards-playing.png" -crop 440x560+30+60 +repage "${SHOTS}/7-cards-closeup.png" 2>/dev/null || true
 
           # Test drive: pointer, clicks and menus, like a person using it.
           mkdir -p shots/tour
