@@ -1,80 +1,161 @@
-Seconds from power-on until the VM answered: 814
+Seconds from power-on until the VM answered: 206
 + echo
 
 + echo '== Boot time =='
 == Boot time ==
 + vm systemd-analyze
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost systemd-analyze
-+ true
+Startup finished in 976ms (kernel) + 2.423s (initrd) + 11.604s (userspace) = 15.004s 
+graphical.target reached after 11.603s in userspace.
 + echo
 
 + echo '== Slowest startup items =='
 == Slowest startup items ==
 + vm 'systemd-analyze blame | head -15'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-analyze blame | head -15'
-+ true
+41.308s xora-first-boot-apps.service
+10.615s flatpak-system-update.service
+ 5.067s ldconfig.service
+ 4.436s dev-disk-by\x2ddesignator-esp.device
+ 4.436s dev-disk-by\x2dpath-pci\x2d0000:00:04.0\x2dpart-by\x2duuid-0DDB\x2d2BA6.device
+ 4.436s dev-disk-by\x2dpath-pci\x2d0000:00:04.0\x2dpart-by\x2dlabel-EFI\x2dSYSTEM.device
+ 4.436s dev-disk-by\x2dpath-pci\x2d0000:00:04.0\x2dpart2.device
+ 4.436s dev-disk-by\x2dpath-virtio\x2dpci\x2d0000:00:04.0\x2dpart2.device
+ 4.436s dev-disk-by\x2dpartuuid-40e27821\x2de9d0\x2d4ace\x2d8af5\x2db3433ec22314.device
+ 4.436s dev-disk-by\x2dlabel-EFI\x2dSYSTEM.device
+ 4.436s dev-disk-by\x2ddiskseq-1\x2dpart2.device
+ 4.436s dev-disk-by\x2dpath-pci\x2d0000:00:04.0\x2dpart-by\x2dpartnum-2.device
+ 4.436s dev-disk-by\x2dpath-pci\x2d0000:00:04.0\x2dpart-by\x2dpartuuid-40e27821\x2de9d0\x2d4ace\x2d8af5\x2db3433ec22314.device
+ 4.436s dev-disk-by\x2duuid-0DDB\x2d2BA6.device
+ 4.436s dev-vda2.device
 + echo
 
 + echo '== Memory (MB) =='
 == Memory (MB) ==
 + vm 'free -m'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'free -m'
-+ true
+               total        used        free      shared  buff/cache   available
+Mem:            3890         578         280          14        3299        3312
+Swap:           3889           0        3889
 + echo
 
 + echo '== Load and CPU =='
 == Load and CPU ==
 + vm 'cat /proc/loadavg; top -bn1 | head -15'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'cat /proc/loadavg; top -bn1 | head -15'
-+ true
+0.30 0.30 0.17 1/233 5276
+top - 15:41:10 up 7 min,  1 user,  load average: 0.30, 0.30, 0.17
+Tasks: 188 total, 1 running, 187 sleep, 0 d-sleep, 0 stopped, 0 zombie
+%Cpu(s):  0.0 us,  1.1 sy,  0.0 ni, 97.7 id,  1.1 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :   3890.6 total,    278.8 free,    579.9 used,   3299.5 buff/cache     
+MiB Swap:   3890.0 total,   3890.0 free,      0.0 used.   3310.7 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+      1 root      20   0   43248  22520  12184 S   0.0   0.6   0:04.95 systemd
+      2 root      20   0       0      0      0 S   0.0   0.0   0:00.00 kthreadd
+      3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_wo+
+      4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      5 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      6 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      7 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      8 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
 + echo
 
 + echo '== Biggest programs by memory (KB) =='
 == Biggest programs by memory (KB) ==
 + vm 'ps -eo rss,comm --sort=-rss | head -20'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'ps -eo rss,comm --sort=-rss | head -20'
-+ true
+  RSS COMMAND
+52860 firewalld
+30312 startplasma-log
+28896 plasmalogin-hel
+28360 plasmalogin
+28136 wireplumber
+22520 systemd
+21976 systemd-journal
+21160 NetworkManager
+15572 systemd-udevd
+15328 systemd
+15104 systemd
+15080 udisksd
+14808 systemd-resolve
+13132 sshd-session
+11744 polkitd
+11300 systemd-logind
+10252 upowerd
+ 9172 pipewire
+ 8324 accounts-daemon
 + echo
 
 + echo '== Running background services =='
 == Running background services ==
 + vm 'systemctl list-units --type=service --state=running --no-legend | wc -l; systemctl list-units --type=service --state=running --no-legend | awk '\''{print $1}'\'''
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemctl list-units --type=service --state=running --no-legend | wc -l; systemctl list-units --type=service --state=running --no-legend | awk '\''{print $1}'\'''
-+ true
+25
+accounts-daemon.service
+auditd.service
+chronyd.service
+dbus-broker.service
+firewalld.service
+NetworkManager.service
+plasmalogin.service
+polkit.service
+power-profiles-daemon.service
+rtkit-daemon.service
+serial-getty@ttyS0.service
+sshd.service
+switcheroo-control.service
+systemd-journald.service
+systemd-logind.service
+systemd-nsresourced.service
+systemd-oomd.service
+systemd-resolved.service
+systemd-udevd.service
+systemd-userdbd.service
+udisks2.service
+upower.service
+uresourced.service
+user@1000.service
+user@967.service
 + echo
 
 + echo '== Installed packages =='
 == Installed packages ==
 + vm 'rpm -qa | wc -l'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'rpm -qa | wc -l'
-+ true
+1913
 + echo
 
 + echo '== Flatpak apps =='
 == Flatpak apps ==
 + vm 'flatpak list --app --columns=application'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'flatpak list --app --columns=application'
-+ true
+org.localsend.localsend_app
 + echo
 
 + echo '== Disk used =='
 == Disk used ==
 + vm 'df -h / /var'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'df -h / /var'
-+ true
+Filesystem      Size  Used Avail Use% Mounted on
+composefs        32M   32M     0 100% /
+/dev/vda4        20G  8.5G   12G  44% /var
 + echo
 
 + echo '== Window effects built in =='
 == Window effects built in ==
 + vm 'cat /usr/share/xora/kwin-effects.txt'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'cat /usr/share/xora/kwin-effects.txt'
-+ true
+kwin4_effect_geometry_change
+glass
+kwin4_effect_shapecorners
 + echo
 
 + echo '== Light mode (user kwinrc) =='
 == Light mode (user kwinrc) ==
 + vm 'grep -A8 -E '\''^\[(Plugins|XORA)\]'\'' ~/.config/kwinrc'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'grep -A8 -E '\''^\[(Plugins|XORA)\]'\'' ~/.config/kwinrc'
+grep: /var/home/xora/.config/kwinrc: No such file or directory
 + true
 + echo
 
@@ -82,25 +163,58 @@ Seconds from power-on until the VM answered: 814
 == Crashes ==
 + vm 'coredumpctl list --no-pager 2>/dev/null | tail -5; coredumpctl info --no-pager 2>/dev/null | grep -E '\''Command Line|Executable|^ *#[0-9]+ '\'' | head -25'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'coredumpctl list --no-pager 2>/dev/null | tail -5; coredumpctl info --no-pager 2>/dev/null | grep -E '\''Command Line|Executable|^ *#[0-9]+ '\'' | head -25'
-+ true
+Mon 2026-12-14 15:37:42 UTC 4728  968  968 SIGABRT inaccessible /usr/bin/kded6                         -
+Mon 2026-12-14 15:37:42 UTC 4729  968  968 SIGABRT inaccessible /usr/libexec/org_kde_powerdevil        -
+Mon 2026-12-14 15:37:42 UTC 4748  968  968 SIGABRT inaccessible /usr/bin/kded6                         -
+Mon 2026-12-14 15:39:21 UTC 4874 1000 1000 SIGABRT present      /usr/bin/dolphin                    1.3M
+Mon 2026-12-14 15:39:43 UTC 5006 1000 1000 SIGABRT present      /usr/bin/systemsettings             1.1M
+  Command Line: /usr/bin/systemsettings
+    Executable: /usr/bin/systemsettings
+                #0  0x00007f438666cd0c __pthread_kill_implementation (libc.so.6 + 0x74d0c)
+                #1  0x00007f4386611e8e raise (libc.so.6 + 0x19e8e)
+                #2  0x00007f43865f97b3 abort (libc.so.6 + 0x17b3)
+                #3  0x00007f4386bd586e _Z6qAbortv (libQt6Core.so.6 + 0x1b86e)
+                #4  0x00007f4386c31a31 _ZL10qt_message9QtMsgTypeRK18QMessageLogContextPKcP13__va_list_tag (libQt6Core.so.6 + 0x77a31)
+                #5  0x00007f4386bd7015 _ZNK14QMessageLogger5fatalEPKcz (libQt6Core.so.6 + 0x1d015)
+                #6  0x00007f4387316989 _ZL13init_platformRK7QStringS1_S1_RiPPc.cold (libQt6Gui.so.6 + 0x2e989)
+                #7  0x00007f43873de5cd _ZN22QGuiApplicationPrivate25createPlatformIntegrationEv (libQt6Gui.so.6 + 0xf65cd)
+                #8  0x00007f43873df238 _ZN22QGuiApplicationPrivate21createEventDispatcherEv (libQt6Gui.so.6 + 0xf7238)
+                #9  0x00007f4386cce155 _ZN23QCoreApplicationPrivate4initEv (libQt6Core.so.6 + 0x114155)
+                #10 0x00007f43873e3446 _ZN22QGuiApplicationPrivate4initEv (libQt6Gui.so.6 + 0xfb446)
+                #11 0x00007f4387ec2dd5 _ZN19QApplicationPrivate4initEv (libQt6Widgets.so.6 + 0x45dd5)
+                #12 0x000055c4272eaa5c main (systemsettings + 0x4a5c)
+                #13 0x00007f43865fb681 __libc_start_call_main (libc.so.6 + 0x3681)
+                #14 0x00007f43865fb798 __libc_start_main@@GLIBC_2.34 (libc.so.6 + 0x3798)
+                #15 0x000055c4272ecb85 _start (systemsettings + 0x6b85)
 + echo
 
 + echo '== Kernel =='
 == Kernel ==
 + vm 'uname -r'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'uname -r'
-+ true
+7.3.6-200.fc44.x86_64
 + echo
 
 + echo '== First-boot apps service =='
 == First-boot apps service ==
 + vm 'systemctl status xora-first-boot-apps.service --no-pager | head -8'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemctl status xora-first-boot-apps.service --no-pager | head -8'
-+ true
+○ xora-first-boot-apps.service - XORA: install default apps once (started by its timer, never during boot)
+     Loaded: loaded (/usr/lib/systemd/system/xora-first-boot-apps.service; static)
+    Drop-In: /usr/lib/systemd/system/service.d
+             └─10-timeout-abort.conf
+     Active: inactive (dead) since Mon 2026-12-14 15:37:17 UTC; 3min 55s ago
+ Invocation: e1b0b13590f44c35b4d0206ec5cd3182
+TriggeredBy: ● xora-first-boot-apps.timer
+   Main PID: 3268 (code=exited, status=0/SUCCESS)
 + echo
 
 + echo '== Version =='
 == Version ==
 + vm 'cat /etc/os-release | head -5'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'cat /etc/os-release | head -5'
-+ true
+NAME="XORA OS"
+VERSION="44.20261204.0 (Kinoite)"
+RELEASE_TYPE=stable
+ID=fedora
+VERSION_ID=44
