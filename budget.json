@@ -1,10 +1,10 @@
 {
   "about": "XORA's hard limits. A build over any ceiling fails. Ceilings only ever go down: when a build beats one by 5% or more, lower the ceiling to that measurement plus 5% headroom for test noise, in the same change. Measured on GitHub's test machine (4 CPUs, 4 GB, no graphics chip), signed in, after sitting idle. Services that exist only for the test (sshd, the serial console) are not counted.",
   "ceilings": {
-    "idle_memory_used_mb": 1350,
+    "idle_memory_used_mb": 1325,
     "idle_cpu_percent": 1.0,
     "boot_seconds": 13,
-    "running_services": 24,
+    "running_services": 23,
     "disk_used_gb": 8.5
   },
   "targets": {
@@ -38,6 +38,14 @@
       "boot_seconds": 12.0,
       "running_services_counted": 23,
       "disk_used_gb": 8.0
+    },
+    {
+      "date": "2026-12-14",
+      "idle_memory_used_mb": 1262,
+      "idle_cpu_percent": 0.18,
+      "boot_seconds": 11.8,
+      "running_services_counted": 22,
+      "disk_used_gb": 8.1
     }
   ]
 }
