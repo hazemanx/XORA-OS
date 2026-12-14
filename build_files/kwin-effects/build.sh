@@ -48,7 +48,9 @@ dnf5 -y install --setopt=install_weak_deps=False --setopt="*.excludepkgs=${KEEP}
     git cmake gcc-c++ extra-cmake-modules libepoxy-devel wayland-devel libdrm-devel \
     "${PINNED[@]}" || true
 rpm -qa --qf '%{NAME} %{VERSION}-%{RELEASE}\n' | sort > /tmp/after.txt
-CHANGED="$(join /tmp/before.txt /tmp/after.txt | awk '$2 != $3')"
+# Anything installed before that is gone or at another version now.
+# (gpg-pubkey is skipped: it's signing keys, several share one name.)
+CHANGED="$(comm -23 /tmp/before.txt /tmp/after.txt | grep -v '^gpg-pubkey ' || true)"
 if [[ -n "${CHANGED}" ]]; then
     echo "WARNING: installing build tools changed shipped packages:"; echo "${CHANGED}"
 fi
