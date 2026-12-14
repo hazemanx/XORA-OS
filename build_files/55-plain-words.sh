@@ -34,9 +34,11 @@ name org.kde.okular.desktop         "Preview"      "Open PDFs and documents"
 name org.kde.kwrite.desktop         "Text Edit"    "Write plain text"
 
 # Terminal: not part of the base (it showed up in favorites even when hidden).
+# KDE's crash reporter (DrKonqi) pulls it in and runs a service after every
+# crash; crashes are still recorded in the system log without it.
 # A terminal becomes an add-on for people who want one. If something needs
 # Konsole, it stays installed but hidden.
-if ! rpm -e konsole; then
+if ! rpm -e plasma-drkonqi konsole; then
     [[ -f "${A}/org.kde.konsole.desktop" ]] && echo "NoDisplay=true" >> "${A}/org.kde.konsole.desktop"
 fi
 
