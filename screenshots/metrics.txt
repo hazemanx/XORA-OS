@@ -1,33 +1,33 @@
-Seconds from power-on until the VM answered: 209
+Seconds from power-on until the VM answered: 208
 + echo
 
 + echo '== Boot time =='
 == Boot time ==
 + vm systemd-analyze
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost systemd-analyze
-Startup finished in 991ms (kernel) + 2.367s (initrd) + 8.465s (userspace) = 11.824s 
-graphical.target reached after 8.463s in userspace.
+Startup finished in 1.350s (kernel) + 2.361s (initrd) + 8.414s (userspace) = 12.126s 
+graphical.target reached after 8.413s in userspace.
 + echo
 
 + echo '== Slowest startup items =='
 == Slowest startup items ==
 + vm 'systemd-analyze blame | head -15'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-analyze blame | head -15'
-16.509s xora-first-boot-apps.service
- 6.069s flatpak-system-update.service
- 3.982s dev-disk-by\x2ddiskseq-3.device
- 3.982s dev-disk-by\x2dpath-pci\x2d0000:00:1f.2\x2data\x2d3.0.device
- 3.982s dev-disk-by\x2dpath-pci\x2d0000:00:1f.2\x2data\x2d3.device
- 3.982s dev-sr0.device
- 3.982s sys-devices-pci0000:00-0000:00:1f.2-ata3-host2-target2:0:0-2:0:0:0-block-sr0.device
- 3.982s dev-disk-by\x2did-ata\x2dQEMU_DVD\x2dROM_QM00005.device
- 3.982s dev-cdrom.device
- 3.931s sys-devices-platform-serial8250-serial8250:0-serial8250:0.1-tty-ttyS1.device
- 3.931s dev-ttyS1.device
- 3.909s dev-disk-by\x2dpath-pci\x2d0000:00:04.0\x2dpart-by\x2duuid-9068\x2dF682.device
- 3.909s dev-disk-by\x2dpath-pci\x2d0000:00:04.0\x2dpart2.device
- 3.907s sys-devices-platform-serial8250-serial8250:0-serial8250:0.3-tty-ttyS3.device
- 3.907s dev-ttyS3.device
+26.216s xora-first-boot-apps.service
+ 4.057s dev-disk-by\x2ddiskseq-3.device
+ 4.057s dev-sr0.device
+ 4.057s dev-disk-by\x2did-ata\x2dQEMU_DVD\x2dROM_QM00005.device
+ 4.057s dev-disk-by\x2dpath-pci\x2d0000:00:1f.2\x2data\x2d3.0.device
+ 4.057s dev-cdrom.device
+ 4.057s dev-disk-by\x2dpath-pci\x2d0000:00:1f.2\x2data\x2d3.device
+ 4.057s sys-devices-pci0000:00-0000:00:1f.2-ata3-host2-target2:0:0-2:0:0:0-block-sr0.device
+ 4.014s sys-devices-pnp0-00:03-00:03:0-00:03:0.0-tty-ttyS0.device
+ 4.013s dev-ttyS0.device
+ 4.010s sys-devices-platform-serial8250-serial8250:0-serial8250:0.3-tty-ttyS3.device
+ 4.010s dev-ttyS3.device
+ 3.991s dev-disk-by\x2dpath-pci\x2d0000:00:04.0\x2dpart-by\x2dlabel-EFI\x2dSYSTEM.device
+ 3.991s dev-disk-by\x2dlabel-EFI\x2dSYSTEM.device
+ 3.991s dev-disk-by\x2ddesignator-esp.device
 + echo
 
 + echo '== Memory (MB) =='
@@ -35,7 +35,7 @@ graphical.target reached after 8.463s in userspace.
 + vm 'free -m'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'free -m'
                total        used        free      shared  buff/cache   available
-Mem:            3892        1253         262          73        2702        2638
+Mem:            3892        1237         546          73        2428        2654
 Swap:           3891           0        3891
 + echo
 
@@ -43,22 +43,22 @@ Swap:           3891           0        3891
 == Load and CPU ==
 + vm 'cat /proc/loadavg; top -bn1 | head -15'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'cat /proc/loadavg; top -bn1 | head -15'
-0.09 0.22 0.13 1/413 4375
-top - 00:24:51 up 7 min,  2 users,  load average: 0.09, 0.22, 0.13
+0.09 0.25 0.14 1/412 4334
+top - 00:47:59 up 7 min,  2 users,  load average: 0.09, 0.25, 0.14
 Tasks: 218 total, 1 running, 217 sleep, 0 d-sleep, 0 stopped, 0 zombie
-%Cpu(s):  0.0 us,  1.2 sy,  0.0 ni, 98.8 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
-MiB Mem :   3892.5 total,    262.7 free,   1253.8 used,   2702.6 buff/cache     
-MiB Swap:   3892.0 total,   3892.0 free,      0.0 used.   2638.8 avail Mem 
+%Cpu(s):  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :   3892.6 total,    544.0 free,   1240.3 used,   2429.3 buff/cache     
+MiB Swap:   3892.0 total,   3892.0 free,      0.0 used.   2652.3 avail Mem 
 
     PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
-    583 root      20   0   51404  19396  17112 S   4.9   0.5   0:00.41 systemd+
-   4376 xora      20   0  235848   5840   3716 R   4.9   0.1   0:00.01 top
-      1 root      20   0   43336  22488  12124 S   0.0   0.6   0:03.42 systemd
-      2 root      20   0       0      0      0 S   0.0   0.0   0:00.00 kthreadd
+   4335 xora      20   0  235848   5840   3716 R   4.9   0.1   0:00.01 top
+      1 root      20   0   43352  22548  12128 S   0.0   0.6   0:03.57 systemd
+      2 root      20   0       0      0      0 S   0.0   0.0   0:00.01 kthreadd
       3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_wo+
       4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
       5 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
       6 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      7 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
 + echo
 
 + echo '== Biggest programs by memory (KB) =='
@@ -66,25 +66,25 @@ MiB Swap:   3892.0 total,   3892.0 free,      0.0 used.   2638.8 avail Mem
 + vm 'ps -eo rss,comm --sort=-rss | head -20'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'ps -eo rss,comm --sort=-rss | head -20'
   RSS COMMAND
-535880 plasmashell
-365588 kwin_wayland
-89620 kded6
-63332 kdeconnectd
-58996 xdg-desktop-por
-58908 org_kde_powerde
-58460 ksecretd
-54616 polkit-kde-auth
-53672 kaccess
-52664 firewalld
-51188 Xwayland
-41848 kactivitymanage
-36736 startplasma-way
-32968 plasmalogin-hel
-30168 kioworker
-29956 ksmserver
-29284 gmenudbusmenupr
-29208 baloo_file
-28940 kioworker
+538380 plasmashell
+367588 kwin_wayland
+88724 kded6
+63808 kdeconnectd
+58832 ksecretd
+58796 org_kde_powerde
+58784 xdg-desktop-por
+54512 polkit-kde-auth
+53724 kaccess
+52696 firewalld
+51496 Xwayland
+42268 kactivitymanage
+36496 startplasma-way
+32936 plasmalogin-hel
+30112 ksmserver
+30104 kioworker
+29352 kioworker
+29228 gmenudbusmenupr
+29076 baloo_file
 + echo
 
 + echo '== Running background services =='
@@ -138,7 +138,7 @@ org.localsend.localsend_app
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'df -h / /var'
 Filesystem      Size  Used Avail Use% Mounted on
 composefs        32M   32M     0 100% /
-/dev/vda4        20G  8.1G   12G  42% /var
+/dev/vda4        20G  8.0G   12G  41% /var
 + echo
 
 + echo '== Window effects built in =='
@@ -160,7 +160,7 @@ glassEnabled=false
 kwin4_effect_shapecornersEnabled=false
 magiclampEnabled=false
 
-[Tiling][b2fc0295-dc1b-492f-9b41-3aaf77d12950][8fd37199-8a68-4b0c-8315-1f602fdab0e5]
+[Tiling][eb500b17-fb61-43c0-aea1-b1697346b5ac][4a0a5fdb-1496-4648-93c6-248a0c9c3185]
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 --
@@ -176,32 +176,35 @@ Scale=1
 + vm 'coredumpctl list --no-pager 2>/dev/null | tail -5; coredumpctl info --no-pager 2>/dev/null | grep -E '\''Command Line|Executable|^ *#[0-9]+ '\'' | head -25'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'coredumpctl list --no-pager 2>/dev/null | tail -5; coredumpctl info --no-pager 2>/dev/null | grep -E '\''Command Line|Executable|^ *#[0-9]+ '\'' | head -25'
 TIME                         PID  UID  GID SIG     COREFILE EXE                        SIZE
-Mon 2026-12-14 00:23:25 UTC 4034 1000 1000 SIGSEGV present  /usr/libexec/kf6/kioworker 1.4M
-  Command Line: /usr/libexec/kf6/kioworker /usr/lib64/qt6/plugins/kf6/kio/thumbnail.so thumbnail "" local:/run/user/1000/dolphinGDMClN.7.kioworker.socket
+Mon 2026-12-14 00:46:34 UTC 3980 1000 1000 SIGSEGV present  /usr/libexec/kf6/kioworker 1.4M
+Mon 2026-12-14 00:46:34 UTC 3976 1000 1000 SIGSEGV present  /usr/libexec/kf6/kioworker 1.4M
+Mon 2026-12-14 00:46:34 UTC 3982 1000 1000 SIGSEGV present  /usr/libexec/kf6/kioworker 1.4M
+Mon 2026-12-14 00:46:34 UTC 3978 1000 1000 SIGSEGV present  /usr/libexec/kf6/kioworker 1.4M
+  Command Line: /usr/libexec/kf6/kioworker /usr/lib64/qt6/plugins/kf6/kio/thumbnail.so thumbnail "" local:/run/user/1000/dolphinOWbqHB.5.kioworker.socket
     Executable: /usr/libexec/kf6/kioworker
-                #0  0x00007f376f7ad1c7 genericsig_handler (libKF6KIOCore.so.6 + 0x5d1c7)
-                #1  0x00007f376ee44fb0 __restore_rt (libc.so.6 + 0x19fb0)
-                #2  0x00007f376ef0f42b access (libc.so.6 + 0xe442b)
-                #3  0x00007f376a5822f9 FcConfigFileExists (libfontconfig.so.1 + 0x22f9)
-                #4  0x00007f376a58a89a FcConfigGetFilename (libfontconfig.so.1 + 0xa89a)
-                #5  0x00007f376a5ada41 _FcConfigParse.lto_priv.0 (libfontconfig.so.1 + 0x2da41)
-                #6  0x00007f376a5ade75 _FcConfigParse.lto_priv.0 (libfontconfig.so.1 + 0x2de75)
-                #7  0x00007f376a5a9a19 FcEndElement.lto_priv.0 (libfontconfig.so.1 + 0x29a19)
-                #8  0x00007f3769d8e2e9 xmlParseEndTag1.constprop.0 (libxml2.so.2 + 0x242e9)
-                #9  0x00007f3769d95628 xmlParseChunk (libxml2.so.2 + 0x2b628)
-                #10 0x00007f376a5ad6fc FcConfigParseAndLoadFromMemoryInternal.lto_priv.0 (libfontconfig.so.1 + 0x2d6fc)
-                #11 0x00007f376a5ae3d7 _FcConfigParse.lto_priv.0 (libfontconfig.so.1 + 0x2e3d7)
-                #12 0x00007f376a59a041 FcInitLoadOwnConfig (libfontconfig.so.1 + 0x1a041)
-                #13 0x00007f376a5880d1 FcConfigEnsure.lto_priv.0 (libfontconfig.so.1 + 0x80d1)
-                #14 0x00007f376d0213d3 _ZN19QFontconfigDatabaseD1Ev (libQt6Gui.so.6 + 0x69e3d3)
-                #15 0x00007f376d021415 _ZN19QFontconfigDatabaseD0Ev (libQt6Gui.so.6 + 0x69e415)
-                #16 0x00007f375b00fcdf _ZN24QOffscreenX11IntegrationD0Ev (libqoffscreen.so + 0xecdf)
-                #17 0x00007f376ca72403 _ZN22QGuiApplicationPrivateD1Ev (libQt6Gui.so.6 + 0xef403)
-                #18 0x00007f375b2f4215 _ZN19QApplicationPrivateD0Ev (libQt6Widgets.so.6 + 0x3d215)
-                #19 0x00007f375baffbf9 kdemain (thumbnail.so + 0x7bf9)
-                #20 0x000056372783d860 main (kioworker + 0x860)
-                #21 0x00007f376ee2e681 __libc_start_call_main (libc.so.6 + 0x3681)
-                #22 0x00007f376ee2e798 __libc_start_main@@GLIBC_2.34 (libc.so.6 + 0x3798)
+                #0  0x00007f3a890b11c7 genericsig_handler (libKF6KIOCore.so.6 + 0x5d1c7)
+                #1  0x00007f3a88748fb0 __restore_rt (libc.so.6 + 0x19fb0)
+                #2  0x00007f3a8881342b access (libc.so.6 + 0xe442b)
+                #3  0x00007f3a83e862f9 FcConfigFileExists (libfontconfig.so.1 + 0x22f9)
+                #4  0x00007f3a83e8e89a FcConfigGetFilename (libfontconfig.so.1 + 0xa89a)
+                #5  0x00007f3a83eb1a41 _FcConfigParse.lto_priv.0 (libfontconfig.so.1 + 0x2da41)
+                #6  0x00007f3a83eb1e75 _FcConfigParse.lto_priv.0 (libfontconfig.so.1 + 0x2de75)
+                #7  0x00007f3a83eada19 FcEndElement.lto_priv.0 (libfontconfig.so.1 + 0x29a19)
+                #8  0x00007f3a836922e9 xmlParseEndTag1.constprop.0 (libxml2.so.2 + 0x242e9)
+                #9  0x00007f3a83699628 xmlParseChunk (libxml2.so.2 + 0x2b628)
+                #10 0x00007f3a83eb16fc FcConfigParseAndLoadFromMemoryInternal.lto_priv.0 (libfontconfig.so.1 + 0x2d6fc)
+                #11 0x00007f3a83eb23d7 _FcConfigParse.lto_priv.0 (libfontconfig.so.1 + 0x2e3d7)
+                #12 0x00007f3a83e9e041 FcInitLoadOwnConfig (libfontconfig.so.1 + 0x1a041)
+                #13 0x00007f3a83e8c0d1 FcConfigEnsure.lto_priv.0 (libfontconfig.so.1 + 0x80d1)
+                #14 0x00007f3a869253d3 _ZN19QFontconfigDatabaseD1Ev (libQt6Gui.so.6 + 0x69e3d3)
+                #15 0x00007f3a86925415 _ZN19QFontconfigDatabaseD0Ev (libQt6Gui.so.6 + 0x69e415)
+                #16 0x00007f3a74913cdf _ZN24QOffscreenX11IntegrationD0Ev (libqoffscreen.so + 0xecdf)
+                #17 0x00007f3a86376403 _ZN22QGuiApplicationPrivateD1Ev (libQt6Gui.so.6 + 0xef403)
+                #18 0x00007f3a74bf8215 _ZN19QApplicationPrivateD0Ev (libQt6Widgets.so.6 + 0x3d215)
+                #19 0x00007f3a75403bf9 kdemain (thumbnail.so + 0x7bf9)
+                #20 0x0000558c71b86860 main (kioworker + 0x860)
+                #21 0x00007f3a88732681 __libc_start_call_main (libc.so.6 + 0x3681)
+                #22 0x00007f3a88732798 __libc_start_main@@GLIBC_2.34 (libc.so.6 + 0x3798)
 + echo
 
 + echo '== Kernel =='
@@ -219,10 +222,10 @@ Mon 2026-12-14 00:23:25 UTC 4034 1000 1000 SIGSEGV present  /usr/libexec/kf6/kio
      Loaded: loaded (/usr/lib/systemd/system/xora-first-boot-apps.service; static)
     Drop-In: /usr/lib/systemd/system/service.d
              └─10-timeout-abort.conf
-     Active: inactive (dead) since Mon 2026-12-14 00:21:02 UTC; 3min 51s ago
- Invocation: 90a770f1d9ae4718bdcb383c9045c4f6
+     Active: inactive (dead) since Mon 2026-12-14 00:44:01 UTC; 4min 0s ago
+ Invocation: 0967279ce9b04209b90733ce97d4a79c
 TriggeredBy: ● xora-first-boot-apps.timer
-   Main PID: 2754 (code=exited, status=0/SUCCESS)
+   Main PID: 2744 (code=exited, status=0/SUCCESS)
 + echo
 
 + echo '== Version =='
