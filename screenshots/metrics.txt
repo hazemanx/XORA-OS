@@ -1,33 +1,33 @@
-Seconds from power-on until the VM answered: 208
+Seconds from power-on until the VM answered: 205
 + echo
 
 + echo '== Boot time =='
 == Boot time ==
 + vm systemd-analyze
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost systemd-analyze
-Startup finished in 1.350s (kernel) + 2.361s (initrd) + 8.414s (userspace) = 12.126s 
-graphical.target reached after 8.413s in userspace.
+Startup finished in 1.194s (kernel) + 2.381s (initrd) + 8.764s (userspace) = 12.339s 
+graphical.target reached after 8.763s in userspace.
 + echo
 
 + echo '== Slowest startup items =='
 == Slowest startup items ==
 + vm 'systemd-analyze blame | head -15'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-analyze blame | head -15'
-26.216s xora-first-boot-apps.service
- 4.057s dev-disk-by\x2ddiskseq-3.device
- 4.057s dev-sr0.device
- 4.057s dev-disk-by\x2did-ata\x2dQEMU_DVD\x2dROM_QM00005.device
- 4.057s dev-disk-by\x2dpath-pci\x2d0000:00:1f.2\x2data\x2d3.0.device
- 4.057s dev-cdrom.device
- 4.057s dev-disk-by\x2dpath-pci\x2d0000:00:1f.2\x2data\x2d3.device
- 4.057s sys-devices-pci0000:00-0000:00:1f.2-ata3-host2-target2:0:0-2:0:0:0-block-sr0.device
- 4.014s sys-devices-pnp0-00:03-00:03:0-00:03:0.0-tty-ttyS0.device
- 4.013s dev-ttyS0.device
- 4.010s sys-devices-platform-serial8250-serial8250:0-serial8250:0.3-tty-ttyS3.device
- 4.010s dev-ttyS3.device
- 3.991s dev-disk-by\x2dpath-pci\x2d0000:00:04.0\x2dpart-by\x2dlabel-EFI\x2dSYSTEM.device
- 3.991s dev-disk-by\x2dlabel-EFI\x2dSYSTEM.device
- 3.991s dev-disk-by\x2ddesignator-esp.device
+23.176s xora-first-boot-apps.service
+ 3.943s dev-ttyS1.device
+ 3.943s sys-devices-platform-serial8250-serial8250:0-serial8250:0.1-tty-ttyS1.device
+ 3.940s sys-devices-pnp0-00:03-00:03:0-00:03:0.0-tty-ttyS0.device
+ 3.940s dev-ttyS0.device
+ 3.939s dev-disk-by\x2dpath-pci\x2d0000:00:1f.2\x2data\x2d3.0.device
+ 3.939s dev-sr0.device
+ 3.939s sys-devices-pci0000:00-0000:00:1f.2-ata3-host2-target2:0:0-2:0:0:0-block-sr0.device
+ 3.939s dev-disk-by\x2dpath-pci\x2d0000:00:1f.2\x2data\x2d3.device
+ 3.939s dev-disk-by\x2ddiskseq-3.device
+ 3.939s dev-disk-by\x2did-ata\x2dQEMU_DVD\x2dROM_QM00005.device
+ 3.939s dev-cdrom.device
+ 3.932s dev-ttyS3.device
+ 3.932s sys-devices-platform-serial8250-serial8250:0-serial8250:0.3-tty-ttyS3.device
+ 3.900s dev-ttyS2.device
 + echo
 
 + echo '== Memory (MB) =='
@@ -35,7 +35,7 @@ graphical.target reached after 8.413s in userspace.
 + vm 'free -m'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'free -m'
                total        used        free      shared  buff/cache   available
-Mem:            3892        1237         546          73        2428        2654
+Mem:            3892         579         315          14        3260        3313
 Swap:           3891           0        3891
 + echo
 
@@ -43,22 +43,22 @@ Swap:           3891           0        3891
 == Load and CPU ==
 + vm 'cat /proc/loadavg; top -bn1 | head -15'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'cat /proc/loadavg; top -bn1 | head -15'
-0.09 0.25 0.14 1/412 4334
-top - 00:47:59 up 7 min,  2 users,  load average: 0.09, 0.25, 0.14
-Tasks: 218 total, 1 running, 217 sleep, 0 d-sleep, 0 stopped, 0 zombie
-%Cpu(s):  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
-MiB Mem :   3892.6 total,    544.0 free,   1240.3 used,   2429.3 buff/cache     
-MiB Swap:   3892.0 total,   3892.0 free,      0.0 used.   2652.3 avail Mem 
+0.19 0.27 0.14 1/234 5157
+top - 13:44:24 up 7 min,  1 user,  load average: 0.19, 0.27, 0.14
+Tasks: 189 total, 1 running, 188 sleep, 0 d-sleep, 0 stopped, 0 zombie
+%Cpu(s):  1.2 us,  1.2 sy,  0.0 ni, 97.6 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :   3892.5 total,    314.7 free,    579.6 used,   3260.6 buff/cache     
+MiB Swap:   3892.0 total,   3892.0 free,      0.0 used.   3312.9 avail Mem 
 
     PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
-   4335 xora      20   0  235848   5840   3716 R   4.9   0.1   0:00.01 top
-      1 root      20   0   43352  22548  12128 S   0.0   0.6   0:03.57 systemd
-      2 root      20   0       0      0      0 S   0.0   0.0   0:00.01 kthreadd
+      1 root      20   0   43280  22408  12116 S   0.0   0.6   0:03.85 systemd
+      2 root      20   0       0      0      0 S   0.0   0.0   0:00.00 kthreadd
       3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_wo+
       4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
       5 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
       6 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
       7 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      8 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
 + echo
 
 + echo '== Biggest programs by memory (KB) =='
@@ -66,32 +66,32 @@ MiB Swap:   3892.0 total,   3892.0 free,      0.0 used.   2652.3 avail Mem
 + vm 'ps -eo rss,comm --sort=-rss | head -20'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'ps -eo rss,comm --sort=-rss | head -20'
   RSS COMMAND
-538380 plasmashell
-367588 kwin_wayland
-88724 kded6
-63808 kdeconnectd
-58832 ksecretd
-58796 org_kde_powerde
-58784 xdg-desktop-por
-54512 polkit-kde-auth
-53724 kaccess
-52696 firewalld
-51496 Xwayland
-42268 kactivitymanage
-36496 startplasma-way
-32936 plasmalogin-hel
-30112 ksmserver
-30104 kioworker
-29352 kioworker
-29228 gmenudbusmenupr
-29076 baloo_file
+52844 firewalld
+30020 startplasma-log
+28656 plasmalogin
+28608 wireplumber
+28608 plasmalogin-hel
+22408 systemd
+22220 systemd-journal
+21252 NetworkManager
+15652 systemd-udevd
+15276 systemd
+15188 udisksd
+15116 systemd
+14648 systemd-resolve
+13220 sshd-session
+11656 polkitd
+11640 systemd-logind
+10240 upowerd
+ 9104 pipewire
+ 8480 accounts-daemon
 + echo
 
 + echo '== Running background services =='
 == Running background services ==
 + vm 'systemctl list-units --type=service --state=running --no-legend | wc -l; systemctl list-units --type=service --state=running --no-legend | awk '\''{print $1}'\'''
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemctl list-units --type=service --state=running --no-legend | wc -l; systemctl list-units --type=service --state=running --no-legend | awk '\''{print $1}'\'''
-24
+25
 accounts-daemon.service
 auditd.service
 chronyd.service
@@ -116,6 +116,7 @@ udisks2.service
 upower.service
 uresourced.service
 user@1000.service
+user@967.service
 + echo
 
 + echo '== Installed packages =='
@@ -138,7 +139,7 @@ org.localsend.localsend_app
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'df -h / /var'
 Filesystem      Size  Used Avail Use% Mounted on
 composefs        32M   32M     0 100% /
-/dev/vda4        20G  8.0G   12G  41% /var
+/dev/vda4        20G  8.8G   11G  46% /var
 + echo
 
 + echo '== Window effects built in =='
@@ -154,57 +155,37 @@ glass
 == Light mode (user kwinrc) ==
 + vm 'grep -A8 -E '\''^\[(Plugins|XORA)\]'\'' ~/.config/kwinrc'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'grep -A8 -E '\''^\[(Plugins|XORA)\]'\'' ~/.config/kwinrc'
-[Plugins]
-contrastEnabled=false
-glassEnabled=false
-kwin4_effect_shapecornersEnabled=false
-magiclampEnabled=false
-
-[Tiling][eb500b17-fb61-43c0-aea1-b1697346b5ac][4a0a5fdb-1496-4648-93c6-248a0c9c3185]
-padding=4
-tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
---
-[XORA]
-LightMode=true
-
-[Xwayland]
-Scale=1
+grep: /var/home/xora/.config/kwinrc: No such file or directory
++ true
 + echo
 
 + echo '== Crashes =='
 == Crashes ==
 + vm 'coredumpctl list --no-pager 2>/dev/null | tail -5; coredumpctl info --no-pager 2>/dev/null | grep -E '\''Command Line|Executable|^ *#[0-9]+ '\'' | head -25'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'coredumpctl list --no-pager 2>/dev/null | tail -5; coredumpctl info --no-pager 2>/dev/null | grep -E '\''Command Line|Executable|^ *#[0-9]+ '\'' | head -25'
-TIME                         PID  UID  GID SIG     COREFILE EXE                        SIZE
-Mon 2026-12-14 00:46:34 UTC 3980 1000 1000 SIGSEGV present  /usr/libexec/kf6/kioworker 1.4M
-Mon 2026-12-14 00:46:34 UTC 3976 1000 1000 SIGSEGV present  /usr/libexec/kf6/kioworker 1.4M
-Mon 2026-12-14 00:46:34 UTC 3982 1000 1000 SIGSEGV present  /usr/libexec/kf6/kioworker 1.4M
-Mon 2026-12-14 00:46:34 UTC 3978 1000 1000 SIGSEGV present  /usr/libexec/kf6/kioworker 1.4M
-  Command Line: /usr/libexec/kf6/kioworker /usr/lib64/qt6/plugins/kf6/kio/thumbnail.so thumbnail "" local:/run/user/1000/dolphinOWbqHB.5.kioworker.socket
-    Executable: /usr/libexec/kf6/kioworker
-                #0  0x00007f3a890b11c7 genericsig_handler (libKF6KIOCore.so.6 + 0x5d1c7)
-                #1  0x00007f3a88748fb0 __restore_rt (libc.so.6 + 0x19fb0)
-                #2  0x00007f3a8881342b access (libc.so.6 + 0xe442b)
-                #3  0x00007f3a83e862f9 FcConfigFileExists (libfontconfig.so.1 + 0x22f9)
-                #4  0x00007f3a83e8e89a FcConfigGetFilename (libfontconfig.so.1 + 0xa89a)
-                #5  0x00007f3a83eb1a41 _FcConfigParse.lto_priv.0 (libfontconfig.so.1 + 0x2da41)
-                #6  0x00007f3a83eb1e75 _FcConfigParse.lto_priv.0 (libfontconfig.so.1 + 0x2de75)
-                #7  0x00007f3a83eada19 FcEndElement.lto_priv.0 (libfontconfig.so.1 + 0x29a19)
-                #8  0x00007f3a836922e9 xmlParseEndTag1.constprop.0 (libxml2.so.2 + 0x242e9)
-                #9  0x00007f3a83699628 xmlParseChunk (libxml2.so.2 + 0x2b628)
-                #10 0x00007f3a83eb16fc FcConfigParseAndLoadFromMemoryInternal.lto_priv.0 (libfontconfig.so.1 + 0x2d6fc)
-                #11 0x00007f3a83eb23d7 _FcConfigParse.lto_priv.0 (libfontconfig.so.1 + 0x2e3d7)
-                #12 0x00007f3a83e9e041 FcInitLoadOwnConfig (libfontconfig.so.1 + 0x1a041)
-                #13 0x00007f3a83e8c0d1 FcConfigEnsure.lto_priv.0 (libfontconfig.so.1 + 0x80d1)
-                #14 0x00007f3a869253d3 _ZN19QFontconfigDatabaseD1Ev (libQt6Gui.so.6 + 0x69e3d3)
-                #15 0x00007f3a86925415 _ZN19QFontconfigDatabaseD0Ev (libQt6Gui.so.6 + 0x69e415)
-                #16 0x00007f3a74913cdf _ZN24QOffscreenX11IntegrationD0Ev (libqoffscreen.so + 0xecdf)
-                #17 0x00007f3a86376403 _ZN22QGuiApplicationPrivateD1Ev (libQt6Gui.so.6 + 0xef403)
-                #18 0x00007f3a74bf8215 _ZN19QApplicationPrivateD0Ev (libQt6Widgets.so.6 + 0x3d215)
-                #19 0x00007f3a75403bf9 kdemain (thumbnail.so + 0x7bf9)
-                #20 0x0000558c71b86860 main (kioworker + 0x860)
-                #21 0x00007f3a88732681 __libc_start_call_main (libc.so.6 + 0x3681)
-                #22 0x00007f3a88732798 __libc_start_main@@GLIBC_2.34 (libc.so.6 + 0x3798)
+Mon 2026-12-14 13:40:53 UTC 4613  968  968 SIGABRT inaccessible /usr/bin/xembedsniproxy                -
+Mon 2026-12-14 13:40:53 UTC 4614  968  968 SIGABRT inaccessible /usr/bin/kaccess                       -
+Mon 2026-12-14 13:40:54 UTC 4637  968  968 SIGABRT inaccessible /usr/libexec/org_kde_powerdevil        -
+Mon 2026-12-14 13:42:35 UTC 4757 1000 1000 SIGABRT present      /usr/bin/dolphin                    1.3M
+Mon 2026-12-14 13:42:58 UTC 4885 1000 1000 SIGABRT present      /usr/bin/systemsettings             1.1M
+  Command Line: /usr/bin/systemsettings
+    Executable: /usr/bin/systemsettings
+                #0  0x00007f7c8fc77d0c __pthread_kill_implementation (libc.so.6 + 0x74d0c)
+                #1  0x00007f7c8fc1ce8e raise (libc.so.6 + 0x19e8e)
+                #2  0x00007f7c8fc047b3 abort (libc.so.6 + 0x17b3)
+                #3  0x00007f7c901e086e _Z6qAbortv (libQt6Core.so.6 + 0x1b86e)
+                #4  0x00007f7c9023c7b1 _ZL10qt_message9QtMsgTypeRK18QMessageLogContextPKcP13__va_list_tag (libQt6Core.so.6 + 0x777b1)
+                #5  0x00007f7c901e2015 _ZNK14QMessageLogger5fatalEPKcz (libQt6Core.so.6 + 0x1d015)
+                #6  0x00007f7c9091fa49 _ZL13init_platformRK7QStringS1_S1_RiPPc.cold (libQt6Gui.so.6 + 0x2ea49)
+                #7  0x00007f7c909e644d _ZN22QGuiApplicationPrivate25createPlatformIntegrationEv (libQt6Gui.so.6 + 0xf544d)
+                #8  0x00007f7c909e70b8 _ZN22QGuiApplicationPrivate21createEventDispatcherEv (libQt6Gui.so.6 + 0xf60b8)
+                #9  0x00007f7c902d84f5 _ZN23QCoreApplicationPrivate4initEv (libQt6Core.so.6 + 0x1134f5)
+                #10 0x00007f7c909eb206 _ZN22QGuiApplicationPrivate4initEv (libQt6Gui.so.6 + 0xfa206)
+                #11 0x00007f7c914cbdd5 _ZN19QApplicationPrivate4initEv (libQt6Widgets.so.6 + 0x45dd5)
+                #12 0x000055eb43836a5c main (systemsettings + 0x4a5c)
+                #13 0x00007f7c8fc06681 __libc_start_call_main (libc.so.6 + 0x3681)
+                #14 0x00007f7c8fc06798 __libc_start_main@@GLIBC_2.34 (libc.so.6 + 0x3798)
+                #15 0x000055eb43838b85 _start (systemsettings + 0x6b85)
 + echo
 
 + echo '== Kernel =='
@@ -222,10 +203,10 @@ Mon 2026-12-14 00:46:34 UTC 3978 1000 1000 SIGSEGV present  /usr/libexec/kf6/kio
      Loaded: loaded (/usr/lib/systemd/system/xora-first-boot-apps.service; static)
     Drop-In: /usr/lib/systemd/system/service.d
              └─10-timeout-abort.conf
-     Active: inactive (dead) since Mon 2026-12-14 00:44:01 UTC; 4min 0s ago
- Invocation: 0967279ce9b04209b90733ce97d4a79c
+     Active: inactive (dead) since Mon 2026-12-14 13:40:30 UTC; 3min 55s ago
+ Invocation: 3c0f23a5f0a94518a39d229f52242eb3
 TriggeredBy: ● xora-first-boot-apps.timer
-   Main PID: 2744 (code=exited, status=0/SUCCESS)
+   Main PID: 3274 (code=exited, status=0/SUCCESS)
 + echo
 
 + echo '== Version =='
