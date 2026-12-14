@@ -28,3 +28,7 @@ echo "::endgroup::"
 # Record which product this image is, for the installer and Software Update.
 mkdir -p /usr/share/xora
 echo "${HARDWARE}" > /usr/share/xora/hardware
+
+# Refresh the shared-library cache once here, so the computer doesn't spend
+# seconds doing it on first boot (ldconfig.service showed up at 4.7 s).
+ldconfig

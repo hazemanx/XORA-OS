@@ -19,8 +19,9 @@ var home = all[0];
 if (home) {
     // XORA cards down the left: clock, now playing, phone.
     home.addWidget("org.xora.clock", gu * 2.5, gu * 5, gu * 20, gu * 8.5);
-    home.addWidget("org.xora.nowplaying", gu * 2.5, gu * 14.5, gu * 20, gu * 9);
-    home.addWidget("org.kde.kdeconnect", gu * 2.5, gu * 25, gu * 20, gu * 12);
+    // One even gap between cards. The phone card comes back as a XORA card;
+    // the stock KDE Connect widget clashed with the rest, so it is off for now.
+    home.addWidget("org.xora.nowplaying", gu * 2.5, gu * 15.2, gu * 20, gu * 9);
 }
 
 // Top bar: XORA wordmark (opens the menu), the app's own menus,

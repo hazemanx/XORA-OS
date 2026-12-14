@@ -50,7 +50,10 @@ PlasmoidItem {
                 spacing: 8
                 Text {
                     id: time
-                    text: Qt.formatTime(root.now, root.twelveHour ? "h:mm" : "HH:mm")
+                    // Qt only gives 12-hour hours when AP is in the same pattern, so format
+                    // with it and drop it here; the small AM/PM label sits beside.
+                    text: root.twelveHour ? Qt.formatTime(root.now, "h:mm AP").split(" ")[0]
+                                          : Qt.formatTime(root.now, "HH:mm")
                     color: Theme.text
                     font.family: Theme.family
                     font.pixelSize: 68
