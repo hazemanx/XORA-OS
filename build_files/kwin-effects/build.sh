@@ -37,16 +37,29 @@ for d in "${DEPS[@]}"; do
         PINNED+=("${d}")
     fi
 done
-dnf5 -y install --setopt=install_weak_deps=False \
+# Nothing already installed may be upgraded here, even as a side effect:
+# a plugin built against newer KDE libraries than the image ships asks for
+# functions the image doesn't have, and KWin quits on load (that took the
+# login screen down in runs 22 to 26). Hiding every installed package name
+# from the repos makes dnf pick developer files that match what's installed.
+rpm -qa --qf '%{NAME} %{VERSION}-%{RELEASE}\n' | sort > /tmp/before.txt
+KEEP="$(rpm -qa --qf '%{NAME},' | sed 's/,$//')"
+dnf5 -y install --setopt=install_weak_deps=False --setopt="*.excludepkgs=${KEEP}" \
     git cmake gcc-c++ extra-cmake-modules libepoxy-devel wayland-devel libdrm-devel \
     "${PINNED[@]}" || true
+rpm -qa --qf '%{NAME} %{VERSION}-%{RELEASE}\n' | sort > /tmp/after.txt
+CHANGED="$(join /tmp/before.txt /tmp/after.txt | awk '$2 != $3')"
+if [[ -n "${CHANGED}" ]]; then
+    echo "WARNING: installing build tools changed shipped packages:"; echo "${CHANGED}"
+fi
 
 KWIN="$(rpm -q --qf '%{VERSION}-%{RELEASE}' kwin)"
 QT="$(rpm -q --qf '%{VERSION}-%{RELEASE}' qt6-qtbase)"
 echo "Building against kwin ${KWIN}, qt6-qtbase ${QT}"
 COMPILED=1
 if [[ "$(rpm -q --qf '%{VERSION}-%{RELEASE}' kwin-devel 2>/dev/null)" != "${KWIN}" ]] ||
-   [[ "$(rpm -q --qf '%{VERSION}-%{RELEASE}' qt6-qtbase-private-devel 2>/dev/null)" != "${QT}" ]]; then
+   [[ "$(rpm -q --qf '%{VERSION}-%{RELEASE}' qt6-qtbase-private-devel 2>/dev/null)" != "${QT}" ]] ||
+   [[ -n "${CHANGED}" ]]; then
     echo "WARNING: developer files do not match KWin/Qt; skipping compiled plugins"
     COMPILED=0
 fi
