@@ -15,18 +15,31 @@ mkdir -p /out/usr/share/xora
 LIST=/out/usr/share/xora/kwin-effects.txt
 : > "${LIST}"
 
-# The developer files only exist for the newest Qt and KWin updates, so bring
-# this stage fully up to date first (everything but the kernel). The final image does the same upgrade
-# (build_files/05-match-kwin.sh) and checks the versions recorded here.
-dnf5 -y upgrade --exclude='kernel*' || true
+# Build against the exact Qt, KDE and KWin versions the base image ships,
+# without upgrading anything. Fedora's main repos only keep the newest
+# developer files, so turn on Fedora's archive of past updates, where the
+# matching versions live. (Upgrading instead mixed versions and broke the
+# login screen and SSH in testing.) This stage is thrown away after the build.
+dnf5 -y install fedora-repos-archive || true
+dnf5 config-manager setopt updates-archive.enabled=1 || true
 
-DEPS=(git cmake gcc-c++ extra-cmake-modules libepoxy-devel wayland-devel libdrm-devel
-      qt6-qtbase-devel qt6-qtbase-private-devel
+DEPS=(qt6-qtbase-devel qt6-qtbase-private-devel
       kf6-kconfigwidgets-devel kf6-kcmutils-devel kf6-ki18n-devel kf6-kwindowsystem-devel
       kf6-knotifications-devel kf6-kio-devel kf6-kcrash-devel kf6-kguiaddons-devel
       kf6-kglobalaccel-devel kf6-kdeclarative-devel kdecoration-devel
       plasma-workspace-devel libplasma-devel kwin-devel)
-dnf5 -y install "${DEPS[@]}" || true
+PINNED=()
+for d in "${DEPS[@]}"; do
+    base="${d%-devel}"; base="${base%-private}"
+    if v="$(rpm -q --qf '%{VERSION}-%{RELEASE}' "${base}" 2>/dev/null)"; then
+        PINNED+=("${d}-${v}")
+    else
+        PINNED+=("${d}")
+    fi
+done
+dnf5 -y install --setopt=install_weak_deps=False \
+    git cmake gcc-c++ extra-cmake-modules libepoxy-devel wayland-devel libdrm-devel \
+    "${PINNED[@]}" || true
 
 KWIN="$(rpm -q --qf '%{VERSION}-%{RELEASE}' kwin)"
 QT="$(rpm -q --qf '%{VERSION}-%{RELEASE}' qt6-qtbase)"

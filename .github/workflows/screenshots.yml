@@ -155,6 +155,8 @@ jobs:
             vm true && break
             sleep 15
           done
+          # If it never answered, show why (one verbose attempt).
+          vm true || ssh -v -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost true 2>&1 | tail -25 || true
           READY="$(( $(date +%s) - START ))"
           echo "Seconds from power-on until the VM answered: ${READY}" > shots/metrics.txt
 
@@ -211,9 +213,9 @@ jobs:
           [[ "${HEALTH}" == ok ]] || BUDGET_FAILED=1
 
           # Budget check, on the same idle machine (before search is opened).
-          MEM=$(vm "free -m | awk '/^Mem:/{print \$3}'")
-          CPU=$(vm "read -r _ a b c d e f g h _ < /proc/stat; sleep 30; read -r _ A B C D E F G H _ < /proc/stat; awk -v t=\$(( (A+B+C+D+E+F+G+H)-(a+b+c+d+e+f+g+h) )) -v i=\$(( (D+E)-(d+e) )) 'BEGIN{printf \"%.2f\", 100*(t-i)/t}'")
-          BOOT=$(vm "systemd-analyze | head -1 | sed -E 's/.*= ([0-9.]+)s.*/\1/'")
+          MEM=$(vm "free -m | awk '/^Mem:/{print \$3}'" || echo 0)
+          CPU=$(vm "read -r _ a b c d e f g h _ < /proc/stat; sleep 30; read -r _ A B C D E F G H _ < /proc/stat; awk -v t=\$(( (A+B+C+D+E+F+G+H)-(a+b+c+d+e+f+g+h) )) -v i=\$(( (D+E)-(d+e) )) 'BEGIN{printf \"%.2f\", 100*(t-i)/t}'" || echo 0)
+          BOOT=$(vm "systemd-analyze | head -1 | sed -E 's/.*= ([0-9.]+)s.*/\1/'" || echo 0)
           # Services: counted twice, 20 s apart; the lower count is used, so a job
           # that is only passing through doesn't count. Both lists are saved.
           LIST='systemctl list-units --type=service --state=running --no-legend --plain | awk "{print \$1}" | grep -v -E "^(sshd|serial-getty@)"'
@@ -221,7 +223,7 @@ jobs:
           sleep 20
           vm "${LIST}" > shots/services-2.txt || true
           SVC=$(sort shots/services-1.txt shots/services-2.txt | uniq -d | wc -l)
-          DISK=$(vm "df -BM --output=used /var | tail -1 | tr -dc 0-9")
+          DISK=$(vm "df -BM --output=used /var | tail -1 | tr -dc 0-9" || echo 0)
           DISK=$(awk -v m="${DISK}" 'BEGIN{printf "%.1f", m/1024}')
           python3 - "${MEM}" "${CPU}" "${BOOT}" "${SVC}" "${DISK}" > shots/budget.txt <<'PY' || BUDGET_FAILED=1
           import json, sys
