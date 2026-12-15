@@ -5,7 +5,8 @@
     "idle_cpu_percent": 1.0,
     "boot_seconds": 13,
     "running_services": 23,
-    "disk_used_gb": 8.5
+    "disk_used_gb": 8.5,
+    "idle_wakeups_per_second": 144
   },
   "targets": {
     "idle_memory_used_mb": {
@@ -15,7 +16,8 @@
     "idle_cpu_percent": 1.0,
     "boot_seconds": 10,
     "disk_used_gb": 4.0,
-    "smallest_supported_machine": "2 GB of memory, 2 CPU cores, no graphics chip, runs smoothly"
+    "smallest_supported_machine": "2 GB of memory, 2 CPU cores, no graphics chip, runs smoothly",
+    "idle_wakeups_per_second": "lower every phase; on real hardware, check with powertop"
   },
   "rules": [
     "XORA adds no always-running background programs. If one is ever unavoidable, it gets 15 MB of memory and must show in this check.",
@@ -46,6 +48,16 @@
       "boot_seconds": 11.8,
       "running_services_counted": 22,
       "disk_used_gb": 8.1
+    },
+    {
+      "date": "2026-12-15",
+      "idle_memory_used_mb": 1231,
+      "idle_cpu_percent": 0.19,
+      "boot_seconds": 15.0,
+      "running_services_counted": 22,
+      "disk_used_gb": 7.6,
+      "idle_wakeups_per_second": 137,
+      "note": "boot judged on one start only; runner noise"
     }
   ]
 }
