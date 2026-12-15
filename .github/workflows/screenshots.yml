@@ -219,9 +219,9 @@ jobs:
           MEM=$(vm "free -m | awk '/^Mem:/{print \$3}'" || echo 0)
           CPU=$(vm "read -r _ a b c d e f g h _ < /proc/stat; sleep 30; read -r _ A B C D E F G H _ < /proc/stat; awk -v t=\$(( (A+B+C+D+E+F+G+H)-(a+b+c+d+e+f+g+h) )) -v i=\$(( (D+E)-(d+e) )) 'BEGIN{printf \"%.2f\", 100*(t-i)/t}'" || echo 0)
           # Wake-ups: how often the processor is pulled out of rest (hardware
-          # interrupts per second, idle, over 20 s). The best power measure a
+          # interrupts per second, idle, over 60 s). The best power measure a
           # machine without a battery can take: fewer wake-ups, less power.
-          WAKE=$(vm "a=\$(awk '/^intr/{print \$2}' /proc/stat); sleep 20; b=\$(awk '/^intr/{print \$2}' /proc/stat); echo \$(( (b-a)/20 ))" || echo 0)
+          WAKE=$(vm "a=\$(awk '/^intr/{print \$2}' /proc/stat); sleep 60; b=\$(awk '/^intr/{print \$2}' /proc/stat); echo \$(( (b-a)/60 ))" || echo 0)
           BOOT=$(vm "systemd-analyze | head -1 | sed -E 's/.*= ([0-9.]+)s.*/\1/'" || echo 0)
           # Services: counted twice, 20 s apart; the lower count is used, so a job
           # that is only passing through doesn't count. Both lists are saved.

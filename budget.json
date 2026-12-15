@@ -6,7 +6,7 @@
     "boot_seconds": 13,
     "running_services": 23,
     "disk_used_gb": 8.5,
-    "idle_wakeups_per_second": 144
+    "idle_wakeups_per_second": 200
   },
   "targets": {
     "idle_memory_used_mb": {
@@ -58,6 +58,16 @@
       "disk_used_gb": 7.6,
       "idle_wakeups_per_second": 137,
       "note": "boot judged on one start only; runner noise"
+    },
+    {
+      "date": "2026-12-15",
+      "idle_memory_used_mb": 1230,
+      "idle_cpu_percent": 0.12,
+      "boot_seconds": 12.7,
+      "running_services_counted": 22,
+      "disk_used_gb": 7.5,
+      "idle_wakeups_per_second": 186,
+      "note": "boot: faster of two starts (16.7 / 12.7). Wake-ups swing 137-186 on the virtual machine; first ceiling (144) was set from one sample, reset to 200 and measured over 60 s. Tighten after five runs."
     }
   ]
 }
