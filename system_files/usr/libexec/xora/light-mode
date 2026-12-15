@@ -1,8 +1,15 @@
 #!/bin/bash
-# Glass picks itself. Runs once at sign-in, then exits.
-# No real graphics chip (virtual or basic display only): the screen is drawn
-# by the processor, so glass, blur, rounded corners and the genie effect are
-# turned off and animations get shorter. With a real chip, XORA's defaults stay.
+# Glass picks itself. Runs at sign-in, and again whenever the computer is
+# plugged in or unplugged (Power Management calls it with "ac" or "battery",
+# see /etc/xdg/powerdevilrc). It sets the look, then exits: nothing keeps
+# running in the background.
+#
+#   No real graphics chip: the screen is drawn by the processor, so glass,
+#   blur, rounded corners and the genie effect are off, animations shorter.
+#   On battery: glass and blur are off (they keep the graphics chip busy on
+#   every frame); everything else stays.
+#   Plugged in, real chip: XORA's full look.
+#
 # A user who sets glass by hand (~/.config/xora/glass-manual) is left alone.
 
 set -u
@@ -16,18 +23,56 @@ for drv in /sys/class/drm/card*/device/driver; do
     esac
 done
 
-KW=kwriteconfig6
-EFFECTS=(glass blur kwin4_effect_shapecorners magiclamp contrast)
+# Battery or plugged in: from Power Management if it told us, else look.
+on_battery=0
+case "${1:-}" in
+    battery) on_battery=1 ;;
+    ac) on_battery=0 ;;
+    *)
+        has_battery=0; mains_online=0
+        for ps in /sys/class/power_supply/*; do
+            [[ -r "${ps}/type" ]] || continue
+            case "$(cat "${ps}/type")" in
+                Battery) has_battery=1 ;;
+                Mains|USB) [[ "$(cat "${ps}/online" 2>/dev/null)" == 1 ]] && mains_online=1 ;;
+            esac
+        done
+        [[ "${has_battery}" == 1 && "${mains_online}" == 0 ]] && on_battery=1
+        ;;
+esac
+
 if [[ "${real_gpu}" == 0 ]]; then
-    for e in "${EFFECTS[@]}"; do $KW --file kwinrc --group Plugins --key "${e}Enabled" false; done
-    $KW --file kdeglobals --group KDE --key AnimationDurationFactor 0.35
-    $KW --file kwinrc --group XORA --key LightMode true
-elif [[ "$(kreadconfig6 --file kwinrc --group XORA --key LightMode)" == "true" ]]; then
-    # Back on real hardware: hand control back to XORA's system defaults.
-    for e in "${EFFECTS[@]}"; do $KW --file kwinrc --group Plugins --key "${e}Enabled" --delete; done
-    $KW --file kdeglobals --group KDE --key AnimationDurationFactor --delete
-    $KW --file kwinrc --group XORA --key LightMode --delete
+    want=nogpu
+elif [[ "${on_battery}" == 1 ]]; then
+    want=battery
 else
-    exit 0
+    want=full
 fi
+
+KW=kwriteconfig6
+have="$(kreadconfig6 --file kwinrc --group XORA --key LightMode)"
+# Older versions wrote "true" for the no-graphics-chip look.
+[[ "${have}" == true ]] && have=nogpu
+[[ -z "${have}" ]] && have=full
+[[ "${have}" == "${want}" ]] && exit 0
+
+ALL=(glass blur contrast kwin4_effect_shapecorners magiclamp)
+GLASS=(glass blur contrast)
+
+# Start from XORA's system defaults, then switch off what this state needs.
+for e in "${ALL[@]}"; do $KW --file kwinrc --group Plugins --key "${e}Enabled" --delete; done
+$KW --file kdeglobals --group KDE --key AnimationDurationFactor --delete
+$KW --file kwinrc --group XORA --key LightMode --delete
+
+case "${want}" in
+    nogpu)
+        for e in "${ALL[@]}"; do $KW --file kwinrc --group Plugins --key "${e}Enabled" false; done
+        $KW --file kdeglobals --group KDE --key AnimationDurationFactor 0.35
+        $KW --file kwinrc --group XORA --key LightMode nogpu
+        ;;
+    battery)
+        for e in "${GLASS[@]}"; do $KW --file kwinrc --group Plugins --key "${e}Enabled" false; done
+        $KW --file kwinrc --group XORA --key LightMode battery
+        ;;
+esac
 dbus-send --session --dest=org.kde.KWin --type=method_call /KWin org.kde.KWin.reconfigure 2>/dev/null || true
