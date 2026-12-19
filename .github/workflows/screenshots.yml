@@ -234,7 +234,10 @@ jobs:
           # Wake-ups: how often the processor is pulled out of rest (hardware
           # interrupts per second, idle, over 60 s). The best power measure a
           # machine without a battery can take: fewer wake-ups, less power.
-          WAKE=$(vm "a=\$(awk '/^intr/{print \$2}' /proc/stat); sleep 60; b=\$(awk '/^intr/{print \$2}' /proc/stat); echo \$(( (b-a)/60 ))" || echo 0)
+          scp -q -i test/key -P 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null tests/irq-top.py xora@localhost:/tmp/ || true
+          WAKE=$(vm "a=\$(awk '/^intr/{print \$2}' /proc/stat); cp /proc/interrupts /tmp/irq1; sleep 60; cp /proc/interrupts /tmp/irq2; b=\$(awk '/^intr/{print \$2}' /proc/stat); echo \$(( (b-a)/60 ))" || echo 0)
+          # Which sources woke it most, per second (for tracking down drains).
+          vm "python3 /tmp/irq-top.py /tmp/irq1 /tmp/irq2 60" > shots/wakeups.txt 2>&1 || true
           BOOT=$(vm "systemd-analyze | head -1 | sed -E 's/.*= ([0-9.]+)s.*/\1/'" || echo 0)
           # Services: counted twice, 20 s apart; the lower count is used, so a job
           # that is only passing through doesn't count. Both lists are saved.

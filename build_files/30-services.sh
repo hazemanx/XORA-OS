@@ -8,8 +8,10 @@ set -ouex pipefail
 # (cups.socket stays on), instead of running all the time.
 systemctl disable cups.service || true
 # Disabling cups.service also disables its socket (they're installed together),
-# which turned printing off entirely. Turn the on-demand parts back on.
-systemctl enable cups.socket cups.path || true
+# which turned printing off entirely. Turn the socket back on: it starts the
+# print service when something prints. (Not cups.path: on Fedora it starts
+# the print service at every boot.)
+systemctl enable cups.socket || true
 
 # Cellular modems: almost no laptop or desktop has one.
 systemctl disable ModemManager.service || true
