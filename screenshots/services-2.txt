@@ -1,6 +1,7 @@
 accounts-daemon.service
 auditd.service
 chronyd.service
+cups.service
 dbus-broker.service
 firewalld.service
 NetworkManager.service
@@ -10,6 +11,7 @@ power-profiles-daemon.service
 rtkit-daemon.service
 switcheroo-control.service
 systemd-journald.service
+systemd-localed.service
 systemd-logind.service
 systemd-nsresourced.service
 systemd-oomd.service
