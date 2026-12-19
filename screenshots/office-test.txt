@@ -1,0 +1,30 @@
++ echo '== Apps installed on first boot =='
+== Apps installed on first boot ==
++ cat shots/apps.txt
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'flatpak list --system --app --columns=application,size'
+org.localsend.localsend_app	58.2 MB
+org.mozilla.thunderbird_esr	335.5 MB
+org.onlyoffice.desktopeditors	1.1 GB
+Disk: total 10160 MB, apps (Flatpak) 3737 MB
++ echo '== Fonts with Microsoft'\''s sizes =='
+== Fonts with Microsoft's sizes ==
++ vm 'fc-list : family | grep -E -c '\''Carlito|Caladea|Liberation'\'''
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'fc-list : family | grep -E -c '\''Carlito|Caladea|Liberation'\'''
+5
++ echo '== VPN and scanner support =='
+== VPN and scanner support ==
++ vm 'rpm -q NetworkManager-openconnect plasma-nm-openconnect NetworkManager-openvpn plasma-nm-openvpn sane-airscan skanpage'
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'rpm -q NetworkManager-openconnect plasma-nm-openconnect NetworkManager-openvpn plasma-nm-openvpn sane-airscan skanpage'
+NetworkManager-openconnect-1.2.10-11.fc44.x86_64
+plasma-nm-openconnect-6.8.4-1.fc44.x86_64
+NetworkManager-openvpn-1.12.5-4.fc44.x86_64
+plasma-nm-openvpn-6.8.4-1.fc44.x86_64
+sane-airscan-0.99.38-1.fc44.x86_64
+skanpage-26.12.0-1.fc44.x86_64
++ echo '== Printing starts on demand =='
+== Printing starts on demand ==
++ vm 'systemctl is-enabled cups.socket; lpstat -r'
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemctl is-enabled cups.socket; lpstat -r'
+disabled
+scheduler is not running
+Office check: org.mozilla.Thunderbird not installed

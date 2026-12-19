@@ -1,13 +1,26 @@
-Dec 19 13:50:53 fedora ksplashqml[3482]: MESA-EGL: warning: failed to get driver name for fd -1
-Dec 19 13:50:53 fedora ksplashqml[3482]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
-Dec 19 13:50:53 fedora ksplashqml[3482]: MESA-EGL: warning: failed to get driver name for fd -1
-Dec 19 13:50:53 fedora ksplashqml[3482]: MESA: info: could not get caps: Function not implemented
-Dec 19 13:50:53 fedora ksplashqml[3482]: MESA: error: vdrm_device_connect failed
-Dec 19 13:50:53 fedora ksplashqml[3482]: radv/amdgpu: failed to initialize device.
-Dec 19 13:50:53 fedora ksplashqml[3482]: MESA: info: could not get caps: Function not implemented
-Dec 19 13:50:53 fedora ksplashqml[3482]: MESA: info: could not get caps: Function not implemented
-Dec 19 13:50:53 fedora ksplashqml[3482]: MESA: error: vdrm_device_connect failed
-Dec 19 13:50:53 fedora ksplashqml[3482]: radv/amdgpu: failed to initialize device.
-Dec 19 13:50:53 fedora ksplashqml[3482]: MESA: error: ZINK: failed to choose pdev
-Dec 19 13:50:53 fedora ksplashqml[3482]: MESA-EGL: warning: egl: failed to create dri2 screen
-Dec 19 13:50:55 fedora ksplashqml[3482]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 19 15:49:32 fedora ksplashqml[3578]: MESA-EGL: warning: failed to get driver name for fd -1
+Dec 19 15:49:32 fedora ksplashqml[3578]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+Dec 19 15:49:32 fedora ksplashqml[3578]: MESA-EGL: warning: failed to get driver name for fd -1
+Dec 19 15:49:33 fedora ksplashqml[3578]: MESA: info: could not get caps: Function not implemented
+Dec 19 15:49:33 fedora ksplashqml[3578]: MESA: error: vdrm_device_connect failed
+Dec 19 15:49:33 fedora ksplashqml[3578]: radv/amdgpu: failed to initialize device.
+Dec 19 15:49:33 fedora ksplashqml[3578]: MESA: info: could not get caps: Function not implemented
+Dec 19 15:49:33 fedora ksplashqml[3578]: MESA: info: could not get caps: Function not implemented
+Dec 19 15:49:33 fedora ksplashqml[3578]: MESA: error: vdrm_device_connect failed
+Dec 19 15:49:33 fedora ksplashqml[3578]: radv/amdgpu: failed to initialize device.
+Dec 19 15:49:33 fedora ksplashqml[3578]: MESA: error: ZINK: failed to choose pdev
+Dec 19 15:49:33 fedora ksplashqml[3578]: MESA-EGL: warning: egl: failed to create dri2 screen
+Dec 19 15:49:34 fedora ksplashqml[3578]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+                                               Module libQt6QmlWorkerScript.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
+                                               Module libQt6QmlModels.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
+                                               Module libQt6QmlMeta.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
+                                               Module libQt6Qml.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
+                                               Module libQt6QmlWorkerScript.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
+                                               Module libQt6QmlModels.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
+                                               Module libQt6QmlMeta.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
+                                               Module libQt6Qml.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
+                                               Module libQt6QmlWorkerScript.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
+                                               Module libQt6QmlModels.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
+                                               Module libQt6QmlMeta.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
+                                               Module libQt6Qml.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
+Dec 19 15:54:32 fedora kscreenlocker_greet[5424]: file:///usr/share/plasma/shells/org.kde.plasma.desktop/contents/lockscreen/LockScreenUi.qml:294:9: QML Connections: Detected function "onPamTimeoutChanged" in Connections element. This is probably intended to be a signal handler but no signal of the target matches the name.
