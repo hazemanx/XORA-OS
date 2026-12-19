@@ -7,6 +7,9 @@ set -ouex pipefail
 # Printing: the print service now starts only when something prints
 # (cups.socket stays on), instead of running all the time.
 systemctl disable cups.service || true
+# Disabling cups.service also disables its socket (they're installed together),
+# which turned printing off entirely. Turn the on-demand parts back on.
+systemctl enable cups.socket cups.path || true
 
 # Cellular modems: almost no laptop or desktop has one.
 systemctl disable ModemManager.service || true

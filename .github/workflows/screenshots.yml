@@ -172,6 +172,10 @@ jobs:
           sleep 60
           shot "2-desktop"
 
+          # Test machine only: the test runs long, so don't lock or turn off
+          # the screen while it's being driven.
+          vm "kwriteconfig6 --file kscreenlockerrc --group Daemon --key Autolock false; kwriteconfig6 --file kscreenlockerrc --group Daemon --key Timeout 0; for g in Display; do kwriteconfig6 --file powerdevilrc --group AC --group \$g --key DimDisplayWhenIdle false; kwriteconfig6 --file powerdevilrc --group AC --group \$g --key TurnOffDisplayWhenIdle false; done; kwriteconfig6 --file powerdevilrc --group AC --group SuspendAndShutdown --key AutoSuspendAction 0; systemctl --user restart plasma-powerdevil.service; dbus-send --session --dest=org.freedesktop.ScreenSaver --type=method_call /ScreenSaver org.kde.screensaver.configure" || true
+
           # Open the file manager and settings in the signed-in session.
           RUN='export XDG_RUNTIME_DIR=/run/user/$(id -u) WAYLAND_DISPLAY=wayland-0 QT_QPA_PLATFORM=wayland DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/bus;'
           vm "systemd-run --user --quiet dolphin" || true
@@ -309,14 +313,14 @@ jobs:
             echo "== Printing starts on demand =="; vm "systemctl is-enabled cups.socket; lpstat -r"
           } > shots/office-test.txt 2>&1 || true
           cat shots/office-test.txt
-          for app in org.onlyoffice.desktopeditors org.mozilla.Thunderbird; do
+          for app in org.onlyoffice.desktopeditors org.mozilla.thunderbird_esr; do
             grep -q "${app}" shots/apps.txt || { echo "Office check: ${app} not installed" | tee -a shots/office-test.txt; BUDGET_FAILED=1; }
           done
           vm "systemd-run --user --quiet flatpak run org.onlyoffice.desktopeditors" || true
           sleep 25
           shot "11-office"
           vm "pkill -f desktopeditors" || true
-          vm "systemd-run --user --quiet flatpak run org.mozilla.Thunderbird" || true
+          vm "systemd-run --user --quiet flatpak run org.mozilla.thunderbird_esr" || true
           sleep 25
           shot "12-mail"
           vm "pkill -f thunderbird" || true

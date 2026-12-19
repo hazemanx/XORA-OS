@@ -5,7 +5,7 @@
     "idle_cpu_percent": 1.0,
     "boot_seconds": 13,
     "running_services": 23,
-    "disk_used_gb": 8.5,
+    "disk_used_gb": 6.6,
     "idle_wakeups_per_second": 200
   },
   "targets": {
@@ -69,6 +69,17 @@
       "disk_used_gb": 7.5,
       "idle_wakeups_per_second": 186,
       "note": "boot: faster of two starts (16.7 / 12.7). Wake-ups swing 137-186 on the virtual machine; first ceiling (144) was set from one sample, reset to 200 and measured over 60 s. Tighten after five runs."
+    },
+    {
+      "date": "2026-12-19",
+      "idle_memory_used_mb": 1253,
+      "idle_cpu_percent": 0.19,
+      "boot_seconds": 10.6,
+      "running_services_counted": 22,
+      "disk_used_gb": 6.3,
+      "apps_gb": 3.7,
+      "idle_wakeups_per_second": 153,
+      "note": "disk now counts the system without user apps (Office, Mail, Nearby Share = 3.7 GB with runtimes); ceiling lowered 8.5 -> 6.6. Boot ceiling left at 13: second starts swing 10.6-12.7 s run to run; lower it once five runs agree."
     }
   ]
 }

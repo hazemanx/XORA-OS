@@ -45,12 +45,12 @@
     {
       "id": "thunderbird",
       "name": "Mail",
-      "what": "Email and calendar, including Microsoft Exchange accounts",
+      "what": "Email and calendar, including Microsoft Exchange accounts (the yearly Extended Support version)",
       "repo": "https://github.com/thunderbird",
       "license": "MPL-2.0",
       "install": {
         "type": "flatpak",
-        "id": "org.mozilla.Thunderbird"
+        "id": "org.mozilla.thunderbird_esr"
       },
       "approx_size_mb": 300,
       "tier": "default",
