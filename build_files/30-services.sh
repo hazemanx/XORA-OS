@@ -28,3 +28,9 @@ systemctl disable mcelog.service || true
 
 # Portable home folders (systemd-homed): XORA uses regular user folders.
 systemctl disable systemd-homed.service systemd-homed-activate.service || true
+
+# App store catalog refresh at start-up: sat on the start-up path for about
+# 6 s in testing. The store refreshes its catalog itself when it's opened.
+systemctl disable fedora-atomic-desktop-appstream-cache-refresh.service \
+    fedora-atomic-desktop-appstream-cache-refresh.timer 2>/dev/null || true
+systemctl mask fedora-atomic-desktop-appstream-cache-refresh.service || true

@@ -274,9 +274,9 @@ jobs:
           [[ "${SEND_OK}" == 1 ]] || BUDGET_FAILED=1
           vm "systemd-run --user --quiet dolphin --select \$HOME/Send-test/Sunset.png" || true
           sleep 15
-          mon "sendkey menu"; sleep 3
-          shot "9-save-as-menu"
-          mon "sendkey esc"; sleep 1
+          shot "9-save-as-folder"
+          python3 .github/scripts/vmctl.py tests/save-as.txt "${SHOTS}/tour" || true
+          for f in shots/tour/s*.ppm; do convert "$f" "${f%.ppm}.png" && rm -f "$f"; done
           vm "pkill dolphin" || true
 
           # Experiment, only when the desktop is down: take the compiled window
