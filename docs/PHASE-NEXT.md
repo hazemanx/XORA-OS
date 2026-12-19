@@ -5,6 +5,22 @@
 > Works with `claude/xora-os-plan.md` (master plan) and
 > `claude/xora-os-handoff.md` (where we left off).
 
+## Priority (updated 2026-12-19, T's call)
+Work-first order. Device sync moves up; Handoff and dock magnification move down.
+1. Clean-up (step 0)
+2. Send menu with Save as (step 2)
+3. Office essentials check: Office files open and save cleanly, Teams/Zoom/Slack
+   with screen sharing, Outlook/Exchange mail and calendar, printers and
+   scanners, docks and external monitors, company VPN and Wi-Fi sign-in.
+   Test each on the test machine and fix what fails.
+4. Device sync (step 5), including freeing up phone storage, then the
+   personal server as a sync destination
+5. XORA Nearby (step 3), with a scan-a-code fallback for office networks that
+   block devices from finding each other
+6. Handoff (step 4)
+7. Dock magnification (step 1), as a setting, off by default (Apple ships it off too)
+8. Design phase (step 6)
+
 ## Rules for this phase
 - Light first: every piece states its idle memory and must pass the speed check.
   Nothing new runs all the time. Things start when needed and quit when done.
@@ -105,12 +121,38 @@ on the phone it's a notification.
 **Done when:** a web page and a song move from computer to phone and back
 in one click.
 
-## Step 5 — Phone sync (the core of XORA Hub)
-As discussed: plug in or pair over Wi-Fi, "Trust this computer" confirmed
-with the phone's passcode, a checklist of what to back up, automatic backups
-over Wi-Fi while charging, restore by date, and the phone shows in the Files
-sidebar. Android fully; iPhone through libimobiledevice (no music to iPhone).
-Detailed plan when steps 1–3 work.
+## Step 5 — Device sync (the core of XORA Hub) — moved up to priority 4
+**What it does:** plug in or pair over Wi-Fi, "Trust this computer" confirmed
+with the phone's passcode, then a checklist of what to sync: photos, videos,
+documents, music, messages, contacts. After that it backs up by itself over
+Wi-Fi while the phone charges at home. Only what changed is copied. Restore
+by date. The phone shows in the Files sidebar.
+
+**Free up phone space:** once something is safely backed up, the phone can
+let go of the full-size copy and keep a small preview, like iCloud's
+"Optimize Storage" but kept on your own computer. Tap the preview and the full
+file comes back from the computer when you're at home (later, from anywhere
+through the personal server). Never deletes anything that isn't confirmed
+backed up in two places once a second destination exists.
+
+**One sync engine, several destinations:**
+1. This computer (first)
+2. An external drive
+3. The personal server (the portable server / Juice Box idea): set it once and
+   phones and computers sync to it automatically whenever they're on the home
+   network. The computer and the server keep each other in step, so either one
+   can restore.
+
+**Light by design:** runs only when there's a reason (phone plugged in or on
+home Wi-Fi and charging), copies, then quits. No cloud, no account.
+
+**Phones:** Android fully, through the XORA Hub app (and XORA's own phone OS
+later). iPhone through libimobiledevice: trust prompt, backups, photos and
+videos; music onto the iPhone stays locked by Apple, and "free up space" on
+iPhone is limited to what Apple allows.
+
+**Done when:** a phone pairs with its passcode, backs up photos automatically
+overnight, a restore by date works, and freeing space never loses a file.
 
 ## Step 6 — Design phase: making it look like XORA
 Once the functions work:
@@ -124,12 +166,13 @@ Once the functions work:
 - **Restyle steps 1–4:** dock, Send sheet, Nearby, Handoff.
 
 ## Order and rough size
-| Step | Size |
-|---|---|
-| 0 Clean-up | small |
-| 1 Dock magnification | medium (route test first) |
-| 2 Send menu + Save as | medium |
-| 3 XORA Nearby | large |
-| 4 Handoff (first version) | medium |
-| 5 Phone sync | large |
-| 6 Design phase | large, ongoing |
+| Priority | Step | Size |
+|---|---|---|
+| 1 | Clean-up | small |
+| 2 | Send menu + Save as | medium |
+| 3 | Office essentials check | medium |
+| 4 | Device sync, then personal server | large |
+| 5 | XORA Nearby | large |
+| 6 | Handoff (first version) | medium |
+| 7 | Dock magnification (setting) | medium |
+| 8 | Design phase | large, ongoing |
