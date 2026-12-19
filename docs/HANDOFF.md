@@ -69,8 +69,9 @@ Desktop healthy; Clock and Now Playing cards work; Save As converts real files.
    (save last 30 s; GPU Screen Recorder add-on, only on computers with a real
    graphics chip). Spectacle is the engine (already installed); our own icon and
    dropdown; Mac-style preview in the corner with Markup, Copy Text, Share.
-2. Office essentials check (Office files, Teams/Zoom/Slack with screen sharing,
-   Outlook/Exchange, printers and scanners, docks and monitors, VPN, company Wi-Fi).
+2. Office essentials (see next-phase plan step 3): pre-install ONLYOFFICE,
+   Thunderbird, Microsoft-metric fonts, VPN plug-ins, scanner support; "Work"
+   bundle with teams-for-linux, Zoom, Slack; fix printing (cups.socket on demand).
 3. Device sync: plug in or pair, trust with phone passcode, choose what to back
    up, automatic Wi-Fi backups, restore by date, free up phone space; then the
    personal server as a destination.
@@ -81,6 +82,11 @@ Desktop healthy; Clock and Now Playing cards work; Save As converts real files.
 **Widgets and system pieces:** XORA Phone card (replaces the stock KDE Connect
 widget), Today, Weather, music island (top center), XORA menu (Apple-style
 menu, not a launcher), Control Center, lock-screen widgets, Notification Center.
+
+**XORA Music for the desktop (later; T said not yet):** port T's music player
+`hazemanx/XORA-MP-RORK-2026` (built in Rork) to XORA OS for computers, keeping
+its functions and design (Cover Flow front/back art, metadata lookup, import
+check, FLAC tags; local-first, no streaming, no accounts). Not started.
 
 **XORA apps:** Store / Updates / Restore app (design screens first); Settings
 pages for glass levels and font-per-part; Activity Monitor with an energy view;

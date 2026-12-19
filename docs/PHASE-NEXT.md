@@ -12,10 +12,18 @@ Work-first order. Device sync moves up; Handoff and dock magnification move down
 2b. Screenshot menu in the top bar, right side (added 2026-12-19): Screenshot,
    Record Screen, Clip (last 30 s on computers with a real graphics chip).
    Spectacle underneath, our own icon and dropdown. Steps 1 and 2 are done.
-3. Office essentials check: Office files open and save cleanly, Teams/Zoom/Slack
-   with screen sharing, Outlook/Exchange mail and calendar, printers and
-   scanners, docks and external monitors, company VPN and Wi-Fi sign-in.
-   Test each on the test machine and fix what fails.
+3. Office essentials (open source first; decided 2026-12-19):
+   - Pre-installed: ONLYOFFICE (Word/Excel/PowerPoint files; also lights up
+     Save As > Word and PDF for documents), Thunderbird (Exchange mail; watch
+     Microsoft's EWS shutdown and Thunderbird's Microsoft Graph support),
+     Microsoft-metric fonts (Carlito, Caladea, Liberation), VPN plug-ins
+     (OpenConnect for Cisco/GlobalProtect/Fortinet/Pulse, OpenVPN, WireGuard),
+     scanner support (sane-airscan + Skanpage).
+   - "Work" bundle in the store: teams-for-linux, Zoom, Slack (Flatpaks).
+   - Fix printing: cups.service was turned off to save resources; switch it to
+     start on demand (cups.socket) so printers work without a running service.
+   - Test each on the test machine: Office files open and save, screen sharing,
+     a print job to a test printer, VPN set-up screen, enterprise Wi-Fi screen.
 4. Device sync (step 5), including freeing up phone storage, then the
    personal server as a sync destination
 5. XORA Nearby (step 3), with a scan-a-code fallback for office networks that
