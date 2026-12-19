@@ -1,0 +1,1 @@
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'grep -A3 -i '\''xora.capture\|plasmashell'\'' ~/.config/kglobalshortcutsrc | grep -i -B1 -A1 capture'
