@@ -1,7 +1,7 @@
 # XORA OS: where we left off
 
 > Read this first in a new session, together with the full plan (Tech Wave
-> project doc `claude/xora-os-plan.md`). Last updated: 2026-12-19 (after run 35, with full inventory and to-do).
+> project doc `claude/xora-os-plan.md`). Last updated: 2026-12-19 (after run 39).
 
 ## Where the work lives
 - Repo: `hazemanx/xora-os`. All current work is on the branch **`screenshots`**
@@ -14,19 +14,36 @@
   `screenshots/` (budget.txt, health.txt, metrics.txt, shots, tour/).
 - Focus: PC build only (`xora-os-pc`). The Mac build comes after the PC one is solid.
 
-## State of the last run (run 35, 2026-12-19): all checks pass
-Desktop healthy; Clock and Now Playing cards work; Save As converts real files.
-
+## State of the last run (run 39, 2026-12-19): all checks pass
 | Measure | Result | Ceiling |
 |---|---|---|
-| Idle memory | 1,234 MB | 1,325 MB |
-| Idle CPU | 0.29% | 1% |
-| Boot | 12.1 s (faster of two starts; first start 15.2 s) | 13 s |
-| Services | 22 | 23 |
-| Disk | 7.6 GB | 8.5 GB |
-| Wake-ups/s | 156 | 200 (tighten after 5 runs) |
+| Idle memory | 1,223 MB | 1,325 MB |
+| Idle CPU | 0.13% | 1% |
+| Boot | 10.2 s (faster of two starts; first start 13.2 s) | 13 s (not lowered yet: second starts swing 10.2-12.7 s) |
+| Services | 23 | 23 |
+| Disk (system, without user apps) | 6.3 GB | 6.6 GB |
+| User apps (Office, Mail, Nearby Share + runtimes) | 3.7 GB | reported only |
+| Wake-ups/s | 157 (mostly the timer, as expected) | 200 |
 
 ## Done most recently
+- **Capture menu** (top bar, right side; `org.xora.capture` plasmoid,
+  `/usr/libexec/xora/clip`): Screenshot (Selected Area, Window, Whole Screen),
+  Record Screen (same three), Clip (keep last 30 s / Save Clip) shown only with
+  a real graphics chip and the Clip add-on (GPU Screen Recorder Flatpak).
+  Spectacle captures. Verified by pointer in the test drive. **Open issue:** the
+  Super+Shift+5 shortcut set in the layout didn't register (nothing in
+  kglobalshortcutsrc); fix next.
+- **Office essentials:** first boot installs Office (ONLYOFFICE) and Mail
+  (Thunderbird ESR); Microsoft-size fonts; VPN (OpenConnect, OpenVPN); network
+  scanners + Scanner app; printing starts on demand (only cups.socket: disabling
+  cups.service had turned printing off, and cups.path started it at every boot).
+  Work bundle (Teams, Zoom, Slack) listed in features/catalog.json for the store.
+  **Note:** ONLYOFFICE shows AI Chat, AI Tools and Clouds in its sidebar; hide
+  them (T keeps AI and cloud out).
+- Test machine no longer auto-locks during the test; speed check waits for
+  first-boot apps; disk counts the system without user apps; top wake-up
+  sources logged (wakeups.txt).
+
 - **Save As and Send to Phone As** (right-click in Files): photos to JPEG, PNG,
   PDF or several into One PDF; videos to a smaller 1080p H.264 MP4; music to
   MP3, or FLAC from lossless files; PDFs to plain text; with the Office add-on
@@ -64,14 +81,9 @@ Desktop healthy; Clock and Now Playing cards work; Save As converts real files.
 
 ## Full to-do for the OS
 **Next phase (in order):**
-1. Screenshot menu in the top bar, right side: Screenshot (area, window, whole
-   screen), Record Screen (area, window, whole screen, mic/system sound), Clip
-   (save last 30 s; GPU Screen Recorder add-on, only on computers with a real
-   graphics chip). Spectacle is the engine (already installed); our own icon and
-   dropdown; Mac-style preview in the corner with Markup, Copy Text, Share.
-2. Office essentials (see next-phase plan step 3): pre-install ONLYOFFICE,
-   Thunderbird, Microsoft-metric fonts, VPN plug-ins, scanner support; "Work"
-   bundle with teams-for-linux, Zoom, Slack; fix printing (cups.socket on demand).
+1. ~~Screenshot menu~~ done (fix the Super+Shift+5 shortcut; Mac-style corner
+   preview with Markup, Copy Text, Share still to come).
+2. ~~Office essentials~~ done (hide ONLYOFFICE's AI and cloud entries).
 3. Device sync: plug in or pair, trust with phone passcode, choose what to back
    up, automatic Wi-Fi backups, restore by date, free up phone space; then the
    personal server as a destination.
