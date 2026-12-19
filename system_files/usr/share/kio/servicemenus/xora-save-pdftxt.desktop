@@ -1,0 +1,13 @@
+# XORA: Save As > Plain Text. Made by build; see /usr/libexec/xora/convert-as.
+[Desktop Entry]
+Type=Service
+X-KDE-ServiceTypes=KonqPopupMenu/Plugin
+MimeType=application/pdf;
+X-KDE-Submenu=Save As
+TryExec=pdftotext
+Actions=go;
+
+[Desktop Action go]
+Name=Plain Text
+Icon=text-plain
+Exec=/usr/libexec/xora/convert-as txt save %F

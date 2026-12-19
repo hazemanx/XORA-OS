@@ -258,6 +258,27 @@ jobs:
           for f in shots/tour/*.ppm; do convert "$f" "${f%.ppm}.png" && rm -f "$f"; done
           ls shots/tour
 
+          # Save As / Send to Phone As: real conversions in the signed-in
+          # session (as the right-click menu runs them), then the menu itself.
+          vm "mkdir -p ~/Send-test && cd ~/Send-test && magick -size 1200x800 gradient:'#7C3AED-#0B0814' Sunset.png && magick -size 800x600 xc:'#8B5CF6' Second.png && ffmpeg -nostdin -loglevel error -f lavfi -i testsrc=duration=2:size=1920x1440:rate=30 -f lavfi -i sine=duration=2 -shortest -c:v mpeg4 Clip.avi && ffmpeg -nostdin -loglevel error -f lavfi -i sine=duration=2 Voice.wav && echo test files made" > shots/send-test.txt 2>&1 || true
+          for job in "jpeg Sunset.png" "pdf Sunset.png" "onepdf Sunset.png Second.png" "smallmp4 Clip.avi" "mp3 Voice.wav" "flac Voice.wav"; do
+            echo "== ${job}" >> shots/send-test.txt
+            vm "systemd-run --user --quiet --wait --collect --working-directory=\$HOME/Send-test /usr/libexec/xora/convert-as ${job%% *} save ${job#* }" >> shots/send-test.txt 2>&1 || echo "FAILED: ${job}" >> shots/send-test.txt
+          done
+          vm "cd ~/Send-test && file -N * && ffprobe -v error -show_entries stream=codec_name,width,height -of csv Clip.mp4; ffmpeg -hide_banner -encoders 2>/dev/null | grep -E 'libx264|libopenh264|libmp3lame' ; command -v soffice || echo 'Office add-on not installed: Word and PDF from documents stay hidden'; echo menu entries: \$(ls /usr/share/kio/servicemenus | grep -c '^xora-')" >> shots/send-test.txt 2>&1 || true
+          cat shots/send-test.txt
+          SEND_OK=1
+          for want in "Sunset.jpg: JPEG" "Sunset.pdf: PDF" "Sunset 2.pdf: PDF document, version [0-9.]*, 2 page" "Clip.mp4: ISO Media" "Voice.mp3: Audio" "Voice.flac: FLAC"; do
+            grep -q "${want}" shots/send-test.txt || { echo "Save As check missing: ${want}" | tee -a shots/send-test.txt; SEND_OK=0; }
+          done
+          [[ "${SEND_OK}" == 1 ]] || BUDGET_FAILED=1
+          vm "systemd-run --user --quiet dolphin --select \$HOME/Send-test/Sunset.png" || true
+          sleep 15
+          mon "sendkey menu"; sleep 3
+          shot "9-save-as-menu"
+          mon "sendkey esc"; sleep 1
+          vm "pkill dolphin" || true
+
           # Experiment, only when the desktop is down: take the compiled window
           # plugins out (temporary overlay, gone at reboot), restart the login
           # screen and look again. Tells whether those plugins are the cause.
@@ -339,5 +360,5 @@ jobs:
         if: env.BUDGET_FAILED == '1'
         run: |
           cat shots/health.txt shots/budget.txt
-          echo "::error::Desktop not healthy or over XORA's budget (see health.txt and budget.json)."
+          echo "::error::Desktop not healthy, Save As failed, or over XORA's budget (see health.txt, send-test.txt, budget.json)."
           exit 1

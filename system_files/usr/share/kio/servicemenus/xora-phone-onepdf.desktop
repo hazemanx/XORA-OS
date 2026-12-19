@@ -1,0 +1,14 @@
+# XORA: Send to Phone As > One PDF. Made by build; see /usr/libexec/xora/convert-as.
+[Desktop Entry]
+Type=Service
+X-KDE-ServiceTypes=KonqPopupMenu/Plugin
+MimeType=image/jpeg;image/png;image/webp;image/heic;image/heif;image/avif;image/tiff;image/bmp;image/gif;
+X-KDE-Submenu=Send to Phone As
+TryExec=magick
+X-KDE-MinNumberOfUrls=2
+Actions=go;
+
+[Desktop Action go]
+Name=One PDF
+Icon=application-pdf
+Exec=/usr/libexec/xora/convert-as onepdf phone %F

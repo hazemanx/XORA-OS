@@ -1,0 +1,13 @@
+# XORA: Send to Phone As > JPEG. Made by build; see /usr/libexec/xora/convert-as.
+[Desktop Entry]
+Type=Service
+X-KDE-ServiceTypes=KonqPopupMenu/Plugin
+MimeType=image/png;image/webp;image/heic;image/heif;image/avif;image/tiff;image/bmp;image/gif;
+X-KDE-Submenu=Send to Phone As
+TryExec=magick
+Actions=go;
+
+[Desktop Action go]
+Name=JPEG
+Icon=image-jpeg
+Exec=/usr/libexec/xora/convert-as jpeg phone %F

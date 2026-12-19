@@ -1,0 +1,13 @@
+# XORA: Save As > PNG. Made by build; see /usr/libexec/xora/convert-as.
+[Desktop Entry]
+Type=Service
+X-KDE-ServiceTypes=KonqPopupMenu/Plugin
+MimeType=image/jpeg;image/webp;image/heic;image/heif;image/avif;image/tiff;image/bmp;image/gif;
+X-KDE-Submenu=Save As
+TryExec=magick
+Actions=go;
+
+[Desktop Action go]
+Name=PNG
+Icon=image-png
+Exec=/usr/libexec/xora/convert-as png save %F

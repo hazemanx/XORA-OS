@@ -1,0 +1,13 @@
+# XORA: Send to Phone As > Smaller Video (MP4). Made by build; see /usr/libexec/xora/convert-as.
+[Desktop Entry]
+Type=Service
+X-KDE-ServiceTypes=KonqPopupMenu/Plugin
+MimeType=video/mp4;video/quicktime;video/x-matroska;video/webm;video/x-msvideo;video/mpeg;video/3gpp;video/x-m4v;
+X-KDE-Submenu=Send to Phone As
+TryExec=ffmpeg
+Actions=go;
+
+[Desktop Action go]
+Name=Smaller Video (MP4)
+Icon=video-mp4
+Exec=/usr/libexec/xora/convert-as smallmp4 phone %F

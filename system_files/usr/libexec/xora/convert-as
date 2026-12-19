@@ -1,0 +1,149 @@
+#!/bin/bash
+# XORA "Save As" and "Send to Phone As", from the right-click menu in Files.
+#
+#   convert-as <format> <save|phone> FILE...
+#
+# Makes a converted copy next to each original ("Trip.pdf", or "Trip 2.pdf"
+# if that name is taken) and never touches the original. With "phone", the
+# copy goes to the paired phone through KDE Connect instead, from a temporary
+# folder that is cleaned up afterwards. Runs, converts, exits: nothing stays
+# running. Messages appear as normal notifications, in plain words.
+#
+# Formats: jpeg png pdf onepdf (several photos into one PDF) smallmp4 mp3 flac
+#          docpdf docx txt (txt works for PDFs and, with LibreOffice, documents)
+
+set -u
+FORMAT="${1:-}"; MODE="${2:-save}"; shift 2 2>/dev/null || true
+[[ $# -gt 0 ]] || { echo "usage: convert-as FORMAT save|phone FILE..." >&2; exit 2; }
+
+NOTE_ID=0
+notify() { # title, body, [seconds]
+    local out
+    out="$(gdbus call --session --dest org.freedesktop.Notifications \
+        --object-path /org/freedesktop/Notifications \
+        --method org.freedesktop.Notifications.Notify \
+        "Files" "${NOTE_ID}" "system-file-manager" "$1" "$2" "[]" "{}" \
+        "$(( ${3:-5} * 1000 ))" 2>/dev/null)" || return 0
+    NOTE_ID="$(tr -dc 0-9 <<< "${out#*uint32 }" | head -c 10)"
+    [[ -n "${NOTE_ID}" ]] || NOTE_ID=0
+}
+fail() { notify "Couldn't convert" "$1" 8; exit 1; }
+need() { command -v "$1" > /dev/null || fail "$2"; }
+
+case "${FORMAT}" in
+    jpeg) EXT=jpg ;; png) EXT=png ;; pdf|onepdf|docpdf) EXT=pdf ;;
+    smallmp4) EXT=mp4 ;; mp3) EXT=mp3 ;; flac) EXT=flac ;;
+    docx) EXT=docx ;; txt) EXT=txt ;;
+    *) echo "unknown format: ${FORMAT}" >&2; exit 2 ;;
+esac
+
+# Where copies go: next to the original, or a temporary folder for the phone.
+if [[ "${MODE}" == phone ]]; then
+    need kdeconnect-cli "Sending to a phone needs Phone (KDE Connect)."
+    DEVICE="$(kdeconnect-cli --list-available --id-only 2>/dev/null | head -1)"
+    [[ -n "${DEVICE}" ]] || fail "No paired phone is nearby. Open Phone to pair one, then try again."
+    OUTDIR="$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/xora-send.XXXXXX")"
+    # Removed after a while, not right away: the phone may still be downloading.
+    trap 'systemd-run --user --quiet --on-active=10min rm -rf "${OUTDIR}" 2>/dev/null || true' EXIT
+fi
+
+# "Trip.jpg" -> "Trip.pdf"; if taken, "Trip 2.pdf", "Trip 3.pdf"...
+target_for() { # source-path
+    local dir base name n=2
+    dir="$(dirname "$1")"; [[ "${MODE}" == phone ]] && dir="${OUTDIR}"
+    base="$(basename "$1")"; base="${base%.*}"
+    name="${dir}/${base}.${EXT}"
+    while [[ -e "${name}" ]]; do name="${dir}/${base} ${n}.${EXT}"; n=$((n + 1)); done
+    printf '%s' "${name}"
+}
+
+h264() { # best H.264 encoder this computer has
+    local enc
+    enc="$(ffmpeg -hide_banner -encoders 2>/dev/null)"
+    if grep -q ' libx264 ' <<< "${enc}"; then echo "-c:v libx264 -preset veryfast -crf 26"
+    elif grep -q ' libopenh264 ' <<< "${enc}"; then echo "-c:v libopenh264 -b:v 2500k"
+    else return 1; fi
+}
+
+convert_one() { # source target
+    local src="$1" dst="$2"
+    case "${FORMAT}" in
+        jpeg|png)
+            need magick "Converting photos needs ImageMagick, which is missing."
+            local q=(); [[ "${FORMAT}" == jpeg ]] && q=(-quality 90)
+            magick "${src}[0]" -auto-orient "${q[@]}" "${dst}" ;;
+        pdf)
+            need magick "Making PDFs from photos needs ImageMagick, which is missing."
+            magick "${src}[0]" -auto-orient "${dst}" ;;
+        smallmp4)
+            need ffmpeg "Converting videos needs ffmpeg, which is missing."
+            local v; v="$(h264)" || fail "This computer can't make MP4 videos yet (no H.264 encoder)."
+            # Up to 1080p, phone-friendly, starts playing before it's fully downloaded.
+            ffmpeg -nostdin -loglevel error -i "${src}" -map 0:v:0 -map 0:a:0? \
+                -vf "scale=-2:'min(1080,ih)'" ${v} -pix_fmt yuv420p \
+                -c:a aac -b:a 160k -movflags +faststart "${dst}" ;;
+        mp3)
+            need ffmpeg "Converting music needs ffmpeg, which is missing."
+            ffmpeg -nostdin -loglevel error -i "${src}" -vn -c:a libmp3lame -q:a 2 "${dst}" ;;
+        flac)
+            need ffmpeg "Converting music needs ffmpeg, which is missing."
+            ffmpeg -nostdin -loglevel error -i "${src}" -vn -c:a flac "${dst}" ;;
+        txt)
+            if [[ "${src,,}" == *.pdf ]]; then
+                need pdftotext "Getting text out of PDFs needs poppler-utils, which is missing."
+                pdftotext -layout "${src}" "${dst}"
+            else
+                office_convert "${src}" "${dst}" txt:Text
+            fi ;;
+        docpdf) office_convert "${src}" "${dst}" pdf ;;
+        docx)   office_convert "${src}" "${dst}" docx ;;
+    esac
+}
+
+office_convert() { # source target filter
+    local soffice tmp
+    soffice="$(command -v soffice || command -v libreoffice)" \
+        || fail "Documents to PDF or Word need the Office add-on. Install it from the App Store."
+    tmp="$(mktemp -d)"
+    # Its own settings folder, so it works even while the Office app is open.
+    "${soffice}" -env:UserInstallation="file://${tmp}/profile" --headless \
+        --convert-to "$3" --outdir "${tmp}" "$1" > /dev/null 2>&1
+    local made; made="$(find "${tmp}" -maxdepth 1 -type f -name "*.${EXT}" | head -1)"
+    [[ -n "${made}" ]] && mv "${made}" "$2"
+    rm -rf "${tmp}"
+    [[ -e "$2" ]]
+}
+
+LABEL="$(tr a-z A-Z <<< "${EXT}")"
+[[ "${FORMAT}" == smallmp4 ]] && LABEL="smaller video"
+COUNT=$#
+[[ "${FORMAT}" == onepdf ]] && COUNT=1
+notify "Converting…" "Making ${COUNT} ${LABEL} file$([[ ${COUNT} -gt 1 ]] && echo s)." 60
+
+MADE=()
+if [[ "${FORMAT}" == onepdf ]]; then
+    need magick "Making PDFs from photos needs ImageMagick, which is missing."
+    dst="$(target_for "$1")"
+    pages=(); for f in "$@"; do pages+=("${f}[0]"); done
+    magick "${pages[@]}" -auto-orient "${dst}" && MADE+=("${dst}")
+else
+    for f in "$@"; do
+        dst="$(target_for "${f}")"
+        if convert_one "${f}" "${dst}" && [[ -s "${dst}" ]]; then
+            MADE+=("${dst}")
+        else
+            rm -f "${dst}"
+        fi
+    done
+fi
+
+[[ ${#MADE[@]} -gt 0 ]] || fail "The file couldn't be converted to ${LABEL}."
+
+if [[ "${MODE}" == phone ]]; then
+    for f in "${MADE[@]}"; do kdeconnect-cli -d "${DEVICE}" --share "${f}" > /dev/null 2>&1; done
+    PHONE="$(kdeconnect-cli -d "${DEVICE}" --name 2>/dev/null || echo "your phone")"
+    notify "Sent to ${PHONE}" "${#MADE[@]} ${LABEL} file$([[ ${#MADE[@]} -gt 1 ]] && echo s) on the way." 5
+else
+    notify "Saved as ${LABEL}" "$(basename "${MADE[0]}")$([[ ${#MADE[@]} -gt 1 ]] && echo " and $(( ${#MADE[@]} - 1 )) more")" 5
+fi
+[[ ${#MADE[@]} -eq $# || "${FORMAT}" == onepdf ]] || exit 1

@@ -1,0 +1,13 @@
+# XORA: Save As > FLAC. Made by build; see /usr/libexec/xora/convert-as.
+[Desktop Entry]
+Type=Service
+X-KDE-ServiceTypes=KonqPopupMenu/Plugin
+MimeType=audio/wav;audio/x-wav;audio/aiff;audio/x-aiff;
+X-KDE-Submenu=Save As
+TryExec=ffmpeg
+Actions=go;
+
+[Desktop Action go]
+Name=FLAC
+Icon=audio-flac
+Exec=/usr/libexec/xora/convert-as flac save %F

@@ -1,0 +1,13 @@
+# XORA: Send to Phone As > PDF. Made by build; see /usr/libexec/xora/convert-as.
+[Desktop Entry]
+Type=Service
+X-KDE-ServiceTypes=KonqPopupMenu/Plugin
+MimeType=application/vnd.oasis.opendocument.text;application/msword;application/vnd.openxmlformats-officedocument.wordprocessingml.document;application/rtf;text/rtf;text/plain;application/vnd.oasis.opendocument.spreadsheet;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;application/vnd.ms-excel;application/vnd.oasis.opendocument.presentation;application/vnd.openxmlformats-officedocument.presentationml.presentation;application/vnd.ms-powerpoint;
+X-KDE-Submenu=Send to Phone As
+TryExec=soffice
+Actions=go;
+
+[Desktop Action go]
+Name=PDF
+Icon=application-pdf
+Exec=/usr/libexec/xora/convert-as docpdf phone %F

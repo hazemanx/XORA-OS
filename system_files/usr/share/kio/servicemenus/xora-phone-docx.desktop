@@ -1,0 +1,13 @@
+# XORA: Send to Phone As > Word Document. Made by build; see /usr/libexec/xora/convert-as.
+[Desktop Entry]
+Type=Service
+X-KDE-ServiceTypes=KonqPopupMenu/Plugin
+MimeType=application/vnd.oasis.opendocument.text;application/msword;application/rtf;text/rtf;
+X-KDE-Submenu=Send to Phone As
+TryExec=soffice
+Actions=go;
+
+[Desktop Action go]
+Name=Word Document
+Icon=x-office-document
+Exec=/usr/libexec/xora/convert-as docx phone %F
