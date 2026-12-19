@@ -1,7 +1,7 @@
 # XORA OS: where we left off
 
 > Read this first in a new session, together with the full plan (Tech Wave
-> project doc `claude/xora-os-plan.md`). Last updated: 2026-12-19.
+> project doc `claude/xora-os-plan.md`). Last updated: 2026-12-19 (after run 35).
 
 ## Where the work lives
 - Repo: `hazemanx/xora-os`. All current work is on the branch **`screenshots`**
@@ -14,47 +14,45 @@
   `screenshots/` (budget.txt, health.txt, metrics.txt, shots, tour/).
 - Focus: PC build only (`xora-os-pc`). The Mac build comes after the PC one is solid.
 
-## State of the last run (run 32, 2026-12-15)
-Desktop healthy; Clock and Now Playing cards render and respond to clicks.
+## State of the last run (run 35, 2026-12-19): all checks pass
+Desktop healthy; Clock and Now Playing cards work; Save As converts real files.
 
 | Measure | Result | Ceiling |
 |---|---|---|
-| Idle memory | 1,243 MB | 1,325 MB |
-| Idle CPU | 0.31% | 1% |
-| Boot | 15.1 s (both starts ~15 s) | 13 s: **OVER** |
+| Idle memory | 1,234 MB | 1,325 MB |
+| Idle CPU | 0.29% | 1% |
+| Boot | 12.1 s (faster of two starts; first start 15.2 s) | 13 s |
 | Services | 22 | 23 |
-| Disk | 7.5 GB | 8.5 GB |
-| Wake-ups/s (new) | 156 | 200 (tighten after 5 runs) |
-
-**Open issue:** boot is over the 13 s ceiling. Earlier runs swung 11.9 to 16.7 s
-on GitHub's machines (device setup alone varies 4-5 s). Look at the slowest
-items in metrics.txt before changing anything; don't loosen the ceiling.
+| Disk | 7.6 GB | 8.5 GB |
+| Wake-ups/s | 156 | 200 (tighten after 5 runs) |
 
 ## Done recently
-- Widget design rules (`docs/design/widgets.md`), shared QML style library
-  `org.xora.ui` (Theme, Card, IconButton), Clock card and Now Playing card
-  (any player through MPRIS). 12-hour clock fixed, even spacing, stock KDE
-  Connect widget removed from the desktop until the XORA Phone card exists.
-- Fixed the black login screen: the rounded-corners plugin had been built
-  against newer KDE libraries (KF 6.33) than the image ships (6.32), so KWin
-  quit. Now the plugin build can't upgrade shipped packages, the final image
-  drops any plugin that uses a missing function, and the test fails if
-  plasmashell or kwin_wayland isn't running.
-- Nothing is upgraded in the final image; it ships the base image's exact versions.
-- Speed check: wake-ups per second added; boot judged on the faster of two starts.
+- **Save As and Send to Phone As** (right-click in Files): photos to JPEG, PNG,
+  PDF or several into One PDF; videos to a smaller 1080p H.264 MP4; music to
+  MP3, or FLAC from lossless files; PDFs to plain text; with the Office add-on
+  (LibreOffice), documents to PDF, Word or text. Each entry shows only for file
+  types it makes sense for and only if its tool is installed. Copies land next
+  to the original ("Trip 2.pdf" if taken). Script: /usr/libexec/xora/convert-as;
+  menu entries: /usr/share/kio/servicemenus/xora-*.desktop. Added ImageMagick
+  and poppler-utils (the base already has ffmpeg with H.264). Test drive checks
+  every conversion and photographs the menu (tests/save-as.txt).
+- Boot back under the ceiling: update chores (ldconfig, hardware database,
+  journal catalog) done at build with /etc/.updated stamped; app-store catalog
+  refresh taken off start-up (it held start-up 6.4 s).
+- Glass-off-on-battery removed at T's call.
+- Earlier: widget rules, `org.xora.ui`, Clock and Now Playing cards; fix for the
+  black login screen (plugins built against newer KDE libraries); wake-ups check;
+  boot judged on the faster of two starts.
 
-## Waiting on T's decision
-- **Glass off on battery** (`/etc/xdg/powerdevilrc` + `light-mode ac|battery`)
-  is in the branch, but T said Apple wouldn't do this. Offered to remove it; no
-  answer yet. Don't build on it.
-- Whether to keep the wake-ups check (test-only, invisible) — probably yes.
-
-## Next up (in order)
-1. Fix or explain the boot-time overage.
-2. Widgets: XORA Phone card, then Today, then Weather. Then music island, dock
-   magnification and favorites tray, XORA menu, Control Center, lock-screen widgets.
-3. Store / Updates / Restore app (design screens first).
-4. Size-cutting pass; real-hardware USB test; PR to main.
+## Next up (priority order: see claude/xora-os-next-phase.md)
+1. ~~Clean-up~~ done. 2. ~~Send menu with Save as~~ done (sending to devices
+   other than the paired phone comes with XORA Nearby).
+3. Office essentials check: Office files, Teams/Zoom/Slack with screen sharing,
+   Outlook/Exchange, printers and scanners, docks and monitors, VPN, company Wi-Fi.
+4. Device sync (free up phone space, then the personal server).
+5. XORA Nearby. 6. Handoff. 7. Dock magnification (setting, off by default).
+8. Design phase. Noted for design: the Files right-click menu still has KDE
+   items (Activities, Assign Tags, Compress) to trim or rename.
 
 ## Ideas discussed, not started (T said don't build yet)
 - **Power, the Apple way (invisible, look never changes):** App Nap (throttle
