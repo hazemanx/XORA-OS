@@ -301,8 +301,12 @@ jobs:
 
           # Capture menu: Super+Shift+5 opens it from the top bar, like the Mac.
           mon "sendkey meta_l-shift-5"; sleep 3
-          shot "10-capture-menu"
+          shot "10-capture-shortcut"
           mon "sendkey esc"; sleep 1
+          vm "grep -A3 -i 'xora.capture\|plasmashell' ~/.config/kglobalshortcutsrc | grep -i -B1 -A1 capture" > shots/capture-shortcut.txt 2>&1 || true
+          # And by pointer: the Capture icon sits left of the status icons.
+          python3 .github/scripts/vmctl.py tests/capture.txt "${SHOTS}/tour" || true
+          for f in shots/tour/c*.ppm; do convert "$f" "${f%.ppm}.png" && rm -f "$f"; done
           # The engine behind it: a whole-screen shot saved without any window.
           vm "systemd-run --user --quiet --wait --collect spectacle -b -n -f -o \$HOME/Pictures/capture-test.png; file -N \$HOME/Pictures/capture-test.png" > shots/capture-test.txt 2>&1 || true
           cat shots/capture-test.txt
