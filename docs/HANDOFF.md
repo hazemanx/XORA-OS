@@ -1,7 +1,7 @@
 # XORA OS: where we left off
 
 > Read this first in a new session, together with the full plan (Tech Wave
-> project doc `claude/xora-os-plan.md`). Last updated: 2026-12-19 (after run 35).
+> project doc `claude/xora-os-plan.md`). Last updated: 2026-12-19 (after run 35, with full inventory and to-do).
 
 ## Where the work lives
 - Repo: `hazemanx/xora-os`. All current work is on the branch **`screenshots`**
@@ -26,7 +26,7 @@ Desktop healthy; Clock and Now Playing cards work; Save As converts real files.
 | Disk | 7.6 GB | 8.5 GB |
 | Wake-ups/s | 156 | 200 (tighten after 5 runs) |
 
-## Done recently
+## Done most recently
 - **Save As and Send to Phone As** (right-click in Files): photos to JPEG, PNG,
   PDF or several into One PDF; videos to a smaller 1080p H.264 MP4; music to
   MP3, or FLAC from lossless files; PDFs to plain text; with the Office add-on
@@ -44,15 +44,61 @@ Desktop healthy; Clock and Now Playing cards work; Save As converts real files.
   black login screen (plugins built against newer KDE libraries); wake-ups check;
   boot judged on the faster of two starts.
 
-## Next up (priority order: see claude/xora-os-next-phase.md)
-1. ~~Clean-up~~ done. 2. ~~Send menu with Save as~~ done (sending to devices
-   other than the paired phone comes with XORA Nearby).
-3. Office essentials check: Office files, Teams/Zoom/Slack with screen sharing,
-   Outlook/Exchange, printers and scanners, docks and monitors, VPN, company Wi-Fi.
-4. Device sync (free up phone space, then the personal server).
-5. XORA Nearby. 6. Handoff. 7. Dock magnification (setting, off by default).
-8. Design phase. Noted for design: the Files right-click menu still has KDE
-   items (Activities, Assign Tags, Compress) to trim or rename.
+## Everything built so far (in the image on `screenshots`)
+| Area | What's in |
+|---|---|
+| Base | Fedora Atomic Kinoite 44 + KDE Plasma 6.8 as a bootc image (Universal Blue template); PC build; ships the base's exact package versions |
+| Name and look | XORA OS name, XORA wallpaper (also sign-in and lock screen), black-and-purple colors, Manrope font, XORA squircle icon set, dark theme, KDE welcome app removed |
+| Top bar | XORA menu (launcher), app menus at the top like the Mac, status icons, clock "Sat Dec 19 1:10 PM" |
+| Dock | Floating dock, always visible: Messages, Browser, Files, Apps grid |
+| Mac feel | Window buttons on the left, Super+Tab shows one big icon per app, Super+Space search mid-screen, genie minimize, notifications top right, shorter animations, wobbly windows off, no on-screen keyboard |
+| Window effects | Glass, fully rounded corners, smooth resize (built against the exact KWin, dropped automatically if they don't fit); all turn off by themselves on computers with no graphics chip |
+| Plain words | Apps renamed (Files, Browser, Messages, Phone, App Store, Settings, Music, Photos, Preview, Text Edit); terminal, crash reporter, admin mode, disk-usage and find-files tools removed; Files right-click menu trimmed |
+| Widgets | Design rules, shared style library `org.xora.ui`, Clock card, Now Playing card (any music app) |
+| Save As | Right-click in Files: Save As and Send to Phone As (JPEG, PNG, PDF, One PDF, smaller MP4, MP3, FLAC, plain text; Word/PDF from documents with the Office add-on) |
+| Sharing | LocalSend as "Nearby Share" (installs two minutes after first boot), KDE Connect for the phone |
+| Power | power-profiles-daemon instead of tuned; lid closes to sleep, stays awake when docked; background services trimmed to 22 |
+| Speed | Boot chores moved to build time; app-store refresh off the start-up path |
+| Features catalog | `features/catalog.json`: add-ons from git repos, what's not being done and why |
+| Testing | Every push: build the image, boot it, sign in, screenshots, a pointer test drive, Save As checks, health check, and the hard budget (memory, CPU, boot, services, disk, wake-ups) |
+
+## Full to-do for the OS
+**Next phase (in order):**
+1. Screenshot menu in the top bar, right side: Screenshot (area, window, whole
+   screen), Record Screen (area, window, whole screen, mic/system sound), Clip
+   (save last 30 s; GPU Screen Recorder add-on, only on computers with a real
+   graphics chip). Spectacle is the engine (already installed); our own icon and
+   dropdown; Mac-style preview in the corner with Markup, Copy Text, Share.
+2. Office essentials check (Office files, Teams/Zoom/Slack with screen sharing,
+   Outlook/Exchange, printers and scanners, docks and monitors, VPN, company Wi-Fi).
+3. Device sync: plug in or pair, trust with phone passcode, choose what to back
+   up, automatic Wi-Fi backups, restore by date, free up phone space; then the
+   personal server as a destination.
+4. XORA Nearby (AirDrop-style, LocalSend protocol, scan-a-code fallback).
+5. Handoff (links, documents, music between devices).
+6. Dock magnification (setting, off by default) and favorites tray.
+
+**Widgets and system pieces:** XORA Phone card (replaces the stock KDE Connect
+widget), Today, Weather, music island (top center), XORA menu (Apple-style
+menu, not a launcher), Control Center, lock-screen widgets, Notification Center.
+
+**XORA apps:** Store / Updates / Restore app (design screens first); Settings
+pages for glass levels and font-per-part; Activity Monitor with an energy view;
+Time Machine-style backups; Quick Look; Migration Assistant.
+
+**Power, the Apple way (invisible):** App Nap, batched wake-ups, chores only
+when plugged in and idle, services started on demand, hardware video decoding
+in the browser, lower refresh rate when the screen is still.
+
+**Design phase:** XORA's own icons, typeface, water wallpapers (day/night),
+sounds; restyle every piece above; trim KDE leftovers in menus (Activities,
+Assign Tags, Compress); rename window titles ("Home — Dolphin").
+
+**Shipping:** size-cutting pass toward 4 GB; installer ISO; real-hardware USB
+test; pull request to main; Intel Mac build after the PC build is solid;
+hardware prototype (AMD/Intel mini PC from a Chinese ODM) with per-machine
+driver and power tuning; image signing before the first public release;
+real AirDrop study (OpenDrop) with a lawyer's check.
 
 ## Ideas discussed, not started (T said don't build yet)
 - **Power, the Apple way (invisible, look never changes):** App Nap (throttle
