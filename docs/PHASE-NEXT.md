@@ -9,6 +9,9 @@
 Work-first order. Device sync moves up; Handoff and dock magnification move down.
 1. Clean-up (step 0)
 2. Send menu with Save as (step 2)
+2b. Screenshot menu in the top bar, right side (added 2026-12-19): Screenshot,
+   Record Screen, Clip (last 30 s on computers with a real graphics chip).
+   Spectacle underneath, our own icon and dropdown. Steps 1 and 2 are done.
 3. Office essentials check: Office files open and save cleanly, Teams/Zoom/Slack
    with screen sharing, Outlook/Exchange mail and calendar, printers and
    scanners, docks and external monitors, company VPN and Wi-Fi sign-in.
