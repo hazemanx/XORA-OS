@@ -29,6 +29,20 @@ echo "::endgroup::"
 mkdir -p /usr/share/xora
 echo "${HARDWARE}" > /usr/share/xora/hardware
 
-# Refresh the shared-library cache once here, so the computer doesn't spend
-# seconds doing it on first boot (ldconfig.service showed up at 4.7 s).
+# Do the "system was updated" chores here, once, instead of on the computer
+# at boot. ldconfig.service alone cost 4.7-5.2 s at start-up in testing.
+# systemd runs these chores (library cache, hardware database, journal
+# catalog) whenever /etc/.updated is missing or older than /usr; writing the
+# stamp here, right after doing them, tells it they're already done. A new
+# XORA image brings a new stamp along with its new cache.
 ldconfig
+systemd-hwdb update --usr || true
+journalctl --update-catalog || true
+NOW_NS="$(date +%s%N)"
+for d in /etc /var; do
+    printf '%s\n' "# This file was created by systemd-update-done. Its only" \
+        "# purpose is to hold a timestamp of the time this directory" \
+        "# was updated. See man:systemd-update-done.service(8)." \
+        "TIMESTAMP_NSEC=${NOW_NS}" > "${d}/.updated"
+    touch -d "@${NOW_NS:0:10}" "${d}/.updated"
+done
