@@ -15,3 +15,19 @@ set -ouex pipefail
 # add-on; those menu items appear only once it's installed.
 dnf5 -y install --setopt=install_weak_deps=False ImageMagick poppler-utils
 command -v ffmpeg || dnf5 -y install --setopt=install_weak_deps=False ffmpeg-free
+
+# Office essentials (see docs/PHASE-NEXT.md, step 3). Office and Mail apps
+# install as Flatpaks on first boot (features/catalog.json, tier "default").
+#   Fonts with the same sizes as Microsoft's (Calibri, Cambria, Arial, Times,
+#   Courier), so Word and PowerPoint files keep their layout.
+#   VPN: Cisco AnyConnect, Palo Alto GlobalProtect, Fortinet, Pulse
+#   (OpenConnect) and OpenVPN, set up from the Wi-Fi menu. WireGuard is built in.
+#   Scanners: network scanners without drivers, and a simple Scanner app.
+# Printing needs nothing new: the print service starts only when something
+# prints (cups.socket), see 30-services.sh.
+dnf5 -y install --setopt=install_weak_deps=False --skip-unavailable \
+    google-carlito-fonts google-crosextra-caladea-fonts \
+    liberation-sans-fonts liberation-serif-fonts liberation-mono-fonts \
+    NetworkManager-openconnect plasma-nm-openconnect \
+    NetworkManager-openvpn plasma-nm-openvpn \
+    sane-airscan skanpage

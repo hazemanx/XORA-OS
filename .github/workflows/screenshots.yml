@@ -185,6 +185,15 @@ jobs:
           sleep 60
           shot "5-desktop-idle"
 
+          # First-boot apps (Nearby Share, Office, Mail) install two minutes
+          # after first boot. Let that finish so it isn't counted as idle work.
+          for i in $(seq 1 48); do
+            vm "test -e /var/lib/xora/first-boot-apps.done" && break
+            sleep 10
+          done
+          vm "flatpak list --system --app --columns=application,size" > shots/apps.txt 2>&1 || true
+          sleep 30
+
           # Speed numbers, measured after a minute of sitting idle.
           {
             echo
@@ -230,8 +239,12 @@ jobs:
           sleep 20
           vm "${LIST}" > shots/services-2.txt || true
           SVC=$(sort shots/services-1.txt shots/services-2.txt | uniq -d | wc -l)
+          # Disk: the system itself. Apps from the App Store or first boot
+          # (Flatpaks and their runtimes) are the user's, reported separately.
           DISK=$(vm "df -BM --output=used /var | tail -1 | tr -dc 0-9" || echo 0)
-          DISK=$(awk -v m="${DISK}" 'BEGIN{printf "%.1f", m/1024}')
+          APPS=$(vm "echo xora | sudo -S du -sBM /var/lib/flatpak 2>/dev/null | tr -dc 0-9" || echo 0)
+          echo "Disk: total ${DISK} MB, apps (Flatpak) ${APPS:-0} MB" >> shots/apps.txt
+          DISK=$(awk -v m="${DISK}" -v a="${APPS:-0}" 'BEGIN{printf "%.1f", (m-a)/1024}')
 
           # Super+Space: search, which should pop up in the middle like Spotlight.
           mon "sendkey meta_l-spc"; sleep 4
@@ -278,6 +291,36 @@ jobs:
           python3 .github/scripts/vmctl.py tests/save-as.txt "${SHOTS}/tour" || true
           for f in shots/tour/s*.ppm; do convert "$f" "${f%.ppm}.png" && rm -f "$f"; done
           vm "pkill dolphin" || true
+
+          # Capture menu: Super+Shift+5 opens it from the top bar, like the Mac.
+          mon "sendkey meta_l-shift-5"; sleep 3
+          shot "10-capture-menu"
+          mon "sendkey esc"; sleep 1
+          # The engine behind it: a whole-screen shot saved without any window.
+          vm "systemd-run --user --quiet --wait --collect spectacle -b -n -f -o \$HOME/Pictures/capture-test.png; file -N \$HOME/Pictures/capture-test.png" > shots/capture-test.txt 2>&1 || true
+          cat shots/capture-test.txt
+          grep -q "capture-test.png: PNG image" shots/capture-test.txt || { echo "Capture check failed" | tee -a shots/capture-test.txt; BUDGET_FAILED=1; }
+
+          # Office essentials: what's installed, and the two work apps opening.
+          {
+            echo "== Apps installed on first boot =="; cat shots/apps.txt
+            echo "== Fonts with Microsoft's sizes =="; vm "fc-list : family | grep -E -c 'Carlito|Caladea|Liberation'"
+            echo "== VPN and scanner support =="; vm "rpm -q NetworkManager-openconnect plasma-nm-openconnect NetworkManager-openvpn plasma-nm-openvpn sane-airscan skanpage"
+            echo "== Printing starts on demand =="; vm "systemctl is-enabled cups.socket; lpstat -r"
+          } > shots/office-test.txt 2>&1 || true
+          cat shots/office-test.txt
+          for app in org.onlyoffice.desktopeditors org.mozilla.Thunderbird; do
+            grep -q "${app}" shots/apps.txt || { echo "Office check: ${app} not installed" | tee -a shots/office-test.txt; BUDGET_FAILED=1; }
+          done
+          vm "systemd-run --user --quiet flatpak run org.onlyoffice.desktopeditors" || true
+          sleep 25
+          shot "11-office"
+          vm "pkill -f desktopeditors" || true
+          vm "systemd-run --user --quiet flatpak run org.mozilla.Thunderbird" || true
+          sleep 25
+          shot "12-mail"
+          vm "pkill -f thunderbird" || true
+          sleep 2
 
           # Experiment, only when the desktop is down: take the compiled window
           # plugins out (temporary overlay, gone at reboot), restart the login

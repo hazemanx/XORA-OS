@@ -27,6 +27,91 @@
       "approx_size_mb": 40,
       "tier": "addon",
       "category": "Tools"
+    },
+    {
+      "id": "onlyoffice",
+      "name": "Office",
+      "what": "Word, Excel and PowerPoint files, built around Microsoft's own formats",
+      "repo": "https://github.com/ONLYOFFICE/DesktopEditors",
+      "license": "AGPL-3.0",
+      "install": {
+        "type": "flatpak",
+        "id": "org.onlyoffice.desktopeditors"
+      },
+      "approx_size_mb": 600,
+      "tier": "default",
+      "group": "work"
+    },
+    {
+      "id": "thunderbird",
+      "name": "Mail",
+      "what": "Email and calendar, including Microsoft Exchange accounts",
+      "repo": "https://github.com/thunderbird",
+      "license": "MPL-2.0",
+      "install": {
+        "type": "flatpak",
+        "id": "org.mozilla.Thunderbird"
+      },
+      "approx_size_mb": 300,
+      "tier": "default",
+      "group": "work"
+    },
+    {
+      "id": "teams",
+      "name": "Teams",
+      "what": "Microsoft Teams meetings and chat (open-source app around Teams on the web)",
+      "repo": "https://github.com/IsmaelMartinez/teams-for-linux",
+      "license": "GPL-3.0",
+      "install": {
+        "type": "flatpak",
+        "id": "com.github.IsmaelMartinez.teams_for_linux"
+      },
+      "approx_size_mb": 250,
+      "tier": "bundle",
+      "group": "work"
+    },
+    {
+      "id": "zoom",
+      "name": "Zoom",
+      "what": "Zoom meetings (Zoom's own app, closed source, free)",
+      "repo": "https://flathub.org/apps/us.zoom.Zoom",
+      "license": "proprietary",
+      "install": {
+        "type": "flatpak",
+        "id": "us.zoom.Zoom"
+      },
+      "approx_size_mb": 600,
+      "tier": "bundle",
+      "group": "work"
+    },
+    {
+      "id": "slack",
+      "name": "Slack",
+      "what": "Slack (Slack's own app, closed source, free)",
+      "repo": "https://flathub.org/apps/com.slack.Slack",
+      "license": "proprietary",
+      "install": {
+        "type": "flatpak",
+        "id": "com.slack.Slack"
+      },
+      "approx_size_mb": 400,
+      "tier": "bundle",
+      "group": "work"
+    },
+    {
+      "id": "clip",
+      "name": "Clip",
+      "what": "Keep the last 30 seconds of the screen and save it on demand (Capture menu > Clip). Needs a real graphics chip; hidden otherwise.",
+      "repo": "https://git.dec05eba.com/gpu-screen-recorder",
+      "license": "GPL-3.0",
+      "install": {
+        "type": "flatpak",
+        "id": "com.dec05eba.gpu_screen_recorder",
+        "scope": "system"
+      },
+      "approx_size_mb": 120,
+      "tier": "addon",
+      "needs": "real graphics chip"
     }
   ],
   "ideas_only": [

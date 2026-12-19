@@ -22,7 +22,8 @@
   "rules": [
     "XORA adds no always-running background programs. If one is ever unavoidable, it gets 15 MB of memory and must show in this check.",
     "Anything that runs on a schedule starts, does its job, and exits.",
-    "Widgets refresh at most once a minute and pause when hidden."
+    "Widgets refresh at most once a minute and pause when hidden.",
+    "disk_used_gb counts the system itself; apps installed from the App Store or on first boot (Flatpaks and their runtimes) are the user's and are reported separately in apps.txt (from 2026-12-19)."
   ],
   "history": [
     {

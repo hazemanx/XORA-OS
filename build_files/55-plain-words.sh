@@ -32,6 +32,7 @@ name org.kde.elisa.desktop          "Music"        "Play your music"
 name org.kde.gwenview.desktop       "Photos"       "View pictures"
 name org.kde.okular.desktop         "Preview"      "Open PDFs and documents"
 name org.kde.kwrite.desktop         "Text Edit"    "Write plain text"
+name org.kde.skanpage.desktop       "Scanner"      "Scan documents and photos"
 
 # Terminal: not part of the base (it showed up in favorites even when hidden).
 # KDE's crash reporter (DrKonqi) pulls it in and runs a service after every

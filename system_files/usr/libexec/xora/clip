@@ -1,0 +1,63 @@
+#!/bin/bash
+# XORA Clip: keep the last 30 seconds of the screen in memory and save it
+# when asked, like "clip that" on Windows. Needs a real graphics chip and the
+# Clip add-on (GPU Screen Recorder). Only runs while the user has it turned
+# on in the Capture menu; off by default.
+#
+#   clip available   exit 0 if this computer can clip
+#   clip status      exit 0 if clipping is on
+#   clip start|stop  turn it on or off
+#   clip save        save the last 30 seconds to Videos/Clips
+
+set -u
+UNIT=xora-clip
+OUT="${XDG_VIDEOS_DIR:-${HOME}/Videos}/Clips"
+
+real_gpu() {
+    local drv
+    for drv in /sys/class/drm/card*/device/driver; do
+        [[ -e "${drv}" ]] || continue
+        case "$(basename "$(readlink -f "${drv}")")" in
+            i915|xe|amdgpu|radeon|nouveau|nvidia) return 0 ;;
+        esac
+    done
+    return 1
+}
+
+recorder() { # prints the command that runs GPU Screen Recorder, if installed
+    if command -v gpu-screen-recorder > /dev/null; then
+        echo gpu-screen-recorder
+    elif flatpak info com.dec05eba.gpu_screen_recorder > /dev/null 2>&1; then
+        echo "flatpak run --command=gpu-screen-recorder com.dec05eba.gpu_screen_recorder"
+    else
+        return 1
+    fi
+}
+
+notify() {
+    gdbus call --session --dest org.freedesktop.Notifications \
+        --object-path /org/freedesktop/Notifications \
+        --method org.freedesktop.Notifications.Notify \
+        "Capture" 0 "media-record" "$1" "$2" "[]" "{}" 4000 > /dev/null 2>&1 || true
+}
+
+case "${1:-}" in
+    available) real_gpu && recorder > /dev/null ;;
+    status) systemctl --user --quiet is-active "${UNIT}" ;;
+    start)
+        real_gpu && REC="$(recorder)" || exit 1
+        mkdir -p "${OUT}"
+        # Screen through the system's sharing prompt (asked once, remembered),
+        # 60 fps, last 30 s kept in memory, sound from what's playing.
+        # shellcheck disable=SC2086
+        systemd-run --user --quiet --unit="${UNIT}" --collect \
+            ${REC} -w portal -restore-portal-session yes -f 60 -r 30 \
+            -c mp4 -a default_output -o "${OUT}"
+        notify "Clip is on" "The last 30 seconds are kept. Choose Save Clip to keep them." ;;
+    stop) systemctl --user stop "${UNIT}" 2>/dev/null; true ;;
+    save)
+        systemctl --user --quiet is-active "${UNIT}" || exit 1
+        systemctl --user kill -s SIGUSR1 "${UNIT}"
+        notify "Clip saved" "In Videos, Clips." ;;
+    *) echo "usage: clip available|status|start|stop|save" >&2; exit 2 ;;
+esac
