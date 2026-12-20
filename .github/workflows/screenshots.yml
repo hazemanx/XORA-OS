@@ -303,7 +303,7 @@ jobs:
           mon "sendkey meta_l-shift-5"; sleep 3
           shot "10-capture-shortcut"
           mon "sendkey esc"; sleep 1
-          vm "grep -A3 -i 'xora.capture\|plasmashell' ~/.config/kglobalshortcutsrc | grep -i -B1 -A1 capture" > shots/capture-shortcut.txt 2>&1 || true
+          vm "grep -i 'activate widget' ~/.config/kglobalshortcutsrc" > shots/capture-shortcut.txt 2>&1 || true
           # And by pointer: the Capture icon sits left of the status icons.
           python3 .github/scripts/vmctl.py tests/capture.txt "${SHOTS}/tour" || true
           for f in shots/tour/c*.ppm; do convert "$f" "${f%.ppm}.png" && rm -f "$f"; done

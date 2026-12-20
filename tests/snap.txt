@@ -2,7 +2,7 @@
 # screen; the layout picker should appear. Then drop it back down (no snap).
 move 720 189
 wait 1
-down
+down 720 189
 move 720 150
 wait 0.3
 move 720 80
@@ -14,5 +14,5 @@ wait 1.5
 shot n1-snap-picker
 move 720 300
 wait 0.5
-up
+up 720 300
 wait 1

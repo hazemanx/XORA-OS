@@ -37,7 +37,7 @@ menu.writeConfig("menuLabel", "XORA");
 bar.addWidget("org.kde.plasma.appmenu");
 bar.addWidget("org.kde.plasma.panelspacer");
 // Capture: Screenshot, Record Screen, Clip. Super+Shift+5 opens it, like the
-// Mac (see /usr/share/applications/xora-capture-menu.desktop).
+// Mac (the widget sets its own shortcut the first time it loads).
 bar.addWidget("org.xora.capture");
 bar.addWidget("org.kde.plasma.systemtray");
 var clock = bar.addWidget("org.kde.plasma.digitalclock");

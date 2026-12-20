@@ -66,6 +66,13 @@ PlasmoidItem {
         afterClose.restart()
     }
 
+    // Super+Shift+5 opens this menu, like Cmd+Shift+5 on the Mac. Set once;
+    // the user can change it in the widget's settings.
+    Component.onCompleted: {
+        if (Plasmoid.globalShortcut.toString() === "")
+            Plasmoid.globalShortcut = "Meta+Shift+5"
+    }
+
     onExpandedChanged: {
         if (expanded) {
             shell.run("/usr/libexec/xora/clip available")

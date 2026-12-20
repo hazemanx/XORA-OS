@@ -1,5 +1,5 @@
 #!/bin/bash
-# Opens the Capture menu in the top bar (Super+Shift+5, like the Mac).
+# Opens the Capture menu in the top bar, the same way Super+Shift+5 does.
 # Finds the Capture widget in this user's desktop layout and asks the
 # desktop to open it, through its standard "activate widget" shortcut.
 f="${XDG_CONFIG_HOME:-$HOME/.config}/plasma-org.kde.plasma.desktop-appletsrc"
