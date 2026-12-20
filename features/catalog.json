@@ -112,6 +112,19 @@
       "approx_size_mb": 120,
       "tier": "addon",
       "needs": "real graphics chip"
+    },
+    {
+      "id": "snap-layouts",
+      "name": "Snap Layouts",
+      "what": "Drag a window to the top of the screen to pick a layout and snap it, like Windows 11 (KZones KWin script, pinned commit, XORA shortcut changes noted in build_files/45-snap-layouts.sh)",
+      "repo": "https://github.com/gerritdevriese/kzones",
+      "license": "GPL-3.0",
+      "install": {
+        "type": "image",
+        "script": "build_files/45-snap-layouts.sh"
+      },
+      "approx_size_mb": 1,
+      "tier": "base"
     }
   ],
   "ideas_only": [

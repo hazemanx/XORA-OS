@@ -307,6 +307,26 @@ jobs:
           # And by pointer: the Capture icon sits left of the status icons.
           python3 .github/scripts/vmctl.py tests/capture.txt "${SHOTS}/tour" || true
           for f in shots/tour/c*.ppm; do convert "$f" "${f%.ppm}.png" && rm -f "$f"; done
+          # The shortcut's own launcher, run directly (what Super+Shift+5 calls).
+          vm "systemd-run --user --quiet --collect /usr/libexec/xora/capture-menu" || true
+          sleep 2
+          shot "10-capture-launcher"
+          mon "sendkey esc"; sleep 1
+
+          # Clipboard history, like Windows' Win+V: copy two things, open it.
+          vm "for t in 'First copied line' 'Second copied line'; do gdbus call --session --dest org.kde.klipper --object-path /klipper --method org.kde.klipper.klipper.setClipboardContents \"\$t\" > /dev/null; sleep 1; done" || true
+          mon "sendkey meta_l-v"; sleep 2
+          shot "13-clipboard-history"
+          mon "sendkey esc"; sleep 1
+
+          # Snap Layouts: drag a window to the top for the layout picker.
+          vm "echo kzones: \$(kreadconfig6 --file kwinrc --group Plugins --key kzonesEnabled); ls /usr/share/kwin/scripts/kzones/metadata.json" > shots/snap-test.txt 2>&1 || true
+          vm "systemd-run --user --quiet dolphin" || true
+          sleep 12
+          python3 .github/scripts/vmctl.py tests/snap.txt "${SHOTS}/tour" || true
+          for f in shots/tour/n*.ppm; do convert "$f" "${f%.ppm}.png" && rm -f "$f"; done
+          vm "pkill dolphin" || true
+          sleep 2
           # The engine behind it: a whole-screen shot saved without any window.
           vm "systemd-run --user --quiet --wait --collect spectacle -b -n -f -o \$HOME/Pictures/capture-test.png; file -N \$HOME/Pictures/capture-test.png" > shots/capture-test.txt 2>&1 || true
           cat shots/capture-test.txt

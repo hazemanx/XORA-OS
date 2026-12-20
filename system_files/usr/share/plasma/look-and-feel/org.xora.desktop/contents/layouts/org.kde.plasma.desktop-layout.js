@@ -36,9 +36,9 @@ menu.writeConfig("icon", "/usr/share/xora/blank.svg");
 menu.writeConfig("menuLabel", "XORA");
 bar.addWidget("org.kde.plasma.appmenu");
 bar.addWidget("org.kde.plasma.panelspacer");
-// Capture: Screenshot, Record Screen, Clip. Super+Shift+5 opens it, like the Mac.
-var capture = bar.addWidget("org.xora.capture");
-capture.globalShortcut = "Meta+Shift+5";
+// Capture: Screenshot, Record Screen, Clip. Super+Shift+5 opens it, like the
+// Mac (see /usr/share/applications/xora-capture-menu.desktop).
+bar.addWidget("org.xora.capture");
 bar.addWidget("org.kde.plasma.systemtray");
 var clock = bar.addWidget("org.kde.plasma.digitalclock");
 clock.currentConfigGroup = ["Appearance"];
