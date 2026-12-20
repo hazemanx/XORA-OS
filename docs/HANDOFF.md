@@ -26,6 +26,23 @@
 | Wake-ups/s | 157 (mostly the timer, as expected) | 200 |
 
 ## Done most recently
+- **Phone Sync v1 + Night Light tile** (run 47, in test). `phone-sync` backs up
+  a nearby paired Android phone (paired through Phone / KDE Connect) into
+  ~/Phone Backup/<phone>/: Photos & Videos (DCIM, Pictures, Movies) and
+  Documents (Documents, Download) on by default, Music off. Copies only new or
+  changed files, never touches the phone, skips thumbnails and hidden files.
+  A 15-minute user timer backs up a nearby phone that is charging, at most
+  once an hour; nothing runs if Phone isn't running. Control Center gains
+  "Back Up Phone" and "Night Light" (on until turned off; schedule stays in
+  Settings). Test: a fake phone folder, 3 files first time, 0 the second.
+  iPhone support, the Settings checklist page, restore by date and "free up
+  space" are the next steps.
+- **Quick Look: researched, not taken.** dolphin-quicklook is a patched build
+  of the whole Dolphin app pinned to one source commit; shipping it means
+  replacing the system's Files app and the same version-mismatch crash risk
+  we hit with the KWin plugins. Next try: our own small preview window opened
+  from the Files right-click menu (and a key, if Files allows it), using what
+  is already installed.
 - **Standard shortcuts** (run 46, all verified): Super is Command / the Windows
   key. Super+Q close/quit, Super+M or Super+H minimize, Super+Ctrl+F full screen,
   Super+L or Super+Ctrl+Q lock, Super+Shift+3 / Super+Shift+4 / Super+Shift+S
@@ -100,12 +117,13 @@
 
 ## Full to-do for the OS
 **Next phase (in order):**
-0. Navigation and control phase: first part done (above); next in it: Quick Look
-   (Space in Files), Super+Z layout picker, Snap Assist, Night Light tile.
+0. Navigation and control phase: first part done (above), Night Light tile
+   done; still in it: Quick Look (own preview window, see above), Super+Z
+   layout picker, Snap Assist.
 1. ~~Screenshot menu~~ done (fix the Super+Shift+5 shortcut; Mac-style corner
    preview with Markup, Copy Text, Share still to come).
 2. ~~Office essentials~~ done (hide ONLYOFFICE's AI and cloud entries).
-3. Device sync: plug in or pair, trust with phone passcode, choose what to back
+3. Device sync (v1 Android backup over Wi-Fi done, see above): plug in or pair, trust with phone passcode, choose what to back
    up, automatic Wi-Fi backups, restore by date, free up phone space; then the
    personal server as a destination.
 4. XORA Nearby (AirDrop-style, LocalSend protocol, scan-a-code fallback).

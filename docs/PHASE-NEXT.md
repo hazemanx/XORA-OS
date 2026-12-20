@@ -46,9 +46,10 @@ switching and Capture; this phase fills the rest, before device sync:
 3. Control Center: Super+A; Wi-Fi, Bluetooth, Nearby Share, Do Not Disturb,
    Capture, display brightness, sound. Built (org.xora.controlcenter).
 4. Capture shortcut Super+Shift+5 (stored as Super+%, how Wayland reports it).
-5. Next in this phase: Quick Look (Space to preview in Files), Super+Z layout
-   picker from the keyboard, Snap Assist (fill the other half with a window
-   thumbnail), Night Light in Control Center, Mission Control polish.
+5. Night Light tile in Control Center: built.
+6. Next in this phase: Quick Look (own small preview window; the patched-Dolphin
+   add-on was ruled out), Super+Z layout picker from the keyboard, Snap Assist
+   (fill the other half with a window thumbnail), Mission Control polish.
 
 ## Rules for this phase
 - Light first: every piece states its idle memory and must pass the speed check.
@@ -151,6 +152,14 @@ on the phone it's a notification.
 in one click.
 
 ## Step 5 — Device sync (the core of XORA Hub) — moved up to priority 4
+**Built so far (v1, 2026-12-20):** `/usr/libexec/xora/phone-sync` plus the
+`xora-phone-sync.timer` user timer and a "Back Up Phone" tile. Android over
+Wi-Fi through Phone (KDE Connect); photos and documents by default, music
+optional (`phone-sync toggle photos|documents|music|charging`); backs up while
+charging, at most hourly; new and changed files only. Next: a Settings page
+with the checklist and last-backup time, iPhone over USB (libimobiledevice),
+restore by date, free up space, then the personal server as a destination.
+
 **What it does:** plug in or pair over Wi-Fi, "Trust this computer" confirmed
 with the phone's passcode, then a checklist of what to sync: photos, videos,
 documents, music, messages, contacts. After that it backs up by itself over
