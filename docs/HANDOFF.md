@@ -26,6 +26,16 @@
 | Wake-ups/s | 157 (mostly the timer, as expected) | 200 |
 
 ## Done most recently
+- **Standard shortcuts** (run 46, all verified): Super is Command / the Windows
+  key. Super+Q close/quit, Super+M or Super+H minimize, Super+Ctrl+F full screen,
+  Super+L or Super+Ctrl+Q lock, Super+Shift+3 / Super+Shift+4 / Super+Shift+S
+  screenshots, Super+I Settings, Super+. emoji, Ctrl+Shift+Esc Activity Monitor
+  (System Monitor renamed). Full table: docs/shortcuts.md. Defaults in
+  /etc/xdg/kglobalshortcutsrc and, because the window manager, desktop and lock
+  only read the user's own file, copied to /etc/skel for new accounts
+  (build_files/52-shortcuts.sh). **Create shortcuts:** Control Center > Shortcuts
+  opens Settings > Keyboard > Shortcuts; Add New assigns any key combination to
+  an app, command or script. Capture and Control Center are listed there too.
 - **Navigation and control phase** (see next-phase plan), all verified in run 44:
   Snap Layouts (KZones; drag a window to the top, six layouts), Clipboard
   History (Super+V), Control Center (`org.xora.controlcenter`, Super+A: Wi-Fi,
