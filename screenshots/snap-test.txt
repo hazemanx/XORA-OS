@@ -1,0 +1,3 @@
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'echo kzones: $(kreadconfig6 --file kwinrc --group Plugins --key kzonesEnabled); ls /usr/share/kwin/scripts/kzones/metadata.json'
+kzones: true
+/usr/share/kwin/scripts/kzones/metadata.json
