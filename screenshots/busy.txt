@@ -1,2 +1,33 @@
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'cat /tmp/busy.txt'
-cat: /tmp/busy.txt: No such file or directory
+top - 15:26:01 up 7 min,  2 users,  load average: 0.30, 0.63, 0.35
+Tasks: 218 total, 1 running, 217 sleep, 0 d-sleep, 0 stopped, 0 zombie
+%Cpu(s):  2.6 us,  3.9 sy,  0.0 ni, 92.6 id,  0.1 wa,  0.3 hi,  0.1 si,  0.3 st 
+MiB Mem :   3892.5 total,    151.7 free,   1191.8 used,   2856.3 buff/cache     
+MiB Swap:   3892.0 total,   3810.4 free,     81.6 used.   2700.7 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+      1 root      20   0   43376  17152  11956 S   4.1   0.4   0:07.57 systemd
+   1738 dbus      20   0    7804   4660   3072 S   0.9   0.1   0:00.92 dbus-br+
+   1827 root      20   0   20212  10936   8592 S   0.7   0.3   0:00.52 systemd+
+   3619 xora      -2   0 3398980 376976 182288 S   0.6   9.5   0:15.10 kwin_wa+
+    574 root      20   0   51428  19152  17704 S   0.5   0.5   0:00.91 systemd+
+   1928 root      20   0    9192   5500   5128 S   0.3   0.1   0:00.10 sshd
+   3643 xora      20   0 3187220 517636 237320 S   0.3  13.0   0:05.28 plasmas+
+    902 root      16  -4   21436   2644   2408 S   0.2   0.1   0:00.13 auditd
+   5196 root      20   0   16088   7352   6252 S   0.2   0.2   0:00.02 systemd+
+
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+NEXT                           LEFT LAST                              PASSED UNIT                         ACTIVATES
+Sun 2026-12-20 15:33:08 UTC    7min -                                      - systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
+Sun 2026-12-20 16:26:32 UTC 1h 0min -                                      - rpm-ostreed-automatic.timer  rpm-ostreed-automatic.service
+Mon 2026-12-21 00:00:00 UTC      8h -                                      - unbound-anchor.timer         unbound-anchor.service
+Mon 2026-12-21 00:55:55 UTC      9h -                                      - logrotate.timer              logrotate.service
+Mon 2026-12-21 01:37:03 UTC     10h -                                      - fstrim.timer                 fstrim.service
+Mon 2026-12-21 04:02:52 UTC     12h Sun 2026-12-20 15:21:36 UTC 4min 25s ago flatpak-system-update.timer  flatpak-system-update.service
+Mon 2026-12-21 14:12:07 UTC     22h -                                      - rpm-ostree-countme.timer     rpm-ostree-countme.service
+Sun 2026-12-27 01:00:00 UTC  6 days -                                      - raid-check.timer             raid-check.service
+-                                 - Sun 2026-12-20 15:20:45 UTC     5min ago xora-first-boot-apps.timer   xora-first-boot-apps.service
+
+9 timers listed.
