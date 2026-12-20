@@ -1,6 +1,7 @@
 // XORA Control Center: the everyday switches in one panel, like the Mac's
 // Control Center and Windows' Quick Settings (Super+A).
-//   Wi-Fi · Bluetooth · Nearby Share · Do Not Disturb · Shortcuts · Capture
+//   Wi-Fi · Bluetooth · Nearby Share · Do Not Disturb · Night Light ·
+//   Shortcuts · Capture
 //   Display brightness (when the screen has adjustable brightness) · Sound
 // It talks to the same system parts as Plasma's own Wi-Fi, Bluetooth,
 // brightness, sound and notification widgets. Nothing runs while closed.
@@ -46,9 +47,25 @@ PlasmoidItem {
         id: shell
         engine: "executable"
         connectedSources: []
-        onNewData: (source, data) => disconnectSource(source)
+        onNewData: (source, data) => {
+            if (source === root.nightQuery)
+                root.nightOn = (data["stdout"] || "").trim() === "true"
+            disconnectSource(source)
+        }
         function run(cmd) { connectSource(cmd) }
     }
+
+    // Night Light: warmer colors after dark. On here means on until turned off
+    // (like the Mac's "until tomorrow"); the schedule lives in Settings.
+    readonly property string nightQuery: "kreadconfig6 --file kwinrc --group NightColor --key Active"
+    property bool nightOn: false
+    function setNight(on) {
+        root.nightOn = on
+        shell.run("kwriteconfig6 --file kwinrc --group NightColor --key Mode Constant; "
+                  + "kwriteconfig6 --file kwinrc --group NightColor --key Active " + (on ? "true" : "false") + "; "
+                  + "dbus-send --session --dest=org.kde.KWin --type=method_call /KWin org.kde.KWin.reconfigure")
+    }
+    onExpandedChanged: if (expanded) shell.run(nightQuery)
 
     readonly property bool wifiOn: wifiState.wirelessEnabled
     readonly property bool btAvailable: BluezQt.Manager.bluetoothBlocked || BluezQt.Manager.adapters.length > 0
@@ -250,6 +267,12 @@ PlasmoidItem {
                         detail: "Send and receive"
                         onClicked: { root.expanded = false; shell.run("flatpak run org.localsend.localsend_app") }
                     }
+                    Tile {
+                        iconName: "smartphone"
+                        title: "Back Up Phone"
+                        detail: "Photos and files"
+                        onClicked: { root.expanded = false; shell.run("/usr/libexec/xora/phone-sync now") }
+                    }
                 }
 
                 ColumnLayout {
@@ -264,6 +287,15 @@ PlasmoidItem {
                             detail: root.dndOn ? "On" : "Off"
                             on: root.dndOn
                             onClicked: root.setDnd(!root.dndOn)
+                        }
+                    }
+                    Group {
+                        Tile {
+                            iconName: "redshift-status-on"
+                            title: "Night Light"
+                            detail: root.nightOn ? "On" : "Off"
+                            on: root.nightOn
+                            onClicked: root.setNight(!root.nightOn)
                         }
                     }
                     Group {

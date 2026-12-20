@@ -31,3 +31,9 @@ dnf5 -y install --setopt=install_weak_deps=False --skip-unavailable \
     NetworkManager-openconnect plasma-nm-openconnect \
     NetworkManager-openvpn plasma-nm-openvpn \
     sane-airscan skanpage
+
+# Phone Sync: rsync copies, sshfs lets Phone (KDE Connect) open the phone's
+# storage over Wi-Fi. Both are small; skipped if the base already has them.
+for p in rsync sshfs; do
+    command -v "${p}" > /dev/null || dnf5 install -y --skip-unavailable "${p}"
+done

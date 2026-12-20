@@ -1,0 +1,9 @@
+[Unit]
+Description=XORA Phone Sync (back up a nearby paired phone)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/xora/phone-sync auto
+Nice=10
+CPUWeight=20
+IOWeight=20

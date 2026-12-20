@@ -1,0 +1,11 @@
+[Unit]
+Description=Check for a nearby phone to back up every 15 minutes
+
+[Timer]
+OnStartupSec=10min
+OnUnitActiveSec=15min
+AccuracySec=5min
+RandomizedDelaySec=2min
+
+[Install]
+WantedBy=timers.target

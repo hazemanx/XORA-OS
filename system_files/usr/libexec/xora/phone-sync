@@ -1,0 +1,203 @@
+#!/bin/bash
+# XORA Phone Sync: back up the paired phone to this computer, over Wi-Fi,
+# with no cloud and no account. Version 1: Android phones paired through
+# Phone (KDE Connect), whose storage it reads over the phone link.
+#
+#   phone-sync status       one line of JSON for the Phone card
+#   phone-sync now          back up every nearby paired phone now
+#   phone-sync auto         what the 15-minute timer runs: backs up a nearby
+#                           phone that is charging (or any nearby phone, if
+#                           "only while charging" is off), at most once an hour
+#   phone-sync toggle KIND  turn Photos, Documents or Music on or off
+#
+# What gets copied: Photos & Videos (DCIM, Pictures, Movies), Documents
+# (Documents, Download) and Music, into ~/Phone Backup/<phone name>/. Only new
+# or changed files are copied; nothing on the phone is changed or deleted,
+# and files deleted on the phone stay in the backup.
+#
+# Test machines: XORA_SYNC_TEST_SOURCE=<folder> stands in for a phone.
+
+set -u
+CONF="phone-sync"                       # ~/.config/phone-sync (KConfig)
+STATE="${XDG_STATE_HOME:-$HOME/.local/state}/xora/phone-sync"
+DEST_ROOT="${XORA_SYNC_DEST:-$HOME/Phone Backup}"
+LOCK="${XDG_RUNTIME_DIR:-/tmp}/xora-phone-sync.lock"
+mkdir -p "${STATE}"
+
+cfg() { # group key default
+    local v; v="$(kreadconfig6 --file "${CONF}" --group "$1" --key "$2" 2>/dev/null)"
+    printf '%s' "${v:-$3}"
+}
+set_cfg() { kwriteconfig6 --file "${CONF}" --group "$1" --key "$2" "$3"; }
+
+notify() {
+    gdbus call --session --dest org.freedesktop.Notifications \
+        --object-path /org/freedesktop/Notifications \
+        --method org.freedesktop.Notifications.Notify \
+        "Phone" 0 "smartphone" "$1" "$2" "[]" "{}" 6000 > /dev/null 2>&1 || true
+}
+
+dbus_prop() { # device-id interface-suffix path-suffix property
+    gdbus call --session --dest org.kde.kdeconnect \
+        --object-path "/modules/kdeconnect/devices/$1$3" \
+        --method org.freedesktop.DBus.Properties.Get \
+        "org.kde.kdeconnect.device$2" "$4" 2>/dev/null |
+        sed -E "s/^\(<(.*)>,\)$/\1/; s/^'(.*)'$/\1/"
+}
+dbus_call() { # device-id path-suffix method
+    gdbus call --session --dest org.kde.kdeconnect \
+        --object-path "/modules/kdeconnect/devices/$1$2" \
+        --method "org.kde.kdeconnect.device.sftp.$3" 2>/dev/null |
+        sed -E "s/^\((.*),\)$/\1/; s/^'(.*)'$/\1/"
+}
+
+# Paired phones: "id<TAB>name<TAB>reachable(0/1)"
+phones() {
+    if [[ -n "${XORA_SYNC_TEST_SOURCE:-}" ]]; then
+        printf 'test\tTest Phone\t1\n'
+        return
+    fi
+    command -v kdeconnect-cli > /dev/null || return 0
+    # Don't start Phone just to ask: if it isn't running, there's no phone.
+    gdbus call --session --dest org.freedesktop.DBus --object-path /org/freedesktop/DBus \
+        --method org.freedesktop.DBus.NameHasOwner org.kde.kdeconnect 2>/dev/null |
+        grep -q true || return 0
+    local id name reach
+    while read -r id; do
+        [[ -n "${id}" ]] || continue
+        name="$(dbus_prop "${id}" "" "" name)"
+        reach="$(dbus_prop "${id}" "" "" isReachable)"
+        printf '%s\t%s\t%s\n' "${id}" "${name:-Phone}" "$([[ ${reach} == true ]] && echo 1 || echo 0)"
+    done < <(kdeconnect-cli --list-devices --id-only 2>/dev/null |
+             while read -r d; do
+                 [[ "$(dbus_prop "${d}" "" "" isPaired)" == true ]] && echo "${d}"
+             done)
+}
+
+charging() { # id
+    [[ -n "${XORA_SYNC_TEST_SOURCE:-}" ]] && return 0
+    [[ "$(dbus_prop "$1" ".battery" "/battery" isCharging)" == true ]]
+}
+charge() { # id
+    [[ -n "${XORA_SYNC_TEST_SOURCE:-}" ]] && { echo 100; return; }
+    dbus_prop "$1" ".battery" "/battery" charge | tr -dc 0-9
+}
+
+# The phone's storage, mounted over the phone link; prints the folder.
+mount_phone() { # id
+    if [[ -n "${XORA_SYNC_TEST_SOURCE:-}" ]]; then
+        printf '%s' "${XORA_SYNC_TEST_SOURCE}"
+        return
+    fi
+    [[ "$(dbus_call "$1" /sftp mountAndWait)" == true ]] || return 1
+    dbus_call "$1" /sftp mountPoint
+}
+unmount_phone() { # id
+    [[ -n "${XORA_SYNC_TEST_SOURCE:-}" ]] && return 0
+    dbus_call "$1" /sftp unmount > /dev/null
+}
+
+# Top-level storage folders on the phone ("Internal storage", an SD card...),
+# or the mount itself when it already is one.
+storage_roots() { # mountpoint
+    local m="$1" d
+    for d in "${m}" "${m}"/*/; do
+        d="${d%/}"
+        [[ -d "${d}/DCIM" || -d "${d}/Download" || -d "${d}/Documents" ||
+           -d "${d}/Pictures" || -d "${d}/Music" ]] && printf '%s\n' "${d}"
+    done | sort -u
+}
+
+copy_new() { # from to ; prints the number of files copied
+    local from="$1" to="$2"
+    [[ -d "${from}" ]] || { echo 0; return; }
+    mkdir -p "${to}"
+    rsync -rt --exclude='.thumbnails' --exclude='.trashed-*' \
+        --exclude='.*' --out-format='%n' "${from}/" "${to}/" 2>/dev/null |
+        grep -vc '/$' || true
+}
+
+backup_one() { # id name
+    local id="$1" name="$2" mnt roots root dest n total=0
+    exec 9> "${LOCK}"
+    flock -n 9 || return 0
+    echo "running" > "${STATE}/${id}.busy"
+    mnt="$(mount_phone "${id}")" || { rm -f "${STATE}/${id}.busy"; return 1; }
+    roots="$(storage_roots "${mnt}")"
+    dest="${DEST_ROOT}/${name//\//-}"
+    while read -r root; do
+        [[ -n "${root}" ]] || continue
+        if [[ "$(cfg What photos true)" == true ]]; then
+            for f in DCIM Pictures Movies; do
+                n="$(copy_new "${root}/${f}" "${dest}/Photos & Videos/${f}")"; total=$((total + n))
+            done
+        fi
+        if [[ "$(cfg What documents true)" == true ]]; then
+            for f in Documents Download; do
+                n="$(copy_new "${root}/${f}" "${dest}/Documents/${f}")"; total=$((total + n))
+            done
+        fi
+        if [[ "$(cfg What music false)" == true ]]; then
+            n="$(copy_new "${root}/Music" "${dest}/Music")"; total=$((total + n))
+        fi
+    done <<< "${roots}"
+    unmount_phone "${id}"
+    date +%s > "${STATE}/${id}.last"
+    echo "${total}" > "${STATE}/${id}.count"
+    rm -f "${STATE}/${id}.busy"
+    if [[ "${total}" -gt 0 ]]; then
+        notify "${name} backed up" "${total} new file$([[ ${total} -gt 1 ]] && echo s) in Phone Backup."
+    fi
+    echo "${name}: ${total} new"
+}
+
+json_escape() { sed 's/\\/\\\\/g; s/"/\\"/g' <<< "$1"; }
+
+case "${1:-status}" in
+    status)
+        line="$(phones | head -1)"
+        if [[ -z "${line}" ]]; then
+            printf '{"paired":false}\n'
+            exit 0
+        fi
+        IFS=$'\t' read -r id name reach <<< "${line}"
+        last="$(cat "${STATE}/${id}.last" 2>/dev/null || echo 0)"
+        busy=false; [[ -e "${STATE}/${id}.busy" ]] && busy=true
+        ch=""; chg=false
+        if [[ "${reach}" == 1 ]]; then ch="$(charge "${id}")"; charging "${id}" && chg=true; fi
+        printf '{"paired":true,"id":"%s","name":"%s","reachable":%s,"charge":%s,"charging":%s,"lastBackup":%s,"busy":%s,"photos":%s,"documents":%s,"music":%s,"onlyCharging":%s}\n' \
+            "$(json_escape "${id}")" "$(json_escape "${name}")" \
+            "$([[ ${reach} == 1 ]] && echo true || echo false)" "${ch:-null}" "${chg}" \
+            "${last}" "${busy}" \
+            "$(cfg What photos true)" "$(cfg What documents true)" "$(cfg What music false)" \
+            "$(cfg When onlyWhileCharging true)"
+        ;;
+    now)
+        phones | while IFS=$'\t' read -r id name reach; do
+            [[ "${reach}" == 1 ]] && backup_one "${id}" "${name}"
+        done
+        ;;
+    auto)
+        phones | while IFS=$'\t' read -r id name reach; do
+            [[ "${reach}" == 1 ]] || continue
+            last="$(cat "${STATE}/${id}.last" 2>/dev/null || echo 0)"
+            (( $(date +%s) - last >= 3600 )) || continue
+            if [[ "$(cfg When onlyWhileCharging true)" == true ]]; then
+                charging "${id}" || continue
+            fi
+            backup_one "${id}" "${name}"
+        done
+        ;;
+    toggle)
+        case "${2:-}" in
+            photos)    cur="$(cfg What photos true)" ;;
+            documents) cur="$(cfg What documents true)" ;;
+            music)     cur="$(cfg What music false)" ;;
+            charging)  cur="$(cfg When onlyWhileCharging true)"
+                       set_cfg When onlyWhileCharging "$([[ ${cur} == true ]] && echo false || echo true)"; exit 0 ;;
+            *) echo "toggle photos|documents|music|charging" >&2; exit 2 ;;
+        esac
+        set_cfg What "$2" "$([[ ${cur} == true ]] && echo false || echo true)"
+        ;;
+    *) echo "usage: phone-sync status|now|auto|toggle KIND" >&2; exit 2 ;;
+esac

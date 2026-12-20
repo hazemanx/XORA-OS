@@ -364,6 +364,28 @@ jobs:
           cat shots/capture-test.txt
           grep -q "capture-test.png: PNG image" shots/capture-test.txt || { echo "Capture check failed" | tee -a shots/capture-test.txt; BUDGET_FAILED=1; }
 
+          # Phone Sync: a fake phone folder stands in for a real phone. The
+          # first backup copies everything, the second copies nothing new, and
+          # nothing on the "phone" is touched. Also the timer and Night Light.
+          vm "set -e; P=/tmp/fake-phone/Internal; mkdir -p \$P/DCIM/Camera \$P/Download \$P/Music \$P/DCIM/.thumbnails; echo a > \$P/DCIM/Camera/IMG_1.jpg; echo b > \$P/DCIM/Camera/IMG_2.jpg; echo c > \$P/Download/report.pdf; echo d > \$P/Music/song.flac; echo t > \$P/DCIM/.thumbnails/x" > /dev/null 2>&1 || true
+          {
+            echo "== Status =="; vm "XORA_SYNC_TEST_SOURCE=/tmp/fake-phone /usr/libexec/xora/phone-sync status"
+            echo "== First backup =="; vm "XORA_SYNC_TEST_SOURCE=/tmp/fake-phone /usr/libexec/xora/phone-sync now"
+            echo "== Second backup =="; vm "XORA_SYNC_TEST_SOURCE=/tmp/fake-phone /usr/libexec/xora/phone-sync now"
+            echo "== Backup folder =="; vm "cd \"\$HOME/Phone Backup\" && find . -type f | sort"
+            echo "== Phone untouched =="; vm "find /tmp/fake-phone -type f | wc -l"
+            echo "== Timer =="; vm "systemctl --user is-enabled xora-phone-sync.timer; systemctl --user is-active xora-phone-sync.timer"
+            echo "== Night Light tile =="; vm "kwriteconfig6 --file kwinrc --group NightColor --key Mode Constant; kwriteconfig6 --file kwinrc --group NightColor --key Active true; dbus-send --session --dest=org.kde.KWin --type=method_call /KWin org.kde.KWin.reconfigure; sleep 2; kreadconfig6 --file kwinrc --group NightColor --key Active; kwriteconfig6 --file kwinrc --group NightColor --key Active false; dbus-send --session --dest=org.kde.KWin --type=method_call /KWin org.kde.KWin.reconfigure"
+          } > shots/phone-sync.txt 2>&1 || true
+          cat shots/phone-sync.txt
+          grep -q "Test Phone: 3 new" shots/phone-sync.txt || { echo "Phone Sync check: first backup should copy 3 files (music off by default)" | tee -a shots/phone-sync.txt; BUDGET_FAILED=1; }
+          grep -q "Test Phone: 0 new" shots/phone-sync.txt || { echo "Phone Sync check: second backup should copy nothing" | tee -a shots/phone-sync.txt; BUDGET_FAILED=1; }
+          grep -q "Photos & Videos/DCIM/Camera/IMG_2.jpg" shots/phone-sync.txt || { echo "Phone Sync check: photo missing" | tee -a shots/phone-sync.txt; BUDGET_FAILED=1; }
+          grep -q "thumbnails" shots/phone-sync.txt && { echo "Phone Sync check: thumbnails should be skipped" | tee -a shots/phone-sync.txt; BUDGET_FAILED=1; }
+          mon "sendkey meta_l-a"; sleep 3
+          shot "17-control-center-night"
+          mon "sendkey esc"; sleep 1
+
           # Office essentials: what's installed, and the two work apps opening.
           {
             echo "== Apps installed on first boot =="; cat shots/apps.txt

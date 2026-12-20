@@ -39,3 +39,7 @@ systemctl disable systemd-homed.service systemd-homed-activate.service || true
 systemctl disable fedora-atomic-desktop-appstream-cache-refresh.service \
     fedora-atomic-desktop-appstream-cache-refresh.timer 2>/dev/null || true
 systemctl mask fedora-atomic-desktop-appstream-cache-refresh.service || true
+
+# Phone Sync: a 15-minute timer that does nothing unless a paired phone is
+# nearby (and charging, by default). No always-running service.
+systemctl --global enable xora-phone-sync.timer
