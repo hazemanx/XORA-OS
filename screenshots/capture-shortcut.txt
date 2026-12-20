@@ -1,2 +1,3 @@
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'grep -i '\''activate widget'\'' ~/.config/kglobalshortcutsrc'
-activate widget 8=Meta+Shift+5,none,Activate Capture Widget
+activate widget 25=Meta+A,none,Activate Control Center Widget
+activate widget 8=Meta+%,none,Activate Capture Widget
