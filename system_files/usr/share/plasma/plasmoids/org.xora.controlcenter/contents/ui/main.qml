@@ -37,6 +37,7 @@ PlasmoidItem {
     PlasmaNM.EnabledConnections { id: wifiState }
     PlasmaNM.NetworkStatus { id: netStatus }
     PlasmaNM.Handler { id: nm }
+    PlasmaNM.AvailableDevices { id: devices }
     NotificationManager.Settings { id: notifySettings }
     ScreenBrightnessControl { id: brightness; isSilent: root.expanded }
     P5Support.DataSource {
@@ -71,11 +72,17 @@ PlasmoidItem {
         }
         notifySettings.save()
     }
+    // Wi-Fi's own status only (a wired connection isn't Wi-Fi). Plasma lists
+    // active connections one per line as "Name: state".
     function wifiDetail() {
+        if (!devices.wirelessDeviceAvailable) return "Not available"
         if (!wifiOn) return "Off"
-        const s = netStatus.activeConnections
-        if (!s || s.length === 0) return "Not Connected"
-        return s.split("\n")[0].replace(/^Connected to /, "")
+        const lines = (netStatus.activeConnections || "").split("\n")
+        for (const line of lines) {
+            if (line.length > 0 && !/^Wired|Ethernet/i.test(line))
+                return line.split(":")[0]
+        }
+        return "Not Connected"
     }
 
     // One round tile: a filled circle with an icon, a name, and a status line.
@@ -223,8 +230,8 @@ PlasmoidItem {
                         iconName: root.wifiOn ? "network-wireless-symbolic" : "network-wireless-disconnected-symbolic"
                         title: "Wi-Fi"
                         detail: root.wifiDetail()
-                        on: root.wifiOn
-                        available: wifiState.wirelessHwEnabled
+                        on: root.wifiOn && devices.wirelessDeviceAvailable
+                        available: devices.wirelessDeviceAvailable
                         onClicked: nm.enableWireless(!root.wifiOn)
                     }
                     Tile {
@@ -236,7 +243,7 @@ PlasmoidItem {
                         onClicked: root.setBluetooth(!root.btOn)
                     }
                     Tile {
-                        iconName: "folder-download-symbolic"
+                        iconName: "file:///usr/share/xora/nearby.svg"
                         title: "Nearby Share"
                         detail: "Send and receive"
                         onClicked: { root.expanded = false; shell.run("flatpak run org.localsend.localsend_app") }

@@ -200,7 +200,8 @@ jobs:
 
           # Speed numbers, measured after a minute of sitting idle.
           # What's busy during the idle measurement (for tracking down spikes).
-          vm "(sleep 5; top -b -n2 -d 10 -o %CPU | awk '/^top -/{n++} n==2' | head -16; echo; systemctl list-units --state=activating --no-pager; systemctl list-timers --no-pager | head -12) > /tmp/busy.txt 2>&1 &" || true
+          scp -q -i test/key -P 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null tests/busy.sh xora@localhost:/tmp/ || true
+          vm "systemd-run --user --quiet --collect /tmp/busy.sh" || true
           {
             echo
             echo "== Boot time =="; vm "systemd-analyze" || true
@@ -408,6 +409,7 @@ jobs:
           cat shots/budget.txt
 
           vm "cat /tmp/busy.txt" > shots/busy.txt 2>&1 || true
+          { echo "== Top-bar shortcuts as the desktop sees them =="; vm "gdbus call --session --dest org.kde.kglobalaccel --object-path /component/plasmashell --method org.kde.kglobalaccel.Component.allShortcutInfos | tr ',' '\\n' | grep -i -A2 'activate widget' | head -20; journalctl --user -b --no-pager | grep -i kglobalaccel | tail -10"; } >> shots/capture-shortcut.txt 2>&1 || true
           cat shots/metrics.txt
           ls -l shots
           ls shots/*.png > /dev/null || { echo "No screenshots were saved"; exit 1; }

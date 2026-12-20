@@ -14,8 +14,11 @@ wait 0.3
 move 740 30
 wait 0.3
 move 730 6
+wait 1
+shot n1-snap-near
+move 730 48
 wait 1.5
-shot n1-snap-picker
+shot n2-snap-picker
 move 760 300
 wait 0.5
 up 760 300
