@@ -1,12 +1,3 @@
 #!/bin/bash
 # Opens the Capture menu in the top bar, the same way Super+Shift+5 does.
-# Finds the Capture widget in this user's desktop layout and asks the
-# desktop to open it, through its standard "activate widget" shortcut.
-f="${XDG_CONFIG_HOME:-$HOME/.config}/plasma-org.kde.plasma.desktop-appletsrc"
-id="$(awk '/^\[Containments\]\[[0-9]+\]\[Applets\]\[[0-9]+\]$/ { g = $0 }
-           /^plugin=org\.xora\.capture$/ { print g; exit }' "${f}" 2>/dev/null |
-      sed -n 's/.*\[Applets\]\[\([0-9]*\)\]$/\1/p')"
-[[ -n "${id}" ]] || exit 1
-exec gdbus call --session --dest org.kde.kglobalaccel \
-    --object-path /component/plasmashell \
-    --method org.kde.kglobalaccel.Component.invokeShortcut "activate widget ${id}"
+exec /usr/libexec/xora/open-widget org.xora.capture

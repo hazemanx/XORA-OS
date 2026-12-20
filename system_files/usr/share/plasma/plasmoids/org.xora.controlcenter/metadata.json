@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "XORA" }],
+        "Category": "System Information",
+        "Description": "Wi-Fi, Bluetooth, Do Not Disturb, brightness and sound in one place",
+        "Icon": "preferences-system",
+        "Id": "org.xora.controlcenter",
+        "License": "GPL-2.0-or-later",
+        "Name": "Control Center",
+        "Version": "0.1",
+        "FormFactors": ["panel"]
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

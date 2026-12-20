@@ -67,10 +67,12 @@ PlasmoidItem {
     }
 
     // Super+Shift+5 opens this menu, like Cmd+Shift+5 on the Mac. Set once;
-    // the user can change it in the widget's settings.
+    // the user can change it in the widget's settings. On Wayland the key
+    // arrives as the character Shift+5 types (% on US keyboards), and a
+    // "Meta+Shift+5" shortcut never matches it, so it's stored that way.
     Component.onCompleted: {
         if (Plasmoid.globalShortcut.toString() === "")
-            Plasmoid.globalShortcut = "Meta+Shift+5"
+            Plasmoid.globalShortcut = "Meta+%"
     }
 
     onExpandedChanged: {

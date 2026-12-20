@@ -40,6 +40,9 @@ bar.addWidget("org.kde.plasma.panelspacer");
 // Mac (the widget sets its own shortcut the first time it loads).
 bar.addWidget("org.xora.capture");
 bar.addWidget("org.kde.plasma.systemtray");
+// Control Center: Wi-Fi, Bluetooth, Do Not Disturb, brightness, sound
+// (Super+A, like Quick Settings on Windows).
+bar.addWidget("org.xora.controlcenter");
 var clock = bar.addWidget("org.kde.plasma.digitalclock");
 clock.currentConfigGroup = ["Appearance"];
 clock.writeConfig("showDate", "true");

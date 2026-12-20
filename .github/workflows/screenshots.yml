@@ -199,6 +199,8 @@ jobs:
           sleep 30
 
           # Speed numbers, measured after a minute of sitting idle.
+          # What's busy during the idle measurement (for tracking down spikes).
+          vm "(sleep 5; top -b -n2 -d 10 -o %CPU | awk '/^top -/{n++} n==2' | head -16; echo; systemctl list-units --state=activating --no-pager; systemctl list-timers --no-pager | head -12) > /tmp/busy.txt 2>&1 &" || true
           {
             echo
             echo "== Boot time =="; vm "systemd-analyze" || true
@@ -313,6 +315,15 @@ jobs:
           shot "10-capture-launcher"
           mon "sendkey esc"; sleep 1
 
+          # Control Center: Super+A, then through its launcher.
+          mon "sendkey meta_l-a"; sleep 3
+          shot "14-control-center"
+          mon "sendkey esc"; sleep 1
+          vm "systemd-run --user --quiet --collect /usr/libexec/xora/open-widget org.xora.controlcenter" || true
+          sleep 3
+          shot "14-control-center-launcher"
+          mon "sendkey esc"; sleep 1
+
           # Clipboard history, like Windows' Win+V: copy two things, open it.
           vm "for t in 'First copied line' 'Second copied line'; do gdbus call --session --dest org.kde.klipper --object-path /klipper --method org.kde.klipper.klipper.setClipboardContents \"\$t\" > /dev/null; sleep 1; done" || true
           mon "sendkey meta_l-v"; sleep 2
@@ -396,6 +407,7 @@ jobs:
           PY
           cat shots/budget.txt
 
+          vm "cat /tmp/busy.txt" > shots/busy.txt 2>&1 || true
           cat shots/metrics.txt
           ls -l shots
           ls shots/*.png > /dev/null || { echo "No screenshots were saved"; exit 1; }

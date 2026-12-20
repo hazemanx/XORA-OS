@@ -1,18 +1,23 @@
-# Snap Layouts: drag the Files window by its title bar to the top of the
-# screen; the layout picker should appear. Then drop it back down (no snap).
-move 720 189
+# Snap Layouts: move the Files window by holding Super and dragging inside it
+# (works wherever the window sits), up to the top of the screen; the layout
+# picker should appear. Then drop it back down (no snap).
+move 790 465
 wait 1
-down 720 189
-move 720 150
+hold meta_l
+down 790 465
+move 790 380
 wait 0.3
-move 720 80
+move 780 250
 wait 0.3
-move 720 30
+move 760 120
 wait 0.3
-move 720 8
+move 740 30
+wait 0.3
+move 730 6
 wait 1.5
 shot n1-snap-picker
-move 720 300
+move 760 300
 wait 0.5
-up 720 300
+up 760 300
+release meta_l
 wait 1

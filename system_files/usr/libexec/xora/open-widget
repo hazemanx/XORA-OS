@@ -1,0 +1,16 @@
+#!/bin/bash
+# Opens a widget from the top bar, the same way its keyboard shortcut does.
+#   open-widget org.xora.capture        (Super+Shift+5)
+#   open-widget org.xora.controlcenter  (Super+A)
+# Finds the widget in this user's desktop layout and asks the desktop to open
+# it through its standard "activate widget" shortcut.
+plugin="${1:?usage: open-widget PLUGIN-ID}"
+f="${XDG_CONFIG_HOME:-$HOME/.config}/plasma-org.kde.plasma.desktop-appletsrc"
+id="$(awk -v want="plugin=${plugin}" '
+        /^\[Containments\]\[[0-9]+\]\[Applets\]\[[0-9]+\]$/ { g = $0 }
+        $0 == want { print g; exit }' "${f}" 2>/dev/null |
+      sed -n 's/.*\[Applets\]\[\([0-9]*\)\]$/\1/p')"
+[[ -n "${id}" ]] || exit 1
+exec gdbus call --session --dest org.kde.kglobalaccel \
+    --object-path /component/plasmashell \
+    --method org.kde.kglobalaccel.Component.invokeShortcut "activate widget ${id}"
