@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Control Center
+Comment=Wi-Fi, Bluetooth, Do Not Disturb, brightness and sound
+Icon=preferences-system
+Exec=/usr/libexec/xora/open-widget org.xora.controlcenter
+NoDisplay=true
+StartupNotify=false
+# Super+A opens Control Center, like Quick Settings on Windows.
+X-KDE-Shortcuts=Meta+A

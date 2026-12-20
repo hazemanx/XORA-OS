@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Capture
+Comment=Screenshot, record the screen, or clip
+Icon=camera-photo
+Exec=/usr/libexec/xora/open-widget org.xora.capture
+NoDisplay=true
+StartupNotify=false
+# Super+Shift+5 opens the Capture menu, like Cmd+Shift+5 on the Mac.
+# (Wayland can report Shift+5 as %, so both are listed.)
+X-KDE-Shortcuts=Meta+Shift+5,Meta+%

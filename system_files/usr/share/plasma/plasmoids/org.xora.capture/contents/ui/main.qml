@@ -66,13 +66,15 @@ PlasmoidItem {
         afterClose.restart()
     }
 
-    // Super+Shift+5 opens this menu, like Cmd+Shift+5 on the Mac. Set once;
-    // the user can change it in the widget's settings. On Wayland the key
-    // arrives as the character Shift+5 types (% on US keyboards), and a
-    // "Meta+Shift+5" shortcut never matches it, so it's stored that way.
+    // Super+Shift+5 opens this menu, like Cmd+Shift+5 on the Mac. The key
+    // itself comes from /usr/share/applications/xora-capture-menu.desktop
+    // (Plasma's per-widget shortcuts didn't respond to key presses in
+    // testing). That entry opens the menu through this widget's activate
+    // action, which only exists once the widget has a shortcut, so it gets
+    // one nobody would press by accident.
     Component.onCompleted: {
         if (Plasmoid.globalShortcut.toString() === "")
-            Plasmoid.globalShortcut = "Meta+%"
+            Plasmoid.globalShortcut = "Meta+Ctrl+Alt+Shift+F11"
     }
 
     onExpandedChanged: {

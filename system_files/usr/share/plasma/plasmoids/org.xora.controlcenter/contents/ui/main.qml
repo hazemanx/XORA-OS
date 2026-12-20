@@ -27,10 +27,12 @@ PlasmoidItem {
     toolTipMainText: "Control Center"
     toolTipSubText: "Wi-Fi, Bluetooth, Do Not Disturb, brightness and sound"
 
-    // Super+A opens it, like Quick Settings on Windows.
+    // Super+A opens it, like Quick Settings on Windows. The key comes from
+    // /usr/share/applications/xora-control-center.desktop; see Capture's
+    // main.qml for why the widget itself carries an unlikely shortcut.
     Component.onCompleted: {
         if (Plasmoid.globalShortcut.toString() === "")
-            Plasmoid.globalShortcut = "Meta+A"
+            Plasmoid.globalShortcut = "Meta+Ctrl+Alt+Shift+F12"
     }
 
     // System connections (the same ones Plasma's own widgets use).
@@ -269,7 +271,7 @@ PlasmoidItem {
                             iconName: "camera-photo-symbolic"
                             title: "Capture"
                             detail: "Screenshot or record"
-                            onClicked: { root.expanded = false; shell.run("/usr/libexec/xora/capture-menu") }
+                            onClicked: { root.expanded = false; shell.run("/usr/libexec/xora/open-widget org.xora.capture") }
                         }
                     }
                 }

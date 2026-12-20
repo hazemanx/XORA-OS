@@ -241,6 +241,7 @@ jobs:
           WAKE=$(vm "a=\$(awk '/^intr/{print \$2}' /proc/stat); cp /proc/interrupts /tmp/irq1; sleep 60; cp /proc/interrupts /tmp/irq2; b=\$(awk '/^intr/{print \$2}' /proc/stat); echo \$(( (b-a)/60 ))" || echo 0)
           # Which sources woke it most, per second (for tracking down drains).
           vm "python3 /tmp/irq-top.py /tmp/irq1 /tmp/irq2 60" > shots/wakeups.txt 2>&1 || true
+          vm "cat /tmp/busy.txt" > shots/busy.txt 2>&1 || true
           BOOT=$(vm "systemd-analyze | head -1 | sed -E 's/.*= ([0-9.]+)s.*/\1/'" || echo 0)
           # Services: counted twice, 20 s apart; the lower count is used, so a job
           # that is only passing through doesn't count. Both lists are saved.
@@ -306,12 +307,12 @@ jobs:
           mon "sendkey meta_l-shift-5"; sleep 3
           shot "10-capture-shortcut"
           mon "sendkey esc"; sleep 1
-          vm "grep -i 'activate widget' ~/.config/kglobalshortcutsrc" > shots/capture-shortcut.txt 2>&1 || true
+          vm "grep -i -B1 'activate widget\|xora-capture\|xora-control' ~/.config/kglobalshortcutsrc" > shots/capture-shortcut.txt 2>&1 || true
           # And by pointer: the Capture icon sits left of the status icons.
           python3 .github/scripts/vmctl.py tests/capture.txt "${SHOTS}/tour" || true
           for f in shots/tour/c*.ppm; do convert "$f" "${f%.ppm}.png" && rm -f "$f"; done
           # The shortcut's own launcher, run directly (what Super+Shift+5 calls).
-          vm "systemd-run --user --quiet --collect /usr/libexec/xora/capture-menu" || true
+          vm "systemd-run --user --quiet --collect /usr/libexec/xora/open-widget org.xora.capture" || true
           sleep 2
           shot "10-capture-launcher"
           mon "sendkey esc"; sleep 1
@@ -408,8 +409,6 @@ jobs:
           PY
           cat shots/budget.txt
 
-          vm "cat /tmp/busy.txt" > shots/busy.txt 2>&1 || true
-          { echo "== Top-bar shortcuts as the desktop sees them =="; vm "gdbus call --session --dest org.kde.kglobalaccel --object-path /component/plasmashell --method org.kde.kglobalaccel.Component.allShortcutInfos | tr ',' '\\n' | grep -i -A2 'activate widget' | head -20; journalctl --user -b --no-pager | grep -i kglobalaccel | tail -10"; } >> shots/capture-shortcut.txt 2>&1 || true
           cat shots/metrics.txt
           ls -l shots
           ls shots/*.png > /dev/null || { echo "No screenshots were saved"; exit 1; }
