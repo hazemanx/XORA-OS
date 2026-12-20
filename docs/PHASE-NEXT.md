@@ -32,6 +32,24 @@ Work-first order. Device sync moves up; Handoff and dock magnification move down
 7. Dock magnification (step 1), as a setting, off by default (Apple ships it off too)
 8. Design phase (step 6)
 
+## Navigation and control phase (decided 2026-12-20)
+Researched what Mac and Windows users reach for in the first five minutes.
+Windows' productivity "king" features: Snap Layouts (hover maximize / drag to
+top / Win+Z), Clipboard History (Win+V), Quick Settings (Win+A), Snipping
+(Win+Shift+S), virtual desktops. Mac's: Spotlight, Control Center, Mission
+Control, Quick Look, Cmd+Shift+5. XORA already had search, Overview, app
+switching and Capture; this phase fills the rest, before device sync:
+1. Snap Layouts: drag a window to the top for a layout picker (KZones,
+   GPL-3.0, pinned, XORA shortcut changes). Done in image; test drive
+   verifying the picker.
+2. Clipboard History: Super+V (KDE's clipboard, verified in the test drive).
+3. Control Center: Super+A; Wi-Fi, Bluetooth, Nearby Share, Do Not Disturb,
+   Capture, display brightness, sound. Built (org.xora.controlcenter).
+4. Capture shortcut Super+Shift+5 (stored as Super+%, how Wayland reports it).
+5. Next in this phase: Quick Look (Space to preview in Files), Super+Z layout
+   picker from the keyboard, Snap Assist (fill the other half with a window
+   thumbnail), Night Light in Control Center, Mission Control polish.
+
 ## Rules for this phase
 - Light first: every piece states its idle memory and must pass the speed check.
   Nothing new runs all the time. Things start when needed and quit when done.
