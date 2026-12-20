@@ -14,19 +14,19 @@
   `screenshots/` (budget.txt, health.txt, metrics.txt, shots, tour/).
 - Focus: PC build only (`xora-os-pc`). The Mac build comes after the PC one is solid.
 
-## State of the last run (run 39, 2026-12-19): all checks pass
+## State of the last run (run 47, 2026-12-20): all checks pass
 | Measure | Result | Ceiling |
 |---|---|---|
-| Idle memory | 1,223 MB | 1,325 MB |
-| Idle CPU | 0.13% | 1% |
-| Boot | 10.2 s (faster of two starts; first start 13.2 s) | 13 s (not lowered yet: second starts swing 10.2-12.7 s) |
+| Idle memory | 1,229 MB | 1,325 MB |
+| Idle CPU | 0.27% | 1% |
+| Boot | 10.2 s (faster of two starts) | 13 s (not lowered yet) |
 | Services | 23 | 23 |
 | Disk (system, without user apps) | 6.3 GB | 6.6 GB |
 | User apps (Office, Mail, Nearby Share + runtimes) | 3.7 GB | reported only |
-| Wake-ups/s | 157 (mostly the timer, as expected) | 200 |
+| Wake-ups/s | 159 | 200 |
 
 ## Done most recently
-- **Phone Sync v1 + Night Light tile** (run 47, in test). `phone-sync` backs up
+- **Phone Sync v1 + Night Light tile** (run 47, verified). `phone-sync` backs up
   a nearby paired Android phone (paired through Phone / KDE Connect) into
   ~/Phone Backup/<phone>/: Photos & Videos (DCIM, Pictures, Movies) and
   Documents (Documents, Download) on by default, Music off. Copies only new or
