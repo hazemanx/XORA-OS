@@ -1,6 +1,6 @@
 // XORA Control Center: the everyday switches in one panel, like the Mac's
 // Control Center and Windows' Quick Settings (Super+A).
-//   Wi-Fi · Bluetooth · Nearby Share · Do Not Disturb · Capture
+//   Wi-Fi · Bluetooth · Nearby Share · Do Not Disturb · Shortcuts · Capture
 //   Display brightness (when the screen has adjustable brightness) · Sound
 // It talks to the same system parts as Plasma's own Wi-Fi, Bluetooth,
 // brightness, sound and notification widgets. Nothing runs while closed.
@@ -264,6 +264,14 @@ PlasmoidItem {
                             detail: root.dndOn ? "On" : "Off"
                             on: root.dndOn
                             onClicked: root.setDnd(!root.dndOn)
+                        }
+                    }
+                    Group {
+                        Tile {
+                            iconName: "input-keyboard-symbolic"
+                            title: "Shortcuts"
+                            detail: "See, change or create"
+                            onClicked: { root.expanded = false; shell.run("systemsettings kcm_keys") }
                         }
                     }
                     Group {

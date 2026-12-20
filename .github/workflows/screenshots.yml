@@ -326,6 +326,25 @@ jobs:
           shot "14-control-center-launcher"
           mon "sendkey esc"; sleep 1
 
+          # Standard shortcuts: Super+I opens Settings, Super+Q closes it,
+          # Super+Shift+4 starts an area screenshot. Then the Shortcuts page
+          # (Control Center > Shortcuts), where new ones are created.
+          vm "grep -E 'Window Close|Window Minimize|Window Fullscreen|manage activities|Lock Session|ScreenShot|_launch' ~/.config/kglobalshortcutsrc /etc/xdg/kglobalshortcutsrc" > shots/shortcuts-test.txt 2>&1 || true
+          mon "sendkey meta_l-i"; sleep 8
+          shot "15-super-i-settings"
+          mon "sendkey meta_l-q"; sleep 3
+          shot "15-super-q-closed"
+          vm "pgrep -c systemsettings || echo 0" >> shots/shortcuts-test.txt 2>&1 || true
+          mon "sendkey meta_l-shift-4"; sleep 4
+          shot "15-super-shift-4-area"
+          mon "sendkey esc"; sleep 2
+          vm "pkill spectacle" || true
+          vm "systemd-run --user --quiet systemsettings kcm_keys" || true
+          sleep 10
+          shot "16-shortcuts-page"
+          vm "pkill systemsettings" || true
+          sleep 2
+
           # Clipboard history, like Windows' Win+V: copy two things, open it.
           vm "for t in 'First copied line' 'Second copied line'; do gdbus call --session --dest org.kde.klipper --object-path /klipper --method org.kde.klipper.klipper.setClipboardContents \"\$t\" > /dev/null; sleep 1; done" || true
           mon "sendkey meta_l-v"; sleep 2
