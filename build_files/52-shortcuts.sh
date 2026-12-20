@@ -46,3 +46,9 @@ $KW --group services --group org.kde.plasma.emojier.desktop --key _launch \
     "Meta+.${TAB}Meta+Ctrl+Space"                                                     # Windows Win+. / Mac Ctrl+Cmd+Space
 $KW --group services --group org.kde.plasma-systemmonitor.desktop --key _launch \
     "Ctrl+Esc${TAB}Ctrl+Shift+Esc${TAB}Meta+Alt+Esc"                                  # Windows Ctrl+Shift+Esc, Mac Cmd+Opt+Esc
+
+# The system parts (window manager, desktop, lock) only read a user's own
+# shortcut file, not the system defaults above (only the app entries were
+# honored in testing). New accounts start from /etc/skel, so the same file
+# goes there; changes in Settings still win.
+install -D -m 0644 /etc/xdg/kglobalshortcutsrc /etc/skel/.config/kglobalshortcutsrc
