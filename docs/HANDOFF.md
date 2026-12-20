@@ -26,13 +26,15 @@
 | Wake-ups/s | 157 (mostly the timer, as expected) | 200 |
 
 ## Done most recently
-- **Navigation and control phase** (see next-phase plan): Snap Layouts
-  (KZones, drag to top), Clipboard History (Super+V works), Control Center
-  (`org.xora.controlcenter`, Super+A: Wi-Fi, Bluetooth, Nearby Share, Do Not
-  Disturb, Capture, display, sound), generic `/usr/libexec/xora/open-widget`.
-  Open: keyboard shortcuts for top-bar widgets register but didn't fire from the
-  test's key presses (opening through the shortcut system works); snap picker
-  being verified.
+- **Navigation and control phase** (see next-phase plan), all verified in run 44:
+  Snap Layouts (KZones; drag a window to the top, six layouts), Clipboard
+  History (Super+V), Control Center (`org.xora.controlcenter`, Super+A: Wi-Fi,
+  Bluetooth, Nearby Share, Do Not Disturb, Capture, display, sound), Capture by
+  Super+Shift+5. Keys live in NoDisplay shortcut entries
+  (/usr/share/applications/xora-*.desktop) that call
+  `/usr/libexec/xora/open-widget`; Plasma's own per-widget shortcuts didn't
+  respond to key presses, so the widgets carry unlikely ones
+  (Super+Ctrl+Alt+Shift+F11/F12) only so their activate action exists.
 - **Capture menu** (top bar, right side; `org.xora.capture` plasmoid,
   `/usr/libexec/xora/clip`): Screenshot (Selected Area, Window, Whole Screen),
   Record Screen (same three), Clip (keep last 30 s / Save Clip) shown only with
@@ -88,7 +90,8 @@
 
 ## Full to-do for the OS
 **Next phase (in order):**
-0. Navigation and control phase in progress (above).
+0. Navigation and control phase: first part done (above); next in it: Quick Look
+   (Space in Files), Super+Z layout picker, Snap Assist, Night Light tile.
 1. ~~Screenshot menu~~ done (fix the Super+Shift+5 shortcut; Mac-style corner
    preview with Markup, Copy Text, Share still to come).
 2. ~~Office essentials~~ done (hide ONLYOFFICE's AI and cloud entries).
