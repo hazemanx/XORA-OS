@@ -1,7 +1,7 @@
 # XORA OS: where we left off
 
 > Read this first in a new session, together with the full plan (Tech Wave
-> project doc `claude/xora-os-plan.md`). Last updated: 2026-12-21 (after run 58).
+> project doc `claude/xora-os-plan.md`). Last updated: 2026-12-21 (after run 59).
 
 ## Where the work lives
 - Repo: `hazemanx/xora-os`. All current work is on the branch **`screenshots`**
@@ -14,18 +14,33 @@
   `screenshots/` (budget.txt, health.txt, metrics.txt, shots, tour/).
 - Focus: PC build only (`xora-os-pc`). The Mac build comes after the PC one is solid.
 
-## State of the last run (run 58, 2026-12-21): all checks pass
+## State of the last run (run 59, 2026-12-21): all checks pass
 | Measure | Result | Ceiling |
 |---|---|---|
-| Idle memory | 1,269 MB | 1,325 MB |
-| Idle CPU | 0.18% | 1% |
-| Boot | 8.9 s (faster of two starts) | 13 s (not lowered yet) |
+| Idle memory | 1,239 MB | 1,325 MB |
+| Idle CPU | 0.2% | 1% |
+| Boot | 10.9 s (faster of two starts) | 13 s (not lowered yet) |
 | Services | 23 | 23 |
 | Disk (system, without user apps) | 6.4 GB | 6.6 GB |
 | User apps (Office, Mail, Nearby Share + runtimes) | 3.7 GB | reported only |
-| Wake-ups/s | 160 | 200 |
+| Wake-ups/s | 150 | 200 |
 
 ## Done most recently
+- **Top bar like the Mac** (run 59, verified): `org.xora.menubar` shows the
+  app in front in bold ("Files"), then that app's menus (KDE's app-menu
+  widget). With no app in front (desktop) it shows its own desktop menus,
+  titled "Files" like Finder: File (New Files Window, New Folder on Desktop,
+  Find, Recent Files), Edit (Clipboard History, Emoji), View (Show All
+  Windows, Show Desktop, Wallpaper), Go (Home, Desktop, Documents, Downloads,
+  Pictures, Music, Applications, Phone Backup, Network, Trash), Window, Help
+  (Keyboard Shortcuts, About This Computer). **Tuck arrow** `org.xora.tuck`
+  left of the status icons: points right = click to hide Phone, Capture and
+  the status icons; points left = click to bring them back; Control Center and
+  clock stay; remembered. Works by setting the neighbours' status to hidden
+  (the top bar already hides those), so nothing extra runs.
+  **Known gap:** Office (ONLYOFFICE) and Mail (Thunderbird) don't send menus to
+  the top bar (seen in run 58 shots); idea: a basic File/Window menu for such
+  apps. Desktop menu titles sit a little tighter than app menus (design phase).
 - **Phone Link** (runs 53-58, verified run 58 on the test machine): pair a phone once over Bluetooth, like a car.
   Phone icon in the top bar (`org.xora.phone`, left of Capture), helper
   `/usr/libexec/xora/phone` (status JSON, pair, mirror-iphone,
@@ -149,7 +164,7 @@
 |---|---|
 | Base | Fedora Atomic Kinoite 44 + KDE Plasma 6.8 as a bootc image (Universal Blue template); PC build; ships the base's exact package versions |
 | Name and look | XORA OS name, XORA wallpaper (also sign-in and lock screen), black-and-purple colors, Manrope font, XORA squircle icon set, dark theme, KDE welcome app removed |
-| Top bar | XORA menu (launcher), app menus at the top like the Mac, status icons, clock "Sat Dec 19 1:10 PM" |
+| Top bar | XORA menu (launcher), bold app name + app menus at the top like the Mac, desktop menus when no app is in front, tuck arrow, Phone, Capture, status icons, Control Center, clock "Sat Dec 19 1:10 PM" |
 | Dock | Floating dock, always visible: Messages, Browser, Files, Apps grid |
 | Mac feel | Window buttons on the left, Super+Tab shows one big icon per app, Super+Space search mid-screen, genie minimize, notifications top right, shorter animations, wobbly windows off, no on-screen keyboard |
 | Window effects | Glass, fully rounded corners, smooth resize (built against the exact KWin, dropped automatically if they don't fit); all turn off by themselves on computers with no graphics chip |
