@@ -454,6 +454,20 @@ jobs:
           vm "/usr/libexec/xora/phone pair; echo exit \$?" >> shots/phone-link.txt 2>&1 || true
           sleep 2
           shot "19-phone-pair"
+          # Top bar: desktop menus with no app in front, then an app's own
+          # name and menus; the tuck arrow hiding and showing the icons.
+          mon "sendkey esc"; sleep 1
+          vm "pkill -x dolphin; pkill -x uxplay" || true
+          sleep 2
+          printf 'click 720 600\nwait 1\nshot t1-desktop-menus\nclick 984 14\nwait 1.5\nshot t2-icons-tucked\nclick 1232 14\nwait 1.5\nshot t3-icons-back\n' > /tmp/topbar.txt
+          python3 .github/scripts/vmctl.py /tmp/topbar.txt "${SHOTS}/tour" || true
+          vm "qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript 'var w = panels()[0].widgets(\"org.xora.tuck\")[0]; w.currentConfigGroup = [\"General\"]; print(\"tuck collapsed: \" + w.readConfig(\"collapsed\", false))' 2>&1" >> shots/phone-link.txt || true
+          vm "systemd-run --user --quiet dolphin --new-window \$HOME/Documents" || true
+          sleep 6
+          printf 'shot t4-app-menus\n' > /tmp/topbar2.txt
+          python3 .github/scripts/vmctl.py /tmp/topbar2.txt "${SHOTS}/tour" || true
+          vm "pkill -x dolphin" || true
+          for f in shots/tour/t*.ppm; do convert "$f" "${f%.ppm}.png" && rm -f "$f"; done
           cat shots/phone-link.txt
           grep -q '"canMirrorAndroid":true' shots/phone-link.txt || { echo "Phone Link check: Android mirroring missing" | tee -a shots/phone-link.txt; BUDGET_FAILED=1; }
           grep -q '"canText":true' shots/phone-link.txt || { echo "Phone Link check: iPhone texts missing" | tee -a shots/phone-link.txt; BUDGET_FAILED=1; }

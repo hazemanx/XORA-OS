@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "XORA" }],
+        "Category": "Windows and Tasks",
+        "Description": "The name of the app in front, and the desktop's own menus when no app is",
+        "Icon": "application-menu",
+        "Id": "org.xora.menubar",
+        "License": "GPL-2.0-or-later",
+        "Name": "App Name and Desktop Menus",
+        "Version": "0.1",
+        "FormFactors": ["panel"]
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

@@ -34,8 +34,14 @@ var menu = bar.addWidget("org.kde.plasma.kickoff");
 menu.currentConfigGroup = ["General"];
 menu.writeConfig("icon", "/usr/share/xora/blank.svg");
 menu.writeConfig("menuLabel", "XORA");
+// The app in front, in bold, then its menus; the desktop's own menus when
+// no app is in front (like Finder's on the Mac).
+bar.addWidget("org.xora.menubar");
 bar.addWidget("org.kde.plasma.appmenu");
 bar.addWidget("org.kde.plasma.panelspacer");
+// Arrow that tucks the icons to its right away (and back). Control Center
+// and the clock always stay.
+bar.addWidget("org.xora.tuck");
 // Phone: pair a phone like a car, then backups, texts and mirroring.
 bar.addWidget("org.xora.phone");
 // Capture: Screenshot, Record Screen, Clip. Super+Shift+5 opens it, like the
