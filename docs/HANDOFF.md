@@ -26,6 +26,33 @@
 | Wake-ups/s | 161 | 200 |
 
 ## Done most recently
+- **Phone Link** (runs 53-56): pair a phone once over Bluetooth, like a car.
+  Phone icon in the top bar (`org.xora.phone`, left of Capture), helper
+  `/usr/libexec/xora/phone` (status JSON, pair, mirror-iphone,
+  mirror-android, messages, send). Build: `build_files/57-phone-link.sh`
+  (report in /usr/share/xora/phone-link.txt).
+  - iPhone texts and contacts: **imsg** v0.5.0 (MIT, gnufood/imsg; Bluetooth
+    MAP/PBAP, what cars use), pinned release binary + SHA-256, in
+    /usr/lib/xora/bin. The menu shows recent texts and has a To / Message /
+    Send row.
+  - iPhone notifications: **ancs-client** 1.1.4 (MIT, codeberg chf/ancs-client;
+    Apple's notification service for watches/cars). No Fedora 44 Copr build,
+    so built from source in the plugin stage. User service only enabled once an
+    iPhone is paired (Apple vendor id 004C + phone icon in bluetoothctl).
+  - iPhone mirroring: **UxPlay** 1.73.7 (GPL-3.0, Fedora package, unchanged;
+    AirPlay, view-only). Runs only while on (max 2 h); network discovery (avahi,
+    otherwise off) is started with it and stopped after, allowed by
+    /usr/share/polkit-1/rules.d/50-xora-mirror.rules; firewall service
+    `xora-mirror` opens the AirPlay ports.
+  - Android mirroring with mouse and keyboard: **scrcpy** v5.1 (Apache-2.0)
+    official static build with its own adb, /usr/lib/xora/scrcpy, SHA-256
+    pinned. USB the first time (USB debugging), then the menu's Mirror Screen.
+  - Android backup/texts/notifications stay with Phone Sync + KDE Connect;
+    the menu shows battery, last backup, Back Up Now, Open Phone Backup.
+  - Not testable on the test machine (no Bluetooth, no phone): actual pairing,
+    texts, notifications, mirroring a real phone. Verified: everything
+    installs, the menu, every button's no-phone message, the AirPlay receiver
+    starting and announcing itself. Next: test with T's real phones.
 - **Phone Sync v1 + Night Light tile** (run 47, verified). `phone-sync` backs up
   a nearby paired Android phone (paired through Phone / KDE Connect) into
   ~/Phone Backup/<phone>/: Photos & Videos (DCIM, Pictures, Movies) and
@@ -139,7 +166,8 @@
 1. ~~Screenshot menu~~ done (fix the Super+Shift+5 shortcut; Mac-style corner
    preview with Markup, Copy Text, Share still to come).
 2. ~~Office essentials~~ done (hide ONLYOFFICE's AI and cloud entries).
-3. Device sync (v1 Android backup over Wi-Fi done, see above): plug in or pair, trust with phone passcode, choose what to back
+3. Device sync (v1 Android backup over Wi-Fi done; Phone Link pairing,
+   texts, notifications and mirroring done, see above): plug in or pair, trust with phone passcode, choose what to back
    up, automatic Wi-Fi backups, restore by date, free up phone space; then the
    personal server as a destination.
 4. XORA Nearby (AirDrop-style, LocalSend protocol, scan-a-code fallback).

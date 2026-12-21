@@ -161,6 +161,14 @@ charging, at most hourly; new and changed files only. Next: a Settings page
 with the checklist and last-backup time, iPhone over USB (libimobiledevice),
 restore by date, free up space, then the personal server as a destination.
 
+**Phone Link (2026-12-21, T's call: "a trusted Bluetooth connection, like a
+car", plus mirroring):** built. Bluetooth pairing with a PIN on both screens;
+iPhone texts/contacts (imsg, MAP/PBAP), iPhone notifications (ancs-client,
+ANCS), iPhone mirroring view-only (UxPlay, AirPlay), Android mirroring with
+control (scrcpy). Phone menu in the top bar. Still to do: calls through the
+computer (Bluetooth hands-free), backups over Wi-Fi triggered by the
+Bluetooth "phone is near" signal, iPhone photo backup (libimobiledevice).
+
 **What it does:** plug in or pair over Wi-Fi, "Trust this computer" confirmed
 with the phone's passcode, then a checklist of what to sync: photos, videos,
 documents, music, messages, contacts. After that it backs up by itself over
