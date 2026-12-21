@@ -1,7 +1,7 @@
 # XORA OS: where we left off
 
 > Read this first in a new session, together with the full plan (Tech Wave
-> project doc `claude/xora-os-plan.md`). Last updated: 2026-12-21 (after run 51).
+> project doc `claude/xora-os-plan.md`). Last updated: 2026-12-21 (after run 52).
 
 ## Where the work lives
 - Repo: `hazemanx/xora-os`. All current work is on the branch **`screenshots`**
@@ -14,16 +14,16 @@
   `screenshots/` (budget.txt, health.txt, metrics.txt, shots, tour/).
 - Focus: PC build only (`xora-os-pc`). The Mac build comes after the PC one is solid.
 
-## State of the last run (run 47, 2026-12-20): all checks pass
+## State of the last run (run 52, 2026-12-21): all checks pass
 | Measure | Result | Ceiling |
 |---|---|---|
-| Idle memory | 1,229 MB | 1,325 MB |
-| Idle CPU | 0.27% | 1% |
-| Boot | 10.2 s (faster of two starts) | 13 s (not lowered yet) |
+| Idle memory | 1,263 MB | 1,325 MB |
+| Idle CPU | 0.22% | 1% |
+| Boot | 9.2 s (faster of two starts) | 13 s (not lowered yet) |
 | Services | 23 | 23 |
 | Disk (system, without user apps) | 6.3 GB | 6.6 GB |
 | User apps (Office, Mail, Nearby Share + runtimes) | 3.7 GB | reported only |
-| Wake-ups/s | 159 | 200 |
+| Wake-ups/s | 161 | 200 |
 
 ## Done most recently
 - **Phone Sync v1 + Night Light tile** (run 47, verified). `phone-sync` backs up
@@ -58,7 +58,7 @@
   (thumbnail, icon, title) in each empty zone; click one to fill it, Esc or
   15 s to dismiss. Enabled in /etc/xdg/kwinrc. Verified in run 51: Super+Z put
   Files in the left half, Snap Assist offered the second Files window, one
-  click filled the right half. Quick Look fix in run 52: flipping from a photo
+  click filled the right half. Quick Look fix verified in run 52: flipping from a photo
   to a text file showed an empty page (the view was picked before the new file
   reached it); now picked after.
 - **Standard shortcuts** (run 46, all verified): Super is Command / the Windows
