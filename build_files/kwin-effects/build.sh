@@ -23,7 +23,7 @@ LIST=/out/usr/share/xora/kwin-effects.txt
 dnf5 -y install fedora-repos-archive || true
 dnf5 config-manager setopt updates-archive.enabled=1 || true
 
-DEPS=(qt6-qtbase-devel qt6-qtbase-private-devel
+DEPS=(qt6-qtbase-devel qt6-qtbase-private-devel qt6-qtdeclarative-devel
       kf6-kconfigwidgets-devel kf6-kcmutils-devel kf6-ki18n-devel kf6-kwindowsystem-devel
       kf6-knotifications-devel kf6-kio-devel kf6-kcrash-devel kf6-kguiaddons-devel
       kf6-kglobalaccel-devel kf6-kdeclarative-devel kdecoration-devel
@@ -83,6 +83,19 @@ build() {
 if [[ "${COMPILED}" == 1 ]]; then
     build glass https://github.com/4v3ngR/kwin-effects-glass
     build rounded-corners https://github.com/matinlotfali/KDE-Rounded-Corners
+fi
+
+# XORA Quick Look (our own code, build_files/quicklook): a small Qt program,
+# built against the image's exact Qt like the plugins above.
+QD="$(rpm -q --qf '%{VERSION}-%{RELEASE}' qt6-qtdeclarative 2>/dev/null)"
+if [[ -n "${QD}" && "$(rpm -q --qf '%{VERSION}-%{RELEASE}' qt6-qtdeclarative-devel 2>/dev/null)" == "${QD}" && -z "${CHANGED}" ]] &&
+   cp -r /ctx/quicklook /tmp/quicklook &&
+   cmake -S /tmp/quicklook -B /tmp/quicklook/build -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release &&
+   cmake --build /tmp/quicklook/build -j"$(nproc)" &&
+   DESTDIR=/out cmake --install /tmp/quicklook/build; then
+    echo "Built Quick Look"
+else
+    echo "WARNING: Quick Look not built (Qt developer files missing or mismatched)"
 fi
 
 # Geometry Change is a script effect: no compiling, just its package folder.

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Service
+MimeType=all/all;
+Actions=quicklook;
+TryExec=/usr/libexec/xora/xora-quicklook
+X-KDE-Priority=TopLevel
+
+[Desktop Action quicklook]
+Name=Quick Look
+Icon=quickview
+Exec=/usr/libexec/xora/xora-quicklook %F

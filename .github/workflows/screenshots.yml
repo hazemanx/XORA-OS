@@ -364,6 +364,32 @@ jobs:
           cat shots/capture-test.txt
           grep -q "capture-test.png: PNG image" shots/capture-test.txt || { echo "Capture check failed" | tee -a shots/capture-test.txt; BUDGET_FAILED=1; }
 
+          # Quick Look: select a photo in Files, press Space, flip to the next
+          # file with the arrow key, Space again closes it.
+          vm "set -e; D=\$HOME/Documents/QuickLook; mkdir -p \$D; convert -size 1600x1000 gradient:'#6d28d9'-'#0ea5e9' -gravity center -pointsize 120 -fill white -annotate 0 'Quick Look' \$D/a-photo.jpg; printf 'Notes for Monday\\n- send the report\\n- call the printer guy\\n' > \$D/b-notes.txt; convert -size 850x1100 xc:white -pointsize 40 -annotate +80+150 'Page one' \$D/c-page.pdf" > shots/quicklook-test.txt 2>&1 || true
+          {
+            echo "== Viewer =="; vm "ls -l /usr/libexec/xora/xora-quicklook; ls /usr/share/kio/servicemenus/xora-quicklook.desktop; cat \$HOME/.local/share/kxmlgui5/dolphin/dolphinui.rc"
+            echo "== Files version =="; vm "rpm -q dolphin kf6-kio-core 2>/dev/null || rpm -q dolphin"
+          } >> shots/quicklook-test.txt 2>&1 || true
+          vm "systemd-run --user --quiet dolphin --select \$HOME/Documents/QuickLook/a-photo.jpg" || true
+          sleep 10
+          mon "sendkey spc"; sleep 4
+          shot "18-quicklook-photo"
+          mon "sendkey right"; sleep 3
+          shot "18-quicklook-text"
+          mon "sendkey right"; sleep 5
+          shot "18-quicklook-pdf"
+          mon "sendkey spc"; sleep 2
+          vm "pgrep -a xora-quicklook && echo 'still open' || echo 'closed by Space'" >> shots/quicklook-test.txt 2>&1 || true
+          vm "pkill dolphin" || true
+          # The viewer by itself, in case the key in Files didn't reach it.
+          vm "systemd-run --user --quiet /usr/libexec/xora/xora-quicklook \$HOME/Documents/QuickLook/c-page.pdf" || true
+          sleep 5
+          shot "18-quicklook-direct"
+          vm "pgrep -a xora-quicklook > /dev/null && echo 'direct: opens'; pkill xora-quicklook" >> shots/quicklook-test.txt 2>&1 || true
+          cat shots/quicklook-test.txt
+          grep -q "direct: opens" shots/quicklook-test.txt || { echo "Quick Look check: viewer did not open" | tee -a shots/quicklook-test.txt; BUDGET_FAILED=1; }
+
           # Phone Sync: a fake phone folder stands in for a real phone. The
           # first backup copies everything, the second copies nothing new, and
           # nothing on the "phone" is touched. Also the timer and Night Light.
