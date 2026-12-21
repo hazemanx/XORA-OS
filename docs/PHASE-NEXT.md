@@ -47,9 +47,10 @@ switching and Capture; this phase fills the rest, before device sync:
    Capture, display brightness, sound. Built (org.xora.controlcenter).
 4. Capture shortcut Super+Shift+5 (stored as Super+%, how Wayland reports it).
 5. Night Light tile in Control Center: built.
-6. Next in this phase: Quick Look (own small preview window; the patched-Dolphin
-   add-on was ruled out), Super+Z layout picker from the keyboard, Snap Assist
-   (fill the other half with a window thumbnail), Mission Control polish.
+6. Quick Look: Space in Files (own small viewer). Built and verified.
+7. Super+Z layout picker (own KWin script). Built.
+8. Still to do: Snap Assist (fill the other half with a window thumbnail),
+   Mission Control polish.
 
 ## Rules for this phase
 - Light first: every piece states its idle memory and must pass the speed check.

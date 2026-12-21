@@ -37,12 +37,24 @@
   Settings). Test: a fake phone folder, 3 files first time, 0 the second.
   iPhone support, the Settings checklist page, restore by date and "free up
   space" are the next steps.
-- **Quick Look: researched, not taken.** dolphin-quicklook is a patched build
-  of the whole Dolphin app pinned to one source commit; shipping it means
-  replacing the system's Files app and the same version-mismatch crash risk
-  we hit with the KWin plugins. Next try: our own small preview window opened
-  from the Files right-click menu (and a key, if Files allows it), using what
-  is already installed.
+- **Quick Look** (runs 48-49, verified): select a file in Files and press
+  Space; Space or Esc closes, Left/Right walks through the folder (or the
+  selected files), Enter or the Open button opens it. Photos, PDFs (first 30
+  pages via pdftoppm, cached), text, video and music (Qt Multimedia; falls back
+  to the icon if missing), anything else shows its icon, type, size and date.
+  Our own small Qt program (build_files/quicklook, MIT-style own code), built
+  in the plugin stage against the image's exact Qt; installs to
+  /usr/libexec/xora/xora-quicklook and quits when closed. Space works because
+  Dolphin 26.04+ lets service-menu actions have keys: /etc/skel ships
+  ~/.local/share/kxmlgui5/dolphin/dolphinui.rc (version 1, ActionProperties
+  only; Dolphin merges it) giving "Quick Look" Space and taking Space off
+  Selection Mode (still on the toolbar). Also in the right-click menu.
+  The patched-Dolphin add-on (dolphin-quicklook) was ruled out: it replaces
+  the whole Files app.
+- **Super+Z snap picker** (run 50, in test): our own KWin script
+  `xora-snap` (system_files/usr/share/kwin/scripts/xora-snap). Super+Z shows
+  four layouts at the top of the screen; click a zone and the window you were
+  using fills it (8 px gaps). Enabled in /etc/xdg/kwinrc.
 - **Standard shortcuts** (run 46, all verified): Super is Command / the Windows
   key. Super+Q close/quit, Super+M or Super+H minimize, Super+Ctrl+F full screen,
   Super+L or Super+Ctrl+Q lock, Super+Shift+3 / Super+Shift+4 / Super+Shift+S
@@ -117,9 +129,8 @@
 
 ## Full to-do for the OS
 **Next phase (in order):**
-0. Navigation and control phase: first part done (above), Night Light tile
-   done; still in it: Quick Look (own preview window, see above), Super+Z
-   layout picker, Snap Assist.
+0. Navigation and control phase: done except Snap Assist (after snapping,
+   offer the other windows to fill the rest) and Mission Control polish.
 1. ~~Screenshot menu~~ done (fix the Super+Shift+5 shortcut; Mac-style corner
    preview with Markup, Copy Text, Share still to come).
 2. ~~Office essentials~~ done (hide ONLYOFFICE's AI and cloud entries).
@@ -141,7 +152,7 @@ check, FLAC tags; local-first, no streaming, no accounts). Not started.
 
 **XORA apps:** Store / Updates / Restore app (design screens first); Settings
 pages for glass levels and font-per-part; Activity Monitor with an energy view;
-Time Machine-style backups; Quick Look; Migration Assistant.
+Time Machine-style backups; Migration Assistant.
 
 **Power, the Apple way (invisible):** App Nap, batched wake-ups, chores only
 when plugged in and idle, services started on demand, hardware video decoding
