@@ -4,7 +4,7 @@
 # Nothing here runs until a phone is paired or a button is pressed.
 #
 #   iPhone notifications  ancs-client (MIT, codeberg.org/chf/ancs-client),
-#                         Fedora Copr build. The same Bluetooth service
+#                         built from source (plugin stage). The same Bluetooth service
 #                         smartwatches use; pairing shows a PIN on both sides.
 #   iPhone texts/contacts imsg (MIT, github.com/gnufood/imsg), release binary.
 #                         Bluetooth MAP/PBAP, the profiles cars use for texts.
@@ -62,27 +62,28 @@ dnf5 -y install --setopt=install_weak_deps=False --skip-unavailable uxplay \
     gstreamer1-plugins-bad-free gstreamer1-plugin-openh264
 if command -v uxplay > /dev/null; then note "uxplay: yes ($(rpm -q uxplay))"; else note "uxplay: no"; fi
 
-# The Copr project may not have a build for this Fedora yet; a build for the
-# release before works too (a self-contained program, no shared libraries
-# beyond the basics).
-COPR_REPO=/etc/yum.repos.d/_copr-ancs-client.repo
-FV="$(rpm -E %fedora)"
-for chroot in "fedora-${FV}" "fedora-$((FV - 1))"; do
-    if curl -sSfL -o "${COPR_REPO}" \
-        "https://copr.fedorainfracloud.org/coprs/krischan/ancs-client/repo/${chroot}/krischan-ancs-client-${chroot}.repo"; then
-        sed -i "s/\$releasever/${chroot#fedora-}/g" "${COPR_REPO}"
-        note "ancs-client source: Copr ${chroot}"
-        break
-    fi
-    rm -f "${COPR_REPO}"
-done
-if dnf5 -y install --setopt=install_weak_deps=False ancs-client; then
-    note "ancs-client: yes ($(rpm -q ancs-client))"
+# ancs-client is built from source in the plugin stage (kwin-effects/build.sh)
+# and lands in /usr/bin. It gets a user service here that nothing starts
+# until an iPhone is paired (/usr/libexec/xora/phone).
+if [[ -x /usr/bin/ancs-client ]]; then
+    install -d /usr/lib/systemd/user
+    cat > /usr/lib/systemd/user/ancs-client.service <<'UNIT'
+[Unit]
+Description=iPhone notifications on this computer (ancs-client)
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/ancs-client run
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target
+UNIT
+    note "ancs-client: yes ($(/usr/bin/ancs-client --version 2>/dev/null | head -1))"
 else
-    note "ancs-client: no"
+    note "ancs-client: no (not built)"
 fi
-dnf5 -y copr remove krischan/ancs-client 2>/dev/null || dnf5 -y copr disable krischan/ancs-client 2>/dev/null || true
-rm -f /etc/yum.repos.d/*ancs-client*.repo "${COPR_REPO}"
 # It would start at every sign-in for everyone; XORA starts it only once an
 # iPhone is paired (/usr/libexec/xora/phone).
 systemctl --global disable ancs-client.service 2>/dev/null || true
@@ -90,9 +91,10 @@ rm -f /usr/lib/systemd/user/default.target.wants/ancs-client.service \
       /etc/systemd/user/default.target.wants/ancs-client.service
 
 # AirPlay mirroring announces itself through the network-discovery service,
-# which XORA keeps off. Its socket is turned back on, so the service starts
-# the moment mirroring asks for it and not before.
-systemctl enable avahi-daemon.socket && note "network discovery: on demand"
+# which XORA keeps off.
+# (Started and stopped by /usr/libexec/xora/phone around mirroring; a rule
+# in /usr/share/polkit-1/rules.d lets the signed-in user do just that.)
+note "network discovery: started only while mirroring"
 
 # AirPlay needs a few network ports open, only while mirroring is on (UxPlay
 # runs only then). Ports fixed with -p so the firewall rule can be exact.

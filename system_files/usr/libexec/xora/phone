@@ -120,7 +120,10 @@ mirror-iphone)
     have uxplay || { notify "Not available" "iPhone mirroring isn't installed on this computer."; exit 2; }
     # Runs only while mirroring is wanted, and at most two hours.
     systemctl --user reset-failed xora-mirror-iphone 2>/dev/null
+    # Network discovery runs only while mirroring (it's off otherwise).
+    systemctl start avahi-daemon.service 2>/dev/null
     systemd-run --user --quiet --unit xora-mirror-iphone -p RuntimeMaxSec=7200 \
+        -p ExecStopPost="/usr/bin/systemctl stop avahi-daemon.service" \
         uxplay -n "$(computer_name)" -nh -p
     sleep 3
     if ! mirroring_iphone; then

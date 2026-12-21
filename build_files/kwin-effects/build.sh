@@ -27,7 +27,7 @@ DEPS=(qt6-qtbase-devel qt6-qtbase-private-devel qt6-qtdeclarative-devel
       kf6-kconfigwidgets-devel kf6-kcmutils-devel kf6-ki18n-devel kf6-kwindowsystem-devel
       kf6-knotifications-devel kf6-kio-devel kf6-kcrash-devel kf6-kguiaddons-devel
       kf6-kglobalaccel-devel kf6-kdeclarative-devel kdecoration-devel
-      plasma-workspace-devel libplasma-devel kwin-devel)
+      plasma-workspace-devel libplasma-devel kwin-devel dbus-devel)
 PINNED=()
 for d in "${DEPS[@]}"; do
     base="${d%-devel}"; base="${base%-private}"
@@ -45,7 +45,7 @@ done
 rpm -qa --qf '%{NAME} %{VERSION}-%{RELEASE}\n' | sort > /tmp/before.txt
 KEEP="$(rpm -qa --qf '%{NAME},' | sed 's/,$//')"
 dnf5 -y install --setopt=install_weak_deps=False --setopt="*.excludepkgs=${KEEP}" \
-    git cmake gcc-c++ extra-cmake-modules libepoxy-devel wayland-devel libdrm-devel \
+    git cmake gcc-c++ extra-cmake-modules libepoxy-devel wayland-devel libdrm-devel cargo pkgconf-pkg-config \
     "${PINNED[@]}" || true
 rpm -qa --qf '%{NAME} %{VERSION}-%{RELEASE}\n' | sort > /tmp/after.txt
 # Anything installed before that is gone or at another version now.
@@ -110,6 +110,24 @@ if git clone -q --depth 1 https://github.com/peterfajdiga/kwin4_effect_geometry_
     else
         echo "WARNING: geometry change package not found"
     fi
+fi
+
+# iPhone notifications: ancs-client (MIT, codeberg.org/chf/ancs-client),
+# built from a pinned release. It has no Fedora package for this release yet.
+# The final image starts it only once an iPhone is paired.
+ANCS_VER=1.1.4
+if command -v cargo > /dev/null &&
+   curl -sSfL --retry 3 -o /tmp/ancs.tar.gz "https://codeberg.org/chf/ancs-client/archive/${ANCS_VER}.tar.gz" &&
+   mkdir -p /tmp/ancs && tar -xzf /tmp/ancs.tar.gz -C /tmp/ancs --strip-components=1 &&
+   rm -f /tmp/ancs/rust-toolchain.toml /tmp/ancs/rust-toolchain &&
+   (cd /tmp/ancs && CARGO_HOME=/tmp/cargo cargo build --release --locked 2>&1 | tail -20) &&
+   [[ -x /tmp/ancs/target/release/ancs-client ]]; then
+    install -D -m 0755 /tmp/ancs/target/release/ancs-client /out/usr/bin/ancs-client
+    install -D -m 0644 /tmp/ancs/LICENSE* /out/usr/share/licenses/ancs-client/ 2>/dev/null ||
+        { mkdir -p /out/usr/share/licenses/ancs-client; cp /tmp/ancs/LICENSE* /out/usr/share/licenses/ancs-client/ 2>/dev/null || true; }
+    echo "Built ancs-client ${ANCS_VER}"
+else
+    echo "WARNING: ancs-client not built"
 fi
 
 # Every compiled file, so the final image can drop them if versions differ.
