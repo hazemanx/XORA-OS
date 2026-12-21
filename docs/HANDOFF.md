@@ -1,7 +1,7 @@
 # XORA OS: where we left off
 
 > Read this first in a new session, together with the full plan (Tech Wave
-> project doc `claude/xora-os-plan.md`). Last updated: 2026-12-21 (after run 52).
+> project doc `claude/xora-os-plan.md`). Last updated: 2026-12-21 (after run 58).
 
 ## Where the work lives
 - Repo: `hazemanx/xora-os`. All current work is on the branch **`screenshots`**
@@ -14,19 +14,19 @@
   `screenshots/` (budget.txt, health.txt, metrics.txt, shots, tour/).
 - Focus: PC build only (`xora-os-pc`). The Mac build comes after the PC one is solid.
 
-## State of the last run (run 52, 2026-12-21): all checks pass
+## State of the last run (run 58, 2026-12-21): all checks pass
 | Measure | Result | Ceiling |
 |---|---|---|
-| Idle memory | 1,263 MB | 1,325 MB |
-| Idle CPU | 0.22% | 1% |
-| Boot | 9.2 s (faster of two starts) | 13 s (not lowered yet) |
+| Idle memory | 1,269 MB | 1,325 MB |
+| Idle CPU | 0.18% | 1% |
+| Boot | 8.9 s (faster of two starts) | 13 s (not lowered yet) |
 | Services | 23 | 23 |
-| Disk (system, without user apps) | 6.3 GB | 6.6 GB |
+| Disk (system, without user apps) | 6.4 GB | 6.6 GB |
 | User apps (Office, Mail, Nearby Share + runtimes) | 3.7 GB | reported only |
-| Wake-ups/s | 161 | 200 |
+| Wake-ups/s | 160 | 200 |
 
 ## Done most recently
-- **Phone Link** (runs 53-56): pair a phone once over Bluetooth, like a car.
+- **Phone Link** (runs 53-58, verified run 58 on the test machine): pair a phone once over Bluetooth, like a car.
   Phone icon in the top bar (`org.xora.phone`, left of Capture), helper
   `/usr/libexec/xora/phone` (status JSON, pair, mirror-iphone,
   mirror-android, messages, send). Build: `build_files/57-phone-link.sh`
@@ -37,7 +37,7 @@
     Send row.
   - iPhone notifications: **ancs-client** 1.1.4 (MIT, codeberg chf/ancs-client;
     Apple's notification service for watches/cars). No Fedora 44 Copr build,
-    so built from source in the plugin stage. User service only enabled once an
+    so built from source in the plugin stage (git tag, cargo, dbus-devel). User service only enabled once an
     iPhone is paired (Apple vendor id 004C + phone icon in bluetoothctl).
   - iPhone mirroring: **UxPlay** 1.73.7 (GPL-3.0, Fedora package, unchanged;
     AirPlay, view-only). Runs only while on (max 2 h); network discovery (avahi,
@@ -52,7 +52,9 @@
   - Not testable on the test machine (no Bluetooth, no phone): actual pairing,
     texts, notifications, mirroring a real phone. Verified: everything
     installs, the menu, every button's no-phone message, the AirPlay receiver
-    starting and announcing itself. Next: test with T's real phones.
+    starting and announcing itself as "XORA" on the network (AirPlay record
+    seen), network discovery starting with it and stopping after, the window
+    named "iPhone Screen" in the dock. Next: test with T's real phones.
 - **Phone Sync v1 + Night Light tile** (run 47, verified). `phone-sync` backs up
   a nearby paired Android phone (paired through Phone / KDE Connect) into
   ~/Phone Backup/<phone>/: Photos & Videos (DCIM, Pictures, Movies) and
