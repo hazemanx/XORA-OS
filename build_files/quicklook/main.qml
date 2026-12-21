@@ -123,12 +123,14 @@ Window {
     Component {
         id: textView
         Flickable {
+            id: flick
             implicitWidth: 820; implicitHeight: Math.min(900, txt.implicitHeight + 40)
             clip: true
+            contentWidth: width
             contentHeight: txt.implicitHeight + 40
             Text {
                 id: txt
-                x: 20; y: 20; width: parent.width - 40
+                x: 20; y: 20; width: flick.width - 40
                 text: look.readText(win.current)
                 textFormat: Text.PlainText; wrapMode: Text.Wrap
                 color: "#e8e6f0"; font.family: "monospace"; font.pixelSize: 13
