@@ -1,33 +1,33 @@
-Seconds from power-on until the VM answered: 211
+Seconds from power-on until the VM answered: 210
 + echo
 
 + echo '== Boot time =='
 == Boot time ==
 + vm systemd-analyze
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost systemd-analyze
-Startup finished in 1.169s (kernel) + 2.394s (initrd) + 7.893s (userspace) = 11.458s 
-graphical.target reached after 7.885s in userspace.
+Startup finished in 1.202s (kernel) + 2.436s (initrd) + 10.458s (userspace) = 14.097s 
+graphical.target reached after 10.423s in userspace.
 + echo
 
 + echo '== Slowest startup items =='
 == Slowest startup items ==
 + vm 'systemd-analyze blame | head -15'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-analyze blame | head -15'
-45.792s xora-first-boot-apps.service
-12.156s flatpak-system-update.service
- 3.934s dev-ttyS3.device
- 3.934s sys-devices-platform-serial8250-serial8250:0-serial8250:0.3-tty-ttyS3.device
- 3.929s dev-ttyS0.device
- 3.929s sys-devices-pnp0-00:03-00:03:0-00:03:0.0-tty-ttyS0.device
- 3.918s sys-devices-platform-serial8250-serial8250:0-serial8250:0.2-tty-ttyS2.device
- 3.918s dev-ttyS2.device
- 3.899s sys-devices-pci0000:00-0000:00:04.0-virtio2-block-vda-vda1.device
- 3.899s dev-disk-by\x2dpartuuid-12acf230\x2d9fda\x2d4060\x2d9ba4\x2de5b46c66793a.device
- 3.899s dev-disk-by\x2dpath-pci\x2d0000:00:04.0\x2dpart1.device
- 3.899s dev-disk-by\x2dpath-pci\x2d0000:00:04.0\x2dpart-by\x2dpartuuid-12acf230\x2d9fda\x2d4060\x2d9ba4\x2de5b46c66793a.device
- 3.899s dev-disk-by\x2dpath-pci\x2d0000:00:04.0\x2dpart-by\x2dpartnum-1.device
- 3.899s dev-disk-by\x2dpath-virtio\x2dpci\x2d0000:00:04.0\x2dpart1.device
- 3.899s dev-vda1.device
+57.355s xora-first-boot-apps.service
+25.495s flatpak-system-update.service
+ 4.642s ldconfig.service
+ 4.604s dev-disk-by\x2dpath-pci\x2d0000:00:1f.2\x2data\x2d3.0.device
+ 4.604s dev-disk-by\x2dpath-pci\x2d0000:00:1f.2\x2data\x2d3.device
+ 4.604s dev-sr0.device
+ 4.604s sys-devices-pci0000:00-0000:00:1f.2-ata3-host2-target2:0:0-2:0:0:0-block-sr0.device
+ 4.604s dev-cdrom.device
+ 4.604s dev-disk-by\x2did-ata\x2dQEMU_DVD\x2dROM_QM00005.device
+ 4.604s dev-disk-by\x2ddiskseq-3.device
+ 4.597s dev-disk-by\x2ddesignator-root.device
+ 4.597s dev-disk-by\x2dpath-pci\x2d0000:00:04.0\x2dpart4.device
+ 4.597s dev-disk-by\x2dpath-virtio\x2dpci\x2d0000:00:04.0\x2dpart4.device
+ 4.597s dev-vda4.device
+ 4.597s sys-devices-pci0000:00-0000:00:04.0-virtio2-block-vda-vda4.device
 + echo
 
 + echo '== Memory (MB) =='
@@ -35,24 +35,24 @@ graphical.target reached after 7.885s in userspace.
 + vm 'free -m'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'free -m'
                total        used        free      shared  buff/cache   available
-Mem:            3892        1211         442          53        2548        2681
-Swap:           3891          37        3854
+Mem:            3890        1236         364          69        2615        2653
+Swap:           3889           0        3889
 + echo
 
 + echo '== Load and CPU =='
 == Load and CPU ==
 + vm 'cat /proc/loadavg; top -bn1 | head -15'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'cat /proc/loadavg; top -bn1 | head -15'
-0.06 0.35 0.21 1/412 4764
-top - 03:46:52 up 7 min,  2 users,  load average: 0.06, 0.35, 0.21
-Tasks: 219 total, 1 running, 218 sleep, 0 d-sleep, 0 stopped, 0 zombie
+0.26 0.57 0.34 1/411 4730
+top - 04:29:27 up 7 min,  2 users,  load average: 0.26, 0.57, 0.34
+Tasks: 218 total, 1 running, 217 sleep, 0 d-sleep, 0 stopped, 0 zombie
 %Cpu(s):  0.0 us,  1.2 sy,  0.0 ni, 98.8 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
-MiB Mem :   3892.6 total,    441.2 free,   1209.8 used,   2551.1 buff/cache     
-MiB Swap:   3892.0 total,   3855.0 free,     37.0 used.   2682.8 avail Mem 
+MiB Mem :   3890.6 total,    365.6 free,   1235.8 used,   2615.9 buff/cache     
+MiB Swap:   3890.0 total,   3889.8 free,      0.2 used.   2654.8 avail Mem 
 
     PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
-      1 root      20   0   43324  21604  12168 S   0.0   0.5   0:03.74 systemd
-      2 root      20   0       0      0      0 S   0.0   0.0   0:00.00 kthreadd
+      1 root      20   0   43356  22600  12196 S   0.0   0.6   0:06.05 systemd
+      2 root      20   0       0      0      0 S   0.0   0.0   0:00.01 kthreadd
       3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_wo+
       4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
       5 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
@@ -66,25 +66,25 @@ MiB Swap:   3892.0 total,   3855.0 free,     37.0 used.   2682.8 avail Mem
 + vm 'ps -eo rss,comm --sort=-rss | head -20'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'ps -eo rss,comm --sort=-rss | head -20'
   RSS COMMAND
-515168 plasmashell
-377196 kwin_wayland
-88584 kded6
-63596 kdeconnectd
-59284 xdg-desktop-por
-58704 org_kde_powerde
-58652 ksecretd
-54540 polkit-kde-auth
-53648 kaccess
-50176 Xwayland
-41568 kactivitymanage
-37120 startplasma-way
-35220 firewalld
-33484 plasmalogin-hel
-30088 ksmserver
-29136 baloo_file
-29064 gmenudbusmenupr
-28996 plasmalogin
-28628 wireplumber
+513268 plasmashell
+374520 kwin_wayland
+88572 kded6
+62952 kdeconnectd
+58828 org_kde_powerde
+58628 xdg-desktop-por
+57952 ksecretd
+54380 polkit-kde-auth
+54072 kaccess
+49688 Xwayland
+48272 firewalld
+41696 kactivitymanage
+36760 startplasma-way
+33424 plasmalogin-hel
+30064 ksmserver
+29792 baloo_file
+28924 gmenudbusmenupr
+28884 wireplumber
+28452 plasmalogin
 + echo
 
 + echo '== Running background services =='
@@ -149,8 +149,8 @@ composefs        32M   32M     0 100% /
 + vm 'cat /usr/share/xora/kwin-effects.txt'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'cat /usr/share/xora/kwin-effects.txt'
 kwin4_effect_geometry_change
-kwin4_effect_shapecorners
 glass
+kwin4_effect_shapecorners
 + echo
 
 + echo '== Light mode (user kwinrc) =='
@@ -163,7 +163,7 @@ glassEnabled=false
 kwin4_effect_shapecornersEnabled=false
 magiclampEnabled=false
 
-[Tiling][7ba6f893-0c70-4a0a-8565-1aec0b169787][03591d1c-869c-4ff9-bf2f-018d3a65e401]
+[Tiling][9409e44a-4c64-4840-a53a-63edd773d410][f3ef991f-4ef1-469c-a7bb-faf23928bdab]
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 --
@@ -179,9 +179,7 @@ Scale=1
 + vm 'coredumpctl list --no-pager 2>/dev/null'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'coredumpctl list --no-pager 2>/dev/null'
 TIME                         PID  UID  GID SIG     COREFILE EXE                        SIZE
-Mon 2026-12-21 03:44:56 UTC 4266 1000 1000 SIGSEGV present  /usr/libexec/kf6/kioworker 1.4M
-Mon 2026-12-21 03:44:56 UTC 4262 1000 1000 SIGSEGV present  /usr/libexec/kf6/kioworker 1.4M
-Mon 2026-12-21 03:44:56 UTC 4270 1000 1000 SIGSEGV present  /usr/libexec/kf6/kioworker 1.4M
+Mon 2026-12-21 04:27:28 UTC 4249 1000 1000 SIGSEGV present  /usr/libexec/kf6/kioworker 1.4M
 + for c in plasmashell kwin_wayland plasmalogin
 + echo
 
@@ -209,227 +207,226 @@ Mon 2026-12-21 03:44:56 UTC 4270 1000 1000 SIGSEGV present  /usr/libexec/kf6/kio
 == Fatal messages ==
 + vm 'echo xora | sudo -S journalctl -b --no-pager -o short-monotonic 2>/dev/null | grep -iE '\''fatal|qml:|\.qml:[0-9]+|segfault|core dumped|plasmalogin|Cannot load|not installed'\'' | grep -v '\''^ *Module '\'' | head -120'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'echo xora | sudo -S journalctl -b --no-pager -o short-monotonic 2>/dev/null | grep -iE '\''fatal|qml:|\.qml:[0-9]+|segfault|core dumped|plasmalogin|Cannot load|not installed'\'' | grep -v '\''^ *Module '\'' | head -120'
-[   10.744486] fedora systemd[1]: Starting fedora-kinoite-plasmalogin-workaround.service - Workaround for missing plasmalogin entries in /etc/shadow & /etc/gshadow on Kinoite...
-[   10.752876] fedora fedora-kinoite-plasmalogin-workaround[1752]: Checking plasmalogin entries in /etc/shadow & /etc/gshadow
-[   10.755332] fedora fedora-kinoite-plasmalogin-workaround[1752]: Nothing to do for /etc/shadow
-[   10.763061] fedora fedora-kinoite-plasmalogin-workaround[1752]: Nothing to do for /etc/gshadow
-[   10.763061] fedora fedora-kinoite-plasmalogin-workaround[1752]: Writing stamp file: /etc/.fedora-kinoite-plasmalogin-workaround
-[   10.863124] fedora audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=fedora-kinoite-plasmalogin-workaround comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
-[   10.864714] fedora systemd[1]: Finished fedora-kinoite-plasmalogin-workaround.service - Workaround for missing plasmalogin entries in /etc/shadow & /etc/gshadow on Kinoite.
-[   11.391895] fedora systemd[1]: Starting plasmalogin.service - Plasma Login Manager...
-[   11.411101] fedora systemd[1]: Started plasmalogin.service - Plasma Login Manager.
-[   11.410125] fedora audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=plasmalogin comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
-[   11.497967] fedora plasmalogin-helper[2021]: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
-[   11.518124] fedora audit[2021]: AUDIT1100 pid=2021 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:authentication grantors=pam_permit acct="plasma-setup" exe="/usr/libexec/plasmalogin-helper" hostname=? addr=? terminal=? res=success'
-[   11.521124] fedora audit[2021]: AUDIT1101 pid=2021 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:accounting grantors=pam_unix acct="plasma-setup" exe="/usr/libexec/plasmalogin-helper" hostname=? addr=? terminal=? res=success'
-[   11.523125] fedora audit[2021]: AUDIT1103 pid=2021 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:setcred grantors=pam_permit acct="plasma-setup" exe="/usr/libexec/plasmalogin-helper" hostname=? addr=? terminal=? res=success'
-[   11.525125] fedora audit[2021]: AUDIT2300 pid=2021 uid=0 auid=968 ses=1 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/libexec/plasmalogin-helper" hostname=fedora addr=? terminal=/dev/tty1 res=success'
-[   11.775670] fedora plasmalogin-helper[2021]: pam_unix(plasmalogin-autologin:session): session opened for user plasma-setup(uid=968) by plasma-setup(uid=0)
-[   11.775679] fedora plasmalogin-helper[2021]: pam_kwallet5(plasmalogin-autologin:session): pam_kwallet5: pam_sm_open_session
-[   11.775712] fedora plasmalogin-helper[2021]: pam_kwallet5(plasmalogin-autologin:session): pam_kwallet5: open_session called without kwallet5_key
-[   11.792125] fedora audit[2021]: AUDIT1105 pid=2021 uid=0 auid=968 ses=1 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_keyinit,pam_namespace,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="plasma-setup" exe="/usr/libexec/plasmalogin-helper" hostname=fedora addr=? terminal=/dev/tty1 res=success'
-[   11.794057] fedora plasmalogin-helper[2021]: Starting Wayland user session: "/etc/plasmalogin/wayland-session" "/usr/libexec/plasma-dbus-run-session-if-needed /usr/bin/startplasma-wayland"
-[   14.280177] fedora kwin_wayland_wrapper[2282]: Errors from xkbcomp are not fatal to the X server
-[   14.301145] fedora kwin_wayland_wrapper[2297]: Errors from xkbcomp are not fatal to the X server
-[   17.059803] fedora plasma-setup[2433]: file:///usr/share/plasma/packages/org.kde.plasmasetup.language/contents/ui/main.qml:120: ReferenceError: scrollToCurrentLanguage is not defined (exception occurred during delayed function evaluation)
-[  207.027853] ip-10-0-2-15.ec2.internal sudo[3057]:     xora : PWD=/var/home/xora ; USER=root ; COMMAND=/usr/sbin/sh -c 'touch /etc/plasma-setup-done; systemctl disable plasma-setup.service; systemctl restart plasmalogin'
-[  207.407405] ip-10-0-2-15.ec2.internal systemd[1]: Stopping plasmalogin.service - Plasma Login Manager...
-[  207.421124] ip-10-0-2-15.ec2.internal audit[2021]: AUDIT1106 pid=2021 uid=0 auid=968 ses=1 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:session_close grantors=pam_selinux,pam_loginuid,pam_selinux,pam_keyinit,pam_namespace,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="plasma-setup" exe="/usr/libexec/plasmalogin-helper" hostname=fedora addr=? terminal=/dev/tty1 res=success'
-[  207.421125] ip-10-0-2-15.ec2.internal audit[2021]: AUDIT1104 pid=2021 uid=0 auid=968 ses=1 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:setcred grantors=pam_permit acct="plasma-setup" exe="/usr/libexec/plasmalogin-helper" hostname=fedora addr=? terminal=/dev/tty1 res=success'
-[  207.422647] ip-10-0-2-15.ec2.internal plasmalogin-helper[2021]: pam_unix(plasmalogin-autologin:session): session closed for user plasma-setup
-[  207.422655] ip-10-0-2-15.ec2.internal plasmalogin-helper[2021]: pam_kwallet5(plasmalogin-autologin:session): pam_kwallet5: pam_sm_close_session
-[  207.433092] ip-10-0-2-15.ec2.internal systemd[1]: plasmalogin.service: Deactivated successfully.
-[  207.433367] ip-10-0-2-15.ec2.internal systemd[1]: Stopped plasmalogin.service - Plasma Login Manager.
-[  207.432125] ip-10-0-2-15.ec2.internal audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=plasmalogin comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
-[  207.438170] ip-10-0-2-15.ec2.internal systemd[1]: Starting plasmalogin.service - Plasma Login Manager...
-[  207.478125] ip-10-0-2-15.ec2.internal audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=plasmalogin comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
-[  207.479544] ip-10-0-2-15.ec2.internal systemd[1]: Started plasmalogin.service - Plasma Login Manager.
-[  207.691125] ip-10-0-2-15.ec2.internal audit[3230]: AUDIT1100 pid=3230 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:authentication grantors=pam_permit acct="plasmalogin" exe="/usr/libexec/plasmalogin-helper" hostname=? addr=? terminal=? res=success'
-[  207.691125] ip-10-0-2-15.ec2.internal audit[3230]: AUDIT1101 pid=3230 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:accounting grantors=pam_permit acct="plasmalogin" exe="/usr/libexec/plasmalogin-helper" hostname=? addr=? terminal=? res=success'
-[  207.691125] ip-10-0-2-15.ec2.internal audit[3230]: AUDIT1103 pid=3230 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:setcred grantors=pam_permit acct="plasmalogin" exe="/usr/libexec/plasmalogin-helper" hostname=? addr=? terminal=? res=success'
-[  207.693233] ip-10-0-2-15.ec2.internal plasmalogin-helper[3230]: pam_unix(plasmalogin-greeter:session): session opened for user plasmalogin(uid=967) by (uid=0)
-[  207.705586] ip-10-0-2-15.ec2.internal systemd-logind[1875]: New session 'c1' of user 'plasmalogin' with class 'greeter' and type 'wayland'.
-[  207.741125] ip-10-0-2-15.ec2.internal audit[3238]: AUDIT1101 pid=3238 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='op=PAM:accounting grantors=pam_unix acct="plasmalogin" exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
-[  207.741125] ip-10-0-2-15.ec2.internal audit[3238]: AUDIT1103 pid=3238 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='op=PAM:setcred grantors=? acct="plasmalogin" exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=failed'
-[  207.755278] ip-10-0-2-15.ec2.internal systemd-logind[1875]: New session '7' of user 'plasmalogin' with class 'manager-early' and type 'unspecified'.
-[  207.756041] ip-10-0-2-15.ec2.internal (systemd)[3238]: pam_unix(systemd-user:session): session opened for user plasmalogin(uid=967) by plasmalogin(uid=0)
-[  207.755125] ip-10-0-2-15.ec2.internal audit[3238]: AUDIT1105 pid=3238 uid=0 auid=967 ses=7 subj=system_u:system_r:init_t:s0 msg='op=PAM:session_open grantors=pam_selinux,pam_selinux,pam_loginuid,pam_keyinit,pam_namespace,pam_systemd_home,pam_umask,pam_keyinit,pam_limits,pam_systemd,pam_unix acct="plasmalogin" exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
-[  207.897644] ip-10-0-2-15.ec2.internal systemd[1]: Started session-c1.scope - Session c1 of User plasmalogin.
-[  207.898125] ip-10-0-2-15.ec2.internal audit[3230]: AUDIT1105 pid=3230 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_unix,pam_systemd acct="plasmalogin" exe="/usr/libexec/plasmalogin-helper" hostname=ip-10-0-2-15.ec2.internal addr=? terminal=/dev/tty1 res=success'
-[  207.899827] ip-10-0-2-15.ec2.internal plasmalogin-helper[3230]: Starting Wayland user session: "/etc/plasmalogin/wayland-session" "/usr/bin/startplasma-login-wayland"
-[  256.008837] ip-10-0-2-15.ec2.internal plasmalogin-helper[3531]: pam_kwallet5(plasmalogin:auth): pam_kwallet5: pam_sm_authenticate
-[  256.008125] ip-10-0-2-15.ec2.internal audit[3531]: AUDIT1100 pid=3531 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:authentication grantors=pam_unix acct="xora" exe="/usr/libexec/plasmalogin-helper" hostname=? addr=? terminal=? res=success'
-[  256.010125] ip-10-0-2-15.ec2.internal audit[3531]: AUDIT1101 pid=3531 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:accounting grantors=pam_unix acct="xora" exe="/usr/libexec/plasmalogin-helper" hostname=? addr=? terminal=? res=success'
-[  256.011542] ip-10-0-2-15.ec2.internal plasmalogin-helper[3531]: pam_kwallet5(plasmalogin:setcred): pam_kwallet5: pam_sm_setcred
-[  256.010125] ip-10-0-2-15.ec2.internal audit[3531]: AUDIT1103 pid=3531 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:setcred grantors=pam_unix acct="xora" exe="/usr/libexec/plasmalogin-helper" hostname=? addr=? terminal=? res=success'
-[  256.011124] ip-10-0-2-15.ec2.internal audit[3531]: AUDIT2300 pid=3531 uid=0 auid=1000 ses=8 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/libexec/plasmalogin-helper" hostname=ip-10-0-2-15.ec2.internal addr=? terminal=/dev/tty2 res=success'
-[  256.335529] ip-10-0-2-15.ec2.internal plasmalogin-helper[3531]: pam_unix(plasmalogin:session): session opened for user xora(uid=1000) by xora(uid=0)
-[  256.335739] ip-10-0-2-15.ec2.internal plasmalogin-helper[3531]: pam_kwallet5(plasmalogin:session): pam_kwallet5: pam_sm_open_session
-[  256.365519] ip-10-0-2-15.ec2.internal plasmalogin-helper[3564]: pam_kwallet5: final socket path: /run/user/1000/kwallet5.socket
-[  256.373125] ip-10-0-2-15.ec2.internal audit[3531]: AUDIT1105 pid=3531 uid=0 auid=1000 ses=8 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_keyinit,pam_namespace,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_kwallet5,pam_umask,pam_lastlog2 acct="xora" exe="/usr/libexec/plasmalogin-helper" hostname=ip-10-0-2-15.ec2.internal addr=? terminal=/dev/tty2 res=success'
-[  256.375597] ip-10-0-2-15.ec2.internal plasmalogin-helper[3531]: Starting Wayland user session: "/etc/plasmalogin/wayland-session" "/usr/libexec/plasma-dbus-run-session-if-needed /usr/bin/startplasma-wayland"
-[  258.440626] ip-10-0-2-15.ec2.internal kwin_wayland_wrapper[3760]: Errors from xkbcomp are not fatal to the X server
-[  258.465396] ip-10-0-2-15.ec2.internal kwin_wayland_wrapper[3779]: Errors from xkbcomp are not fatal to the X server
-[  261.170529] ip-10-0-2-15.ec2.internal plasmalogin-helper[3230]: pam_unix(plasmalogin-greeter:session): session closed for user plasmalogin
-[  261.170124] ip-10-0-2-15.ec2.internal audit[3230]: AUDIT1106 pid=3230 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:session_close grantors=pam_unix,pam_systemd acct="plasmalogin" exe="/usr/libexec/plasmalogin-helper" hostname=ip-10-0-2-15.ec2.internal addr=? terminal=/dev/tty1 res=success'
-[  261.172125] ip-10-0-2-15.ec2.internal audit[3230]: AUDIT1104 pid=3230 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:setcred grantors=pam_permit acct="plasmalogin" exe="/usr/libexec/plasmalogin-helper" hostname=ip-10-0-2-15.ec2.internal addr=? terminal=/dev/tty1 res=success'
-[  341.115548] ip-10-0-2-15.ec2.internal kernel: kioworker[4270]: segfault at 99 ip 00007f70ad9301c7 sp 00007ffc0db89130 error 6 in 0e2b9413314cf542503711dc9432b2b8887e7de8df20ff824fe2a5da30166f.file[5d1c7,7f70ad8d3000+122000] likely on CPU 0 (core 0, socket 0)
+[   13.069267] fedora systemd[1]: Starting fedora-kinoite-plasmalogin-workaround.service - Workaround for missing plasmalogin entries in /etc/shadow & /etc/gshadow on Kinoite...
+[   13.093619] fedora fedora-kinoite-plasmalogin-workaround[1751]: Checking plasmalogin entries in /etc/shadow & /etc/gshadow
+[   13.102734] fedora fedora-kinoite-plasmalogin-workaround[1751]: Nothing to do for /etc/shadow
+[   13.109479] fedora fedora-kinoite-plasmalogin-workaround[1751]: Nothing to do for /etc/gshadow
+[   13.109479] fedora fedora-kinoite-plasmalogin-workaround[1751]: Writing stamp file: /etc/.fedora-kinoite-plasmalogin-workaround
+[   13.225591] fedora systemd[1]: Finished fedora-kinoite-plasmalogin-workaround.service - Workaround for missing plasmalogin entries in /etc/shadow & /etc/gshadow on Kinoite.
+[   13.224698] fedora audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=fedora-kinoite-plasmalogin-workaround comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   13.967199] fedora systemd[1]: Starting plasmalogin.service - Plasma Login Manager...
+[   14.011746] fedora systemd[1]: Started plasmalogin.service - Plasma Login Manager.
+[   14.010698] fedora audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=plasmalogin comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   14.139824] fedora plasmalogin-helper[2010]: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+[   14.172699] fedora audit[2010]: AUDIT1100 pid=2010 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:authentication grantors=pam_permit acct="plasma-setup" exe="/usr/libexec/plasmalogin-helper" hostname=? addr=? terminal=? res=success'
+[   14.177697] fedora audit[2010]: AUDIT1101 pid=2010 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:accounting grantors=pam_unix acct="plasma-setup" exe="/usr/libexec/plasmalogin-helper" hostname=? addr=? terminal=? res=success'
+[   14.180697] fedora audit[2010]: AUDIT1103 pid=2010 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:setcred grantors=pam_permit acct="plasma-setup" exe="/usr/libexec/plasmalogin-helper" hostname=? addr=? terminal=? res=success'
+[   14.183698] fedora audit[2010]: AUDIT2300 pid=2010 uid=0 auid=968 ses=1 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/libexec/plasmalogin-helper" hostname=fedora addr=? terminal=/dev/tty1 res=success'
+[   14.564976] fedora plasmalogin-helper[2010]: pam_unix(plasmalogin-autologin:session): session opened for user plasma-setup(uid=968) by plasma-setup(uid=0)
+[   14.564992] fedora plasmalogin-helper[2010]: pam_kwallet5(plasmalogin-autologin:session): pam_kwallet5: pam_sm_open_session
+[   14.565080] fedora plasmalogin-helper[2010]: pam_kwallet5(plasmalogin-autologin:session): pam_kwallet5: open_session called without kwallet5_key
+[   14.584697] fedora audit[2010]: AUDIT1105 pid=2010 uid=0 auid=968 ses=1 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_keyinit,pam_namespace,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="plasma-setup" exe="/usr/libexec/plasmalogin-helper" hostname=fedora addr=? terminal=/dev/tty1 res=success'
+[   14.586608] fedora plasmalogin-helper[2010]: Starting Wayland user session: "/etc/plasmalogin/wayland-session" "/usr/libexec/plasma-dbus-run-session-if-needed /usr/bin/startplasma-wayland"
+[   19.122709] fedora kwin_wayland_wrapper[2268]: Errors from xkbcomp are not fatal to the X server
+[   19.157898] fedora kwin_wayland_wrapper[2289]: Errors from xkbcomp are not fatal to the X server
+[   24.714907] fedora plasma-setup[2426]: file:///usr/share/plasma/packages/org.kde.plasmasetup.language/contents/ui/main.qml:120: ReferenceError: scrollToCurrentLanguage is not defined (exception occurred during delayed function evaluation)
+[  205.550999] fedora sudo[3057]:     xora : PWD=/var/home/xora ; USER=root ; COMMAND=/usr/sbin/sh -c 'touch /etc/plasma-setup-done; systemctl disable plasma-setup.service; systemctl restart plasmalogin'
+[  206.000238] fedora systemd[1]: Stopping plasmalogin.service - Plasma Login Manager...
+[  206.030396] fedora plasmalogin-helper[2010]: pam_unix(plasmalogin-autologin:session): session closed for user plasma-setup
+[  206.028698] fedora audit[2010]: AUDIT1106 pid=2010 uid=0 auid=968 ses=1 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:session_close grantors=pam_selinux,pam_loginuid,pam_selinux,pam_keyinit,pam_namespace,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="plasma-setup" exe="/usr/libexec/plasmalogin-helper" hostname=fedora addr=? terminal=/dev/tty1 res=success'
+[  206.028697] fedora audit[2010]: AUDIT1104 pid=2010 uid=0 auid=968 ses=1 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:setcred grantors=pam_permit acct="plasma-setup" exe="/usr/libexec/plasmalogin-helper" hostname=fedora addr=? terminal=/dev/tty1 res=success'
+[  206.030413] fedora plasmalogin-helper[2010]: pam_kwallet5(plasmalogin-autologin:session): pam_kwallet5: pam_sm_close_session
+[  206.042952] fedora systemd[1]: plasmalogin.service: Deactivated successfully.
+[  206.041697] fedora audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=plasmalogin comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[  206.043320] fedora systemd[1]: Stopped plasmalogin.service - Plasma Login Manager.
+[  206.064619] fedora systemd[1]: Starting plasmalogin.service - Plasma Login Manager...
+[  206.206697] fedora audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=plasmalogin comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[  206.208394] fedora systemd[1]: Started plasmalogin.service - Plasma Login Manager.
+[  206.295697] fedora audit[3235]: AUDIT1100 pid=3235 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:authentication grantors=pam_permit acct="plasmalogin" exe="/usr/libexec/plasmalogin-helper" hostname=? addr=? terminal=? res=success'
+[  206.295697] fedora audit[3235]: AUDIT1101 pid=3235 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:accounting grantors=pam_permit acct="plasmalogin" exe="/usr/libexec/plasmalogin-helper" hostname=? addr=? terminal=? res=success'
+[  206.296697] fedora audit[3235]: AUDIT1103 pid=3235 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:setcred grantors=pam_permit acct="plasmalogin" exe="/usr/libexec/plasmalogin-helper" hostname=? addr=? terminal=? res=success'
+[  206.299540] fedora plasmalogin-helper[3235]: pam_unix(plasmalogin-greeter:session): session opened for user plasmalogin(uid=967) by (uid=0)
+[  206.318773] fedora systemd-logind[1872]: New session 'c1' of user 'plasmalogin' with class 'greeter' and type 'wayland'.
+[  206.367697] fedora audit[3240]: AUDIT1101 pid=3240 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='op=PAM:accounting grantors=pam_unix acct="plasmalogin" exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
+[  206.367697] fedora audit[3240]: AUDIT1103 pid=3240 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='op=PAM:setcred grantors=? acct="plasmalogin" exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=failed'
+[  206.379544] fedora systemd-logind[1872]: New session '7' of user 'plasmalogin' with class 'manager-early' and type 'unspecified'.
+[  206.380865] fedora (systemd)[3240]: pam_unix(systemd-user:session): session opened for user plasmalogin(uid=967) by plasmalogin(uid=0)
+[  206.378697] fedora audit[3240]: AUDIT1105 pid=3240 uid=0 auid=967 ses=7 subj=system_u:system_r:init_t:s0 msg='op=PAM:session_open grantors=pam_selinux,pam_selinux,pam_loginuid,pam_keyinit,pam_namespace,pam_systemd_home,pam_umask,pam_keyinit,pam_limits,pam_systemd,pam_unix acct="plasmalogin" exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
+[  206.556383] fedora systemd[1]: Started session-c1.scope - Session c1 of User plasmalogin.
+[  206.558698] fedora audit[3235]: AUDIT1105 pid=3235 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_unix,pam_systemd acct="plasmalogin" exe="/usr/libexec/plasmalogin-helper" hostname=fedora addr=? terminal=/dev/tty1 res=success'
+[  206.561330] fedora plasmalogin-helper[3235]: Starting Wayland user session: "/etc/plasmalogin/wayland-session" "/usr/bin/startplasma-login-wayland"
+[  254.885698] fedora audit[3517]: AUDIT1100 pid=3517 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:authentication grantors=pam_unix acct="xora" exe="/usr/libexec/plasmalogin-helper" hostname=? addr=? terminal=? res=success'
+[  254.887437] fedora plasmalogin-helper[3517]: pam_kwallet5(plasmalogin:auth): pam_kwallet5: pam_sm_authenticate
+[  254.893698] fedora audit[3517]: AUDIT1101 pid=3517 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:accounting grantors=pam_unix acct="xora" exe="/usr/libexec/plasmalogin-helper" hostname=? addr=? terminal=? res=success'
+[  254.894697] fedora audit[3517]: AUDIT1103 pid=3517 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:setcred grantors=pam_unix acct="xora" exe="/usr/libexec/plasmalogin-helper" hostname=? addr=? terminal=? res=success'
+[  254.896958] fedora plasmalogin-helper[3517]: pam_kwallet5(plasmalogin:setcred): pam_kwallet5: pam_sm_setcred
+[  254.895698] fedora audit[3517]: AUDIT2300 pid=3517 uid=0 auid=1000 ses=8 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/libexec/plasmalogin-helper" hostname=fedora addr=? terminal=/dev/tty2 res=success'
+[  255.441468] fedora plasmalogin-helper[3517]: pam_unix(plasmalogin:session): session opened for user xora(uid=1000) by xora(uid=0)
+[  255.441481] fedora plasmalogin-helper[3517]: pam_kwallet5(plasmalogin:session): pam_kwallet5: pam_sm_open_session
+[  255.484719] fedora plasmalogin-helper[3550]: pam_kwallet5: final socket path: /run/user/1000/kwallet5.socket
+[  255.538699] fedora audit[3517]: AUDIT1105 pid=3517 uid=0 auid=1000 ses=8 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_keyinit,pam_namespace,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_kwallet5,pam_umask,pam_lastlog2 acct="xora" exe="/usr/libexec/plasmalogin-helper" hostname=fedora addr=? terminal=/dev/tty2 res=success'
+[  255.542415] fedora plasmalogin-helper[3517]: Starting Wayland user session: "/etc/plasmalogin/wayland-session" "/usr/libexec/plasma-dbus-run-session-if-needed /usr/bin/startplasma-wayland"
+[  258.688925] fedora kwin_wayland_wrapper[3742]: Errors from xkbcomp are not fatal to the X server
+[  258.757952] fedora kwin_wayland_wrapper[3757]: Errors from xkbcomp are not fatal to the X server
+[  260.878510] fedora plasmalogin-helper[3235]: pam_unix(plasmalogin-greeter:session): session closed for user plasmalogin
+[  260.877697] fedora audit[3235]: AUDIT1106 pid=3235 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:session_close grantors=pam_unix,pam_systemd acct="plasmalogin" exe="/usr/libexec/plasmalogin-helper" hostname=fedora addr=? terminal=/dev/tty1 res=success'
+[  260.881697] fedora audit[3235]: AUDIT1104 pid=3235 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:setcred grantors=pam_permit acct="plasmalogin" exe="/usr/libexec/plasmalogin-helper" hostname=fedora addr=? terminal=/dev/tty1 res=success'
 + echo
 
 + echo '== Login screen and setup session: window manager log =='
 == Login screen and setup session: window manager log ==
 + vm 'echo xora | sudo -S journalctl -b --no-pager -o short-monotonic _UID=967 + _UID=968 2>/dev/null | grep -v '\''^ *#\|Module '\'' | grep -iE '\''kwin|wayland|drm|egl|opengl|plugin|effect|glass|shapecorner|failed|error|abort'\'' | head -150'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'echo xora | sudo -S journalctl -b --no-pager -o short-monotonic _UID=967 + _UID=968 2>/dev/null | grep -v '\''^ *#\|Module '\'' | grep -iE '\''kwin|wayland|drm|egl|opengl|plugin|effect|glass|shapecorner|failed|error|abort'\'' | head -150'
-[   12.176864] fedora systemd[2040]: Starting plasma-kwin_wayland.service - KDE Wayland Compositor...
-[   12.209469] fedora systemd[2040]: Started plasma-kwin_wayland.service - KDE Wayland Compositor.
-[   12.401218] fedora kwin_wayland[2159]: No backend specified, automatically choosing drm
-[   12.864618] fedora kwin_wayland_wrapper[2159]: MESA: info: could not get caps: Function not implemented
-[   12.864618] fedora kwin_wayland_wrapper[2159]: MESA: error: vdrm_device_connect failed
-[   12.864618] fedora kwin_wayland_wrapper[2159]: radv/amdgpu: failed to initialize device.
-[   12.865468] fedora kwin_wayland_wrapper[2159]: MESA: info: could not get caps: Function not implemented
-[   12.865742] fedora kwin_wayland_wrapper[2159]: MESA: info: could not get caps: Function not implemented
-[   12.865742] fedora kwin_wayland_wrapper[2159]: MESA: error: vdrm_device_connect failed
-[   12.865742] fedora kwin_wayland_wrapper[2159]: radv/amdgpu: failed to initialize device.
-[   12.865916] fedora kwin_wayland_wrapper[2159]: MESA: info: could not get caps: Function not implemented
-[   12.865916] fedora kwin_wayland_wrapper[2159]: MESA: error: vdrm_device_connect failed
-[   12.865916] fedora kwin_wayland_wrapper[2159]: radv/amdgpu: failed to initialize device.
-[   12.866093] fedora kwin_wayland_wrapper[2159]: MESA: info: could not get caps: Function not implemented
-[   12.866093] fedora kwin_wayland_wrapper[2159]: MESA: error: vdrm_device_connect failed
-[   12.866093] fedora kwin_wayland_wrapper[2159]: radv/amdgpu: failed to initialize device.
-[   12.972067] fedora kwin_wayland_wrapper[2159]: MESA: info: could not get caps: Function not implemented
-[   12.972067] fedora kwin_wayland_wrapper[2159]: MESA: error: vdrm_device_connect failed
-[   12.972067] fedora kwin_wayland_wrapper[2159]: radv/amdgpu: failed to initialize device.
-[   12.972593] fedora kwin_wayland_wrapper[2159]: MESA: info: could not get caps: Function not implemented
-[   12.972836] fedora kwin_wayland_wrapper[2159]: MESA: info: could not get caps: Function not implemented
-[   12.972836] fedora kwin_wayland_wrapper[2159]: MESA: error: vdrm_device_connect failed
-[   12.972836] fedora kwin_wayland_wrapper[2159]: radv/amdgpu: failed to initialize device.
-[   12.972971] fedora kwin_wayland_wrapper[2159]: MESA: info: could not get caps: Function not implemented
-[   12.972971] fedora kwin_wayland_wrapper[2159]: MESA: error: vdrm_device_connect failed
-[   12.972971] fedora kwin_wayland_wrapper[2159]: radv/amdgpu: failed to initialize device.
-[   12.973088] fedora kwin_wayland_wrapper[2159]: MESA: info: could not get caps: Function not implemented
-[   12.973088] fedora kwin_wayland_wrapper[2159]: MESA: error: vdrm_device_connect failed
-[   12.973088] fedora kwin_wayland_wrapper[2159]: radv/amdgpu: failed to initialize device.
-[   13.693855] fedora kwin_wayland[2159]: ShapeCorners: loading shaders...
-[   13.763453] fedora kwin_wayland[2159]: ShapeCorners: shaders loaded.
-[   13.763770] fedora kwin_wayland[2159]: ShapeCorners: Writing Breeze config
-[   13.845703] fedora kwin_wayland[2159]: Member visible of the object PlasmaQuick::Dialog overrides a member of the base object. Consider renaming it or adding final or override specifier
-[   14.107807] fedora ksplashqml[2165]: MESA-EGL: warning: failed to get driver name for fd -1
-[   14.108949] fedora ksplashqml[2165]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
-[   14.108949] fedora ksplashqml[2165]: MESA-EGL: warning: failed to get driver name for fd -1
-[   14.149913] fedora ksplashqml[2165]: MESA: error: vdrm_device_connect failed
-[   14.149913] fedora ksplashqml[2165]: radv/amdgpu: failed to initialize device.
-[   14.151919] fedora ksplashqml[2165]: MESA: error: vdrm_device_connect failed
-[   14.151919] fedora ksplashqml[2165]: radv/amdgpu: failed to initialize device.
-[   14.227529] fedora kwin_wayland_wrapper[2269]: linux_dmabuf_feedback.main_device: Failed to fetch DRM device
-[   14.227529] fedora kwin_wayland_wrapper[2269]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
-[   14.227529] fedora kwin_wayland_wrapper[2269]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
-[   14.227529] fedora kwin_wayland_wrapper[2269]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
-[   14.230815] fedora kwin_wayland_wrapper[2269]: No main linux-dmabuf device advertised by compositor
-[   14.230815] fedora kwin_wayland_wrapper[2269]: EGL setup failed, disabling glamor
-[   14.230815] fedora kwin_wayland_wrapper[2269]: Failed to initialize glamor, falling back to sw
-[   14.279063] fedora kwin_wayland_wrapper[2282]: The XKEYBOARD keymap compiler (xkbcomp) reports:
-[   14.279063] fedora kwin_wayland_wrapper[2282]: > Warning:          Multiple symbols for level 1/group 1 on key <FK23>
-[   14.279063] fedora kwin_wayland_wrapper[2282]: >                   Using F23, ignoring XF86TouchpadOff
-[   14.279063] fedora kwin_wayland_wrapper[2282]: > Warning:          Symbol map for key <FK23> redefined
-[   14.279063] fedora kwin_wayland_wrapper[2282]: >                   Using last definition for conflicting fields
-[   14.279063] fedora kwin_wayland_wrapper[2282]: > Warning:          Symbol map for key <FK24> redefined
-[   14.279063] fedora kwin_wayland_wrapper[2282]: >                   Using last definition for conflicting fields
-[   14.280177] fedora kwin_wayland_wrapper[2282]: Errors from xkbcomp are not fatal to the X server
-[   14.300427] fedora kwin_wayland_wrapper[2297]: The XKEYBOARD keymap compiler (xkbcomp) reports:
-[   14.300427] fedora kwin_wayland_wrapper[2297]: > Warning:          Unsupported maximum keycode 709, clipping.
-[   14.300427] fedora kwin_wayland_wrapper[2297]: >                   X11 cannot support keycodes above 255.
-[   14.300427] fedora kwin_wayland_wrapper[2297]: > Warning:          Virtual modifier Hyper multiply defined
-[   14.300427] fedora kwin_wayland_wrapper[2297]: >                   Using 0, ignoring 0
-[   14.300427] fedora kwin_wayland_wrapper[2297]: > Warning:          Virtual modifier ScrollLock multiply defined
-[   14.300427] fedora kwin_wayland_wrapper[2297]: >                   Using 0, ignoring 0
-[   14.301145] fedora kwin_wayland_wrapper[2297]: Errors from xkbcomp are not fatal to the X server
-[   14.450350] fedora ksplashqml[2165]: MESA: error: ZINK: failed to choose pdev
-[   14.457737] fedora ksplashqml[2165]: MESA-EGL: warning: egl: failed to create dri2 screen
-[   14.483170] fedora plasmashell[2181]: MESA-EGL: warning: failed to get driver name for fd -1
-[   14.488117] fedora plasmashell[2181]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
-[   14.488117] fedora plasmashell[2181]: MESA-EGL: warning: failed to get driver name for fd -1
-[   14.556569] fedora plasmashell[2181]: MESA: error: vdrm_device_connect failed
-[   14.556569] fedora plasmashell[2181]: radv/amdgpu: failed to initialize device.
-[   14.560215] fedora plasmashell[2181]: MESA: error: vdrm_device_connect failed
-[   14.560215] fedora plasmashell[2181]: radv/amdgpu: failed to initialize device.
-[   14.566310] fedora plasmashell[2181]: MESA: error: ZINK: failed to choose pdev
-[   14.567227] fedora plasmashell[2181]: MESA-EGL: warning: egl: failed to create dri2 screen
-[   14.602617] fedora kded6[2168]: Failed to connect to Bolt manager DBus interface: 
-[   14.668513] fedora org_kde_powerdevil[2266]: org.kde.powerdevil.chargethresholdhelper.getthreshold failed "Charge thresholds are not supported by the kernel for this hardware"
-[   14.668595] fedora org_kde_powerdevil[2266]: org.kde.powerdevil.backlighthelper.brightness failed -1
-[   14.752485] fedora systemd[2040]: Reached target plasma-workspace-wayland.target.
-[   14.840287] fedora org_kde_powerdevil[2266]: org.kde.powerdevil.chargethresholdhelper.getthreshold failed "Charge thresholds are not supported by the kernel for this hardware"
-[   15.230308] fedora kded6[2168]: Failed enumerating MM objects: "org.freedesktop.DBus.Error.NameHasNoOwner" 
+[   15.209969] fedora systemd[2031]: Starting plasma-kwin_wayland.service - KDE Wayland Compositor...
+[   15.276233] fedora systemd[2031]: Started plasma-kwin_wayland.service - KDE Wayland Compositor.
+[   15.588346] fedora kwin_wayland[2146]: No backend specified, automatically choosing drm
+[   16.602861] fedora kwin_wayland_wrapper[2146]: MESA: info: could not get caps: Function not implemented
+[   16.602861] fedora kwin_wayland_wrapper[2146]: MESA: error: vdrm_device_connect failed
+[   16.602861] fedora kwin_wayland_wrapper[2146]: radv/amdgpu: failed to initialize device.
+[   16.604785] fedora kwin_wayland_wrapper[2146]: MESA: info: could not get caps: Function not implemented
+[   16.605352] fedora kwin_wayland_wrapper[2146]: MESA: info: could not get caps: Function not implemented
+[   16.605352] fedora kwin_wayland_wrapper[2146]: MESA: error: vdrm_device_connect failed
+[   16.605352] fedora kwin_wayland_wrapper[2146]: radv/amdgpu: failed to initialize device.
+[   16.605612] fedora kwin_wayland_wrapper[2146]: MESA: info: could not get caps: Function not implemented
+[   16.605612] fedora kwin_wayland_wrapper[2146]: MESA: error: vdrm_device_connect failed
+[   16.605612] fedora kwin_wayland_wrapper[2146]: radv/amdgpu: failed to initialize device.
+[   16.605820] fedora kwin_wayland_wrapper[2146]: MESA: info: could not get caps: Function not implemented
+[   16.605820] fedora kwin_wayland_wrapper[2146]: MESA: error: vdrm_device_connect failed
+[   16.605820] fedora kwin_wayland_wrapper[2146]: radv/amdgpu: failed to initialize device.
+[   16.796227] fedora kwin_wayland_wrapper[2146]: MESA: info: could not get caps: Function not implemented
+[   16.796227] fedora kwin_wayland_wrapper[2146]: MESA: error: vdrm_device_connect failed
+[   16.796227] fedora kwin_wayland_wrapper[2146]: radv/amdgpu: failed to initialize device.
+[   16.797172] fedora kwin_wayland_wrapper[2146]: MESA: info: could not get caps: Function not implemented
+[   16.797537] fedora kwin_wayland_wrapper[2146]: MESA: info: could not get caps: Function not implemented
+[   16.797537] fedora kwin_wayland_wrapper[2146]: MESA: error: vdrm_device_connect failed
+[   16.797537] fedora kwin_wayland_wrapper[2146]: radv/amdgpu: failed to initialize device.
+[   16.797700] fedora kwin_wayland_wrapper[2146]: MESA: info: could not get caps: Function not implemented
+[   16.797700] fedora kwin_wayland_wrapper[2146]: MESA: error: vdrm_device_connect failed
+[   16.797700] fedora kwin_wayland_wrapper[2146]: radv/amdgpu: failed to initialize device.
+[   16.797842] fedora kwin_wayland_wrapper[2146]: MESA: info: could not get caps: Function not implemented
+[   16.797842] fedora kwin_wayland_wrapper[2146]: MESA: error: vdrm_device_connect failed
+[   16.797842] fedora kwin_wayland_wrapper[2146]: radv/amdgpu: failed to initialize device.
+[   18.157694] fedora kwin_wayland[2146]: ShapeCorners: loading shaders...
+[   18.291713] fedora kwin_wayland[2146]: ShapeCorners: shaders loaded.
+[   18.293087] fedora kwin_wayland[2146]: ShapeCorners: Writing Breeze config
+[   18.454223] fedora kwin_wayland[2146]: Member visible of the object PlasmaQuick::Dialog overrides a member of the base object. Consider renaming it or adding final or override specifier
+[   18.975041] fedora ksplashqml[2154]: MESA-EGL: warning: failed to get driver name for fd -1
+[   18.985035] fedora ksplashqml[2154]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+[   18.985035] fedora ksplashqml[2154]: MESA-EGL: warning: failed to get driver name for fd -1
+[   19.041812] fedora kwin_wayland_wrapper[2260]: linux_dmabuf_feedback.main_device: Failed to fetch DRM device
+[   19.041812] fedora kwin_wayland_wrapper[2260]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+[   19.041812] fedora kwin_wayland_wrapper[2260]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+[   19.041812] fedora kwin_wayland_wrapper[2260]: linux_dmabuf_feedback.tranche_target_device: Failed to fetch DRM device
+[   19.045049] fedora kwin_wayland_wrapper[2260]: No main linux-dmabuf device advertised by compositor
+[   19.045049] fedora kwin_wayland_wrapper[2260]: EGL setup failed, disabling glamor
+[   19.045049] fedora kwin_wayland_wrapper[2260]: Failed to initialize glamor, falling back to sw
+[   19.059882] fedora ksplashqml[2154]: MESA: error: vdrm_device_connect failed
+[   19.059962] fedora ksplashqml[2154]: radv/amdgpu: failed to initialize device.
+[   19.063061] fedora ksplashqml[2154]: MESA: error: vdrm_device_connect failed
+[   19.063099] fedora ksplashqml[2154]: radv/amdgpu: failed to initialize device.
+[   19.119590] fedora kwin_wayland_wrapper[2268]: The XKEYBOARD keymap compiler (xkbcomp) reports:
+[   19.119590] fedora kwin_wayland_wrapper[2268]: > Warning:          Multiple symbols for level 1/group 1 on key <FK23>
+[   19.119590] fedora kwin_wayland_wrapper[2268]: >                   Using F23, ignoring XF86TouchpadOff
+[   19.119590] fedora kwin_wayland_wrapper[2268]: > Warning:          Symbol map for key <FK23> redefined
+[   19.119590] fedora kwin_wayland_wrapper[2268]: >                   Using last definition for conflicting fields
+[   19.119590] fedora kwin_wayland_wrapper[2268]: > Warning:          Symbol map for key <FK24> redefined
+[   19.119590] fedora kwin_wayland_wrapper[2268]: >                   Using last definition for conflicting fields
+[   19.122709] fedora kwin_wayland_wrapper[2268]: Errors from xkbcomp are not fatal to the X server
+[   19.157898] fedora kwin_wayland_wrapper[2289]: The XKEYBOARD keymap compiler (xkbcomp) reports:
+[   19.157898] fedora kwin_wayland_wrapper[2289]: > Warning:          Unsupported maximum keycode 709, clipping.
+[   19.157898] fedora kwin_wayland_wrapper[2289]: >                   X11 cannot support keycodes above 255.
+[   19.157898] fedora kwin_wayland_wrapper[2289]: > Warning:          Virtual modifier Hyper multiply defined
+[   19.157898] fedora kwin_wayland_wrapper[2289]: >                   Using 0, ignoring 0
+[   19.157898] fedora kwin_wayland_wrapper[2289]: > Warning:          Virtual modifier ScrollLock multiply defined
+[   19.157898] fedora kwin_wayland_wrapper[2289]: >                   Using 0, ignoring 0
+[   19.157898] fedora kwin_wayland_wrapper[2289]: Errors from xkbcomp are not fatal to the X server
+[   19.383572] fedora ksplashqml[2154]: MESA: error: ZINK: failed to choose pdev
+[   19.393291] fedora ksplashqml[2154]: MESA-EGL: warning: egl: failed to create dri2 screen
+[   19.643267] fedora plasmashell[2172]: MESA-EGL: warning: failed to get driver name for fd -1
+[   19.647237] fedora plasmashell[2172]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+[   19.647237] fedora plasmashell[2172]: MESA-EGL: warning: failed to get driver name for fd -1
+[   19.662915] fedora kded6[2157]: Failed to connect to Bolt manager DBus interface: 
+[   19.726382] fedora plasmashell[2172]: MESA: error: vdrm_device_connect failed
+[   19.726382] fedora plasmashell[2172]: radv/amdgpu: failed to initialize device.
+[   19.739140] fedora plasmashell[2172]: MESA: error: vdrm_device_connect failed
+[   19.739140] fedora plasmashell[2172]: radv/amdgpu: failed to initialize device.
+[   19.744834] fedora plasmashell[2172]: MESA: error: ZINK: failed to choose pdev
+[   19.745569] fedora plasmashell[2172]: MESA-EGL: warning: egl: failed to create dri2 screen
+[   19.766319] fedora org_kde_powerdevil[2257]: org.kde.powerdevil.chargethresholdhelper.getthreshold failed "Charge thresholds are not supported by the kernel for this hardware"
+[   19.766404] fedora org_kde_powerdevil[2257]: org.kde.powerdevil.backlighthelper.brightness failed -1
+[   19.915389] fedora systemd[2031]: Reached target plasma-workspace-wayland.target.
+[   20.086429] fedora org_kde_powerdevil[2257]: org.kde.powerdevil.chargethresholdhelper.getthreshold failed "Charge thresholds are not supported by the kernel for this hardware"
+[   20.127850] fedora org_kde_powerdevil[2257]: org.kde.powerdevil.chargethresholdhelper.getconservationmode failed "Battery conservation mode is not supported"
+[   20.127864] fedora org_kde_powerdevil[2257]: org.kde.powerdevil.chargethresholdhelper.getconservationmode failed "Battery conservation mode is not supported"
+[   20.551784] fedora kded6[2157]: Failed enumerating MM objects: "org.freedesktop.DBus.Error.NameHasNoOwner" 
                                     "Could not activate remote peer 'org.freedesktop.ModemManager1': activation request failed: unknown unit"
-[   15.353315] fedora plasma-setup[2433]: MESA-EGL: warning: failed to get driver name for fd -1
-[   15.355702] fedora plasma-setup[2433]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
-[   15.355702] fedora plasma-setup[2433]: MESA-EGL: warning: failed to get driver name for fd -1
-[   15.398478] fedora kded6[2168]: PendingCall Error: "Could not activate remote peer 'org.bluez': unit failed"
-[   15.400544] fedora plasma-setup[2433]: MESA: error: vdrm_device_connect failed
-[   15.400544] fedora plasma-setup[2433]: radv/amdgpu: failed to initialize device.
-[   15.402065] fedora plasma-setup[2433]: MESA: error: vdrm_device_connect failed
-[   15.402065] fedora plasma-setup[2433]: radv/amdgpu: failed to initialize device.
-[   15.405841] fedora plasma-setup[2433]: MESA: error: ZINK: failed to choose pdev
-[   15.406194] fedora plasma-setup[2433]: MESA-EGL: warning: egl: failed to create dri2 screen
-[   15.591533] fedora kwin_wayland[2159]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/2159/root")
-[   15.593287] fedora polkit-kde-authentication-agent-1[2265]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/2265/root")
-[   15.593535] fedora kactivitymanagerd[2253]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.ActivityManager'")
-[   15.593787] fedora org_kde_powerdevil[2266]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.org_kde_powerdevil'")
-[   15.594257] fedora xembedsniproxy[2267]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.xembedsniproxy'")
-[   15.596259] fedora gmenudbusmenuproxy[2263]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.gmenudbusmenuproxy'")
-[   15.598508] fedora kded6[2168]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
-[   15.599167] fedora xdg-desktop-portal-kde[2524]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
-[   15.599278] fedora kwin_wayland[2159]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/2159/root")
-[   15.599523] fedora kdeconnectd[2431]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
-[   15.600106] fedora xembedsniproxy[2267]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.xembedsniproxy'")
-[   15.600414] fedora gmenudbusmenuproxy[2263]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.gmenudbusmenuproxy'")
-[   15.600762] fedora kaccess[2264]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
-[   15.600803] fedora org_kde_powerdevil[2266]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
-[   15.600820] fedora polkit-kde-authentication-agent-1[2265]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/2265/root")
-[   15.602103] fedora kactivitymanagerd[2253]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.ActivityManager'")
-[   15.730234] fedora systemd[2040]: dbus-:1.2-org.freedesktop.impl.portal.desktop.kwallet@0.service: Failed with result 'exit-code'.
-[   15.754325] fedora plasmashell[2181]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
-[   17.059803] fedora plasma-setup[2433]: file:///usr/share/plasma/packages/org.kde.plasmasetup.language/contents/ui/main.qml:120: ReferenceError: scrollToCurrentLanguage is not defined (exception occurred during delayed function evaluation)
-[   17.093818] fedora plasma-setup[2433]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
-[   75.005847] ip-10-0-2-15.ec2.internal systemd[2040]: dbus-:1.2-org.freedesktop.Notifications@0.service: Failed with result 'exit-code'.
-[   76.034681] ip-10-0-2-15.ec2.internal systemd[2040]: dbus-:1.2-org.kde.KSplash@1.service: Failed with result 'exit-code'.
-[  207.411960] ip-10-0-2-15.ec2.internal systemd[2040]: Stopped target plasma-workspace-wayland.target.
-[  207.465595] ip-10-0-2-15.ec2.internal kwin_wayland[2159]: Failed to find a working output layer configuration: EACCESS
-[  207.465605] ip-10-0-2-15.ec2.internal kwin_wayland[2159]: Enabled layers:
-[  207.465631] ip-10-0-2-15.ec2.internal kwin_wayland[2159]: src KWin::RectF(0,0 1440x900) -> dst KWin::Rect(0,0 1440x900)
-[  207.465676] ip-10-0-2-15.ec2.internal kwin_wayland[2159]: drmModeListLessees() failed: Permission denied
-[  207.466480] ip-10-0-2-15.ec2.internal kwin_wayland[2159]: Applying output configuration failed: EACCESS
-[  207.509170] ip-10-0-2-15.ec2.internal org_kde_powerdevil[2266]: [  2321][193.269333]    prop_subsystem:  drm
-[  207.509182] ip-10-0-2-15.ec2.internal org_kde_powerdevil[2266]: [  2321][193.269333]    syspath:         /sys/devices/pci0000:00/0000:00:02.0/drm/card1
-[  207.714952] ip-10-0-2-15.ec2.internal org_kde_powerdevil[2266]: [  2321][193.472212]    prop_subsystem:  drm
-[  207.714978] ip-10-0-2-15.ec2.internal org_kde_powerdevil[2266]: [  2321][193.472212]    syspath:         /sys/devices/pci0000:00/0000:00:02.0/drm/card1
-[  208.151415] ip-10-0-2-15.ec2.internal systemd[3238]: Starting plasma-login-kwin_wayland.service - KDE Window Manager (Login Manager Version)...
-[  208.229157] ip-10-0-2-15.ec2.internal kwin_wayland[3315]: KWIN environment variables: QList("KWIN_USE_OVERLAYS=0")
-[  208.297354] ip-10-0-2-15.ec2.internal kwin_wayland[3315]: No backend specified, automatically choosing drm
-[  208.313796] ip-10-0-2-15.ec2.internal kwin_wayland[3315]: Accepting client connections on sockets: QList("wayland-0")
-[  208.404460] ip-10-0-2-15.ec2.internal kwin_wayland[3315]: MESA: info: could not get caps: Function not implemented
-[  208.404460] ip-10-0-2-15.ec2.internal kwin_wayland[3315]: MESA: error: vdrm_device_connect failed
-[  208.404460] ip-10-0-2-15.ec2.internal kwin_wayland[3315]: radv/amdgpu: failed to initialize device.
-[  208.405425] ip-10-0-2-15.ec2.internal kwin_wayland[3315]: MESA: info: could not get caps: Function not implemented
-[  208.405732] ip-10-0-2-15.ec2.internal kwin_wayland[3315]: MESA: info: could not get caps: Function not implemented
-[  208.405732] ip-10-0-2-15.ec2.internal kwin_wayland[3315]: MESA: error: vdrm_device_connect failed
-[  208.405732] ip-10-0-2-15.ec2.internal kwin_wayland[3315]: radv/amdgpu: failed to initialize device.
-[  208.405897] ip-10-0-2-15.ec2.internal kwin_wayland[3315]: MESA: info: could not get caps: Function not implemented
-[  208.405897] ip-10-0-2-15.ec2.internal kwin_wayland[3315]: MESA: error: vdrm_device_connect failed
-[  208.405897] ip-10-0-2-15.ec2.internal kwin_wayland[3315]: radv/amdgpu: failed to initialize device.
-[  208.406047] ip-10-0-2-15.ec2.internal kwin_wayland[3315]: MESA: info: could not get caps: Function not implemented
-[  208.406047] ip-10-0-2-15.ec2.internal kwin_wayland[3315]: MESA: error: vdrm_device_connect failed
-[  208.406047] ip-10-0-2-15.ec2.internal kwin_wayland[3315]: radv/amdgpu: failed to initialize device.
-[  208.488333] ip-10-0-2-15.ec2.internal kwin_wayland[3315]: MESA: info: could not get caps: Function not implemented
-[  208.488333] ip-10-0-2-15.ec2.internal kwin_wayland[3315]: MESA: error: vdrm_device_connect failed
-[  208.488333] ip-10-0-2-15.ec2.internal kwin_wayland[3315]: radv/amdgpu: failed to initialize device.
-[  208.488957] ip-10-0-2-15.ec2.internal kwin_wayland[3315]: MESA: info: could not get caps: Function not implemented
-[  208.489298] ip-10-0-2-15.ec2.internal kwin_wayland[3315]: MESA: info: could not get caps: Function not implemented
-[  208.489298] ip-10-0-2-15.ec2.internal kwin_wayland[3315]: MESA: error: vdrm_device_connect failed
-[  208.489298] ip-10-0-2-15.ec2.internal kwin_wayland[3315]: radv/amdgpu: failed to initialize device.
-[  208.489455] ip-10-0-2-15.ec2.internal kwin_wayland[3315]: MESA: info: could not get caps: Function not implemented
-[  208.489455] ip-10-0-2-15.ec2.internal kwin_wayland[3315]: MESA: error: vdrm_device_connect failed
-[  208.489455] ip-10-0-2-15.ec2.internal kwin_wayland[3315]: radv/amdgpu: failed to initialize device.
+[   21.446216] fedora kded6[2157]: PendingCall Error: "Could not activate remote peer 'org.bluez': unit failed"
+[   21.711660] fedora plasma-setup[2426]: MESA-EGL: warning: failed to get driver name for fd -1
+[   21.714195] fedora plasma-setup[2426]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+[   21.714195] fedora plasma-setup[2426]: MESA-EGL: warning: failed to get driver name for fd -1
+[   21.766695] fedora plasma-setup[2426]: MESA: error: vdrm_device_connect failed
+[   21.766695] fedora plasma-setup[2426]: radv/amdgpu: failed to initialize device.
+[   21.768732] fedora plasma-setup[2426]: MESA: error: vdrm_device_connect failed
+[   21.768732] fedora plasma-setup[2426]: radv/amdgpu: failed to initialize device.
+[   21.776034] fedora plasma-setup[2426]: MESA: error: ZINK: failed to choose pdev
+[   21.776034] fedora plasma-setup[2426]: MESA-EGL: warning: egl: failed to create dri2 screen
+[   21.934388] fedora kactivitymanagerd[2244]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.ActivityManager'")
+[   21.935687] fedora org_kde_powerdevil[2257]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.org_kde_powerdevil'")
+[   21.935695] fedora gmenudbusmenuproxy[2254]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.gmenudbusmenuproxy'")
+[   21.938881] fedora org_kde_powerdevil[2257]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+[   21.940207] fedora kded6[2157]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+[   21.940230] fedora xdg-desktop-portal-kde[2516]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+[   21.941312] fedora polkit-kde-authentication-agent-1[2256]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/2256/root")
+[   21.941627] fedora kwin_wayland[2146]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/2146/root")
+[   21.946609] fedora kdeconnectd[2423]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+[   21.946881] fedora xembedsniproxy[2258]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.xembedsniproxy'")
+[   21.946902] fedora xembedsniproxy[2258]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.xembedsniproxy'")
+[   21.949499] fedora kactivitymanagerd[2244]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.ActivityManager'")
+[   21.949992] fedora kaccess[2255]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+[   21.951194] fedora polkit-kde-authentication-agent-1[2256]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/2256/root")
+[   21.954333] fedora gmenudbusmenuproxy[2254]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.gmenudbusmenuproxy'")
+[   21.954688] fedora kwin_wayland[2146]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/2146/root")
+[   21.989622] fedora plasma-setup[2426]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+[   22.155044] fedora systemd[2031]: dbus-:1.2-org.freedesktop.impl.portal.desktop.kwallet@0.service: Failed with result 'exit-code'.
+[   22.274922] fedora plasmashell[2172]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+[   24.714907] fedora plasma-setup[2426]: file:///usr/share/plasma/packages/org.kde.plasmasetup.language/contents/ui/main.qml:120: ReferenceError: scrollToCurrentLanguage is not defined (exception occurred during delayed function evaluation)
+[   82.006933] fedora systemd[2031]: dbus-:1.2-org.freedesktop.Notifications@0.service: Failed with result 'exit-code'.
+[   82.062198] fedora systemd[2031]: dbus-:1.2-org.kde.KSplash@1.service: Failed with result 'exit-code'.
+[  206.014916] fedora systemd[2031]: Stopped target plasma-workspace-wayland.target.
+[  206.049921] fedora kwin_wayland[2146]: Failed to find a working output layer configuration: EACCESS
+[  206.049933] fedora kwin_wayland[2146]: Enabled layers:
+[  206.049982] fedora kwin_wayland[2146]: src KWin::RectF(0,0 1440x900) -> dst KWin::Rect(0,0 1440x900)
+[  206.050172] fedora kwin_wayland[2146]: drmModeListLessees() failed: Permission denied
+[  206.052175] fedora kwin_wayland[2146]: Applying output configuration failed: EACCESS
+[  206.057133] fedora kwin_wayland[2146]: Failed to find a working output layer configuration: EACCESS
+[  206.057139] fedora kwin_wayland[2146]: Enabled layers:
+[  206.057168] fedora kwin_wayland[2146]: src KWin::RectF(0,0 1440x900) -> dst KWin::Rect(0,0 1440x900)
+[  206.057405] fedora kwin_wayland[2146]: drmModeListLessees() failed: Permission denied
+[  206.090370] fedora org_kde_powerdevil[2257]: [  2312][187.013045]    prop_subsystem:  drm
+[  206.090390] fedora org_kde_powerdevil[2257]: [  2312][187.013045]    syspath:         /sys/devices/pci0000:00/0000:00:02.0/drm/card1
+[  206.098405] fedora kwin_wayland[2146]: Applying output configuration failed: EACCESS
+[  206.101992] fedora kwin_wayland[2146]: Failed to find a working output layer configuration: EACCESS
+[  206.102066] fedora kwin_wayland[2146]: Enabled layers:
+[  206.102099] fedora kwin_wayland[2146]: src KWin::RectF(0,0 1440x900) -> dst KWin::Rect(0,0 1440x900)
+[  206.102300] fedora kwin_wayland[2146]: drmModeListLessees() failed: Permission denied
+[  206.102951] fedora kwin_wayland[2146]: Applying output configuration failed: EACCESS
+[  206.329350] fedora org_kde_powerdevil[2257]: [  2312][187.252028]    prop_subsystem:  drm
+[  206.329372] fedora org_kde_powerdevil[2257]: [  2312][187.252028]    syspath:         /sys/devices/pci0000:00/0000:00:02.0/drm/card1
+[  206.833186] fedora systemd[3240]: Starting plasma-login-kwin_wayland.service - KDE Window Manager (Login Manager Version)...
+[  206.949355] fedora kwin_wayland[3302]: KWIN environment variables: QList("KWIN_USE_OVERLAYS=0")
+[  207.091593] fedora kwin_wayland[3302]: No backend specified, automatically choosing drm
+[  207.096257] fedora kwin_wayland[3302]: Accepting client connections on sockets: QList("wayland-0")
+[  207.180410] fedora kwin_wayland[3302]: MESA: info: could not get caps: Function not implemented
+[  207.180410] fedora kwin_wayland[3302]: MESA: error: vdrm_device_connect failed
+[  207.180410] fedora kwin_wayland[3302]: radv/amdgpu: failed to initialize device.
+[  207.181517] fedora kwin_wayland[3302]: MESA: info: could not get caps: Function not implemented
+[  207.181884] fedora kwin_wayland[3302]: MESA: info: could not get caps: Function not implemented
+[  207.181884] fedora kwin_wayland[3302]: MESA: error: vdrm_device_connect failed
+[  207.181884] fedora kwin_wayland[3302]: radv/amdgpu: failed to initialize device.
+[  207.182194] fedora kwin_wayland[3302]: MESA: info: could not get caps: Function not implemented
+[  207.182194] fedora kwin_wayland[3302]: MESA: error: vdrm_device_connect failed
+[  207.182194] fedora kwin_wayland[3302]: radv/amdgpu: failed to initialize device.
+[  207.182332] fedora kwin_wayland[3302]: MESA: info: could not get caps: Function not implemented
 + echo
 
 + echo '== Kernel =='
@@ -447,10 +444,10 @@ Mon 2026-12-21 03:44:56 UTC 4270 1000 1000 SIGSEGV present  /usr/libexec/kf6/kio
      Loaded: loaded (/usr/lib/systemd/system/xora-first-boot-apps.service; static)
     Drop-In: /usr/lib/systemd/system/service.d
              └─10-timeout-abort.conf
-     Active: inactive (dead) since Mon 2026-12-21 03:42:42 UTC; 4min 12s ago
- Invocation: 2bbf6b7326184b3cafbfc37d67c7214f
+     Active: inactive (dead) since Mon 2026-12-21 04:25:10 UTC; 4min 21s ago
+ Invocation: b8ee8f3976134d098ab2bbaa853a2644
 TriggeredBy: ● xora-first-boot-apps.timer
-    Process: 2764 ExecStart=/usr/libexec/xora/first-boot-apps (code=exited, status=0/SUCCESS)
+   Main PID: 2756 (code=exited, status=0/SUCCESS)
 + echo
 
 + echo '== Version =='
@@ -467,32 +464,25 @@ VERSION_ID=44
 The time when unit became active or started is printed after the "@" character.
 The time the unit took to start is printed after the "+" character.
 
-graphical.target @5.423s
-└─power-profiles-daemon.service @5.348s +72ms
-  └─multi-user.target @5.345s
-    └─getty.target @5.345s
-      └─serial-getty@ttyS0.service @5.344s
-        └─plymouth-quit-wait.service @5.294s +37ms
-          └─systemd-user-sessions.service @5.273s +15ms
-            └─network.target @5.253s
-              └─NetworkManager.service @4.907s +346ms
-                └─network-pre.target @4.900s
-                  └─firewalld.service @4.897s
-                    └─basic.target @4.873s
-                      └─dbus-broker.service @4.752s +118ms
-                        └─dbus.socket @4.707s +415us
-                          └─sysinit.target @4.701s
-                            └─bootc-update-ca-trust.service @2.951s +1.749s
-                              └─local-fs.target @2.944s
-                                └─boot-efi.mount @2.805s +131ms
-                                  └─boot.mount @2.648s +131ms
-                                    └─dev-vda3.device
-3.658s sys-devices-platform-serial8250-serial8250:0-serial8250:0.3-tty-ttyS3.device
-3.658s dev-ttyS3.device
-3.645s dev-ttyS0.device
-3.645s sys-devices-pnp0-00:03-00:03:0-00:03:0.0-tty-ttyS0.device
-3.640s dev-disk-by\x2ddiskseq-3.device
-3.640s dev-cdrom.device
-3.640s sys-devices-pci0000:00-0000:00:1f.2-ata3-host2-target2:0:0-2:0:0:0-block-sr0.device
-3.640s dev-sr0.device
-Boot: first start 11.458 s, second start 8.836 s; judged: 8.836 s
+graphical.target @6.709s
+└─power-profiles-daemon.service @6.642s +66ms
+  └─multi-user.target @6.638s
+    └─bootloader-update.service @6.084s +552ms
+      └─basic.target @6.078s
+        └─dbus-broker.service @5.901s +175ms
+          └─dbus.socket @5.874s +2ms
+            └─sysinit.target @5.856s
+              └─bootc-update-ca-trust.service @3.620s +2.233s
+                └─local-fs.target @3.604s
+                  └─boot-efi.mount @3.413s +173ms
+                    └─boot.mount @3.214s +188ms
+                      └─dev-vda3.device
+4.219s dev-disk-by\x2dpath-pci\x2d0000:00:1f.2\x2data\x2d3.device
+4.219s dev-sr0.device
+4.219s sys-devices-pci0000:00-0000:00:1f.2-ata3-host2-target2:0:0-2:0:0:0-block-sr0.device
+4.219s dev-cdrom.device
+4.219s dev-disk-by\x2ddiskseq-3.device
+4.219s dev-disk-by\x2dpath-pci\x2d0000:00:1f.2\x2data\x2d3.0.device
+4.219s dev-disk-by\x2did-ata\x2dQEMU_DVD\x2dROM_QM00005.device
+4.194s dev-disk-by\x2dpath-pci\x2d0000:00:04.0\x2dpart-by\x2dpartnum-4.device
+Boot: first start 14.097 s, second start 10.165 s; judged: 10.165 s

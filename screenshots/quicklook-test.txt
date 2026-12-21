@@ -7,7 +7,7 @@ WARNING: The convert command is deprecated in IMv7, use "magick" instead of "con
 == Viewer ==
 + vm 'ls -l /usr/libexec/xora/xora-quicklook; ls /usr/share/kio/servicemenus/xora-quicklook.desktop; cat $HOME/.local/share/kxmlgui5/dolphin/dolphinui.rc'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'ls -l /usr/libexec/xora/xora-quicklook; ls /usr/share/kio/servicemenus/xora-quicklook.desktop; cat $HOME/.local/share/kxmlgui5/dolphin/dolphinui.rc'
--rwxr-xr-x. 1 root root 61272 Jan  1  1970 /usr/libexec/xora/xora-quicklook
+-rwxr-xr-x. 1 root root 61632 Jan  1  1970 /usr/libexec/xora/xora-quicklook
 /usr/share/kio/servicemenus/xora-quicklook.desktop
 <?xml version='1.0'?>
 <!DOCTYPE gui SYSTEM 'kpartgui.dtd'>
@@ -157,6 +157,8 @@ WARNING: The convert command is deprecated in IMv7, use "magick" instead of "con
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'rpm -q dolphin kf6-kio-core 2>/dev/null || rpm -q dolphin'
 dolphin-26.08.3-1.fc44.x86_64
 kf6-kio-core-6.32.0-1.fc44.x86_64
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'pgrep -a xora-quicklook > /dev/null && echo '\''open after arrows'\'''
+open after arrows
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'pgrep -a xora-quicklook && echo '\''still open'\'' || echo '\''closed by Space'\'''
 closed by Space
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'pgrep -a xora-quicklook > /dev/null && echo '\''direct: opens'\''; pkill xora-quicklook'
