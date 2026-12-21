@@ -36,6 +36,8 @@ menu.writeConfig("icon", "/usr/share/xora/blank.svg");
 menu.writeConfig("menuLabel", "XORA");
 bar.addWidget("org.kde.plasma.appmenu");
 bar.addWidget("org.kde.plasma.panelspacer");
+// Phone: pair a phone like a car, then backups, texts and mirroring.
+bar.addWidget("org.xora.phone");
 // Capture: Screenshot, Record Screen, Clip. Super+Shift+5 opens it, like the
 // Mac (the widget sets its own shortcut the first time it loads).
 bar.addWidget("org.xora.capture");

@@ -423,6 +423,36 @@ jobs:
           shot "17-control-center-night"
           mon "sendkey esc"; sleep 1
 
+          # Phone Link: what made it into the image, the Phone menu, and each
+          # button on a machine with no phone and no Bluetooth (the test
+          # machine). Mirroring an iPhone must start the AirPlay receiver and
+          # announce it on the network; the rest must explain what to do.
+          {
+            echo "== In the image =="; vm "cat /usr/share/xora/phone-link.txt"
+            echo "== Versions =="; vm "/usr/lib/xora/bin/imsg --version; /usr/lib/xora/scrcpy/scrcpy --version 2>&1 | head -1; uxplay -h 2>&1 | head -1; ancs-client --version 2>&1 | head -1"
+            echo "== iPhone notifications off until a phone is paired =="; vm "systemctl --user is-enabled ancs-client.service 2>&1; systemctl --user is-active ancs-client.service 2>&1"
+            echo "== Status =="; vm "/usr/libexec/xora/phone status"
+          } > shots/phone-link.txt 2>&1 || true
+          vm "/usr/libexec/xora/open-widget org.xora.phone" || true
+          sleep 3
+          shot "19-phone-menu"
+          mon "sendkey esc"; sleep 1
+          {
+            echo "== Mirror iPhone =="; vm "/usr/libexec/xora/phone mirror-iphone; sleep 6; systemctl --user is-active xora-mirror-iphone; pgrep -a uxplay; timeout 8 avahi-browse -rpt _airplay._tcp 2>/dev/null | grep -m2 '^=' || echo 'airplay: not announced (or avahi-browse missing)'"
+          } >> shots/phone-link.txt 2>&1 || true
+          shot "19-phone-mirror-iphone"
+          vm "/usr/libexec/xora/phone mirror-iphone; sleep 2; systemctl --user is-active xora-mirror-iphone || echo 'mirror stopped'" >> shots/phone-link.txt 2>&1 || true
+          sleep 2
+          vm "/usr/libexec/xora/phone mirror-android; echo exit \$?" >> shots/phone-link.txt 2>&1 || true
+          sleep 2
+          shot "19-phone-mirror-android"
+          vm "/usr/libexec/xora/phone pair; echo exit \$?" >> shots/phone-link.txt 2>&1 || true
+          sleep 2
+          shot "19-phone-pair"
+          cat shots/phone-link.txt
+          grep -q '"canMirrorAndroid":true' shots/phone-link.txt || { echo "Phone Link check: Android mirroring missing" | tee -a shots/phone-link.txt; BUDGET_FAILED=1; }
+          grep -q '"canText":true' shots/phone-link.txt || { echo "Phone Link check: iPhone texts missing" | tee -a shots/phone-link.txt; BUDGET_FAILED=1; }
+
           # Office essentials: what's installed, and the two work apps opening.
           {
             echo "== Apps installed on first boot =="; cat shots/apps.txt

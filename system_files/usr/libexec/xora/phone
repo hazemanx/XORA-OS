@@ -1,0 +1,147 @@
+#!/bin/bash
+# XORA Phone Link: what the Phone menu in the top bar runs.
+#
+#   phone status          one line of JSON for the menu
+#   phone pair            make this computer visible to a phone over Bluetooth
+#                         (like pairing a car); a PIN shows on both screens
+#   phone mirror-iphone   start or stop showing the iPhone's screen (AirPlay)
+#   phone mirror-android  show the Android phone's screen, with mouse and keys
+#   phone messages        the iPhone's latest texts (Bluetooth, like a car)
+#   phone send NUMBER TEXT  send a text through the iPhone
+#
+# Android notifications, texts and files go through Phone (KDE Connect).
+# Nothing here stays running except the iPhone notification service, and that
+# only starts once an iPhone has been paired.
+
+set -u
+LIB=/usr/lib/xora
+IMSG="${LIB}/bin/imsg"
+SCRCPY_DIR="${LIB}/scrcpy"
+STATE="${XDG_STATE_HOME:-$HOME/.local/state}/xora/phone"
+mkdir -p "${STATE}"
+
+notify() { # title body [icon]
+    gdbus call --session --dest org.freedesktop.Notifications \
+        --object-path /org/freedesktop/Notifications \
+        --method org.freedesktop.Notifications.Notify \
+        "Phone" 0 "${3:-smartphone}" "$1" "$2" "[]" "{}" 8000 > /dev/null 2>&1 || true
+}
+json_escape() { sed 's/\\/\\\\/g; s/"/\\"/g; s/\t/ /g' <<< "$1" | tr -d '\n'; }
+have() { command -v "$1" > /dev/null 2>&1; }
+bt() { timeout 4 bluetoothctl "$@" 2>/dev/null; }
+
+bluetooth_ready() {
+    have bluetoothctl || return 1
+    bt list | grep -q '^Controller'
+}
+
+# The first paired Apple phone: "MAC<TAB>name<TAB>connected(yes/no)"
+iphone() {
+    bluetooth_ready || return 0
+    local mac name info
+    while read -r _ mac name; do
+        [[ -n "${mac}" ]] || continue
+        info="$(bt info "${mac}")"
+        # Apple's Bluetooth vendor number is 004C; phones show as "phone".
+        if grep -qi 'Modalias: bluetooth:v004C' <<< "${info}" &&
+           grep -qi 'Icon: phone' <<< "${info}"; then
+            printf '%s\t%s\t%s\n' "${mac}" "${name}" \
+                "$(grep -q 'Connected: yes' <<< "${info}" && echo yes || echo no)"
+            return 0
+        fi
+    done < <(bt devices Paired)
+}
+
+# First time an iPhone is seen paired: point imsg at it and start the
+# notification service (it then starts with every sign-in).
+setup_iphone() { # mac
+    local mac="$1"
+    [[ -e "${STATE}/iphone-${mac}" ]] && return 0
+    [[ -x "${IMSG}" ]] && "${IMSG}" config set-device "${mac}" > /dev/null 2>&1
+    if have ancs-client; then
+        systemctl --user enable --now ancs-client.service > /dev/null 2>&1
+    fi
+    touch "${STATE}/iphone-${mac}"
+}
+
+mirroring_iphone() { systemctl --user is-active --quiet xora-mirror-iphone 2>/dev/null; }
+
+case "${1:-status}" in
+status)
+    bt_ok=false; bluetooth_ready && bt_ok=true
+    ip_line="$(iphone)"
+    ip_json='{"paired":false}'
+    if [[ -n "${ip_line}" ]]; then
+        IFS=$'\t' read -r mac name conn <<< "${ip_line}"
+        setup_iphone "${mac}" &
+        ip_json="$(printf '{"paired":true,"name":"%s","connected":%s}' \
+            "$(json_escape "${name}")" "$([[ ${conn} == yes ]] && echo true || echo false)")"
+    fi
+    android="$(/usr/libexec/xora/phone-sync status 2>/dev/null)"
+    [[ -n "${android}" ]] || android='{"paired":false}'
+    printf '{"bluetooth":%s,"iphone":%s,"android":%s,"canMirrorIphone":%s,"canMirrorAndroid":%s,"canText":%s,"notifications":%s,"mirroringIphone":%s}\n' \
+        "${bt_ok}" "${ip_json}" "${android}" \
+        "$(have uxplay && echo true || echo false)" \
+        "$([[ -x ${SCRCPY_DIR}/scrcpy ]] && echo true || echo false)" \
+        "$([[ -x ${IMSG} ]] && echo true || echo false)" \
+        "$(have ancs-client && echo true || echo false)" \
+        "$(mirroring_iphone && echo true || echo false)"
+    ;;
+
+pair)
+    if ! bluetooth_ready; then
+        notify "No Bluetooth" "This computer has no Bluetooth, or it's turned off. Android phones can still pair over Wi-Fi in Phone settings."
+        exit 2
+    fi
+    bt power on > /dev/null
+    if have ancs-client; then
+        systemctl --user start ancs-client.service > /dev/null 2>&1
+        ancs-client pair > /dev/null 2>&1 &
+    else
+        bt --timeout 120 discoverable on > /dev/null &
+    fi
+    notify "Ready to pair" "On your phone, open Settings › Bluetooth and choose \"$(hostname -s)\". Check that the PIN matches on both screens." bluetooth
+    ;;
+
+mirror-iphone)
+    if mirroring_iphone; then
+        systemctl --user stop xora-mirror-iphone
+        notify "Mirroring stopped" "The iPhone screen is no longer shown here." video-display
+        exit 0
+    fi
+    have uxplay || { notify "Not available" "iPhone mirroring isn't installed on this computer."; exit 2; }
+    # Runs only while mirroring is wanted, and at most two hours.
+    systemd-run --user --quiet --unit xora-mirror-iphone -p RuntimeMaxSec=7200 \
+        uxplay -n "$(hostname -s)" -nh -p
+    notify "Ready for your iPhone" "On your iPhone, open Control Center › Screen Mirroring and choose \"$(hostname -s)\"." video-display
+    ;;
+
+mirror-android)
+    [[ -x "${SCRCPY_DIR}/scrcpy" ]] || { notify "Not available" "Android mirroring isn't installed on this computer."; exit 2; }
+    export ADB="${SCRCPY_DIR}/adb" SCRCPY_SERVER_PATH="${SCRCPY_DIR}/scrcpy-server"
+    if ! "${ADB}" devices 2>/dev/null | awk 'NR>1 && $2=="device"' | grep -q .; then
+        notify "Connect your Android phone" "Plug it in with a USB cable. The first time, turn on USB debugging (Settings › Developer options) and tap Allow on the phone." smartphone
+        exit 3
+    fi
+    systemd-run --user --quiet --unit "xora-mirror-android-$(date +%s)" \
+        -E ADB="${ADB}" -E SCRCPY_SERVER_PATH="${SCRCPY_SERVER_PATH}" \
+        "${SCRCPY_DIR}/scrcpy" --window-title "Android" --stay-awake --turn-screen-off
+    ;;
+
+messages)
+    [[ -x "${IMSG}" ]] || exit 2
+    timeout 20 "${IMSG}" -q list --limit "${2:-6}" 2>/dev/null
+    ;;
+
+send)
+    [[ -x "${IMSG}" && $# -ge 3 ]] || exit 2
+    if timeout 30 "${IMSG}" -q send "$2" "$3" > /dev/null 2>&1; then
+        notify "Sent" "To $2"
+    else
+        notify "Not sent" "The iPhone didn't answer. Is it nearby with Bluetooth on?"
+        exit 1
+    fi
+    ;;
+
+*) echo "usage: phone status|pair|mirror-iphone|mirror-android|messages|send NUMBER TEXT" >&2; exit 2 ;;
+esac
