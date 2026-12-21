@@ -1,0 +1,41 @@
++ echo '== In the image =='
+== In the image ==
++ vm 'cat /usr/share/xora/phone-link.txt'
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'cat /usr/share/xora/phone-link.txt'
+imsg v0.5.0: yes
+scrcpy v5.1: yes
+uxplay: yes (uxplay-1.73.7-1.fc44.x86_64)
+ancs-client: no
+firewall: AirPlay ports open
++ echo '== Versions =='
+== Versions ==
++ vm '/usr/lib/xora/bin/imsg --version; /usr/lib/xora/scrcpy/scrcpy --version 2>&1 | head -1; uxplay -h 2>&1 | head -1; ancs-client --version 2>&1 | head -1'
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost '/usr/lib/xora/bin/imsg --version; /usr/lib/xora/scrcpy/scrcpy --version 2>&1 | head -1; uxplay -h 2>&1 | head -1; ancs-client --version 2>&1 | head -1'
+imsg 0.5.0
+scrcpy 5.1 <https://github.com/Genymobile/scrcpy>
+UxPlay 1.73.7: An open-source AirPlay mirroring server.
+bash: line 1: ancs-client: command not found
++ echo '== iPhone notifications off until a phone is paired =='
+== iPhone notifications off until a phone is paired ==
++ vm 'systemctl --user is-enabled ancs-client.service 2>&1; systemctl --user is-active ancs-client.service 2>&1'
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemctl --user is-enabled ancs-client.service 2>&1; systemctl --user is-active ancs-client.service 2>&1'
+not-found
+inactive
++ echo '== Status =='
+== Status ==
++ vm '/usr/libexec/xora/phone status'
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost '/usr/libexec/xora/phone status'
+{"bluetooth":false,"iphone":{"paired":false},"android":{"paired":false},"canMirrorIphone":true,"canMirrorAndroid":true,"canText":true,"notifications":false,"mirroringIphone":false}
++ echo '== Mirror iPhone =='
+== Mirror iPhone ==
++ vm '/usr/libexec/xora/phone mirror-iphone; sleep 6; systemctl --user is-active xora-mirror-iphone; pgrep -a uxplay; timeout 8 avahi-browse -rpt _airplay._tcp 2>/dev/null | grep -m2 '\''^='\'' || echo '\''airplay: not announced (or avahi-browse missing)'\'''
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost '/usr/libexec/xora/phone mirror-iphone; sleep 6; systemctl --user is-active xora-mirror-iphone; pgrep -a uxplay; timeout 8 avahi-browse -rpt _airplay._tcp 2>/dev/null | grep -m2 '\''^='\'' || echo '\''airplay: not announced (or avahi-browse missing)'\'''
+inactive
+airplay: not announced (or avahi-browse missing)
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost '/usr/libexec/xora/phone mirror-iphone; sleep 2; systemctl --user is-active xora-mirror-iphone || echo '\''mirror stopped'\'''
+inactive
+mirror stopped
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost '/usr/libexec/xora/phone mirror-android; echo exit $?'
+exit 3
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost '/usr/libexec/xora/phone pair; echo exit $?'
+exit 2
