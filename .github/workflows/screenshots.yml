@@ -356,6 +356,8 @@ jobs:
           vm "systemd-run --user --quiet dolphin" || true
           sleep 12
           python3 .github/scripts/vmctl.py tests/snap.txt "${SHOTS}/tour" || true
+          vm "systemd-run --user --quiet dolphin --new-window \$HOME/Documents" || true
+          sleep 6
           python3 .github/scripts/vmctl.py tests/snap-z.txt "${SHOTS}/tour" || true
           vm "echo xora-snap: \$(kreadconfig6 --file kwinrc --group Plugins --key xora-snapEnabled)" >> shots/snap-test.txt 2>&1 || true
           for f in shots/tour/[nz]*.ppm; do convert "$f" "${f%.ppm}.png" && rm -f "$f"; done
@@ -390,6 +392,10 @@ jobs:
           sleep 5
           shot "18-quicklook-direct"
           vm "pgrep -a xora-quicklook > /dev/null && echo 'direct: opens'; pkill xora-quicklook" >> shots/quicklook-test.txt 2>&1 || true
+          vm "systemd-run --user --quiet -p StandardError=file:/tmp/ql-err.txt -p StandardOutput=file:/tmp/ql-err.txt /usr/libexec/xora/xora-quicklook \$HOME/Documents/QuickLook/b-notes.txt" || true
+          sleep 5
+          shot "18-quicklook-text-direct"
+          vm "pkill xora-quicklook; sleep 1; echo '== viewer messages =='; cat /tmp/ql-err.txt" >> shots/quicklook-test.txt 2>&1 || true
           cat shots/quicklook-test.txt
           grep -q "direct: opens" shots/quicklook-test.txt || { echo "Quick Look check: viewer did not open" | tee -a shots/quicklook-test.txt; BUDGET_FAILED=1; }
           grep -q "open after arrows" shots/quicklook-test.txt || { echo "Quick Look check: Space in Files did not open it" | tee -a shots/quicklook-test.txt; BUDGET_FAILED=1; }
