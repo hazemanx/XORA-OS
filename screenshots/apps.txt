@@ -1,5 +1,0 @@
-+ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'flatpak list --system --app --columns=application,size'
-org.localsend.localsend_app	58.2 MB
-org.mozilla.thunderbird_esr	335.5 MB
-org.onlyoffice.desktopeditors	1.1 GB
-Disk: total 10297 MB, apps (Flatpak) 3844 MB
