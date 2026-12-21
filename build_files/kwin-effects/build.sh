@@ -117,8 +117,8 @@ fi
 # The final image starts it only once an iPhone is paired.
 ANCS_VER=1.1.4
 if command -v cargo > /dev/null &&
-   curl -sSfL --retry 3 -o /tmp/ancs.tar.gz "https://codeberg.org/chf/ancs-client/archive/${ANCS_VER}.tar.gz" &&
-   mkdir -p /tmp/ancs && tar -xzf /tmp/ancs.tar.gz -C /tmp/ancs --strip-components=1 &&
+   { git clone -q --depth 1 --branch "${ANCS_VER}" https://codeberg.org/chf/ancs-client.git /tmp/ancs ||
+     git clone -q --depth 1 --branch "v${ANCS_VER}" https://codeberg.org/chf/ancs-client.git /tmp/ancs; } &&
    rm -f /tmp/ancs/rust-toolchain.toml /tmp/ancs/rust-toolchain &&
    (cd /tmp/ancs && CARGO_HOME=/tmp/cargo cargo build --release --locked 2>&1 | tail -20) &&
    [[ -x /tmp/ancs/target/release/ancs-client ]]; then
