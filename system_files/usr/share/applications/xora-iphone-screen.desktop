@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=iPhone Screen
+Comment=Your iPhone's screen, mirrored over AirPlay
+Icon=video-display
+Exec=/usr/libexec/xora/phone mirror-iphone
+NoDisplay=true
+StartupWMClass=uxplay
+X-XORA-Note=Names the mirroring window in the dock (UxPlay's own window).

@@ -247,7 +247,7 @@ PlasmoidItem {
 
             // ---- Pairing and settings ---------------------------------
             Choice {
-                icon.name: "bluetooth"
+                icon.name: "preferences-system-bluetooth"
                 text: (root.st.iphone.paired || root.st.android.paired) ? "Pair Another Phone…" : "Pair a Phone…"
                 enabled: root.st.bluetooth
                 onClicked: root.act(root.helper + " pair", true)
