@@ -356,7 +356,9 @@ jobs:
           vm "systemd-run --user --quiet dolphin" || true
           sleep 12
           python3 .github/scripts/vmctl.py tests/snap.txt "${SHOTS}/tour" || true
-          for f in shots/tour/n*.ppm; do convert "$f" "${f%.ppm}.png" && rm -f "$f"; done
+          python3 .github/scripts/vmctl.py tests/snap-z.txt "${SHOTS}/tour" || true
+          vm "echo xora-snap: \$(kreadconfig6 --file kwinrc --group Plugins --key xora-snapEnabled)" >> shots/snap-test.txt 2>&1 || true
+          for f in shots/tour/[nz]*.ppm; do convert "$f" "${f%.ppm}.png" && rm -f "$f"; done
           vm "pkill dolphin" || true
           sleep 2
           # The engine behind it: a whole-screen shot saved without any window.

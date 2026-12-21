@@ -1,0 +1,17 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Authors": [{ "Name": "XORA" }],
+        "Category": "Window Management",
+        "Description": "Super+Z shows layouts for the active window, like Windows' Snap Layouts",
+        "EnabledByDefault": true,
+        "Icon": "view-split-left-right",
+        "Id": "xora-snap",
+        "License": "MIT",
+        "Name": "XORA Snap Picker",
+        "Version": "1.0"
+    },
+    "X-Plasma-API": "declarativescript",
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-MainScript": "ui/main.qml"
+}

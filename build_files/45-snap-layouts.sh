@@ -28,6 +28,7 @@ if grep -n 'sequence: "Meta' "${SC}"; then echo "KZones still has a Super shortc
 
 KW="kwriteconfig6 --file /etc/xdg/kwinrc"
 $KW --group Plugins --key kzonesEnabled true
+$KW --group Plugins --key xora-snapEnabled true   # Super+Z picker (our own script)
 S="--group Script-kzones"
 $KW $S --key enableZoneSelector true
 $KW $S --key enableZoneOverlay true

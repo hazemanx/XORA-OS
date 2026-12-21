@@ -1,0 +1,14 @@
+# Super+Z: the layout picker for the active window (Files). Click the left
+# half of the first layout; Files should fill the left half of the screen.
+move 790 465
+click 790 465
+wait 1
+key meta_l z
+wait 1.5
+shot z1-picker
+move 489 92
+wait 0.5
+shot z2-hover
+click 489 92
+wait 1.5
+shot z3-left-half
