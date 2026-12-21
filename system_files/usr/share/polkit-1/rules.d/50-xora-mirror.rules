@@ -1,11 +1,12 @@
 // XORA: the person signed in at this computer may start and stop network
 // discovery (avahi), which iPhone mirroring needs only while it's on.
-// Nothing else about system services changes.
+// (Admins also from the mirroring service itself, which stops discovery
+// when mirroring times out.) Nothing else about system services changes.
 polkit.addRule(function(action, subject) {
     if (action.id == "org.freedesktop.systemd1.manage-units" &&
         action.lookup("unit") == "avahi-daemon.service" &&
         (action.lookup("verb") == "start" || action.lookup("verb") == "stop") &&
-        subject.local && subject.active) {
+        ((subject.local && subject.active) || subject.isInGroup("wheel"))) {
         return polkit.Result.YES;
     }
 });

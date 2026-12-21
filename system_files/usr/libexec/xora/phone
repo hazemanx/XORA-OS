@@ -114,6 +114,7 @@ pair)
 mirror-iphone)
     if mirroring_iphone; then
         systemctl --user stop xora-mirror-iphone
+        systemctl stop avahi-daemon.service 2>/dev/null
         notify "Mirroring stopped" "The iPhone screen is no longer shown here." video-display
         exit 0
     fi
