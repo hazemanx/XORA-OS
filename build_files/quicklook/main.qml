@@ -14,15 +14,18 @@ Window {
     readonly property int maxW: Math.round(Screen.desktopAvailableWidth * 0.8)
     readonly property int maxH: Math.round(Screen.desktopAvailableHeight * 0.8)
 
+    // Runs after the index change has reached every binding (callLater), so
+    // the view picked always matches the file shown.
     function load() {
+        const k = look.kind(look.files[index])
         content.source = ""
         content.sourceComponent = undefined
-        if (kind === "video" || kind === "audio") content.source = "qrc:/Media.qml"
-        else content.sourceComponent = kind === "image" ? imageView
-                                     : kind === "pdf" ? pdfView
-                                     : kind === "text" ? textView : infoView
+        if (k === "video" || k === "audio") content.source = "qrc:/Media.qml"
+        else content.sourceComponent = k === "image" ? imageView
+                                     : k === "pdf" ? pdfView
+                                     : k === "text" ? textView : infoView
     }
-    onIndexChanged: load()
+    onIndexChanged: Qt.callLater(load)
     Component.onCompleted: load()
 
     // Size the window to what's shown, like the Mac: big photos and pages

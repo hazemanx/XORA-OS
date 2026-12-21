@@ -1,7 +1,7 @@
 # XORA OS: where we left off
 
 > Read this first in a new session, together with the full plan (Tech Wave
-> project doc `claude/xora-os-plan.md`). Last updated: 2026-12-20 (after run 47).
+> project doc `claude/xora-os-plan.md`). Last updated: 2026-12-21 (after run 51).
 
 ## Where the work lives
 - Repo: `hazemanx/xora-os`. All current work is on the branch **`screenshots`**
@@ -51,15 +51,16 @@
   Selection Mode (still on the toolbar). Also in the right-click menu.
   The patched-Dolphin add-on (dolphin-quicklook) was ruled out: it replaces
   the whole Files app.
-- **Super+Z snap picker** (run 50, verified) **+ Snap Assist** (run 51, in
-  test): our own KWin script
+- **Super+Z snap picker + Snap Assist** (runs 50-51, verified): our own KWin script
   `xora-snap` (system_files/usr/share/kwin/scripts/xora-snap). Super+Z shows
   four layouts at the top of the screen; click a zone and the window you were
   using fills it (8 px gaps). Snap Assist then offers the other open windows
   (thumbnail, icon, title) in each empty zone; click one to fill it, Esc or
-  15 s to dismiss. Enabled in /etc/xdg/kwinrc. **Open bug:** the Quick Look
-  text preview shows an empty page (photos and PDFs fine); run 51 captures the
-  viewer's error messages.
+  15 s to dismiss. Enabled in /etc/xdg/kwinrc. Verified in run 51: Super+Z put
+  Files in the left half, Snap Assist offered the second Files window, one
+  click filled the right half. Quick Look fix in run 52: flipping from a photo
+  to a text file showed an empty page (the view was picked before the new file
+  reached it); now picked after.
 - **Standard shortcuts** (run 46, all verified): Super is Command / the Windows
   key. Super+Q close/quit, Super+M or Super+H minimize, Super+Ctrl+F full screen,
   Super+L or Super+Ctrl+Q lock, Super+Shift+3 / Super+Shift+4 / Super+Shift+S
@@ -134,8 +135,7 @@
 
 ## Full to-do for the OS
 **Next phase (in order):**
-0. Navigation and control phase: done except Mission Control polish (and the
-   Quick Look text-preview bug).
+0. Navigation and control phase: done except Mission Control polish.
 1. ~~Screenshot menu~~ done (fix the Super+Shift+5 shortcut; Mac-style corner
    preview with Markup, Copy Text, Share still to come).
 2. ~~Office essentials~~ done (hide ONLYOFFICE's AI and cloud entries).

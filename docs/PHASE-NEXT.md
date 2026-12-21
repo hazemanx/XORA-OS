@@ -49,7 +49,7 @@ switching and Capture; this phase fills the rest, before device sync:
 5. Night Light tile in Control Center: built.
 6. Quick Look: Space in Files (own small viewer). Built and verified.
 7. Super+Z layout picker (own KWin script). Built and verified.
-8. Snap Assist after Super+Z (other windows offered in the empty zones). Built.
+8. Snap Assist after Super+Z (other windows offered in the empty zones). Built and verified.
 9. Still to do: Mission Control polish.
 
 ## Rules for this phase
