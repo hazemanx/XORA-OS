@@ -5,6 +5,7 @@
 //
 //   xora-quicklook FILE [FILE...]
 
+#include <algorithm>
 #include <QCryptographicHash>
 #include <QDesktopServices>
 #include <QDir>
@@ -40,8 +41,23 @@ class Look : public QObject
 {
     Q_OBJECT
     Q_PROPERTY(QStringList files MEMBER m_files CONSTANT)
+    Q_PROPERTY(int start MEMBER m_start CONSTANT)
 public:
-    explicit Look(const QStringList &files) : m_files(files) {}
+    // One file chosen: the arrow keys walk through its whole folder, in the
+    // order Files shows by default (folders first, then by name), like the Mac.
+    // Several chosen: the arrow keys walk through just those.
+    explicit Look(const QStringList &files) : m_files(files)
+    {
+        if (files.size() != 1) return;
+        const QFileInfo fi(files.first());
+        const QDir dir = fi.absoluteDir();
+        const QStringList names = dir.entryList(QDir::AllEntries | QDir::NoDotAndDotDot,
+            QDir::Name | QDir::DirsFirst | QDir::IgnoreCase | QDir::LocaleAware);
+        if (names.size() < 2 || names.size() > 5000) return;
+        m_files.clear();
+        for (const QString &n : names) m_files << dir.absoluteFilePath(n);
+        m_start = std::max(0, int(m_files.indexOf(fi.absoluteFilePath())));
+    }
 
     // image, video, audio, pdf, text, folder or other
     Q_INVOKABLE QString kind(const QString &path) const
@@ -120,6 +136,7 @@ public:
 
 private:
     QStringList m_files;
+    int m_start = 0;
     QMimeDatabase m_db;
 };
 

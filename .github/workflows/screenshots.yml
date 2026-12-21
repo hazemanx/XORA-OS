@@ -379,6 +379,7 @@ jobs:
           shot "18-quicklook-text"
           mon "sendkey right"; sleep 5
           shot "18-quicklook-pdf"
+          vm "pgrep -a xora-quicklook > /dev/null && echo 'open after arrows'" >> shots/quicklook-test.txt 2>&1 || true
           mon "sendkey spc"; sleep 2
           vm "pgrep -a xora-quicklook && echo 'still open' || echo 'closed by Space'" >> shots/quicklook-test.txt 2>&1 || true
           vm "pkill dolphin" || true
@@ -389,6 +390,8 @@ jobs:
           vm "pgrep -a xora-quicklook > /dev/null && echo 'direct: opens'; pkill xora-quicklook" >> shots/quicklook-test.txt 2>&1 || true
           cat shots/quicklook-test.txt
           grep -q "direct: opens" shots/quicklook-test.txt || { echo "Quick Look check: viewer did not open" | tee -a shots/quicklook-test.txt; BUDGET_FAILED=1; }
+          grep -q "open after arrows" shots/quicklook-test.txt || { echo "Quick Look check: Space in Files did not open it" | tee -a shots/quicklook-test.txt; BUDGET_FAILED=1; }
+          grep -q "closed by Space" shots/quicklook-test.txt || { echo "Quick Look check: Space did not close it" | tee -a shots/quicklook-test.txt; BUDGET_FAILED=1; }
 
           # Phone Sync: a fake phone folder stands in for a real phone. The
           # first backup copies everything, the second copies nothing new, and

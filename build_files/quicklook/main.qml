@@ -8,7 +8,7 @@ Window {
     color: "#17161c"
     visible: true
 
-    property int index: 0
+    property int index: look.start
     readonly property string current: look.files[index]
     readonly property string kind: look.kind(current)
     readonly property int maxW: Math.round(Screen.desktopAvailableWidth * 0.8)
