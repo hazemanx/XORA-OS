@@ -62,10 +62,20 @@ dnf5 -y install --setopt=install_weak_deps=False --skip-unavailable uxplay \
     gstreamer1-plugins-bad-free gstreamer1-plugin-openh264
 if command -v uxplay > /dev/null; then note "uxplay: yes ($(rpm -q uxplay))"; else note "uxplay: no"; fi
 
+# The Copr project may not have a build for this Fedora yet; a build for the
+# release before works too (a self-contained program, no shared libraries
+# beyond the basics).
 COPR_REPO=/etc/yum.repos.d/_copr-ancs-client.repo
-dnf5 -y copr enable krischan/ancs-client 2>/dev/null ||
-    curl -sSfL -o "${COPR_REPO}" \
-        "https://copr.fedorainfracloud.org/coprs/krischan/ancs-client/repo/fedora-$(rpm -E %fedora)/krischan-ancs-client-fedora-$(rpm -E %fedora).repo"
+FV="$(rpm -E %fedora)"
+for chroot in "fedora-${FV}" "fedora-$((FV - 1))"; do
+    if curl -sSfL -o "${COPR_REPO}" \
+        "https://copr.fedorainfracloud.org/coprs/krischan/ancs-client/repo/${chroot}/krischan-ancs-client-${chroot}.repo"; then
+        sed -i "s/\$releasever/${chroot#fedora-}/g" "${COPR_REPO}"
+        note "ancs-client source: Copr ${chroot}"
+        break
+    fi
+    rm -f "${COPR_REPO}"
+done
 if dnf5 -y install --setopt=install_weak_deps=False ancs-client; then
     note "ancs-client: yes ($(rpm -q ancs-client))"
 else
@@ -78,6 +88,11 @@ rm -f /etc/yum.repos.d/*ancs-client*.repo "${COPR_REPO}"
 systemctl --global disable ancs-client.service 2>/dev/null || true
 rm -f /usr/lib/systemd/user/default.target.wants/ancs-client.service \
       /etc/systemd/user/default.target.wants/ancs-client.service
+
+# AirPlay mirroring announces itself through the network-discovery service,
+# which XORA keeps off. Its socket is turned back on, so the service starts
+# the moment mirroring asks for it and not before.
+systemctl enable avahi-daemon.socket && note "network discovery: on demand"
 
 # AirPlay needs a few network ports open, only while mirroring is on (UxPlay
 # runs only then). Ports fixed with -p so the firewall rule can be exact.

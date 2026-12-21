@@ -64,6 +64,14 @@ setup_iphone() { # mac
     touch "${STATE}/iphone-${mac}"
 }
 
+# The name a phone shows for this computer.
+computer_name() {
+    local n; n="$(hostnamectl --pretty 2>/dev/null)"
+    [[ -n "${n}" ]] || n="$(hostname -s)"
+    [[ "${n}" == "fedora" || "${n}" == "localhost" ]] && n="XORA"
+    printf '%s' "${n}"
+}
+
 mirroring_iphone() { systemctl --user is-active --quiet xora-mirror-iphone 2>/dev/null; }
 
 case "${1:-status}" in
@@ -100,7 +108,7 @@ pair)
     else
         bt --timeout 120 discoverable on > /dev/null &
     fi
-    notify "Ready to pair" "On your phone, open Settings › Bluetooth and choose \"$(hostname -s)\". Check that the PIN matches on both screens." bluetooth
+    notify "Ready to pair" "On your phone, open Settings › Bluetooth and choose \"$(computer_name)\". Check that the PIN matches on both screens." bluetooth
     ;;
 
 mirror-iphone)
@@ -111,9 +119,15 @@ mirror-iphone)
     fi
     have uxplay || { notify "Not available" "iPhone mirroring isn't installed on this computer."; exit 2; }
     # Runs only while mirroring is wanted, and at most two hours.
+    systemctl --user reset-failed xora-mirror-iphone 2>/dev/null
     systemd-run --user --quiet --unit xora-mirror-iphone -p RuntimeMaxSec=7200 \
-        uxplay -n "$(hostname -s)" -nh -p
-    notify "Ready for your iPhone" "On your iPhone, open Control Center › Screen Mirroring and choose \"$(hostname -s)\"." video-display
+        uxplay -n "$(computer_name)" -nh -p
+    sleep 3
+    if ! mirroring_iphone; then
+        notify "Mirroring didn't start" "Something stopped the screen receiver. Try again in a moment." video-display
+        exit 1
+    fi
+    notify "Ready for your iPhone" "On your iPhone, open Control Center › Screen Mirroring and choose \"$(computer_name)\"." video-display
     ;;
 
 mirror-android)

@@ -360,7 +360,7 @@ jobs:
           sleep 6
           python3 .github/scripts/vmctl.py tests/snap-z.txt "${SHOTS}/tour" || true
           vm "echo xora-snap: \$(kreadconfig6 --file kwinrc --group Plugins --key xora-snapEnabled)" >> shots/snap-test.txt 2>&1 || true
-          for f in shots/tour/[nz]*.ppm; do convert "$f" "${f%.ppm}.png" && rm -f "$f"; done
+          for f in shots/tour/[nzp]*.ppm; do convert "$f" "${f%.ppm}.png" && rm -f "$f"; done
           vm "pkill dolphin" || true
           sleep 2
           # The engine behind it: a whole-screen shot saved without any window.
@@ -437,8 +437,13 @@ jobs:
           sleep 3
           shot "19-phone-menu"
           mon "sendkey esc"; sleep 1
+          printf 'click 1013 14\nwait 2\nshot p1-phone-click\n' > /tmp/phone-click.txt
+          python3 .github/scripts/vmctl.py /tmp/phone-click.txt "${SHOTS}/tour" || true
+          for f in shots/tour/p*.ppm; do convert "$f" "${f%.ppm}.png" && rm -f "$f"; done
+          mon "sendkey esc"; sleep 1
+          mon "sendkey esc"; sleep 1
           {
-            echo "== Mirror iPhone =="; vm "/usr/libexec/xora/phone mirror-iphone; sleep 6; systemctl --user is-active xora-mirror-iphone; pgrep -a uxplay; timeout 8 avahi-browse -rpt _airplay._tcp 2>/dev/null | grep -m2 '^=' || echo 'airplay: not announced (or avahi-browse missing)'"
+            echo "== Mirror iPhone =="; vm "/usr/libexec/xora/phone mirror-iphone; sleep 6; systemctl --user is-active xora-mirror-iphone; pgrep -a uxplay; timeout 8 avahi-browse -rpt _airplay._tcp 2>/dev/null | grep -m2 '^=' || echo 'airplay: not announced (or avahi-browse missing)'; journalctl --user -u xora-mirror-iphone -n 15 --no-pager; systemctl is-active avahi-daemon"
           } >> shots/phone-link.txt 2>&1 || true
           shot "19-phone-mirror-iphone"
           vm "/usr/libexec/xora/phone mirror-iphone; sleep 2; systemctl --user is-active xora-mirror-iphone || echo 'mirror stopped'" >> shots/phone-link.txt 2>&1 || true

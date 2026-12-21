@@ -75,7 +75,13 @@ PlasmoidItem {
             shell.run(helper + " messages 5")
         }
     }
-    Component.onCompleted: refresh()
+    // The activate action (used by /usr/libexec/xora/open-widget) only exists
+    // once the widget has a shortcut, so it gets one nobody would press.
+    Component.onCompleted: {
+        if (Plasmoid.globalShortcut.toString() === "")
+            Plasmoid.globalShortcut = "Meta+Ctrl+Alt+Shift+F10"
+        refresh()
+    }
 
     component Section: PlasmaComponents3.Label {
         Layout.fillWidth: true
