@@ -6,6 +6,7 @@ imsg v0.5.0: yes
 scrcpy v5.1: yes
 uxplay: yes (uxplay-1.73.7-1.fc44.x86_64)
 ancs-client: no
+network discovery: on demand
 firewall: AirPlay ports open
 + echo '== Versions =='
 == Versions ==
@@ -28,10 +29,26 @@ inactive
 {"bluetooth":false,"iphone":{"paired":false},"android":{"paired":false},"canMirrorIphone":true,"canMirrorAndroid":true,"canText":true,"notifications":false,"mirroringIphone":false}
 + echo '== Mirror iPhone =='
 == Mirror iPhone ==
-+ vm '/usr/libexec/xora/phone mirror-iphone; sleep 6; systemctl --user is-active xora-mirror-iphone; pgrep -a uxplay; timeout 8 avahi-browse -rpt _airplay._tcp 2>/dev/null | grep -m2 '\''^='\'' || echo '\''airplay: not announced (or avahi-browse missing)'\'''
-+ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost '/usr/libexec/xora/phone mirror-iphone; sleep 6; systemctl --user is-active xora-mirror-iphone; pgrep -a uxplay; timeout 8 avahi-browse -rpt _airplay._tcp 2>/dev/null | grep -m2 '\''^='\'' || echo '\''airplay: not announced (or avahi-browse missing)'\'''
++ vm '/usr/libexec/xora/phone mirror-iphone; sleep 6; systemctl --user is-active xora-mirror-iphone; pgrep -a uxplay; timeout 8 avahi-browse -rpt _airplay._tcp 2>/dev/null | grep -m2 '\''^='\'' || echo '\''airplay: not announced (or avahi-browse missing)'\''; journalctl --user -u xora-mirror-iphone -n 15 --no-pager; systemctl is-active avahi-daemon'
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost '/usr/libexec/xora/phone mirror-iphone; sleep 6; systemctl --user is-active xora-mirror-iphone; pgrep -a uxplay; timeout 8 avahi-browse -rpt _airplay._tcp 2>/dev/null | grep -m2 '\''^='\'' || echo '\''airplay: not announced (or avahi-browse missing)'\''; journalctl --user -u xora-mirror-iphone -n 15 --no-pager; systemctl is-active avahi-daemon'
 inactive
 airplay: not announced (or avahi-browse missing)
+Dec 21 12:39:17 ip-10-0-2-15.ec2.internal uxplay[8928]: MESA: info: could not get caps: Function not implemented
+Dec 21 12:39:17 ip-10-0-2-15.ec2.internal uxplay[8928]: MESA: error: vdrm_device_connect failed
+Dec 21 12:39:17 ip-10-0-2-15.ec2.internal uxplay[8928]: radv/amdgpu: failed to initialize device.
+Dec 21 12:39:17 ip-10-0-2-15.ec2.internal uxplay[8928]: MESA: info: could not get caps: Function not implemented
+Dec 21 12:39:17 ip-10-0-2-15.ec2.internal uxplay[8928]: MESA: info: could not get caps: Function not implemented
+Dec 21 12:39:17 ip-10-0-2-15.ec2.internal uxplay[8928]: MESA: error: vdrm_device_connect failed
+Dec 21 12:39:17 ip-10-0-2-15.ec2.internal uxplay[8928]: radv/amdgpu: failed to initialize device.
+Dec 21 12:39:17 ip-10-0-2-15.ec2.internal uxplay[8928]: MESA: error: ZINK: failed to choose pdev
+Dec 21 12:39:17 ip-10-0-2-15.ec2.internal uxplay[8928]: MESA-EGL: warning: egl: failed to create dri2 screen
+Dec 21 12:39:18 ip-10-0-2-15.ec2.internal uxplay[8928]: UxPlay 1.73.7: An Open-Source AirPlay mirroring and audio-streaming server.
+Dec 21 12:39:18 ip-10-0-2-15.ec2.internal uxplay[8928]: using network ports UDP 7011 6001 6000 TCP 7100 7000 7001
+Dec 21 12:39:18 ip-10-0-2-15.ec2.internal uxplay[8928]: using system MAC address 52:54:00:12:34:56
+Dec 21 12:39:18 ip-10-0-2-15.ec2.internal uxplay[8928]: Initialized server socket(s)
+Dec 21 12:39:18 ip-10-0-2-15.ec2.internal uxplay[8928]: *** ERROR: No DNS-SD Server found (DNSServiceRegister call returned kDNSServiceErr_Unknown)
+Dec 21 12:39:18 ip-10-0-2-15.ec2.internal systemd[3537]: xora-mirror-iphone.service: Consumed 623ms CPU time over 1.960s wall clock time, 77.3M memory peak.
+inactive
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost '/usr/libexec/xora/phone mirror-iphone; sleep 2; systemctl --user is-active xora-mirror-iphone || echo '\''mirror stopped'\'''
 inactive
 mirror stopped
