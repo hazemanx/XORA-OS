@@ -32,24 +32,24 @@ inactive
 + vm '/usr/libexec/xora/phone mirror-iphone; sleep 6; systemctl --user is-active xora-mirror-iphone; pgrep -a uxplay; timeout 8 avahi-browse -rpt _airplay._tcp 2>/dev/null | grep -m2 '\''^='\'' || echo '\''airplay: not announced (or avahi-browse missing)'\''; journalctl --user -u xora-mirror-iphone -n 15 --no-pager; systemctl is-active avahi-daemon'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost '/usr/libexec/xora/phone mirror-iphone; sleep 6; systemctl --user is-active xora-mirror-iphone; pgrep -a uxplay; timeout 8 avahi-browse -rpt _airplay._tcp 2>/dev/null | grep -m2 '\''^='\'' || echo '\''airplay: not announced (or avahi-browse missing)'\''; journalctl --user -u xora-mirror-iphone -n 15 --no-pager; systemctl is-active avahi-daemon'
 active
-8926 /usr/bin/uxplay -n XORA -nh -p
+8920 /usr/bin/uxplay -n XORA -nh -p
 =;enp0s1;IPv6;XORA;_airplay._tcp;local;fedora.local;10.0.2.15;7000;"vv=2" "srcvers=220.68" "pi=2e388006-13ba-4041-9a67-25dd4a43d536" "pk=c38a320906ef33482172e393f5e6ca674d9e9f89091bab346f731db950692354" "model=AppleTV3,2" "flags=0x4" "pw=false" "features=0x527FFEE6,0x0" "deviceid=52:54:00:12:34:56"
 =;enp0s1;IPv4;XORA;_airplay._tcp;local;fedora.local;10.0.2.15;7000;"vv=2" "srcvers=220.68" "pi=2e388006-13ba-4041-9a67-25dd4a43d536" "pk=c38a320906ef33482172e393f5e6ca674d9e9f89091bab346f731db950692354" "model=AppleTV3,2" "flags=0x4" "pw=false" "features=0x527FFEE6,0x0" "deviceid=52:54:00:12:34:56"
-Dec 22 12:05:43 fedora uxplay[8928]: MESA: info: could not get caps: Function not implemented
-Dec 22 12:05:43 fedora uxplay[8928]: MESA: error: vdrm_device_connect failed
-Dec 22 12:05:43 fedora uxplay[8928]: radv/amdgpu: failed to initialize device.
-Dec 22 12:05:43 fedora uxplay[8926]: MESA-EGL: warning: failed to get driver name for fd -1
-Dec 22 12:05:43 fedora uxplay[8926]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
-Dec 22 12:05:43 fedora uxplay[8926]: MESA-EGL: warning: failed to get driver name for fd -1
-Dec 22 12:05:43 fedora uxplay[8926]: MESA: info: could not get caps: Function not implemented
-Dec 22 12:05:43 fedora uxplay[8926]: MESA: error: vdrm_device_connect failed
-Dec 22 12:05:43 fedora uxplay[8926]: radv/amdgpu: failed to initialize device.
-Dec 22 12:05:43 fedora uxplay[8926]: MESA: info: could not get caps: Function not implemented
-Dec 22 12:05:43 fedora uxplay[8926]: MESA: info: could not get caps: Function not implemented
-Dec 22 12:05:43 fedora uxplay[8926]: MESA: error: vdrm_device_connect failed
-Dec 22 12:05:43 fedora uxplay[8926]: radv/amdgpu: failed to initialize device.
-Dec 22 12:05:43 fedora uxplay[8926]: MESA: error: ZINK: failed to choose pdev
-Dec 22 12:05:43 fedora uxplay[8926]: MESA-EGL: warning: egl: failed to create dri2 screen
+Dec 22 13:12:24 fedora uxplay[8922]: MESA: info: could not get caps: Function not implemented
+Dec 22 13:12:24 fedora uxplay[8922]: MESA: error: vdrm_device_connect failed
+Dec 22 13:12:24 fedora uxplay[8922]: radv/amdgpu: failed to initialize device.
+Dec 22 13:12:24 fedora uxplay[8920]: MESA-EGL: warning: failed to get driver name for fd -1
+Dec 22 13:12:24 fedora uxplay[8920]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+Dec 22 13:12:24 fedora uxplay[8920]: MESA-EGL: warning: failed to get driver name for fd -1
+Dec 22 13:12:24 fedora uxplay[8920]: MESA: info: could not get caps: Function not implemented
+Dec 22 13:12:24 fedora uxplay[8920]: MESA: error: vdrm_device_connect failed
+Dec 22 13:12:24 fedora uxplay[8920]: radv/amdgpu: failed to initialize device.
+Dec 22 13:12:24 fedora uxplay[8920]: MESA: info: could not get caps: Function not implemented
+Dec 22 13:12:24 fedora uxplay[8920]: MESA: info: could not get caps: Function not implemented
+Dec 22 13:12:24 fedora uxplay[8920]: MESA: error: vdrm_device_connect failed
+Dec 22 13:12:24 fedora uxplay[8920]: radv/amdgpu: failed to initialize device.
+Dec 22 13:12:24 fedora uxplay[8920]: MESA: error: ZINK: failed to choose pdev
+Dec 22 13:12:24 fedora uxplay[8920]: MESA-EGL: warning: egl: failed to create dri2 screen
 active
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost '/usr/libexec/xora/phone mirror-iphone; sleep 2; systemctl --user is-active xora-mirror-iphone || echo '\''mirror stopped'\'''
 inactive
