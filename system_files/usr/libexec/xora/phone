@@ -68,7 +68,7 @@ setup_iphone() { # mac
 computer_name() {
     local n; n="$(hostnamectl --pretty 2>/dev/null)"
     [[ -n "${n}" ]] || n="$(hostname -s)"
-    [[ "${n}" == "fedora" || "${n}" == "localhost" ]] && n="XORA"
+    [[ "${n}" == "fedora" || "${n}" == "localhost" || "${n}" == "xora" ]] && n="XORA"
     printf '%s' "${n}"
 }
 
