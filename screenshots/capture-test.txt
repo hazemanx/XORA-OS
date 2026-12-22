@@ -1,2 +1,0 @@
-+ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --quiet --wait --collect spectacle -b -n -f -o $HOME/Pictures/capture-test.png; file -N $HOME/Pictures/capture-test.png'
-/var/home/xora/Pictures/capture-test.png: PNG image data, 1440 x 900, 8-bit/color RGB, non-interlaced
