@@ -40,6 +40,25 @@ Mission Control polish; Store / Updates app; Settings pages; Activity Monitor
 energy view; Time Machine-style backups; power the Apple way; Today, Weather,
 Notification Center, lock-screen widgets.
 
+## Day-in-the-life test (run 61, 2026-12-22; tests/day-in-life.sh)
+Real apps used like an office worker, a coder and a creator on the 4 GB test
+machine. Shots: ci-logs screenshots/tour/d*.png; report day-in-life.txt.
+- Worked: Browser (Firefox) on the web, Super+Z side by side with Files;
+  Text Edit; VS Code installed from the store in 46 s and opened; Office
+  writing a document; Mail; Kdenlive + GIMP installed in 55 s and opened an
+  image; Music; Show All Windows with 11 windows open.
+- Memory: 2.2 GB with browser + Files, 2.6 GB with 11 windows open, of 3.9 GB.
+  Nothing froze or crashed.
+- Problems found: (1) no Terminal for coders (removed on purpose), and no
+  compilers on the system (gcc, make, node; toolbox and distrobox are there):
+  idea, a Developer add-on (Terminal + toolbox) in the store, hidden for
+  everyone else. (2) Most third-party apps keep menus in their own windows
+  (VS Code, Office, Kdenlive, GIMP, Browser): the biggest Mac-feel gap.
+  (3) Window buttons differ per app (VS Code and Office draw their own).
+  (4) VS Code and Office push sign-ins and AI on first start.
+  (5) Test-script bugs (typing across lines, closing apps between scenes)
+  fixed after the run; to be confirmed next run.
+
 ## Done most recently
 - **Top bar like the Mac** (run 59, verified): `org.xora.menubar` shows the
   app in front in bold ("Files"), then that app's menus (KDE's app-menu
