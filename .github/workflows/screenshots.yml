@@ -42,7 +42,7 @@ jobs:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     # Same runner as the disk builds (see build-disk.yml).
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    timeout-minutes: 110
     permissions:
       contents: write
       packages: write
@@ -492,6 +492,9 @@ jobs:
           shot "12-mail"
           vm "pkill -f thunderbird" || true
           sleep 2
+
+          # Day in the life: real apps, the way people would use them.
+          [[ "${HEALTH}" == ok ]] && { source tests/day-in-life.sh || true; }
 
           # Experiment, only when the desktop is down: take the compiled window
           # plugins out (temporary overlay, gone at reboot), restart the login

@@ -9,6 +9,7 @@ Tour lines (coordinates are screen pixels on the 1440x900 test screen):
   down X Y / up X Y   press / release the left button (for dragging)
   key K [K...]        press keys together, e.g. 'key esc', 'key ctrl q'
   hold K / release K  keep a key down (e.g. hold meta_l ... release meta_l)
+  type TEXT           type the rest of the line; \n presses Enter, \t Tab
   wait S              pause S seconds
   shot NAME           save a picture as NAME.ppm
   # ...               comment
@@ -44,6 +45,26 @@ def btn(down, which="left"):
 def keys(names, down):
     qmp("input-send-event", events=[{"type": "key", "data": {"down": down, "key": {"type": "qcode", "data": k}}} for k in names])
 
+PLAIN = {" ": "spc", ".": "dot", ",": "comma", "/": "slash", "-": "minus", "=": "equal",
+         ";": "semicolon", "'": "apostrophe", "[": "bracket_left", "]": "bracket_right",
+         "\\": "backslash", "`": "grave_accent"}
+SHIFTED = {"!": "1", "@": "2", "#": "3", "$": "4", "%": "5", "^": "6", "&": "7", "*": "8",
+           "(": "9", ")": "0", "_": "minus", "+": "equal", ":": "semicolon", '"': "apostrophe",
+           "<": "comma", ">": "dot", "?": "slash", "{": "bracket_left", "}": "bracket_right",
+           "|": "backslash", "~": "grave_accent"}
+
+def type_text(text):
+    text = text.replace("\\n", "\n").replace("\\t", "\t")
+    for ch in text:
+        if ch == "\n": combo = ["ret"]
+        elif ch == "\t": combo = ["tab"]
+        elif ch.isalpha() and ch.isupper(): combo = ["shift", ch.lower()]
+        elif ch.isalnum(): combo = [ch]
+        elif ch in PLAIN: combo = [PLAIN[ch]]
+        elif ch in SHIFTED: combo = ["shift", SHIFTED[ch]]
+        else: continue
+        keys(combo, True); time.sleep(0.02); keys(list(reversed(combo)), False); time.sleep(0.03)
+
 shots_dir = sys.argv[2]
 for line in open(sys.argv[1]):
     p = line.split()
@@ -68,6 +89,8 @@ for line in open(sys.argv[1]):
         keys(a, True)
     elif c == "release":
         keys(a, False)
+    elif c == "type":
+        type_text(line.rstrip("\n").split(" ", 1)[1] if " " in line.strip() else "")
     elif c == "wait":
         time.sleep(float(a[0]))
     elif c == "shot":
