@@ -29,7 +29,7 @@
 Tracked apart so design and testing don't blur the functionality number.
 | Score | Now | What it counts |
 |---|---|---|
-| Functionality | ~68% | What the OS can do, working on the test machine |
+| Functionality | ~70% | What the OS can do, working on the test machine |
 | Design | ~10% | XORA's own look (icons, font, water wallpapers, sounds, restyle); only colors/wallpaper/font picked so far |
 | Testing | ~35% | Automated test machine every push (strong); real hardware, real phones, battery, sleep, drivers: not started |
 
@@ -39,6 +39,28 @@ basic menus for apps that send none (Office, Mail); dock magnification;
 Mission Control polish; Store / Updates app; Settings pages; Activity Monitor
 energy view; Time Machine-style backups; power the Apple way; Today, Weather,
 Notification Center, lock-screen widgets.
+
+## Terminal + Developer Tools (run 64, verified)
+- **Terminal** is a standard app again (Konsole kept from the base, named
+  "Terminal", XORA profile: Breeze colours, 12 pt mono, no in-window menu bar
+  since the top bar has its menus). In the app grid and search, not the dock,
+  no key by default (Settings > Keyboard > Shortcuts). Fedora's Toolbx welcome
+  text is switched off (/etc/skel/.config/toolbox/host-welcome-shown).
+- **Developer Tools on demand**, like the Mac's Command Line Tools:
+  `/usr/bin/xora-devtools install|status|update|remove`; typing gcc, make,
+  node, cargo, go, clang… in Terminal offers to install them
+  (/etc/profile.d/xora-devtools.sh). They live in a toolbox container
+  "developer" (fedora-toolbox:44: gcc, g++, clang, make, cmake, ninja, gdb,
+  Node.js + npm, pip, Rust + cargo, Go, autotools) that shares the home folder;
+  launchers in ~/.local/bin run them, with a clean PATH inside so a launcher
+  can never call itself (run 62 found that loop: it ran the test machine out
+  of processes). Install took 51-97 s on the test machine. Verified: C, Node,
+  Python, Rust and make all compile/run, in Terminal and over SSH.
+- Also: flatpak-system-update.timer waits 1 h after start (it ran during the
+  idle-CPU measurement in run 63). Hostname set to "xora" in /etc/hostname, but
+  the prompt still says xora@fedora: something sets it at first boot; to fix.
+- Open question for T: a new name for Files (Finder's role): he suggested
+  "Library" or "Archive".
 
 ## Day-in-the-life test (run 61, 2026-12-22; tests/day-in-life.sh)
 Real apps used like an office worker, a coder and a creator on the 4 GB test
