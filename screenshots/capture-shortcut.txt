@@ -1,5 +1,0 @@
-+ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'grep -i -B1 '\''activate widget\|xora-capture\|xora-control'\'' ~/.config/kglobalshortcutsrc'
-activate task manager entry 9=Meta+9,Meta+9,Activate Task Manager Entry 9
-activate widget 10=Meta+Ctrl+Alt+Shift+F10,none,Activate Phone Widget
-activate widget 11=Meta+Ctrl+Alt+Shift+F11,none,Activate Capture Widget
-activate widget 28=Meta+Ctrl+Alt+Shift+F12,none,Activate Control Center Widget
