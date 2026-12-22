@@ -25,6 +25,21 @@
 | User apps (Office, Mail, Nearby Share + runtimes) | 3.7 GB | reported only |
 | Wake-ups/s | 150 | 200 |
 
+## Progress, three separate scores (T's call, 2026-12-21)
+Tracked apart so design and testing don't blur the functionality number.
+| Score | Now | What it counts |
+|---|---|---|
+| Functionality | ~68% | What the OS can do, working on the test machine |
+| Design | ~10% | XORA's own look (icons, font, water wallpapers, sounds, restyle); only colors/wallpaper/font picked so far |
+| Testing | ~35% | Automated test machine every push (strong); real hardware, real phones, battery, sleep, drivers: not started |
+
+Functionality left: Phone Sync finish (iPhone backup, restore by date, free up
+space, Settings page) and calls through the computer; XORA Nearby; Handoff;
+basic menus for apps that send none (Office, Mail); dock magnification;
+Mission Control polish; Store / Updates app; Settings pages; Activity Monitor
+energy view; Time Machine-style backups; power the Apple way; Today, Weather,
+Notification Center, lock-screen widgets.
+
 ## Done most recently
 - **Top bar like the Mac** (run 59, verified): `org.xora.menubar` shows the
   app in front in bold ("Files"), then that app's menus (KDE's app-menu
