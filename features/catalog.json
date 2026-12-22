@@ -17,14 +17,28 @@
     {
       "id": "terminal",
       "name": "Terminal",
-      "what": "A command line for people who want one. Not part of the base system.",
+      "what": "Terminal, a standard app like on the Mac (KDE Konsole, renamed). In the app grid and search, not the dock; no key until you give it one.",
       "repo": "https://invent.kde.org/utilities/konsole",
       "license": "GPL-2.0-or-later",
       "install": {
-        "type": "flatpak",
+        "type": "base",
         "id": "org.kde.konsole"
       },
       "approx_size_mb": 40,
+      "tier": "base",
+      "category": "Tools"
+    },
+    {
+      "id": "developer-tools",
+      "name": "Developer Tools",
+      "what": "C, C++ (gcc, clang), make, cmake, gdb, Node.js, Python pip, Rust, Go. Installed the first time you type one of them in Terminal (or xora-devtools install), into a toolbox container that shares your home folder; launchers in ~/.local/bin.",
+      "repo": "https://github.com/containers/toolbox",
+      "license": "Apache-2.0 (toolbox); each tool its own",
+      "install": {
+        "type": "on-demand",
+        "command": "xora-devtools install"
+      },
+      "approx_size_mb": 1500,
       "tier": "addon",
       "category": "Tools"
     },

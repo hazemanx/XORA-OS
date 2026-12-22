@@ -1,6 +1,6 @@
 #!/bin/bash
 # Plain words and fewer technical doors.
-# Apps are named for what they do, terminal and admin entry points are hidden,
+# Apps are named for what they do, admin entry points are hidden,
 # and right-click menus are trimmed to what a person actually uses.
 
 set -ouex pipefail
@@ -35,14 +35,15 @@ name org.kde.kwrite.desktop         "Text Edit"    "Write plain text"
 name org.kde.skanpage.desktop       "Scanner"      "Scan documents and photos"
 name org.kde.plasma-systemmonitor.desktop "Activity Monitor" "See what apps are using"
 
-# Terminal: not part of the base (it showed up in favorites even when hidden).
-# KDE's crash reporter (DrKonqi) pulls it in and runs a service after every
-# crash; crashes are still recorded in the system log without it.
-# A terminal becomes an add-on for people who want one. If something needs
-# Konsole, it stays installed but hidden.
-if ! rpm -e plasma-drkonqi konsole; then
-    [[ -f "${A}/org.kde.konsole.desktop" ]] && echo "NoDisplay=true" >> "${A}/org.kde.konsole.desktop"
-fi
+# Terminal: a standard app, like on the Mac. Not in the dock; found in the
+# app grid, search and Applications. No key by default (Settings > Keyboard >
+# Shortcuts can give it one). The developer tools behind it come on demand:
+# see /usr/bin/xora-devtools.
+name org.kde.konsole.desktop        "Terminal"     "Type commands"
+sed -i '/^X-KDE-Shortcuts=/d' "${A}/org.kde.konsole.desktop" || true
+# KDE's crash reporter (DrKonqi) runs a service after every crash; crashes are
+# still recorded in the system log without it.
+rpm -e plasma-drkonqi || echo "kept plasma-drkonqi (needed by something)"
 
 # Tools a terminal-free OS doesn't put in front of people:
 #   kio-admin  -> "Act as Administrator" in Files

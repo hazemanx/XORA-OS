@@ -20,7 +20,8 @@ systemctl disable ModemManager.service || true
 systemctl disable avahi-daemon.service avahi-daemon.socket || true
 
 # Rebuilding the manual-page index cost 12.6 seconds at boot.
-# XORA is terminal-free, so nobody reads man pages on it.
+# Manual pages still open in Terminal (man finds them without the index);
+# only searching them by keyword needs it.
 systemctl mask fedora-atomic-desktop-mandb-update.service || true
 
 # Enterprise network logins (Kerberos): not used on personal computers.

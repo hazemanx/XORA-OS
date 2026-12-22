@@ -1,0 +1,82 @@
+#!/bin/bash
+# XORA Developer Tools: compilers and coding tools, installed the first time
+# someone needs them (like the Mac's Command Line Tools). The base system
+# stays light; the tools live in their own container (toolbox) that shares
+# your home folder, and each tool gets a small launcher in ~/.local/bin, so
+# typing gcc, make, node or cargo in Terminal just works.
+#
+#   xora-devtools install [--yes]   download and set up (about 1.5 GB, once)
+#   xora-devtools status            installed or not, and what's inside
+#   xora-devtools update            update the tools
+#   xora-devtools remove            take them away again
+
+set -u
+BOX=developer
+IMAGE="registry.fedoraproject.org/fedora-toolbox:$(rpm -E %fedora)"
+BIN="${HOME}/.local/bin"
+MARK="${XDG_STATE_HOME:-$HOME/.local/state}/xora/devtools-installed"
+PACKAGES=(gcc gcc-c++ make cmake ninja-build gdb clang clang-tools-extra
+          nodejs npm python3-pip python3-devel rust cargo golang
+          git pkgconf-pkg-config autoconf automake libtool which)
+# Commands that get a launcher on the system.
+TOOLS=(gcc g++ cc c++ cpp make cmake ninja gdb clang clang++ clang-format clangd
+       node npm npx corepack pip pip3 cargo rustc rustfmt go gofmt
+       autoconf automake libtool pkg-config)
+
+installed() { [[ -e "${MARK}" ]] && podman container exists "${BOX}" 2>/dev/null; }
+
+write_launchers() {
+    mkdir -p "${BIN}"
+    local t
+    for t in "${TOOLS[@]}"; do
+        cat > "${BIN}/${t}" <<EOF
+#!/bin/sh
+# XORA Developer Tools launcher (xora-devtools). Runs ${t} from the tools.
+exec toolbox run --container ${BOX} ${t} "\$@"
+EOF
+        chmod +x "${BIN}/${t}"
+    done
+}
+
+case "${1:-status}" in
+install)
+    if installed; then echo "Developer Tools are already installed."; exit 0; fi
+    if [[ "${2:-}" != "--yes" ]]; then
+        read -r -p "Install Developer Tools now? It's a one-time download of about 1.5 GB. [Y/n] " a
+        [[ -z "${a}" || "${a}" == [Yy]* ]] || { echo "Not installed."; exit 1; }
+    fi
+    echo "Getting Developer Tools…"
+    podman container exists "${BOX}" 2>/dev/null ||
+        toolbox create --assumeyes --container "${BOX}" --image "${IMAGE}" || exit 1
+    toolbox run --container "${BOX}" sudo dnf -y install --setopt=install_weak_deps=False "${PACKAGES[@]}" || exit 1
+    write_launchers
+    mkdir -p "$(dirname "${MARK}")" && date +%s > "${MARK}"
+    hash -r 2>/dev/null
+    echo "Developer Tools are ready: C and C++ (gcc, clang), make and cmake, Node.js, Python, Rust, Go."
+    gdbus call --session --dest org.freedesktop.Notifications --object-path /org/freedesktop/Notifications \
+        --method org.freedesktop.Notifications.Notify "Terminal" 0 "utilities-terminal" \
+        "Developer Tools installed" "C, C++, Node.js, Python, Rust and Go are ready in Terminal." "[]" "{}" 6000 \
+        > /dev/null 2>&1 || true
+    ;;
+status)
+    if installed; then
+        echo "Developer Tools: installed"
+        toolbox run --container "${BOX}" sh -c 'for t in gcc clang make cmake node python3 cargo go; do printf "  %-7s " $t; $t --version 2>/dev/null | head -1 || echo missing; done' 2>/dev/null
+    else
+        echo "Developer Tools: not installed (xora-devtools install)"
+    fi
+    ;;
+update)
+    installed || { echo "Developer Tools aren't installed."; exit 1; }
+    toolbox run --container "${BOX}" sudo dnf -y upgrade
+    ;;
+remove)
+    for t in "${TOOLS[@]}"; do
+        grep -q 'xora-devtools' "${BIN}/${t}" 2>/dev/null && rm -f "${BIN}/${t}"
+    done
+    podman rm -f "${BOX}" > /dev/null 2>&1
+    rm -f "${MARK}"
+    echo "Developer Tools removed."
+    ;;
+*) echo "usage: xora-devtools install [--yes] | status | update | remove" >&2; exit 2 ;;
+esac

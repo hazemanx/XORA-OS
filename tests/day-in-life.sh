@@ -28,13 +28,21 @@ closeall
 
 # --- Apple engineer / coder ---------------------------------------------
 say ""; say "== Coder =="
-say "Tools in the system: $(vm 'for t in git python3 gcc make node podman toolbox distrobox flatpak; do command -v $t >/dev/null && printf "%s yes, " $t || printf "%s NO, " $t; done')"
-say "Terminal app: $(vm 'ls /usr/share/applications | grep -i -E "konsole|terminal|ptyxis" | tr "\n" " "' || true)"
-vm "mkdir -p \$HOME/Code && : > \$HOME/Code/hello.py" || true
+say "Terminal app: $(vm 'grep -m1 "^Name=" /usr/share/applications/org.kde.konsole.desktop' || echo missing)"
+say "Before Developer Tools: $(vm 'for t in git python3 gcc make node cargo; do command -v $t >/dev/null && printf "%s yes, " $t || printf "%s no, " $t; done')"
+vm "systemd-run --user --quiet konsole --workdir \$HOME" || true
+sleep 6
+tour 'type gcc --version\n' 'wait 2' 'shot d04a-terminal-offers-tools' 'type n\n' 'wait 1'
+T0=$(date +%s)
+vm "xora-devtools install --yes" > /tmp/devtools.txt 2>&1 || true
+say "Install Developer Tools: $(tail -1 /tmp/devtools.txt) ($(( $(date +%s) - T0 )) s)"
+vm 'mkdir -p $HOME/Code && printf "#include <stdio.h>\nint main(void){ puts(\"C works\"); return 0; }\n" > $HOME/Code/hello.c' || true
+say "Compile and run: $(vm 'cd $HOME/Code && gcc hello.c -o hello && ./hello; node -e "console.log(\"Node works\")"; python3 -c "print(\"Python works\")"; echo "fn main(){println!(\"Rust works\");}" > hi.rs && rustc -o hi hi.rs && ./hi; make --version | head -1' 2>&1 | tr '\n' '|')"
+tour 'type clear\n' 'type cd ~/Code && gcc hello.c -o hello && ./hello && node -e "console.log(1+1)" && cargo --version\n' 'wait 6' 'shot d04b-terminal-coding'
 vm "systemd-run --user --quiet kwrite \$HOME/Code/hello.py" || true
 sleep 6
 tour 'type name = "XORA"\nprint("Hello, " + name)\n' 'wait 0.5' 'key ctrl s' 'wait 1.5' 'shot d04-text-edit-code'
-say "Saved and run: $(vm 'cat $HOME/Code/hello.py | head -3 | tr "\n" "|"; echo; python3 $HOME/Code/hello.py' 2>&1)"
+say "Saved and run: $(vm 'python3 $HOME/Code/hello.py' 2>&1)"
 closeall
 T0=$(date +%s)
 vm "echo xora | sudo -S flatpak install -y --noninteractive flathub com.visualstudio.code" > /tmp/vscode.txt 2>&1 || true
