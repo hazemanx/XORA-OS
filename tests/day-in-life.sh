@@ -5,9 +5,9 @@
 DAY=shots/day-in-life.txt
 : > "${DAY}"
 say() { echo "$*" | tee -a "${DAY}"; }
-tour() { printf '%b' "$1" > /tmp/day.txt; python3 .github/scripts/vmctl.py /tmp/day.txt "${SHOTS}/tour" > /dev/null 2>&1 || true; }
+tour() { printf '%s\n' "$@" > /tmp/day.txt; python3 .github/scripts/vmctl.py /tmp/day.txt "${SHOTS}/tour" > /dev/null 2>&1 || true; }
 mem() { vm "free -m | awk '/^Mem:/{print \$3\" MB used of \"\$2}'"; }
-closeall() { vm "pkill -f desktopeditors; pkill -f kwrite; pkill -f firefox; pkill -f code; pkill -f kdenlive; pkill -f gimp; pkill -f elisa; pkill -x dolphin; pkill -f gwenview" > /dev/null 2>&1 || true; sleep 3; }
+closeall() { vm "for a in org.onlyoffice.desktopeditors com.visualstudio.code org.kde.kdenlive org.gimp.GIMP org.mozilla.thunderbird_esr; do flatpak kill \$a; done; pkill -i -f 'desktopeditors|kwrite|firefox|kdenlive|gimp|elisa|thunderbird|gwenview'; pkill -x dolphin" > /dev/null 2>&1 || true; sleep 4; }
 
 say "== Day in the life =="
 say "Memory at the start: $(mem)"
@@ -17,12 +17,12 @@ say "Network: $(vm "curl -sI -m 10 https://www.apple.com | head -1" 2>&1 || echo
 say ""; say "== Morning: browser + Files side by side =="
 vm "systemd-run --user --quiet xdg-open https://en.wikipedia.org/wiki/Apple_Inc." || true
 sleep 30
-tour 'shot d01-browser\n'
+tour 'shot d01-browser'
 say "Browser: $(vm "pgrep -a firefox | head -1 | cut -c1-60" || echo 'not running')"
-tour 'key meta_l z\nwait 1.5\nclick 489 92\nwait 2\nshot d02-snap-left\nkey esc\nwait 1\n'
+tour 'key meta_l z' 'wait 1.5' 'click 489 92' 'wait 2' 'shot d02-snap-left' 'key esc' 'wait 1'
 vm "systemd-run --user --quiet dolphin --new-window \$HOME/Documents" || true
 sleep 6
-tour 'key meta_l z\nwait 1.5\nclick 548 92\nwait 2\nkey esc\nwait 1\nshot d03-browser-and-files\n'
+tour 'key meta_l z' 'wait 1.5' 'click 548 92' 'wait 2' 'key esc' 'wait 1' 'shot d03-browser-and-files'
 say "Memory with browser + Files: $(mem)"
 closeall
 
@@ -33,7 +33,7 @@ say "Terminal app: $(vm 'ls /usr/share/applications | grep -i -E "konsole|termin
 vm "mkdir -p \$HOME/Code && : > \$HOME/Code/hello.py" || true
 vm "systemd-run --user --quiet kwrite \$HOME/Code/hello.py" || true
 sleep 6
-tour 'type def greet(name):\n    return "Hello, " + name\n\nprint(greet("XORA"))\n\nwait 0.5\nkey ctrl s\nwait 1.5\nshot d04-text-edit-code\n'
+tour 'type name = "XORA"\nprint("Hello, " + name)\n' 'wait 0.5' 'key ctrl s' 'wait 1.5' 'shot d04-text-edit-code'
 say "Saved and run: $(vm 'cat $HOME/Code/hello.py | head -3 | tr "\n" "|"; echo; python3 $HOME/Code/hello.py' 2>&1)"
 closeall
 T0=$(date +%s)
@@ -41,7 +41,7 @@ vm "echo xora | sudo -S flatpak install -y --noninteractive flathub com.visualst
 say "Install VS Code from the store: $(tail -1 /tmp/vscode.txt) ($(( $(date +%s) - T0 )) s)"
 vm "systemd-run --user --quiet flatpak run com.visualstudio.code \$HOME/Code" || true
 sleep 25
-tour 'shot d05-vscode\n'
+tour 'shot d05-vscode'
 say "Memory with VS Code: $(mem)"
 closeall
 
@@ -49,12 +49,12 @@ closeall
 say ""; say "== Office =="
 vm "systemd-run --user --quiet flatpak run org.onlyoffice.desktopeditors --new:word" || true
 sleep 30
-tour 'click 720 450\nwait 1\ntype Weekly report\n\nSales were up this week. The new store opens Monday.\nwait 1\nshot d06-office-writing\n'
+tour 'click 720 450' 'wait 1' 'type Weekly report\n\nSales were up this week. The new store opens Monday.' 'wait 1' 'shot d06-office-writing'
 say "Memory with Office: $(mem)"
 closeall
 vm "systemd-run --user --quiet flatpak run org.mozilla.thunderbird_esr" || true
 sleep 20
-tour 'shot d07-mail\n'
+tour 'shot d07-mail'
 closeall
 
 # --- Content creator --------------------------------------------------------
@@ -64,20 +64,20 @@ vm "echo xora | sudo -S flatpak install -y --noninteractive flathub org.kde.kden
 say "Install Kdenlive (video) + GIMP (photo) from the store: $(tail -1 /tmp/creator.txt) ($(( $(date +%s) - T0 )) s)"
 vm "systemd-run --user --quiet flatpak run org.kde.kdenlive" || true
 sleep 30
-tour 'shot d08-video-editor\n'
+tour 'shot d08-video-editor'
 say "Memory with the video editor: $(mem)"
 closeall
 IMG=$(vm 'ls $HOME/Documents/QuickLook/a-photo.jpg 2>/dev/null || ls $HOME/Pictures/*.jpg 2>/dev/null | head -1')
 vm "systemd-run --user --quiet flatpak run org.gimp.GIMP ${IMG}" || true
 sleep 40
-tour 'shot d09-photo-editor\n'
+tour 'shot d09-photo-editor'
 say "Memory with the photo editor: $(mem)"
 closeall
 SONG=$(vm 'find $HOME -name "*.mp3" -o -name "*.flac" 2>/dev/null | head -1')
 say "Music file: ${SONG:-none}"
 [[ -n "${SONG}" ]] && vm "systemd-run --user --quiet elisa \"${SONG}\"" || true
 sleep 10
-tour 'shot d10-music\n'
+tour 'shot d10-music'
 closeall
 
 # --- Everything at once ------------------------------------------------------
@@ -92,7 +92,7 @@ say "Memory with five apps open: $(mem)"
 say "Biggest programs (MB): $(vm "ps -eo rss,comm --sort=-rss | awk 'NR>1 && NR<=9 {printf \"%s %d, \", \$2, \$1/1024}'")"
 vm "gdbus call --session --dest org.kde.kglobalaccel --object-path /component/kwin --method org.kde.kglobalaccel.Component.invokeShortcut Overview" > /dev/null 2>&1 || true
 sleep 2
-tour 'shot d11-all-windows\nkey esc\nwait 1\nhold meta_l\nkey tab\nwait 1\nshot d12-app-switcher\nrelease meta_l\nwait 1\n'
+tour 'shot d11-all-windows' 'key esc' 'wait 1' 'hold meta_l' 'key tab' 'wait 1' 'shot d12-app-switcher' 'release meta_l' 'wait 1'
 closeall
 say "Memory after closing everything: $(mem)"
 for f in shots/tour/d*.ppm; do convert "$f" "${f%.ppm}.png" && rm -f "$f"; done
