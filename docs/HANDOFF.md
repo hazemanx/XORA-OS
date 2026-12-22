@@ -1,7 +1,7 @@
 # XORA OS: where we left off
 
 > Read this first in a new session, together with the full plan (Tech Wave
-> project doc `claude/xora-os-plan.md`). Last updated: 2026-12-21 (after run 59).
+> project doc `claude/xora-os-plan.md`). Last updated: 2026-12-22 (after run 64).
 
 ## Where the work lives
 - Repo: `hazemanx/xora-os`. All current work is on the branch **`screenshots`**
@@ -14,16 +14,16 @@
   `screenshots/` (budget.txt, health.txt, metrics.txt, shots, tour/).
 - Focus: PC build only (`xora-os-pc`). The Mac build comes after the PC one is solid.
 
-## State of the last run (run 59, 2026-12-21): all checks pass
+## State of the last run (run 64, 2026-12-22): all checks pass
 | Measure | Result | Ceiling |
 |---|---|---|
-| Idle memory | 1,239 MB | 1,325 MB |
-| Idle CPU | 0.2% | 1% |
-| Boot | 10.9 s (faster of two starts) | 13 s (not lowered yet) |
+| Idle memory | 1,264 MB | 1,325 MB |
+| Idle CPU | 0.3% | 1% |
+| Boot | 12.1 s (faster of two starts) | 13 s (not lowered yet) |
 | Services | 23 | 23 |
 | Disk (system, without user apps) | 6.4 GB | 6.6 GB |
 | User apps (Office, Mail, Nearby Share + runtimes) | 3.7 GB | reported only |
-| Wake-ups/s | 150 | 200 |
+| Wake-ups/s | 155 | 200 |
 
 ## Progress, three separate scores (T's call, 2026-12-21)
 Tracked apart so design and testing don't blur the functionality number.
@@ -224,7 +224,7 @@ machine. Shots: ci-logs screenshots/tour/d*.png; report day-in-life.txt.
 | Dock | Floating dock, always visible: Messages, Browser, Files, Apps grid |
 | Mac feel | Window buttons on the left, Super+Tab shows one big icon per app, Super+Space search mid-screen, genie minimize, notifications top right, shorter animations, wobbly windows off, no on-screen keyboard |
 | Window effects | Glass, fully rounded corners, smooth resize (built against the exact KWin, dropped automatically if they don't fit); all turn off by themselves on computers with no graphics chip |
-| Plain words | Apps renamed (Files, Browser, Messages, Phone, App Store, Settings, Music, Photos, Preview, Text Edit); terminal, crash reporter, admin mode, disk-usage and find-files tools removed; Files right-click menu trimmed |
+| Plain words | Apps renamed (Files, Browser, Messages, Phone, App Store, Settings, Music, Photos, Preview, Text Edit); crash reporter, admin mode, disk-usage and find-files tools removed; Files right-click menu trimmed |
 | Widgets | Design rules, shared style library `org.xora.ui`, Clock card, Now Playing card (any music app) |
 | Save As | Right-click in Files: Save As and Send to Phone As (JPEG, PNG, PDF, One PDF, smaller MP4, MP3, FLAC, plain text; Word/PDF from documents with the Office add-on) |
 | Sharing | LocalSend as "Nearby Share" (installs two minutes after first boot), KDE Connect for the phone |
