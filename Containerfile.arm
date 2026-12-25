@@ -1,0 +1,35 @@
+# XORA OS for ARM computers (aarch64). Same XORA layer as the PC image
+# (build_files/, system_files/, features/); only the base underneath differs.
+#
+# Universal Blue's kinoite-main and its akmods drivers are Intel/AMD only, so
+# this starts from the KDE image the Fedora Atomic Desktops SIG builds for both.
+# What that base leaves out is added back in build_files/00-arm-base.sh.
+ARG FEDORA_VERSION=44
+ARG BASE_IMAGE=quay.io/fedora-remix-atomic-desktops-preview/kde
+
+FROM scratch AS ctx
+COPY build_files /
+COPY hardware /hardware
+COPY system_files /system_files
+COPY features /features
+
+# Compiled pieces (window effects, Quick Look, iPhone notifications), built
+# natively for ARM against this base's exact KWin and Qt.
+FROM ${BASE_IMAGE}:${FEDORA_VERSION} AS kwin-effects
+RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
+    --mount=type=tmpfs,dst=/tmp \
+    /ctx/kwin-effects/build.sh
+
+FROM ${BASE_IMAGE}:${FEDORA_VERSION}
+COPY --from=kwin-effects /out/ /
+
+# Which ARM product: a folder in hardware/.
+ARG HARDWARE=radxa
+
+RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
+    --mount=type=cache,dst=/var/cache \
+    --mount=type=cache,dst=/var/log \
+    --mount=type=tmpfs,dst=/tmp \
+    HARDWARE=${HARDWARE} /ctx/build.sh
+
+RUN bootc container lint

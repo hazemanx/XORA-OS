@@ -9,10 +9,12 @@ set -u
 [[ -e "${HOME}/.config/xora/glass-manual" ]] && exit 0
 
 real_gpu=0
-for drv in /sys/class/drm/card*/device/driver; do
+for drv in "${XORA_DRM_DIR:-/sys/class/drm}"/card*/device/driver; do
     [[ -e "${drv}" ]] || continue
     case "$(basename "$(readlink -f "${drv}")")" in
         i915|xe|amdgpu|radeon|nouveau|nvidia) real_gpu=1 ;;
+        # ARM chips: Mali (Radxa and most boards), Raspberry Pi, Qualcomm, Apple.
+        panthor|panfrost|lima|v3d|vc4*|msm*|adreno|asahi) real_gpu=1 ;;
     esac
 done
 

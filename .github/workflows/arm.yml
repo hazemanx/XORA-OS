@@ -1,0 +1,41 @@
+---
+# Builds the ARM image on GitHub's ARM machines and checks it.
+# Publishes nothing: no packages, no pushes to other branches.
+name: ARM build
+on:
+  workflow_dispatch:
+  push:
+    branches: [arm]
+concurrency:
+  group: arm-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  arm:
+    name: Build XORA (radxa, aarch64)
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: ARM downloads available
+        run: |
+          for f in imsg-aarch64-unknown-linux-gnu.tar.xz; do
+            curl -sSfL "https://github.com/gnufood/imsg/releases/download/v0.5.0/$f" -o "$f" && sha256sum "$f" || true
+            curl -sSfL "https://github.com/gnufood/imsg/releases/download/v0.5.0/$f.sha256" || true
+          done
+          curl -sSfL "https://github.com/Genymobile/scrcpy/releases/expanded_assets/v5.1" | grep -oE 'scrcpy-[A-Za-z0-9_.-]+' | sort -u || true
+      - name: Build
+        run: |
+          df -h /
+          sudo podman build --build-arg HARDWARE=radxa -t localhost/xora-os-radxa -f Containerfile.arm . 2>&1 | tee build.log | tail -n 400
+          exit "${PIPESTATUS[0]}"
+      - name: Check what made it in
+        run: |
+          sudo podman run --rm -v "$PWD/tests/arm-check.sh:/check.sh:ro" localhost/xora-os-radxa bash /check.sh
+      - name: Keep the build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arm-build-log
+          path: build.log

@@ -1,0 +1,29 @@
+#!/bin/bash
+# Lists what the ARM image contains, and fails if a core XORA piece is missing
+# or any compiled program in the XORA layer isn't native ARM.
+set -u
+bad=0
+want() { if [[ -e "$1" ]]; then echo "yes  $2"; else echo "NO   $2 ($1)"; [[ "${3:-}" == optional ]] || bad=1; fi; }
+echo "== $(uname -m) =="; cat /usr/share/xora/arm.txt
+echo "== XORA pieces =="
+for w in /usr/share/plasma/plasmoids/org.xora.*; do echo "yes  $(basename "$w")"; done
+want /usr/libexec/xora/xora-quicklook "Quick Look"
+want /usr/bin/ancs-client "iPhone notifications"
+want /usr/bin/uxplay "iPhone mirroring"
+want /usr/lib/xora/bin/imsg "iPhone texts" optional
+want /usr/lib/xora/scrcpy/scrcpy "Android mirroring" optional
+want /usr/bin/firefox Browser
+want /usr/bin/ffmpeg ffmpeg
+want /usr/share/kwin/scripts/xora-snap "Snap picker"
+echo "== Window effects =="; cat /usr/share/xora/kwin-effects.txt
+[[ "$(grep -c . /usr/share/xora/kwin-effects.txt)" -ge 3 ]] || { echo "NO   some window effects missing"; bad=1; }
+echo "== H.264 =="; ffmpeg -hide_banner -encoders 2> /dev/null | grep -E '264|265' || { echo "NO   H.264 encoder"; bad=1; }
+echo "== Not ARM =="
+# ELF machine type is byte 18: 0xb7 = aarch64, 0x3e = Intel/AMD.
+while read -r f; do
+    [[ "$(head -c4 "$f" 2> /dev/null | tail -c3)" == ELF ]] || continue
+    m="$(od -An -tx1 -j18 -N1 "$f" | tr -d ' ')"
+    [[ "$m" == b7 ]] || { echo "NOT ARM ($m): $f"; bad=1; }
+done < <(find /usr/lib/xora /usr/libexec/xora /usr/bin/ancs-client /usr/lib64/qt6/plugins/kwin -type f 2> /dev/null)
+echo "== Packages: $(rpm -qa | wc -l), leftovers from Intel: $(rpm -qa --qf '%{ARCH}\n' | grep -cE 'x86|i686') =="
+exit "$bad"
