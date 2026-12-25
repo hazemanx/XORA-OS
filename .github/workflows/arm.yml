@@ -36,7 +36,12 @@ jobs:
             --entrypoint /usr/bin/rpm-ostree $I \
             compose build-chunked-oci --max-layers 127 --format-version=2 --bootc --rootfs /rpm-ostree \
             --output "containers-storage:[overlay@/run/host-container-storage+/run/rpm-ostree-storage]$I" 2>&1 | tail -20
-          exit "${PIPESTATUS[0]}"
+          [[ "${PIPESTATUS[0]}" == 0 ]] || exit 1
+          # Repacking drops the version label, and without it the service that
+          # updates the start-up files can't read the install record.
+          printf 'FROM %s\nLABEL org.opencontainers.image.version="44.%s"\n' "$I" "$(date -u +%Y%m%d)" \
+            | sudo podman build --pull=never -t "$I" -f - .
+          sudo podman inspect "$I" --format '{{index .Labels "org.opencontainers.image.version"}}'
       - name: Check what made it in
         run: |
           sudo podman run --rm -v "$PWD/tests/arm-check.sh:/check.sh:ro" localhost/xora-os-radxa bash /check.sh

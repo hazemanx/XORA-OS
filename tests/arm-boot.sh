@@ -51,6 +51,11 @@ shot 1-first-boot
 [[ $up == 1 ]] || { echo "never answered" | tee -a shots/result.txt; tail -60 shots/serial.log; exit 1; }
 vm 'useradd -m -G wheel xora; echo xora:xora | chpasswd; touch /etc/plasma-setup-done; systemctl disable --now plasma-setup.service
     kwriteconfig6 --file /etc/xdg/kscreenlockerrc --group Daemon --key Autolock false
+    # Keep the screen awake and bright, or the pictures come out dim or black.
+    for k in DimDisplayWhenIdle TurnOffDisplayWhenIdle; do
+        kwriteconfig6 --file /etc/xdg/powerdevilrc --group AC --group Display --key $k false; done
+    kwriteconfig6 --file /etc/xdg/powerdevilrc --group AC --group SuspendAndShutdown --key AutoSuspendAction 0
+    timedatectl set-timezone America/New_York
     printf "[Autologin]\nUser=xora\nSession=plasma\n" >> /etc/plasmalogin.conf; systemctl restart plasmalogin'
 for _ in $(seq 40); do vm 'pgrep -u xora plasmashell' && break; sleep 15; done
 sleep 600; shot 2-desktop
@@ -63,8 +68,13 @@ vm 'echo "machine: $(uname -mr)"; . /etc/os-release; echo "base: $PRETTY_NAME"
     echo "imsg: $(/usr/lib/xora/bin/imsg --version 2>&1)"; ancs-client --version
     uxplay -h 2>&1 | head -1; ldd /usr/libexec/xora/xora-quicklook | grep "not found"
     journalctl -b --no-pager | grep -iE "org.xora|plasmashell.*error" | tail -15' | tee -a shots/result.txt
-vm 'systemd-run -q --uid=xora --setenv=XDG_RUNTIME_DIR=/run/user/$(id -u xora) --setenv=WAYLAND_DISPLAY=wayland-0 --setenv=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u xora)/bus --setenv=QT_QPA_PLATFORM=wayland dolphin'
-sleep 120; shot 3-files
+# Runs a command as the signed-in user, on their desktop.
+as_user() { vm "systemd-run -q --uid=xora --setenv=XDG_RUNTIME_DIR=/run/user/\$(id -u xora) --setenv=WAYLAND_DISPLAY=wayland-0 --setenv=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/\$(id -u xora)/bus --setenv=QT_QPA_PLATFORM=wayland --setenv=XDG_CURRENT_DESKTOP=KDE --setenv=XDG_MENU_PREFIX=plasma- $*"; }
+key() { echo "sendkey $1" | socat -t 5 - UNIX-CONNECT:/tmp/mon.sock > /dev/null; }
+as_user dolphin; sleep 120; shot 3-files; vm 'pkill dolphin'; sleep 10
+as_user systemsettings; sleep 150; shot 4-settings; vm 'pkill systemsettings'; sleep 10
+as_user firefox about:blank; sleep 150; shot 5-browser; vm 'pkill firefox'; sleep 10
+key meta_l; sleep 60; shot 6-apps; key esc
 # System only; the apps installed on first start (Office, Mail, Nearby Share)
 # are counted apart, as on the PC. Over the ceiling, the build fails.
 USED="$(vm "df -m /sysroot /boot | awk 'NR>1{s+=\$3} END{print s}'")"; LIMIT=4700
