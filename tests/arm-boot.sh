@@ -10,7 +10,8 @@ truncate -s 24G disk.raw
 BOOTC=(sudo podman run --rm --privileged --pid=host --security-opt label=type:unconfined_t
     -v /dev:/dev -v /var/lib/containers:/var/lib/containers -v "$PWD:/out")
 OPTS=(--generic-image --root-ssh-authorized-keys /out/test/key.pub
-    --karg systemd.wants=sshd.service --karg console=tty0 --karg console=ttyAMA0)
+    --karg systemd.wants=sshd.service --karg systemd.mask=xora-first-boot-apps.timer
+    --karg systemd.mask=flatpak-system-update.timer --karg console=tty0 --karg console=ttyAMA0)
 # The system disk is compressed as it's written (btrfs zstd, light setting).
 compressed() {
     sudo apt-get install -yq gdisk btrfs-progs dosfstools &&
@@ -48,13 +49,15 @@ vm() { ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsF
 up=0; for _ in $(seq 60); do vm true && { up=1; break; }; sleep 20; done
 shot 1-first-boot
 [[ $up == 1 ]] || { echo "never answered" | tee -a shots/result.txt; tail -60 shots/serial.log; exit 1; }
-vm 'useradd -m -G wheel xora; echo xora:xora | chpasswd; touch /etc/plasma-setup-done; systemctl disable --now plasma-setup.service xora-first-boot-apps.timer flatpak-system-update.timer
+vm 'useradd -m -G wheel xora; echo xora:xora | chpasswd; touch /etc/plasma-setup-done; systemctl disable --now plasma-setup.service
+    kwriteconfig6 --file /etc/xdg/kscreenlockerrc --group Daemon --key Autolock false
     printf "[Autologin]\nUser=xora\nSession=plasma\n" >> /etc/plasmalogin.conf; systemctl restart plasmalogin'
 for _ in $(seq 40); do vm 'pgrep -u xora plasmashell' && break; sleep 15; done
 sleep 600; shot 2-desktop
 vm 'echo "machine: $(uname -mr)"; . /etc/os-release; echo "base: $PRETTY_NAME"
     pgrep -u xora -a plasmashell; pgrep -u xora -a kwin_wayland | head -1
-    echo "failed services:"; systemctl --failed --no-legend --plain; free -m
+    echo "failed services:"; systemctl --failed --no-legend --plain; journalctl -b -u bootloader-update --no-pager | tail -6; free -m; swapon --show
+    du -sm /var/lib/flatpak /var/log 2> /dev/null
     echo "system disk (MB used):"; df -m /sysroot /boot /boot/efi | awk "{print \$3,\$6}"
     ps -eo rss,comm --sort=-rss | head -12
     echo "imsg: $(/usr/lib/xora/bin/imsg --version 2>&1)"; ancs-client --version
@@ -62,8 +65,9 @@ vm 'echo "machine: $(uname -mr)"; . /etc/os-release; echo "base: $PRETTY_NAME"
     journalctl -b --no-pager | grep -iE "org.xora|plasmashell.*error" | tail -15' | tee -a shots/result.txt
 vm 'systemd-run -q --uid=xora --setenv=XDG_RUNTIME_DIR=/run/user/$(id -u xora) --setenv=WAYLAND_DISPLAY=wayland-0 --setenv=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u xora)/bus --setenv=QT_QPA_PLATFORM=wayland dolphin'
 sleep 120; shot 3-files
-# Same ceiling as the PC (budget.json): over it, the build fails.
-USED="$(vm "df -m /sysroot /boot /boot/efi | awk 'NR>1{s+=\$3} END{print s}'")"; LIMIT=6600
+# System only; the apps installed on first start (Office, Mail, Nearby Share)
+# are counted apart, as on the PC. Over the ceiling, the build fails.
+USED="$(vm "df -m /sysroot /boot | awk 'NR>1{s+=\$3} END{print s}'")"; LIMIT=4700
 echo "system total: ${USED} MB (ceiling ${LIMIT})" | tee -a shots/result.txt
 [[ "${USED}" -le "${LIMIT}" ]] || { echo "over the ceiling"; exit 1; }
 vm 'pgrep -u xora plasmashell' > /dev/null || { echo "desktop not running" | tee -a shots/result.txt; exit 1; }
