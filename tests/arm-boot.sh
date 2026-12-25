@@ -71,10 +71,10 @@ vm 'echo "machine: $(uname -mr)"; . /etc/os-release; echo "base: $PRETTY_NAME"
 # Opens an app inside the signed-in user's own session (as the PC test does),
 # then notes whether it's really running, and what it said if not.
 as_user() {
-    vm "systemd-run --user -M xora@ --collect --unit=test-$1 --setenv=WAYLAND_DISPLAY=wayland-0 --setenv=QT_QPA_PLATFORM=wayland $*" 2>&1 | tee -a shots/result.txt
+    vm "systemd-run --user -M xora@ --collect --unit=test-$1 $*" 2>&1 | tee -a shots/result.txt
     sleep 45
     if vm "pgrep -u xora -f $1" > /dev/null; then echo "APP $1: running" | tee -a shots/result.txt
-    else echo "APP $1: NOT running" | tee -a shots/result.txt; vm "journalctl -b --no-pager _UID=\$(id -u xora) | tail -15" | tee -a shots/result.txt; fi
+    else echo "APP $1: NOT running" | tee -a shots/result.txt; vm "journalctl -b --no-pager _UID=\$(id -u xora) | grep -vE '^ +#|Stack trace|Module ' | tail -40; systemctl --user -M xora@ show-environment | grep -E 'DISPLAY|QT_'; ls /run/user/\$(id -u xora) | grep wayland" | tee -a shots/result.txt; fi
 }
 key() { echo "sendkey $1" | socat -t 5 - UNIX-CONNECT:/tmp/mon.sock > /dev/null; }
 as_user dolphin; sleep 120; shot 3-files; vm 'pkill dolphin'; sleep 10
