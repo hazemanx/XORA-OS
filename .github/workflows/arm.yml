@@ -12,6 +12,13 @@ concurrency:
 permissions:
   contents: read
 jobs:
+  base-size:
+    name: Size of the plain ARM base
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: sudo podman run --rm -v "$PWD/tests/arm-size.sh:/s.sh:ro" quay.io/fedora-remix-atomic-desktops-preview/kde:44 bash /s.sh
   arm:
     name: Build XORA (radxa, aarch64)
     runs-on: ubuntu-24.04-arm
@@ -26,6 +33,8 @@ jobs:
       - name: Check what made it in
         run: |
           sudo podman run --rm -v "$PWD/tests/arm-check.sh:/check.sh:ro" localhost/xora-os-radxa bash /check.sh
+      - name: Size
+        run: sudo podman run --rm -v "$PWD/tests/arm-size.sh:/s.sh:ro" localhost/xora-os-radxa bash /s.sh
       - name: Keep the build log
         if: always()
         uses: actions/upload-artifact@v4
