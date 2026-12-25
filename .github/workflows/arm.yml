@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - run: sudo podman run --rm -v "$PWD/tests/arm-size.sh:/s.sh:ro" quay.io/fedora-remix-atomic-desktops-preview/kde:44 bash /s.sh
+      - run: sudo podman run --rm -v "$PWD/tests/probe.sh:/s.sh:ro" quay.io/fedora-remix-atomic-desktops-preview/kde:44 bash /s.sh
   arm:
     name: Build XORA (radxa, aarch64)
     runs-on: ubuntu-24.04-arm
