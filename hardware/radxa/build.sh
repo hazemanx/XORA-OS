@@ -20,3 +20,21 @@ CFG="/usr/lib/modules/${KVER}/config"
     find "/usr/lib/modules/${KVER}/dtb" -name 'rk3588*rock-5*.dtb' -printf 'board: %f\n' | sort
     find /usr/lib/firmware/arm/mali -name 'mali_csffw*' -printf 'gpu firmware: %P\n' 2> /dev/null | sort || true
 } | tee "${REPORT}"
+
+# --- Lighter: only what a Rockchip board can use ----------------------------
+# Wi-Fi firmware all stays: these boards take any M.2 Wi-Fi card.
+size() { du -xsm /usr | cut -f1; }
+BEFORE="$(size)"
+for p in qcom-firmware nvidia-gpu-firmware amd-gpu-firmware intel-gpu-firmware; do
+    rpm -e "${p}" || echo "kept ${p}"
+done
+# Board descriptions for other chip makers' boards.
+find "/usr/lib/modules/${KVER}/dtb" -mindepth 1 -maxdepth 1 ! -name rockchip -exec rm -rf {} +
+# Rebuild the start-up files without the drivers for those graphics chips.
+OLD="$(stat -c %s "/usr/lib/modules/${KVER}/initramfs.img")"
+DRACUT_NO_XATTR=1 dracut --force --no-hostonly --reproducible --add ostree --zstd \
+    --omit-drivers "nouveau amdgpu radeon i915 xe msm" \
+    --kver "${KVER}" "/usr/lib/modules/${KVER}/initramfs.img"
+chmod 0600 "/usr/lib/modules/${KVER}/initramfs.img"
+echo "start-up files: $((OLD/1000000)) MB -> $(($(stat -c %s "/usr/lib/modules/${KVER}/initramfs.img")/1000000)) MB"
+echo "LIGHTER radxa: ${BEFORE} MB -> $(size) MB"

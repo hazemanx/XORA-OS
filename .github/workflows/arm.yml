@@ -12,16 +12,6 @@ concurrency:
 permissions:
   contents: read
 jobs:
-  base-size:
-    name: Size of the plain ARM base
-    runs-on: ubuntu-24.04-arm
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - run: |
-          I=quay.io/fedora-remix-atomic-desktops-preview/kde:44
-          for n in 1 2 3; do sudo podman pull -q $I && break; sleep 10; done
-          sudo podman run --rm -v "$PWD/tests/probe.sh:/s.sh:ro" $I bash /s.sh
   arm:
     name: Build XORA (radxa, aarch64)
     runs-on: ubuntu-24.04-arm
@@ -30,8 +20,22 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Build
         run: |
-          df -h /
+          B=quay.io/fedora-remix-atomic-desktops-preview/kde:44
+          for n in 1 2 3; do sudo podman pull -q $B && break; sleep 10; done
           sudo podman build --build-arg HARDWARE=radxa -t localhost/xora-os-radxa -f Containerfile.arm . 2>&1 | tee build.log | tail -n 400
+          exit "${PIPESTATUS[0]}"
+      # Deleted files still sit in the base's layers until the image is
+      # repacked from what's really in it (same step as the PC build).
+      - name: Repack
+        run: |
+          I=localhost/xora-os-radxa:latest
+          sudo podman run --rm --pull=never --privileged \
+            --mount=type=image,src=$I,target=/rpm-ostree \
+            --mount=type=bind,src=$(sudo podman info --format '{{.Store.GraphRoot}}'),target=/run/host-container-storage,rw \
+            --mount=type=tmpfs,target=/run/rpm-ostree-storage \
+            --entrypoint /usr/bin/rpm-ostree $I \
+            compose build-chunked-oci --max-layers 127 --format-version=2 --bootc --rootfs /rpm-ostree \
+            --output "containers-storage:[overlay@/run/host-container-storage+/run/rpm-ostree-storage]$I" 2>&1 | tail -20
           exit "${PIPESTATUS[0]}"
       - name: Check what made it in
         run: |
