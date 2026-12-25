@@ -68,8 +68,14 @@ vm 'echo "machine: $(uname -mr)"; . /etc/os-release; echo "base: $PRETTY_NAME"
     echo "imsg: $(/usr/lib/xora/bin/imsg --version 2>&1)"; ancs-client --version
     uxplay -h 2>&1 | head -1; ldd /usr/libexec/xora/xora-quicklook | grep "not found"
     journalctl -b --no-pager | grep -iE "org.xora|plasmashell.*error" | tail -15' | tee -a shots/result.txt
-# Runs a command as the signed-in user, on their desktop.
-as_user() { vm "systemd-run -q --uid=xora --setenv=XDG_RUNTIME_DIR=/run/user/\$(id -u xora) --setenv=WAYLAND_DISPLAY=wayland-0 --setenv=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/\$(id -u xora)/bus --setenv=QT_QPA_PLATFORM=wayland --setenv=XDG_CURRENT_DESKTOP=KDE --setenv=XDG_MENU_PREFIX=plasma- $*"; }
+# Opens an app inside the signed-in user's own session (as the PC test does),
+# then notes whether it's really running, and what it said if not.
+as_user() {
+    vm "systemd-run --user -M xora@ --collect --unit=test-$1 --setenv=WAYLAND_DISPLAY=wayland-0 --setenv=QT_QPA_PLATFORM=wayland $*" 2>&1 | tee -a shots/result.txt
+    sleep 45
+    if vm "pgrep -u xora -f $1" > /dev/null; then echo "APP $1: running" | tee -a shots/result.txt
+    else echo "APP $1: NOT running" | tee -a shots/result.txt; vm "journalctl -b --no-pager _UID=\$(id -u xora) | tail -15" | tee -a shots/result.txt; fi
+}
 key() { echo "sendkey $1" | socat -t 5 - UNIX-CONNECT:/tmp/mon.sock > /dev/null; }
 as_user dolphin; sleep 120; shot 3-files; vm 'pkill dolphin'; sleep 10
 as_user systemsettings; sleep 150; shot 4-settings; vm 'pkill systemsettings'; sleep 10
