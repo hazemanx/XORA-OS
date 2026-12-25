@@ -17,3 +17,20 @@ To do:
 - Clip needs a video encoder GPU Screen Recorder supports; stays hidden on ARM.
 - Start-up firmware (UEFI) for the board, then real hardware: graphics, sound, Wi-Fi, sleep.
 - Intel/AMD Windows apps: FEX + Wine as an add-on, not in the base.
+
+## Size and memory (measured 2026-12-25, virtual ARM computer, emulated)
+| | Result | Ceiling |
+|---|---|---|
+| Files in the image | 6.9 GB -> 5.6 GB after trimming | |
+| Installed system (disk compressed) | 4.3 GB | 4.7 GB, build fails over it |
+| First-start apps (Office, Mail, Nearby Share) | about 3.6 GB more | counted apart |
+| Whole-disk image, compressed | 2.5 GB | |
+| Idle memory | 1.7 GB (PC: 1.26 GB) | none yet |
+
+Compression comes from how the disk is set up in `tests/arm-boot.sh`; the
+flashable image must be made the same way.
+
+Next:
+- `bootloader-update.service` fails: `.bootc-aleph.json` has no `version`. Fix before flashing a board.
+- Memory: plasmashell and kwin are the two big ones. Re-measure on a real graphics chip.
+- Languages: about 0.8 GB of files before compression, could become a download.
