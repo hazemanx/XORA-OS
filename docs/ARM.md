@@ -31,6 +31,6 @@ Compression comes from how the disk is set up in `tests/arm-boot.sh`; the
 flashable image must be made the same way.
 
 Next:
-- `bootloader-update.service` fails: `.bootc-aleph.json` has no `version`. Fix before flashing a board.
+- (fixed 2026-12-25) `bootloader-update.service` failed because repacking dropped the version label.
 - Memory: plasmashell and kwin are the two big ones. Re-measure on a real graphics chip.
 - Languages: about 0.8 GB of files before compression, could become a download.
