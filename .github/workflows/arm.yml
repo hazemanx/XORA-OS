@@ -15,16 +15,9 @@ jobs:
   arm:
     name: Build XORA (radxa, aarch64)
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 120
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - name: ARM downloads available
-        run: |
-          for f in imsg-aarch64-unknown-linux-gnu.tar.xz; do
-            curl -sSfL "https://github.com/gnufood/imsg/releases/download/v0.5.0/$f" -o "$f" && sha256sum "$f" || true
-            curl -sSfL "https://github.com/gnufood/imsg/releases/download/v0.5.0/$f.sha256" || true
-          done
-          curl -sSfL "https://github.com/Genymobile/scrcpy/releases/expanded_assets/v5.1" | grep -oE 'scrcpy-[A-Za-z0-9_.-]+' | sort -u || true
       - name: Build
         run: |
           df -h /
@@ -39,3 +32,11 @@ jobs:
         with:
           name: arm-build-log
           path: build.log
+      - name: Boot it and take pictures
+        run: bash tests/arm-boot.sh
+      - name: Keep the pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arm-boot
+          path: shots

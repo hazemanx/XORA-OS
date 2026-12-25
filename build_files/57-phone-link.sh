@@ -35,6 +35,7 @@ IMSG_VER=v0.5.0
 ARCH="$(uname -m)"
 case "${ARCH}" in
     x86_64)  IMSG_SHA=9811d73ac6387e4d8fe145b99746e37dac614d7e350d1bc973ee3dd4cd075208 ;;
+    aarch64) IMSG_SHA=ac0cf4c6621aab0a02c62c51d1881aef3f3e57c6d7c73b073479db1b820951ba ;;
     *)       IMSG_SHA=none ;;
 esac
 if fetch "https://github.com/gnufood/imsg/releases/download/${IMSG_VER}/imsg-${ARCH}-unknown-linux-gnu.tar.xz" \
@@ -51,6 +52,7 @@ fi
 SCRCPY_VER=v5.1
 case "${ARCH}" in
     x86_64)  SCRCPY_SHA=2baf9aa7ce484f23fea9acde48dc9d339a271c04ba36df301a6741ffa96e769e ;;
+    # TODO: scrcpy publishes no Linux ARM build; build it from source for ARM.
     *)       SCRCPY_SHA=none ;;
 esac
 if fetch "https://github.com/Genymobile/scrcpy/releases/download/${SCRCPY_VER}/scrcpy-linux-${ARCH}-${SCRCPY_VER}.tar.gz" \
