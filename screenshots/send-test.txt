@@ -1,0 +1,33 @@
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'mkdir -p ~/Send-test && cd ~/Send-test && magick -size 1200x800 gradient:'\''#7C3AED-#0B0814'\'' Sunset.png && magick -size 800x600 xc:'\''#8B5CF6'\'' Second.png && ffmpeg -nostdin -loglevel error -f lavfi -i testsrc=duration=2:size=1920x1440:rate=30 -f lavfi -i sine=duration=2 -shortest -c:v mpeg4 Clip.avi && ffmpeg -nostdin -loglevel error -f lavfi -i sine=duration=2 Voice.wav && echo test files made'
+test files made
+== jpeg Sunset.png
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --quiet --wait --collect --working-directory=$HOME/Send-test /usr/libexec/xora/convert-as jpeg save Sunset.png'
+== pdf Sunset.png
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --quiet --wait --collect --working-directory=$HOME/Send-test /usr/libexec/xora/convert-as pdf save Sunset.png'
+== onepdf Sunset.png Second.png
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --quiet --wait --collect --working-directory=$HOME/Send-test /usr/libexec/xora/convert-as onepdf save Sunset.png Second.png'
+== smallmp4 Clip.avi
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --quiet --wait --collect --working-directory=$HOME/Send-test /usr/libexec/xora/convert-as smallmp4 save Clip.avi'
+== mp3 Voice.wav
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --quiet --wait --collect --working-directory=$HOME/Send-test /usr/libexec/xora/convert-as mp3 save Voice.wav'
+== flac Voice.wav
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --quiet --wait --collect --working-directory=$HOME/Send-test /usr/libexec/xora/convert-as flac save Voice.wav'
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'cd ~/Send-test && file -N * && ffprobe -v error -show_entries stream=codec_name,width,height -of csv Clip.mp4; ffmpeg -hide_banner -encoders 2>/dev/null | grep -E '\''libx264|libopenh264|libmp3lame'\'' ; command -v soffice || echo '\''Office add-on not installed: Word and PDF from documents stay hidden'\''; echo menu entries: $(ls /usr/share/kio/servicemenus | grep -c '\''^xora-'\'')'
+Clip.avi: RIFF (little-endian) data, AVI, 1920 x 1440, 30.00 fps, video: FFMpeg MPEG-4, audio: MPEG-1 Layer 3 (mono, 44100 Hz)
+Clip.mp4: ISO Media, MP4 Base Media v1 [ISO 14496-12:2003]
+Second.png: PNG image data, 800 x 600, 1-bit colormap, non-interlaced
+Sunset 2.pdf: PDF document, version 1.3, 2 page(s)
+Sunset.jpg: JPEG image data, JFIF standard 1.01, aspect ratio, density 1x1, segment length 16, baseline, precision 8, 1200x800, components 3
+Sunset.pdf: PDF document, version 1.3, 1 page(s)
+Sunset.png: PNG image data, 1200 x 800, 16-bit/color RGB, non-interlaced
+Voice.flac: FLAC audio bitstream data, 16 bit, mono, 44.1 kHz, 88200 samples
+Voice.mp3: Audio file with ID3 version 2.4.0, contains: MPEG ADTS, layer III, v1, variable bitrate, 44.1 kHz, Monaural
+Voice.wav: RIFF (little-endian) data, WAVE audio, Microsoft PCM, 16 bit, mono 44100 Hz
+stream,h264,1440,1080
+stream,aac
+ V....D libx264              libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (codec h264)
+ V....D libx264rgb           libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 RGB (codec h264)
+ V....D libopenh264          OpenH264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (codec h264)
+ A....D libmp3lame           libmp3lame MP3 (MPEG audio layer 3) (codec mp3)
+Office add-on not installed: Word and PDF from documents stay hidden
+menu entries: 21
