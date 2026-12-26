@@ -49,7 +49,7 @@ care_tests() {
     ok "first backup finished" '"last": 17' "$(u "${H}/backup status" 2>&1)"
     vm 'echo "ruined it" > "$HOME/Documents/School [2026]/essay.txt"; rm $HOME/Pictures/big.jpg'
     ok "second backup" '"ok": true' "$(u "${H}/backup now" 2>&1)"
-    D="$(u "${H}/backup dates" 2>&1)"
+    D="$(u "${H}/backup dates" 2> /dev/null)"
     N="$(python3 -c 'import json,sys; d=json.loads(sys.argv[1])["dates"]; print(len(d), d[-1]["id"], d[-1]["home"])' "${D}")"
     read -r COUNT OLD HOMEDIR <<< "${N}"
     ok "keeps both dates" "2" "${COUNT}"

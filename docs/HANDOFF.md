@@ -40,6 +40,25 @@ Mission Control polish; Store / Updates app; Settings pages; Activity Monitor
 energy view; Time Machine-style backups; power the Apple way; Today, Weather,
 Notification Center, lock-screen widgets.
 
+## Software Update, Backups, Phone (2026-12-26)
+One small Qt program, `build_files/hub` (`/usr/libexec/xora/xora-hub
+update|backups|phone`), with helpers in `/usr/libexec/xora` that answer in JSON.
+Tests: `tests/care.sh`; report `care.txt`, shots 30-45.
+- **Software Update** (`update`, `update-root`, polkit `os.xora.update.*`): the
+  base's silent timers are masked (rpm-ostree, Flatpak, bootc). A daily look
+  tells the user once per version and installs nothing. Update Now covers the
+  system and apps; it works on beside the running system. The automatic
+  checkbox is off and needs the password. Go Back needs the password and turns
+  automatic off. What's new comes from `whatsnew.txt` (edit before a release).
+- **Backups** (`backup`): restic, any USB drive, hourly look, backs up at most
+  every 6 hours. Not encrypted; the screen says so. Restores go to ~/Restored
+  and never overwrite.
+- **iPhone by cable** (`iphone-cable`): photos and videos through
+  libimobiledevice and ifuse. Tried only with a pretend phone.
+- Known: the top bar's clock (KDE's) shows up to a minute behind the desktop
+  clock card on the test machine; cause not found yet. Firmware updates aren't
+  in Software Update yet (the App Store shows them).
+
 ## Terminal + Developer Tools (run 64, verified)
 - **Terminal** is a standard app again (Konsole kept from the base, named
   "Terminal", XORA profile: Breeze colours, 12 pt mono, no in-window menu bar

@@ -5,6 +5,7 @@
 set -u
 export PATH=/usr/sbin:/usr/bin LC_ALL=C.UTF-8
 RUN=/run/xora-update.json
+BACK=/run/xora-going-back                   # gone by itself after the restart
 
 say() { # phase message
     printf '{"phase":"%s","message":"%s","finished":%s}\n' "$1" "$2" "$(date +%s)" > "${RUN}.new"
@@ -24,6 +25,7 @@ case "${1:-}" in
             say failed "The system update didn't finish. Nothing was changed."
             exit 1
         fi
+        rm -f "${BACK}"
         say apps "Updating your apps"
         if ! flatpak update --system --assumeyes --noninteractive; then
             say failed "The system is updated, but some apps couldn't be. Try again later."
@@ -32,7 +34,8 @@ case "${1:-}" in
         say done "" ;;
     rollback)   # or automatic updates would put the unwanted version straight back
         systemctl disable --now xora-update-auto.timer 2> /dev/null
-        exec bootc rollback ;;
+        bootc rollback || exit 1
+        touch "${BACK}" ;;                  # so the screen can say "go back"
     auto-on)    exec systemctl enable --now xora-update-auto.timer ;;
     auto-off)   exec systemctl disable --now xora-update-auto.timer ;;
     *)          echo "install, rollback, auto-on or auto-off" >&2; exit 2 ;;

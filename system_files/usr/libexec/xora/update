@@ -118,7 +118,7 @@ def status():
     if run.get("phase") == "done" and run.get("finished", 0) > seen.get("checked", 0):
         upd, apps = None, []
     strip = lambda d: d and {k: d[k] for k in ("version", "timestamp")}
-    going_back = bool(waiting and booted and waiting["timestamp"] < booted["timestamp"])
+    going_back = bool(waiting) and os.path.exists("/run/xora-going-back")
     return {"current": strip(booted), "waiting": strip(waiting), "goingBack": going_back,
             "previous": strip(previous), "system": upd, "apps": apps,
             "checked": seen.get("checked", 0), "error": seen.get("error", ""),
