@@ -11,13 +11,9 @@ PASS  password turns automatic on
 PASS  turning it off is one click
 == Backups ==
 PASS  sees the drive
-FAIL  uses the chosen drive (wanted: "name": "My Passport", "present": true; got: ++ vm 'systemd-run --user --quiet --wait --pipe --collect /usr/libexec/xora/backup status'
-++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --quiet --wait --pipe --collect /usr/libexec/xora/backup status'
-{"set": false, "name": "", "present": false, "size": 0, "free": 0, "auto": true, "running": false, )
+PASS  uses the chosen drive
 PASS  first backup finished
-FAIL  second backup (wanted: "ok": true; got: ++ vm 'systemd-run --user --quiet --wait --pipe --collect /usr/libexec/xora/backup now'
-++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --quiet --wait --pipe --collect /usr/libexec/xora/backup now'
-{"ok": false, "message": "Choose a drive first."})
+PASS  second backup
 FAIL  keeps both dates (wanted: 2; got: )
 FAIL  old backup still lists the deleted photo (wanted: big.jpg; got: ++ vm 'systemd-run --user --quiet --wait --pipe --collect /usr/libexec/xora/backup list  /Pictures'
 ++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --quiet --wait --pipe --collect /usr/libexec/xora/backup list  /Pictures'
@@ -48,14 +44,12 @@ PASS  photos are in Phone Backup
 == A real update, and going back ==
 INFO  the published image is public (real computers can update)
 PASS  finds the new version
-FAIL  installed, waiting for a restart (wanted: "waiting": {"version": "99.test"; got: ++ vm 'systemd-run --user --quiet --wait --pipe --collect /usr/libexec/xora/update status'
-++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --quiet --wait --pipe --collect /usr/libexec/xora/update status'
-{"current": {"version": "44.20261204", "timestamp": 1796357351}, "waiting": null, "goingBack": fals)
+PASS  installed, waiting for a restart
 PASS  not swapped in under the user
-FAIL  new version is running (wanted: yes; got: no)
+PASS  new version is running
 PASS  files are still there
 FAIL  going back is set (wanted: "goingBack": true; got: ++ vm 'systemd-run --user --quiet --wait --pipe --collect /usr/libexec/xora/update status'
 ++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --quiet --wait --pipe --collect /usr/libexec/xora/update status'
-{"current": {"version": "44.20261204", "timestamp": 1796357351}, "waiting": null, "goingBack": fals)
+{"current": {"version": "99.test", "timestamp": 1796357351}, "waiting": {"version": "44.20261204", )
 PASS  previous version is running again
 PASS  files survived going back

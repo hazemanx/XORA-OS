@@ -1,29 +1,21 @@
-Dec 26 13:07:25 ip-10-0-2-15.us-west-2.compute.internal ksplashqml[3612]: MESA-EGL: warning: failed to get driver name for fd -1
-Dec 26 13:07:25 ip-10-0-2-15.us-west-2.compute.internal ksplashqml[3612]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
-Dec 26 13:07:25 ip-10-0-2-15.us-west-2.compute.internal ksplashqml[3612]: MESA-EGL: warning: failed to get driver name for fd -1
-Dec 26 13:07:25 ip-10-0-2-15.us-west-2.compute.internal ksplashqml[3612]: MESA: info: could not get caps: Function not implemented
-Dec 26 13:07:25 ip-10-0-2-15.us-west-2.compute.internal ksplashqml[3612]: MESA: error: vdrm_device_connect failed
-Dec 26 13:07:25 ip-10-0-2-15.us-west-2.compute.internal ksplashqml[3612]: radv/amdgpu: failed to initialize device.
-Dec 26 13:07:25 ip-10-0-2-15.us-west-2.compute.internal ksplashqml[3612]: MESA: info: could not get caps: Function not implemented
-Dec 26 13:07:25 ip-10-0-2-15.us-west-2.compute.internal ksplashqml[3612]: MESA: info: could not get caps: Function not implemented
-Dec 26 13:07:25 ip-10-0-2-15.us-west-2.compute.internal ksplashqml[3612]: MESA: error: vdrm_device_connect failed
-Dec 26 13:07:25 ip-10-0-2-15.us-west-2.compute.internal ksplashqml[3612]: radv/amdgpu: failed to initialize device.
-Dec 26 13:07:25 ip-10-0-2-15.us-west-2.compute.internal ksplashqml[3612]: MESA: error: ZINK: failed to choose pdev
-Dec 26 13:07:25 ip-10-0-2-15.us-west-2.compute.internal ksplashqml[3612]: MESA-EGL: warning: egl: failed to create dri2 screen
-Dec 26 13:07:26 ip-10-0-2-15.us-west-2.compute.internal ksplashqml[3612]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
-                                                                                Module libQt6QmlWorkerScript.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
-                                                                                Module libQt6QmlModels.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
-                                                                                Module libQt6QmlMeta.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
-                                                                                Module libQt6Qml.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
-                                                                                Module libQt6QmlWorkerScript.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
-                                                                                Module libQt6QmlModels.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
-                                                                                Module libQt6QmlMeta.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
-                                                                                Module libQt6Qml.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
-                                                                                Module libQt6QmlWorkerScript.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
-                                                                                Module libQt6QmlModels.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
-                                                                                Module libQt6QmlMeta.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
-                                                                                Module libQt6Qml.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
-                                                                                Module libQt6QmlWorkerScript.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
-                                                                                Module libQt6QmlModels.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
-                                                                                Module libQt6QmlMeta.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
-                                                                                Module libQt6Qml.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
+Dec 26 14:29:59 fedora ksplashqml[3601]: MESA-EGL: warning: failed to get driver name for fd -1
+Dec 26 14:29:59 fedora ksplashqml[3601]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+Dec 26 14:29:59 fedora ksplashqml[3601]: MESA-EGL: warning: failed to get driver name for fd -1
+Dec 26 14:29:59 fedora ksplashqml[3601]: MESA: info: could not get caps: Function not implemented
+Dec 26 14:29:59 fedora ksplashqml[3601]: MESA: error: vdrm_device_connect failed
+Dec 26 14:29:59 fedora ksplashqml[3601]: radv/amdgpu: failed to initialize device.
+Dec 26 14:29:59 fedora ksplashqml[3601]: MESA: info: could not get caps: Function not implemented
+Dec 26 14:29:59 fedora ksplashqml[3601]: MESA: info: could not get caps: Function not implemented
+Dec 26 14:29:59 fedora ksplashqml[3601]: MESA: error: vdrm_device_connect failed
+Dec 26 14:29:59 fedora ksplashqml[3601]: radv/amdgpu: failed to initialize device.
+Dec 26 14:29:59 fedora ksplashqml[3601]: MESA: error: ZINK: failed to choose pdev
+Dec 26 14:29:59 fedora ksplashqml[3601]: MESA-EGL: warning: egl: failed to create dri2 screen
+Dec 26 14:30:01 fedora ksplashqml[3601]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+                                               Module libQt6QmlWorkerScript.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
+                                               Module libQt6QmlModels.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
+                                               Module libQt6QmlMeta.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
+                                               Module libQt6Qml.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
+                                               Module libQt6QmlWorkerScript.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
+                                               Module libQt6QmlModels.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
+                                               Module libQt6QmlMeta.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
+                                               Module libQt6Qml.so.6 from rpm qt6-qtdeclarative-6.11.2-3.fc44.x86_64
