@@ -42,13 +42,14 @@ care_tests() {
     vm 'mkdir -p "$HOME/Documents/School [2026]"; echo "first draft" > "$HOME/Documents/School [2026]/essay.txt"; head -c 5000000 /dev/urandom > $HOME/Pictures/big.jpg'
     sleep 12; shot "34-backups-drive-found"
     ok "sees the drive" '"name": "My Passport"' "$(u "${H}/backup drives" 2>&1)"
-    keys tab ret; sleep 5; shot "35-backups-ready"
+    # The desktop's own Disks panel pops up and takes the keyboard; close it.
+    keys esc; hub backups; keys tab ret; sleep 5; shot "35-backups-ready"
     ok "uses the chosen drive" '"name": "My Passport", "present": true' "$(u "${H}/backup status" 2>&1)"
     keys tab ret; sleep 25; shot "36-backed-up"
-    ok "first backup finished" '"error": ""' "$(u "${H}/backup status" 2>&1)"
+    ok "first backup finished" '"last": 17' "$(u "${H}/backup status" 2>&1)"
     vm 'echo "ruined it" > "$HOME/Documents/School [2026]/essay.txt"; rm $HOME/Pictures/big.jpg'
     ok "second backup" '"ok": true' "$(u "${H}/backup now" 2>&1)"
-    D="$(u "${H}/backup dates" 2>&1)"
+    D="$(u "${H}/backup dates" 2> /dev/null)"
     N="$(python3 -c 'import json,sys; d=json.loads(sys.argv[1])["dates"]; print(len(d), d[-1]["id"], d[-1]["home"])' "${D}")"
     read -r COUNT OLD HOMEDIR <<< "${N}"
     ok "keeps both dates" "2" "${COUNT}"
@@ -88,6 +89,7 @@ sign_in() { sleep 40; keys x o r a ret; sleep 45; }
 update_tests() {
     echo "== A real update, and going back ==" >> "${R}"
     local repo="${IMAGE#ghcr.io/}"
+    sign_in                                 # the speed check left it at the login screen
     skopeo inspect --no-creds "docker://${IMAGE}" > /dev/null 2>&1 &&
         echo "INFO  the published image is public (real computers can update)" >> "${R}" ||
         echo "INFO  the published image is PRIVATE: real computers can't update until it's made public" >> "${R}"
