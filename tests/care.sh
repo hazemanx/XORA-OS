@@ -43,8 +43,8 @@ care_tests() {
     sleep 12; shot "34-backups-drive-found"
     ok "sees the drive" '"name": "My Passport"' "$(u "${H}/backup drives" 2>&1)"
     # The desktop's own Disks panel pops up and takes the keyboard; close it.
-    keys esc; hub backups; keys tab ret; sleep 5; shot "35a-open-or-locked"
-    keys tab ret; sleep 5; shot "35-backups-ready"    # Keep It Open
+    keys esc; hub backups; keys tab ret; sleep 5; shot "35a-start-or-lock"
+    keys tab ret; sleep 5; shot "35-backups-ready"    # Start
     ok "uses the chosen drive" '"name": "My Passport", "present": true' "$(u "${H}/backup status" 2>&1)"
     keys tab ret; sleep 25; shot "36-backed-up"
     ok "first backup finished" '"last": 17' "$(u "${H}/backup status" 2>&1)"
@@ -66,22 +66,66 @@ care_tests() {
     # Bring Back Files: from the button.
     hub backups; keys tab tab ret; sleep 8; shot "37-bring-back-files"
     ok "nothing stays running after a backup" "0" "$(vm 'pgrep -c restic')"
+    archive_tests
     lock_tests
+    after_lock_tests
     vm "udisksctl unmount --no-user-interaction -b \$(findmnt -rno SOURCE -T '/run/media/xora/My Passport') 2>&1; sync" >> shots/care-log.txt 2>&1
     mon "device_del usbs"; sleep 6; shot "38-drive-unplugged"
     ok "says the drive is gone" '"present": false' "$(u "${H}/backup status" 2>&1)"
     ok "asks for the drive" "Plug in My Passport" "$(u "${H}/backup now" 2>&1)"
 
-    echo "== iPhone by cable (pretend phone: a folder) ==" >> "${R}"
-    vm 'mkdir -p /tmp/iph/DCIM/100APPLE; echo a > /tmp/iph/DCIM/100APPLE/IMG_0001.HEIC; echo b > /tmp/iph/DCIM/100APPLE/IMG_0002.MOV'
-    ok "tools are in" '"tools":true' "$(u "${H}/iphone-cable status" 2>&1)"
-    ok "no phone, no surprise" '"connected":false' "$(u "${H}/iphone-cable status" 2>&1)"
-    ok "copies new photos" '"copied":2' "$(u "env XORA_IPHONE_TEST_SOURCE=/tmp/iph ${H}/iphone-cable now" 2>&1)"
-    ok "copies only new ones" '"copied":0' "$(u "env XORA_IPHONE_TEST_SOURCE=/tmp/iph ${H}/iphone-cable now" 2>&1)"
-    ok "photos are in Phone Backup" "IMG_0001.HEIC" "$(vm 'ls "$HOME/Phone Backup/Test iPhone/Photos & Videos/DCIM/100APPLE"')"
     hub phone; shot "39-phone"
     vm "pkill -x xora-hub"
     vm "journalctl --user -b --no-pager | grep -iE 'xora-hub|qrc:' | tail -30" > shots/hub-log.txt 2>&1
+}
+
+# Big things move to the drive and come back; phone files never touch this
+# computer. The iPhone is a folder standing in for one.
+tree() { vm "cd \"\$HOME/Videos/Road Trip\" 2>/dev/null && { find . | sort; find . -type f -exec sha256sum {} + | sort; readlink link; } | sha256sum"; }
+archive_tests() {
+    echo "== Phone files straight to the drive ==" >> "${R}"
+    vm 'mkdir -p /tmp/iph/DCIM/100APPLE; echo a > /tmp/iph/DCIM/100APPLE/IMG_0001.HEIC; echo b > /tmp/iph/DCIM/100APPLE/IMG_0002.MOV'
+    ok "tools are in" '"tools":true' "$(u "${H}/iphone-cable status" 2>&1)"
+    ok "no phone, no surprise" '"connected":false' "$(u "${H}/iphone-cable status" 2>&1)"
+    local ip="env XORA_IPHONE_TEST_SOURCE=/tmp/iph ${H}/iphone-cable now"
+    ok "copies new photos" '"copied":2' "$(u "${ip}" 2>&1)"
+    ok "copies only new ones" '"copied":0' "$(u "${ip}" 2>&1)"
+    vm 'rm /tmp/iph/DCIM/100APPLE/IMG_0001.HEIC; echo c > /tmp/iph/DCIM/100APPLE/IMG_0003.HEIC'
+    ok "then the next one" '"copied":1' "$(u "${ip}" 2>&1)"
+    ok "nothing kept on this computer" "none" "$(vm 'find $HOME -name "IMG_000*" | grep . || echo none')"
+    ok "Android goes there too" "Test Phone: 3 new" "$(u "env XORA_SYNC_TEST_SOURCE=/tmp/fake-phone ${H}/phone-sync now" 2>&1)"
+
+    echo "== Archive ==" >> "${R}"
+    vm 'mkdir -p "$HOME/Videos/Road Trip/empty" && cd "$HOME/Videos/Road Trip" && head -c 900000000 /dev/urandom > "clip 1.mov" && head -c 100000000 /dev/urandom > clip2.mov && ln -s "clip 1.mov" link'
+    local before free1 free2; before="$(tree)"
+    free1="$(vm 'sync; df --output=avail -B1M $HOME | tail -1')"
+    hub backups; shot "56-free-up-space"
+    keys tab tab tab tab tab tab ret; sleep 12; shot "57-big-files"
+    keys tab ret; sleep 1; shot "58-are-you-sure"; keys ret; sleep 4; shot "59-archiving"
+    local i; for i in $(seq 1 40); do grep -q '"job": ""' <<< "$(u "${H}/backup status" 2> /dev/null)" && break; sleep 5; done
+    sleep 4; shot "60-archived"
+    ok "moved off this computer" "gone" "$(vm 'test -e "$HOME/Videos/Road Trip" || echo gone')"
+    ok "it's on the drive" '"name": "Road Trip"' "$(u "${H}/backup archives" 2>&1)"
+    free2="$(vm 'sync; sleep 35; df --output=avail -B1M $HOME | tail -1')"
+    echo "INFO  room on this computer: ${free1} MB before, ${free2} MB after" >> "${R}"
+    ok "the space really is free" "yes" "$( ((free2 - free1 > 800)) && echo yes || echo no)"
+    TREE="${before}"
+}
+after_lock_tests() {
+    echo "== After locking, a month of thinning out, and a clean-up ==" >> "${R}"
+    ok "back up and clean up" '"ok": true' "$(u "${H}/backup now" 2>&1)"
+    local id out
+    id="$(u "${H}/backup archives" 2> /dev/null | python3 -c 'import json,sys;print(json.load(sys.stdin)["items"][0]["id"])')"
+    ok "the archive is still there and comes back" '"ok": true' "$(u "${H}/backup bringback ${id}" 2>&1)"
+    ok "every file is identical" "${TREE:-missing}" "$(tree)"
+    out="$(u "${H}/backup dates" 2> /dev/null | python3 -c 'import json,sys;d=[x for x in json.load(sys.stdin)["dates"] if x["kind"]=="phone" and "iPhone" in x["name"]];print(d[-1]["id"], d[-1]["home"])')"
+    ok "a photo deleted from the phone is still on the drive" "IMG_0001.HEIC" "$(u "${H}/backup list ${out}/100APPLE" 2>&1)"
+    ok "delete an archive" '"ok": true' "$(u "${H}/backup drop ${id}" 2>&1)"
+    vm 'rm -r "$HOME/Videos/Road Trip"'
+    local peak; peak="$(u "${H}/backup status" 2> /dev/null | sed -nE 's/.*"peak": ([0-9]+).*/\1/p')"
+    echo "INFO  most memory a backup used: ${peak} MB (ceiling 250)" >> "${R}"
+    ok "backups stay light on memory" "yes" "$( ((${peak:-999} > 0 && ${peak:-999} <= 250)) && echo yes || echo no)"
+    ok "no index kept on this computer" "none" "$(vm 'test -e $HOME/.cache/restic && du -sh $HOME/.cache/restic || echo none')"
 }
 
 # Locking: through the screens for the lock itself, then from the outside to
@@ -96,8 +140,9 @@ lock_tests() {
     raw() { vm "systemd-run --user --quiet --wait --pipe --collect restic $1 --no-lock --repo '${repo}' cat config" 2>&1; }
     ok "open before" '"version"' "$(raw --insecure-no-password)"
     hub backups; shot "46-not-locked"
-    # Back Up Now, Bring Back, Change Drive, the checkbox, Lock My Backups
-    keys tab tab tab tab tab ret; sleep 2; shot "47-lock-disclaimer"
+    # Back Up Now, Bring Back, Phone Files, Change Drive, the checkbox, Show
+    # Big Files, then Bring Back and Delete for the one archive, then Lock
+    keys tab tab tab tab tab tab tab tab tab ret; sleep 2; shot "47-lock-disclaimer"
     keys tab spc; sleep 1; shot "48-lock-understood"; keys tab ret; sleep 1
     words testlock1; keys tab; words testlock1; sleep 1; shot "49-lock-password"; keys ret; sleep 4; shot "50-recovery-key"
     keys tab ret; sleep 6                    # Save a File to Print

@@ -3,7 +3,8 @@
 #
 #   iphone-cable status   one line of JSON
 #   iphone-cable trust    show "Trust This Computer?" on the phone
-#   iphone-cable now      copy new photos and videos to ~/Phone Backup/<name>/
+#   iphone-cable now      copy new photos and videos to the backup drive (or, if the
+#                         user chose that, to ~/Phone Backup/<name>/)
 #
 # Uses libimobiledevice and ifuse. Nothing runs unless a phone is plugged in.
 # Only reads from the phone; deleting a photo there never deletes it here.
@@ -15,6 +16,9 @@ LOCK="${RT}/xora-iphone.lock"
 DEST_ROOT="${XORA_SYNC_DEST:-$HOME/Phone Backup}"
 TEST="${XORA_IPHONE_TEST_SOURCE:-}"
 mkdir -p "${STATE}"
+
+BACKUP=/usr/libexec/xora/backup
+to_drive() { [[ "${XORA_SYNC_TO:-$(kreadconfig6 --file phone-sync --group Where --key computer 2> /dev/null)}" != true ]]; }
 
 notify() { notify-send --app-name=Phone --icon=smartphone "$1" "$2" 2> /dev/null || true; }
 esc() { sed 's/\\/\\\\/g; s/"/\\"/g' <<< "$1" | tr -d '\n'; }
@@ -34,10 +38,10 @@ status)
         if trusted "${id}"; then tr=true; name="$(name_of "${id}")"; fi
     fi
     busy=false; exec 9> "${LOCK}"; flock -n 9 || busy=true
-    printf '{"tools":%s,"connected":%s,"trusted":%s,"name":"%s","busy":%s,"last":%s,"lastName":"%s","count":%s}\n' \
+    printf '{"tools":%s,"connected":%s,"trusted":%s,"name":"%s","busy":%s,"last":%s,"lastName":"%s","count":%s,"toDrive":%s}\n' \
         "${tools}" "${conn}" "${tr}" "$(esc "${name}")" "${busy}" \
         "$(cat "${STATE}/last" 2> /dev/null || echo 0)" "$(esc "$(cat "${STATE}/name" 2> /dev/null)")" \
-        "$(cat "${STATE}/count" 2> /dev/null || echo 0)" ;;
+        "$(cat "${STATE}/count" 2> /dev/null || echo 0)" "$(to_drive && echo true || echo false)" ;;
 trust)
     id="$(udid)"; [[ -n "${id}" ]] || { result false "Plug your iPhone in with its cable."; exit 0; }
     [[ -n "${TEST}" ]] || timeout 20 idevicepair -u "${id}" pair > /dev/null 2>&1
@@ -47,6 +51,11 @@ now)
     exec 9> "${LOCK}"; flock -w 3 9 || { result true "Already copying."; exit 0; }
     id="$(udid)"; [[ -n "${id}" ]] || { result false "Plug your iPhone in with its cable."; exit 0; }
     trusted "${id}" || { result false "Unlock your iPhone and tap Trust first."; exit 0; }
+    if to_drive; then                       # ask before waking the phone's storage
+        ready="$("${BACKUP}" ready 2> /dev/null)"
+        grep -q '"ok": true' <<< "${ready}" ||
+            { result false "$(sed -nE 's/.*"message": "(.*)"\}$/\1/p' <<< "${ready}")"; exit 0; }
+    fi
     name="$(name_of "${id}")"; name="${name:-iPhone}"; safe="${name//\//-}"; safe="${safe#.}"
     if [[ -n "${TEST}" ]]; then src="${TEST}"
     else
@@ -55,14 +64,20 @@ now)
         ifuse -u "${id}" "${MNT}" 2> /dev/null || { result false "Couldn't open the iPhone. Unlock it and try again."; exit 0; }
     fi
     [[ -d "${src}/DCIM" ]] || { result false "No photos found on this iPhone."; exit 0; }
+    if to_drive; then
+        out="$("${BACKUP}" phone "${name}" "${src}/DCIM" 9>&- 2> /dev/null)"
+        n="$(sed -nE 's/.*"copied": ([0-9]+).*/\1/p' <<< "${out}")"; n="${n:-0}"
+        grep -q '"ok": true' <<< "${out}" && : > "${STATE}/error" || echo stopped > "${STATE}/error"
+    else
     dest="${DEST_ROOT}/${safe}/Photos & Videos/DCIM"; mkdir -p "${dest}"
     n="$(rsync -rt --exclude='.*' --out-format='%n' "${src}/DCIM/" "${dest}/" 2> "${STATE}/error" 9>&- | grep -vc '/$')"
+    fi
     if [[ -s "${STATE}/error" ]]; then
         notify "${name}: copy stopped" "${n} new items were saved. Plug the phone in and try again for the rest."
         result false "The copy stopped early. ${n} new items were saved." "${n}"; exit 0
     fi
     date +%s > "${STATE}/last"; echo "${n}" > "${STATE}/count"; echo "${name}" > "${STATE}/name"
-    notify "${name} backed up" "${n} new photos and videos in Phone Backup."
+    notify "${name} backed up" "${n} new photos and videos $(to_drive && echo "on your backup drive" || echo "in Phone Backup")."
     result true "" "${n}" ;;
 *) sed -n '2,10p' "$0" >&2; exit 2 ;;
 esac

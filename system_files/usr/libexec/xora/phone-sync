@@ -1,5 +1,5 @@
 #!/bin/bash
-# XORA Phone Sync: back up the paired phone to this computer, over Wi-Fi,
+# XORA Phone Sync: back up the paired phone over Wi-Fi,
 # with no cloud and no account. Version 1: Android phones paired through
 # Phone (KDE Connect), whose storage it reads over the phone link.
 #
@@ -8,12 +8,15 @@
 #   phone-sync auto         what the 15-minute timer runs: backs up a nearby
 #                           phone that is charging (or any nearby phone, if
 #                           "only while charging" is off), at most once an hour
-#   phone-sync toggle KIND  turn Photos, Documents or Music on or off
+#   phone-sync toggle KIND  turn Photos, Documents or Music on or off, or
+#                           "computer": keep copies here instead of the drive
 #
 # What gets copied: Photos & Videos (DCIM, Pictures, Movies), Documents
-# (Documents, Download) and Music, into ~/Phone Backup/<phone name>/. Only new
-# or changed files are copied; nothing on the phone is changed or deleted,
-# and files deleted on the phone stay in the backup.
+# (Documents, Download) and Music. They go straight to the backup drive
+# (/usr/libexec/xora/backup), so they take no room on this computer; or, if
+# the user chose that, into ~/Phone Backup/<phone name>/. Only new or changed
+# files are copied; nothing on the phone is changed or deleted, and files
+# deleted on the phone stay in the backup.
 #
 # Test machines: XORA_SYNC_TEST_SOURCE=<folder> stands in for a phone.
 
@@ -22,6 +25,7 @@ CONF="phone-sync"                       # ~/.config/phone-sync (KConfig)
 STATE="${XDG_STATE_HOME:-$HOME/.local/state}/xora/phone-sync"
 DEST_ROOT="${XORA_SYNC_DEST:-$HOME/Phone Backup}"
 LOCK="${XDG_RUNTIME_DIR:-/tmp}/xora-phone-sync.lock"
+BACKUP=/usr/libexec/xora/backup
 mkdir -p "${STATE}"
 
 cfg() { # group key default
@@ -29,6 +33,9 @@ cfg() { # group key default
     printf '%s' "${v:-$3}"
 }
 set_cfg() { kwriteconfig6 --file "${CONF}" --group "$1" --key "$2" "$3"; }
+
+to_drive() { [[ "${XORA_SYNC_TO:-$(cfg Where computer false)}" != true ]]; }
+drive_ready() { "${BACKUP}" ready 2>/dev/null | grep -q '"ok": true'; }
 
 notify() {
     gdbus call --session --dest org.freedesktop.Notifications \
@@ -121,10 +128,33 @@ backup_one() { # id name
     local id="$1" name="$2" mnt roots root dest n total=0
     exec 9> "${LOCK}"
     flock -n 9 || return 0
+    if to_drive && ! drive_ready; then
+        notify "${name} wasn't backed up" "Plug in your backup drive. Choose one in Backups if you haven't."
+        echo "${name}: no drive"
+        return 1
+    fi
     echo "running" > "${STATE}/${id}.busy"
     mnt="$(mount_phone "${id}")" || { rm -f "${STATE}/${id}.busy"; return 1; }
     roots="$(storage_roots "${mnt}")"
     dest="${DEST_ROOT}/${name//\//-}"
+    if to_drive; then
+        local paths=() out kinds=()
+        [[ "$(cfg What photos true)" == true ]] && kinds+=(DCIM Pictures Movies)
+        [[ "$(cfg What documents true)" == true ]] && kinds+=(Documents Download)
+        [[ "$(cfg What music false)" == true ]] && kinds+=(Music)
+        while read -r root; do
+            for f in "${kinds[@]}"; do [[ -n "${root}" && -d "${root}/${f}" ]] && paths+=("${root}/${f}"); done
+        done <<< "${roots}"
+        out="$("${BACKUP}" phone "${name}" "${paths[@]}" 9>&- 2>/dev/null)"
+        total="$(sed -nE 's/.*"copied": ([0-9]+).*/\1/p' <<< "${out}")"; total="${total:-0}"
+        roots=""
+        if ! grep -q '"ok": true' <<< "${out}"; then
+            unmount_phone "${id}"; rm -f "${STATE}/${id}.busy"
+            notify "${name}: copy stopped" "${total} new files were saved. The rest will be tried again."
+            echo "${name}: stopped after ${total}"
+            return 1
+        fi
+    fi
     while read -r root; do
         [[ -n "${root}" ]] || continue
         if [[ "$(cfg What photos true)" == true ]]; then
@@ -146,7 +176,7 @@ backup_one() { # id name
     echo "${total}" > "${STATE}/${id}.count"
     rm -f "${STATE}/${id}.busy"
     if [[ "${total}" -gt 0 ]]; then
-        notify "${name} backed up" "${total} new file$([[ ${total} -gt 1 ]] && echo s) in Phone Backup."
+        notify "${name} backed up" "${total} new file$([[ ${total} -gt 1 ]] && echo s) $(to_drive && echo "on your backup drive" || echo "in Phone Backup")."
     fi
     echo "${name}: ${total} new"
 }
@@ -157,7 +187,7 @@ case "${1:-status}" in
     status)
         line="$(phones | head -1)"
         if [[ -z "${line}" ]]; then
-            printf '{"paired":false}\n'
+            printf '{"paired":false,"toDrive":%s}\n' "$(to_drive && echo true || echo false)"
             exit 0
         fi
         IFS=$'\t' read -r id name reach <<< "${line}"
@@ -165,12 +195,12 @@ case "${1:-status}" in
         busy=false; [[ -e "${STATE}/${id}.busy" ]] && busy=true
         ch=""; chg=false
         if [[ "${reach}" == 1 ]]; then ch="$(charge "${id}")"; charging "${id}" && chg=true; fi
-        printf '{"paired":true,"id":"%s","name":"%s","reachable":%s,"charge":%s,"charging":%s,"lastBackup":%s,"busy":%s,"photos":%s,"documents":%s,"music":%s,"onlyCharging":%s}\n' \
+        printf '{"paired":true,"id":"%s","name":"%s","reachable":%s,"charge":%s,"charging":%s,"lastBackup":%s,"busy":%s,"photos":%s,"documents":%s,"music":%s,"onlyCharging":%s,"toDrive":%s}\n' \
             "$(json_escape "${id}")" "$(json_escape "${name}")" \
             "$([[ ${reach} == 1 ]] && echo true || echo false)" "${ch:-null}" "${chg}" \
             "${last}" "${busy}" \
             "$(cfg What photos true)" "$(cfg What documents true)" "$(cfg What music false)" \
-            "$(cfg When onlyWhileCharging true)"
+            "$(cfg When onlyWhileCharging true)" "$(to_drive && echo true || echo false)"
         ;;
     now)
         phones | while IFS=$'\t' read -r id name reach; do
@@ -178,6 +208,8 @@ case "${1:-status}" in
         done
         ;;
     auto)
+        # No drive, nothing to do: say nothing and don't wake the phone.
+        to_drive && ! drive_ready && exit 0
         phones | while IFS=$'\t' read -r id name reach; do
             [[ "${reach}" == 1 ]] || continue
             last="$(cat "${STATE}/${id}.last" 2>/dev/null || echo 0)"
@@ -195,7 +227,8 @@ case "${1:-status}" in
             music)     cur="$(cfg What music false)" ;;
             charging)  cur="$(cfg When onlyWhileCharging true)"
                        set_cfg When onlyWhileCharging "$([[ ${cur} == true ]] && echo false || echo true)"; exit 0 ;;
-            *) echo "toggle photos|documents|music|charging" >&2; exit 2 ;;
+            computer)  set_cfg Where computer "$(to_drive && echo true || echo false)"; exit 0 ;;
+            *) echo "toggle photos|documents|music|charging|computer" >&2; exit 2 ;;
         esac
         set_cfg What "$2" "$([[ ${cur} == true ]] && echo false || echo true)"
         ;;
