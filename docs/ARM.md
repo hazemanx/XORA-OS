@@ -12,8 +12,10 @@ Different on ARM:
 - `57-phone-link.sh`: ARM download for iPhone texts.
 - `hardware/radxa/`: checks for RK3588 drivers; adds none.
 
+- `build_files/scrcpy/`: Android mirroring, built from the pinned release (2026-12-26); starts, not yet tried with a phone.
+
 To do:
-- Android mirroring: scrcpy publishes no Linux ARM build; build from source.
+- Publish the ARM image somewhere: Software Update has nothing to look at until then.
 - Clip needs a video encoder GPU Screen Recorder supports; stays hidden on ARM.
 - Start-up firmware (UEFI) for the board, then real hardware: graphics, sound, Wi-Fi, sleep.
 - Intel/AMD Windows apps: FEX + Wine as an add-on, not in the base.
