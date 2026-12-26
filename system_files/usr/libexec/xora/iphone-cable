@@ -44,7 +44,7 @@ trust)
     if trusted "${id}"; then result true ""
     else result false "Unlock your iPhone, tap Trust, enter its passcode, then try again."; fi ;;
 now)
-    exec 9> "${LOCK}"; flock -n 9 || { result true "Already copying."; exit 0; }
+    exec 9> "${LOCK}"; flock -w 3 9 || { result true "Already copying."; exit 0; }
     id="$(udid)"; [[ -n "${id}" ]] || { result false "Plug your iPhone in with its cable."; exit 0; }
     trusted "${id}" || { result false "Unlock your iPhone and tap Trust first."; exit 0; }
     name="$(name_of "${id}")"; name="${name:-iPhone}"; safe="${name//\//-}"; safe="${safe#.}"

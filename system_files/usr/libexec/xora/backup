@@ -127,9 +127,13 @@ def backup(auto=False):
     if not d:
         return {"ok": False, "message": f"Plug in {c.get('name') or 'your backup drive'} to back up."}
     lock = open(LOCK, "w")
-    try:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except OSError:
+    for turn in range(10):                  # a status check holds this for a moment
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            break
+        except OSError:
+            time.sleep(0.3)
+    else:
         return {"ok": True, "message": "Already backing up."}
     err = ""
     where = mount(d)
