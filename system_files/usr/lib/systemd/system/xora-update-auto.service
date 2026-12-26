@@ -1,0 +1,7 @@
+[Unit]
+Description=XORA automatic update (only when plugged in)
+ConditionACPower=true
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemctl start xora-update.service

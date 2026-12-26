@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- Who may do what in Software Update. Installing is the user's own click;
+     automatic updates and going back always ask for the password. -->
+<policyconfig>
+  <vendor>XORA</vendor>
+  <action id="os.xora.update.install">
+    <description>Install updates</description>
+    <message>XORA needs your permission to install updates</message>
+    <icon_name>system-software-update</icon_name>
+    <defaults><allow_any>auth_admin</allow_any><allow_inactive>auth_admin</allow_inactive><allow_active>yes</allow_active></defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/xora/update-root</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">install</annotate>
+  </action>
+  <action id="os.xora.update.rollback">
+    <description>Go back to the previous version</description>
+    <message>Enter your password to go back to the previous version of XORA</message>
+    <icon_name>system-software-update</icon_name>
+    <defaults><allow_any>auth_admin</allow_any><allow_inactive>auth_admin</allow_inactive><allow_active>auth_admin</allow_active></defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/xora/update-root</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">rollback</annotate>
+  </action>
+  <action id="os.xora.update.auto-on">
+    <description>Turn on automatic updates</description>
+    <message>Enter your password to let XORA install updates by itself</message>
+    <icon_name>system-software-update</icon_name>
+    <defaults><allow_any>auth_admin</allow_any><allow_inactive>auth_admin</allow_inactive><allow_active>auth_admin</allow_active></defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/xora/update-root</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">auto-on</annotate>
+  </action>
+  <action id="os.xora.update.auto-off">
+    <description>Turn off automatic updates</description>
+    <message>XORA needs your permission to turn off automatic updates</message>
+    <icon_name>system-software-update</icon_name>
+    <defaults><allow_any>auth_admin</allow_any><allow_inactive>auth_admin</allow_inactive><allow_active>yes</allow_active></defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/xora/update-root</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">auto-off</annotate>
+  </action>
+</policyconfig>

@@ -60,7 +60,7 @@ jobs:
       - name: Install QEMU
         run: |
           sudo apt-get update
-          sudo apt-get install -y qemu-system-x86 qemu-utils ovmf socat openssh-client imagemagick
+          sudo apt-get install -y qemu-system-x86 qemu-utils ovmf socat openssh-client imagemagick exfatprogs skopeo
           # Let the runner user use hardware virtualization.
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
@@ -496,6 +496,10 @@ jobs:
           # Day in the life: real apps, the way people would use them.
           [[ "${HEALTH}" == ok ]] && { source tests/day-in-life.sh || true; }
 
+          # Software Update, Backups and Phone (tests/care.sh).
+          source tests/care.sh
+          [[ "${HEALTH}" == ok ]] && { care_tests || true; cat shots/care.txt; }
+
           # Experiment, only when the desktop is down: take the compiled window
           # plugins out (temporary overlay, gone at reboot), restart the login
           # screen and look again. Tells whether those plugins are the cause.
@@ -538,6 +542,9 @@ jobs:
           sys.exit(1 if bad else 0)
           PY
           cat shots/budget.txt
+
+          # Last, because it restarts into another version and back.
+          [[ "${HEALTH}" == ok ]] && { update_tests || true; cat shots/care.txt; }
 
           cat shots/metrics.txt
           ls -l shots

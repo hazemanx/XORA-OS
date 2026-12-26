@@ -1,0 +1,8 @@
+[Unit]
+Description=XORA: look for updates and tell the user (installs nothing)
+ConditionACPower=true
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/xora/update check --notify
+Nice=15

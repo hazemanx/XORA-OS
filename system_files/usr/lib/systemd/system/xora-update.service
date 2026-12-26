@@ -1,0 +1,10 @@
+[Unit]
+Description=XORA Software Update (started by the user, or by automatic updates when turned on)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/xora/update-root run
+Nice=10
+IOSchedulingClass=idle

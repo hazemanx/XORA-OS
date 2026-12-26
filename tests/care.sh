@@ -1,0 +1,126 @@
+# Software Update, Backups and Phone, tried the way a person would.
+# Sourced by screenshots.yml (uses its vm, mon and shot helpers).
+# Runs commands in the signed-in session, so permission questions behave
+# as they do for a person at the screen.
+R=shots/care.txt; : > "${R}"
+u() { vm "systemd-run --user --quiet --wait --pipe --collect $*"; }
+ok() { # what expected-text actual-text
+    if grep -qF -- "$2" <<< "$3"; then echo "PASS  $1" >> "${R}"
+    else echo "FAIL  $1 (wanted: $2; got: $(head -c 400 <<< "$3"))" >> "${R}"; BUDGET_FAILED=1; fi
+}
+keys() { local k; for k in "$@"; do mon "sendkey ${k}"; sleep 0.4; done; }
+hub() { vm "pkill -x xora-hub"; sleep 1; vm "systemd-run --user --quiet --collect /usr/libexec/xora/xora-hub $1"; sleep "${2:-6}"; }
+H=/usr/libexec/xora
+
+care_tests() {
+    echo "== Nothing installs by itself ==" >> "${R}"
+    for t in rpm-ostreed-automatic.timer flatpak-system-update.timer bootc-fetch-apply-updates.timer; do
+        ok "${t} is off" "masked" "$(vm "systemctl is-enabled ${t} 2>&1")"
+    done
+    ok "automatic updates start off" "disabled" "$(vm "systemctl is-enabled xora-update-auto.timer 2>&1")"
+    ok "the daily look is on" "enabled" "$(vm "systemctl --user is-enabled xora-update-check.timer 2>&1")"
+
+    echo "== Software Update ==" >> "${R}"
+    vm "systemctl --user list-timers --all --no-pager; systemctl list-timers --all --no-pager" > shots/timers.txt 2>&1
+    u "${H}/update check" > shots/update-check.json 2>&1
+    ok "finds its own version" '"current": {"version": "4' "$(cat shots/update-check.json)"
+    hub update 20; shot "30-software-update"
+    # Automatic updates: cancel at the password, then give it.
+    keys tab tab spc; sleep 4; shot "31-automatic-asks-password"
+    keys esc; sleep 3
+    ok "cancelled password changes nothing" "disabled" "$(vm "systemctl is-enabled xora-update-auto.timer 2>&1")"
+    keys spc; sleep 4; keys x o r a ret; sleep 5; shot "32-automatic-on"
+    ok "password turns automatic on" "enabled" "$(vm "systemctl is-enabled xora-update-auto.timer 2>&1")"
+    keys spc; sleep 5
+    ok "turning it off is one click" "disabled" "$(vm "systemctl is-enabled xora-update-auto.timer 2>&1")"
+
+    echo "== Backups ==" >> "${R}"
+    hub backups; shot "33-backups-no-drive"
+    truncate -s 3G /tmp/usb.img; mkfs.exfat -L "My Passport" /tmp/usb.img > /dev/null
+    mon "drive_add 0 if=none,id=usbd,file=/tmp/usb.img,format=raw"
+    mon "device_add usb-storage,id=usbs,drive=usbd,removable=on"
+    vm 'mkdir -p "$HOME/Documents/School [2026]"; echo "first draft" > "$HOME/Documents/School [2026]/essay.txt"; head -c 5000000 /dev/urandom > $HOME/Pictures/big.jpg'
+    sleep 12; shot "34-backups-drive-found"
+    ok "sees the drive" '"name": "My Passport"' "$(u "${H}/backup drives" 2>&1)"
+    keys tab ret; sleep 5; shot "35-backups-ready"
+    ok "uses the chosen drive" '"name": "My Passport", "present": true' "$(u "${H}/backup status" 2>&1)"
+    keys tab ret; sleep 25; shot "36-backed-up"
+    ok "first backup finished" '"error": ""' "$(u "${H}/backup status" 2>&1)"
+    vm 'echo "ruined it" > "$HOME/Documents/School [2026]/essay.txt"; rm $HOME/Pictures/big.jpg'
+    ok "second backup" '"ok": true' "$(u "${H}/backup now" 2>&1)"
+    D="$(u "${H}/backup dates" 2>&1)"
+    N="$(python3 -c 'import json,sys; d=json.loads(sys.argv[1])["dates"]; print(len(d), d[-1]["id"], d[-1]["home"])' "${D}")"
+    read -r COUNT OLD HOMEDIR <<< "${N}"
+    ok "keeps both dates" "2" "${COUNT}"
+    ok "old backup still lists the deleted photo" "big.jpg" "$(u "${H}/backup list ${OLD} ${HOMEDIR}/Pictures" 2>&1)"
+    ok "brings back a deleted photo" '"ok": true' "$(u "${H}/backup restore ${OLD} ${HOMEDIR}/Pictures/big.jpg" 2>&1)"
+    # Names with spaces and brackets, straight through.
+    vm "printf '%s\n' '#!/bin/bash' 'exec ${H}/backup restore ${OLD} \"${HOMEDIR}/Documents/School [2026]/essay.txt\"' > /tmp/r.sh; chmod +x /tmp/r.sh"
+    ok "brings back an old version" '"ok": true' "$(u /tmp/r.sh 2>&1)"
+    ok "the old version is right" "first draft" "$(vm 'find $HOME/Restored -name essay.txt -exec cat {} \;')"
+    ok "the photo is whole" "5000000" "$(vm 'find $HOME/Restored -name big.jpg -printf %s')"
+    ok "today's file wasn't touched" "ruined it" "$(vm 'cat "$HOME/Documents/School [2026]/essay.txt"')"
+    # Bring Back Files: from the button.
+    hub backups; keys tab tab ret; sleep 8; shot "37-bring-back-files"
+    ok "nothing stays running after a backup" "0" "$(vm 'pgrep -c restic')"
+    vm "udisksctl unmount --no-user-interaction -b \$(findmnt -rno SOURCE -T '/run/media/xora/My Passport') 2>&1; sync" >> shots/care-log.txt 2>&1
+    mon "device_del usbs"; sleep 6; shot "38-drive-unplugged"
+    ok "says the drive is gone" '"present": false' "$(u "${H}/backup status" 2>&1)"
+    ok "asks for the drive" "Plug in My Passport" "$(u "${H}/backup now" 2>&1)"
+
+    echo "== iPhone by cable (pretend phone: a folder) ==" >> "${R}"
+    vm 'mkdir -p /tmp/iph/DCIM/100APPLE; echo a > /tmp/iph/DCIM/100APPLE/IMG_0001.HEIC; echo b > /tmp/iph/DCIM/100APPLE/IMG_0002.MOV'
+    ok "tools are in" '"tools":true' "$(u "${H}/iphone-cable status" 2>&1)"
+    ok "no phone, no surprise" '"connected":false' "$(u "${H}/iphone-cable status" 2>&1)"
+    ok "copies new photos" '"copied":2' "$(u "env XORA_IPHONE_TEST_SOURCE=/tmp/iph ${H}/iphone-cable now" 2>&1)"
+    ok "copies only new ones" '"copied":0' "$(u "env XORA_IPHONE_TEST_SOURCE=/tmp/iph ${H}/iphone-cable now" 2>&1)"
+    ok "photos are in Phone Backup" "IMG_0001.HEIC" "$(vm 'ls "$HOME/Phone Backup/Test iPhone/Photos & Videos/DCIM/100APPLE"')"
+    hub phone; shot "39-phone"
+    vm "pkill -x xora-hub"
+    vm "journalctl --user -b --no-pager | grep -iE 'xora-hub|qrc:' | tail -30" > shots/hub-log.txt 2>&1
+}
+
+# A real update from start to finish: publish a slightly newer XORA to a
+# private registry on this runner, let Software Update find it, install it by
+# keyboard, restart, then go back. Only this test computer looks there.
+wait_vm() { sleep 25; local i; for i in $(seq 1 30); do vm true && return 0; sleep 10; done; return 1; }
+sign_in() { sleep 40; keys x o r a ret; sleep 45; }
+update_tests() {
+    echo "== A real update, and going back ==" >> "${R}"
+    local repo="${IMAGE#ghcr.io/}"
+    skopeo inspect --no-creds "docker://${IMAGE}" > /dev/null 2>&1 &&
+        echo "INFO  the published image is public (real computers can update)" >> "${R}" ||
+        echo "INFO  the published image is PRIVATE: real computers can't update until it's made public" >> "${R}"
+    sudo podman run -d --name reg --network host docker.io/library/registry:2 > /dev/null || { echo "FAIL  test registry" >> "${R}"; BUDGET_FAILED=1; return; }
+    sleep 3
+    sudo skopeo copy -q --dest-tls-verify=false "docker://${IMAGE}" "docker://localhost:5000/${repo}"
+    printf 'FROM %s\nLABEL org.opencontainers.image.version="99.test"\nLABEL os.xora.whatsnew="Backups you can go back to by date|Copy iPhone photos with a cable"\nRUN touch /usr/share/xora/update-test\n' "${IMAGE}" > /tmp/Next
+    mkdir -p /tmp/empty
+    sudo podman build -q -t "localhost:5000/${repo}" -f /tmp/Next /tmp/empty &&
+        sudo podman push -q --tls-verify=false "localhost:5000/${repo}"
+    printf '[[registry]]\nprefix = "%s"\nlocation = "10.0.2.2:5000/%s"\ninsecure = true\n' "${IMAGE%%:*}" "${repo%%:*}" > /tmp/99-test.conf
+    vm "cat > /tmp/99-test.conf" < /tmp/99-test.conf
+    vm "echo xora | sudo -S cp /tmp/99-test.conf /etc/containers/registries.conf.d/99-test.conf" 2> /dev/null
+
+    u "${H}/update check" > shots/update-found.json 2>&1
+    ok "finds the new version" '"version": "99.test"' "$(cat shots/update-found.json)"
+    hub update 25; shot "40-update-ready"
+    keys tab ret; sleep 12; shot "41-updating"
+    local i s; for i in $(seq 1 60); do
+        s="$(u "${H}/update status" 2>&1)"; grep -q '"running": true' <<< "${s}" || break; sleep 10
+    done
+    echo "${s}" > shots/update-after.json; sleep 4; shot "42-restart-to-finish"
+    vm "echo xora | sudo -S journalctl -u xora-update.service --no-pager 2>/dev/null | tail -40" > shots/update-log.txt
+    ok "installed, waiting for a restart" '"waiting": {"version": "99.test"' "${s}"
+    ok "not swapped in under the user" "no" "$(vm 'test -e /usr/share/xora/update-test && echo yes || echo no')"
+    hub update 12; keys tab ret            # Restart Now
+    wait_vm; ok "new version is running" "yes" "$(vm 'test -e /usr/share/xora/update-test && echo yes || echo no')"
+    ok "files are still there" "ruined it" "$(vm 'cat "$HOME/Documents/School [2026]/essay.txt"')"
+    sign_in; hub update 20; shot "43-updated"
+    keys tab tab tab ret; sleep 4; shot "44-go-back-asks-password"
+    keys x o r a ret; sleep 12; shot "45-restart-to-go-back"
+    ok "going back is set" '"goingBack": true' "$(u "${H}/update status" 2>&1)"
+    vm "echo xora | sudo -S systemctl reboot" > /dev/null 2>&1
+    wait_vm; ok "previous version is running again" "no" "$(vm 'test -e /usr/share/xora/update-test && echo yes || echo no')"
+    ok "files survived going back" "ruined it" "$(vm 'cat "$HOME/Documents/School [2026]/essay.txt"')"
+}

@@ -1,0 +1,12 @@
+[Unit]
+Description=XORA Backups: hourly look for the backup drive (backs up at most every 6 hours)
+# Nothing to do until a drive has been chosen.
+ConditionPathExists=%h/.config/xora/backup.json
+
+[Timer]
+OnStartupSec=20min
+OnUnitActiveSec=1h
+AccuracySec=10min
+
+[Install]
+WantedBy=timers.target

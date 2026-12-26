@@ -1,0 +1,280 @@
+#!/usr/bin/python3
+"""XORA Backups: your files, on a drive you choose, with a history.
+
+  backup status                 one line of JSON
+  backup drives                 drives that could hold the backup
+  backup choose UUID            use this drive
+  backup forget                 stop using the drive (its backups stay on it)
+  backup now | auto             back up now / what the timer runs
+  backup toggle                 automatic backups on or off
+  backup dates                  every backup, newest first
+  backup list ID PATH           what a folder looked like in that backup
+  backup restore ID PATH        bring a file or folder back, into ~/Restored
+
+The engine is restic: only changes are stored, any drive format works, and
+each backup can be opened on its own. Runs only while backing up. Restoring
+never overwrites anything.
+"""
+import datetime, fcntl, json, os, re, socket, subprocess, sys, time
+
+HOME = os.path.expanduser("~")
+CONF = os.path.join(os.environ.get("XDG_CONFIG_HOME", HOME + "/.config"), "xora", "backup.json")
+STATE = os.path.join(os.environ.get("XDG_STATE_HOME", HOME + "/.local/state"), "xora", "backup.json")
+LOCK = os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "xora-backup.lock")
+EVERY = 6 * 3600                            # automatic: at most every 6 hours
+SKIP = [".cache", ".local/share/Trash", ".local/share/containers", ".local/share/baloo",
+        ".var/app/*/cache", ".local/share/flatpak", "Restored"]
+
+
+def sh(*cmd, timeout=None):
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+        return p.returncode, p.stdout, p.stderr
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return 1, "", str(e)
+
+
+def load(p):
+    try:
+        with open(p) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def save(p, d):
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p + ".new", "w") as f:
+        json.dump(d, f)
+    os.replace(p + ".new", p)
+
+
+def drives():
+    """External drives with a file system on them, mounted or not."""
+    rc, out, _ = sh("lsblk", "-J", "-b", "-o", "PATH,UUID,LABEL,FSTYPE,SIZE,FSAVAIL,MOUNTPOINTS,RM,HOTPLUG,TRAN,MODEL,RO")
+    found = []
+
+    def walk(n, up):
+        ext = up or bool(n.get("rm")) or bool(n.get("hotplug")) or n.get("tran") == "usb"
+        mounts = [m for m in n.get("mountpoints") or [] if m]
+        ours = [m for m in mounts if m.startswith(("/run/media/", "/media/", "/mnt/", "/var/mnt/"))]
+        if n.get("uuid") and n.get("fstype") and not n.get("ro") and n["fstype"] not in (
+                "iso9660", "udf", "swap", "crypto_LUKS", "LVM2_member", "squashfs") and \
+           ((ext and (ours or not mounts)) or ours):
+            found.append({"uuid": n["uuid"], "path": n["path"], "mount": ours[0] if ours else "",
+                          "name": n.get("label") or (n.get("model") or "").strip() or "External drive",
+                          "size": int(n.get("size") or 0), "free": int(n.get("fsavail") or 0)})
+        for c in n.get("children") or []:
+            c.setdefault("model", n.get("model"))
+            if not c.get("model"):
+                c["model"] = n.get("model")
+            walk(c, ext)
+
+    if rc == 0:
+        for n in json.loads(out).get("blockdevices", []):
+            walk(n, False)
+    return found
+
+
+def mount(d):
+    if d["mount"]:
+        return d["mount"]
+    sh("udisksctl", "mount", "--no-user-interaction", "-b", d["path"], timeout=60)
+    return next((x["mount"] for x in drives() if x["uuid"] == d["uuid"]), "")
+
+
+def chosen():
+    c = load(CONF)
+    return c, next((d for d in drives() if d["uuid"] == c.get("uuid")), None) if c.get("uuid") else None
+
+
+def repo(where):
+    return os.path.join(where, "XORA Backup", load(CONF).get("folder") or socket.gethostname())
+
+
+def restic(where, *args, timeout=None):
+    return sh("restic", "--insecure-no-password", "--repo", repo(where), *args, timeout=timeout)
+
+
+def say(title, text):
+    sh("notify-send", "--app-name=Backups", "--icon=drive-harddisk", title, text)
+
+
+def busy():
+    try:
+        with open(LOCK, "w") as f:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return False
+    except OSError:
+        return True
+
+
+def status():
+    c, d = chosen()
+    s = load(STATE)
+    return {"set": bool(c.get("uuid")), "name": c.get("name", ""), "present": bool(d), "size": (d or {}).get("size", 0),
+            "free": (d or {}).get("free", 0), "auto": c.get("auto", True), "running": busy(),
+            "last": s.get("last", 0), "added": s.get("added", 0), "files": s.get("files", 0), "error": s.get("error", "")}
+
+
+def backup(auto=False):
+    c, d = chosen()
+    if not c.get("uuid"):
+        return {"ok": False, "message": "Choose a drive first."}
+    s = load(STATE)
+    if auto and (not c.get("auto", True) or not d or time.time() - s.get("last", 0) < EVERY):
+        return {"ok": True, "message": "Nothing to do."}
+    if not d:
+        return {"ok": False, "message": f"Plug in {c.get('name') or 'your backup drive'} to back up."}
+    lock = open(LOCK, "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        return {"ok": True, "message": "Already backing up."}
+    err = ""
+    where = mount(d)
+    if not where:
+        err = "Couldn't open the drive."
+    else:
+        if not os.path.exists(os.path.join(repo(where), "config")):
+            try:
+                os.makedirs(repo(where), exist_ok=True)
+                rc, _, e = restic(where, "init")
+                err = "" if rc == 0 else "Couldn't set up the drive. " + (e.strip().splitlines() or [""])[-1]
+            except OSError:
+                err = "XORA isn't allowed to save on this drive. Try another one."
+        if not err:
+            restic(where, "unlock")         # only clears locks left by a pulled drive
+            args = ["backup", HOME, "--json", "--one-file-system", "--exclude-caches", "--tag", "xora"]
+            for x in SKIP:
+                args += ["--exclude", os.path.join(HOME, x)]
+            rc, out, e = restic(where, *args)
+            total = {}
+            for line in out.splitlines():
+                if '"message_type":"summary"' in line:
+                    total = json.loads(line)
+            if total.get("snapshot_id"):    # code 3: done, but a few files were unreadable
+                s.update(last=int(time.time()), added=total.get("data_added", 0),
+                         files=total.get("files_new", 0) + total.get("files_changed", 0))
+                prune = [] if time.time() - s.get("pruned", 0) < 7 * 86400 else ["--prune"]
+                if prune:
+                    s["pruned"] = int(time.time())
+                restic(where, "forget", "--tag", "xora", "--keep-last", "4", "--keep-daily", "30",
+                       "--keep-weekly", "52", "--keep-monthly", "24", *prune)
+            else:
+                full = "no space left" in e.lower()
+                err = "The drive is full." if full else "The backup didn't finish. " + (e.strip().splitlines() or [""])[-1]
+    s["error"] = err
+    save(STATE, s)
+    if err:
+        say("Backup didn't finish", err)
+    return {"ok": not err, "message": err}
+
+
+def need_drive():
+    c, d = chosen()
+    where = mount(d) if d else ""
+    return where
+
+
+def dates():
+    where = need_drive()
+    if not where:
+        return {"ok": False, "message": "Plug in your backup drive to see your backups.", "dates": []}
+    rc, out, e = restic(where, "snapshots", "--json", "--no-lock", timeout=120)
+    if rc != 0:
+        return {"ok": False, "message": "No backups on this drive yet.", "dates": []}
+    items = []
+    for x in json.loads(out) or []:
+        t = re.sub(r"\.\d+", "", x["time"]).replace("Z", "+00:00")
+        items.append({"id": x["short_id"], "time": int(datetime.datetime.fromisoformat(t).timestamp()), "home": x["paths"][0]})
+    return {"ok": True, "message": "", "dates": sorted(items, key=lambda i: -i["time"])}
+
+
+ID = re.compile(r"^[0-9a-f]{8,64}$")
+
+
+def listing(snap, path):
+    where = need_drive()
+    if not where or not ID.match(snap) or not path.startswith("/"):
+        return {"ok": False, "message": "Plug in your backup drive.", "items": []}
+    path = os.path.normpath(path)
+    rc, out, e = restic(where, "ls", "--json", "--no-lock", snap, path, timeout=300)
+    items = []
+    for line in out.splitlines():
+        try:
+            n = json.loads(line)
+        except ValueError:
+            continue
+        if n.get("struct_type") == "node" or n.get("message_type") == "node":
+            if os.path.dirname(n["path"]) == path and not n["name"].startswith("."):
+                items.append({"name": n["name"], "path": n["path"], "dir": n["type"] == "dir", "size": n.get("size", 0)})
+    items.sort(key=lambda i: (not i["dir"], i["name"].lower()))
+    return {"ok": rc == 0, "message": "" if rc == 0 else "Couldn't open that backup.", "items": items}
+
+
+def restore(snap, path):
+    where = need_drive()
+    if not where or not ID.match(snap) or not path.startswith("/"):
+        return {"ok": False, "message": "Plug in your backup drive."}
+    path = os.path.normpath(path)
+    name = os.path.basename(path)
+    base = os.path.join(HOME, "Restored", time.strftime("%Y-%m-%d %H.%M"))
+    dest, n = base, 2
+    while os.path.lexists(os.path.join(dest, name)):
+        dest, n = f"{base} ({n})", n + 1
+    os.makedirs(dest, exist_ok=True)
+    glob_name = re.sub(r"([\\*?\[\]])", r"\\\1", name)
+    rc, _, e = restic(where, "restore", f"{snap}:{os.path.dirname(path)}", "--no-lock", "--target", dest,
+                      "--include", "/" + glob_name)
+    ok = os.path.lexists(os.path.join(dest, name))
+    if not ok:
+        try:
+            os.rmdir(dest)
+        except OSError:
+            pass
+    return {"ok": ok, "message": "" if ok else "Couldn't bring that back.", "folder": dest if ok else ""}
+
+
+def main(a):
+    cmd, rest = (a[0], a[1:]) if a else ("status", [])
+    if cmd == "status":
+        r = status()
+    elif cmd == "drives":
+        r = {"drives": drives()}
+    elif cmd == "choose" and rest:
+        d = next((x for x in drives() if x["uuid"] == rest[0]), None)
+        if d:
+            c = load(CONF)
+            c.update(uuid=d["uuid"], name=d["name"], folder=c.get("folder") or socket.gethostname(), auto=c.get("auto", True))
+            save(CONF, c)
+            save(STATE, {})
+            sh("systemctl", "--user", "start", "xora-backup.timer", timeout=20)
+        r = {"ok": bool(d), "message": "" if d else "That drive isn't connected."}
+    elif cmd == "forget":
+        c = load(CONF)
+        save(CONF, {"folder": c.get("folder"), "auto": c.get("auto", True)})
+        save(STATE, {})
+        r = {"ok": True, "message": ""}
+    elif cmd in ("now", "auto"):
+        r = backup(cmd == "auto")
+    elif cmd == "toggle":
+        c = load(CONF)
+        c["auto"] = not c.get("auto", True)
+        save(CONF, c)
+        r = {"ok": True, "message": ""}
+    elif cmd == "dates":
+        r = dates()
+    elif cmd == "list" and len(rest) == 2:
+        r = listing(*rest)
+    elif cmd == "restore" and len(rest) == 2:
+        r = restore(*rest)
+    else:
+        print(__doc__, file=sys.stderr)
+        return 2
+    print(json.dumps(r))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

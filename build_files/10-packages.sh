@@ -37,3 +37,9 @@ dnf5 -y install --setopt=install_weak_deps=False --skip-unavailable \
 for p in rsync sshfs; do
     command -v "${p}" > /dev/null || dnf5 install -y --skip-unavailable "${p}"
 done
+
+# Software Update reads version labels with skopeo. Backups use restic (one
+# program; stores only what changed, on any drive). iPhone photos by cable use
+# libimobiledevice and ifuse. All run only while they're doing a job.
+dnf5 -y install --setopt=install_weak_deps=False \
+    skopeo restic ifuse libimobiledevice-utils usbmuxd libnotify

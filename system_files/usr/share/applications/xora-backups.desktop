@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Backups
+Comment=Save your files to a drive and bring them back
+Icon=drive-harddisk
+Exec=/usr/libexec/xora/xora-hub backups
+Categories=System;Utility;
+Keywords=backup;restore;time machine;drive;
+StartupWMClass=xora-backups
