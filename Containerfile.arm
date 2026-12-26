@@ -20,8 +20,13 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=tmpfs,dst=/tmp \
     /ctx/kwin-effects/build.sh
 
+# Android mirroring: scrcpy has no official Linux ARM build, so XORA makes one.
+FROM quay.io/fedora/fedora:${FEDORA_VERSION} AS scrcpy
+RUN --mount=type=bind,from=ctx,source=/,target=/ctx /ctx/scrcpy/build.sh
+
 FROM ${BASE_IMAGE}:${FEDORA_VERSION}
 COPY --from=kwin-effects /out/ /
+COPY --from=scrcpy /out/ /
 
 # Which ARM product: a folder in hardware/.
 ARG HARDWARE=radxa

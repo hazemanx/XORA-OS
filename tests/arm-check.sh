@@ -11,7 +11,16 @@ want /usr/libexec/xora/xora-quicklook "Quick Look"
 want /usr/bin/ancs-client "iPhone notifications"
 want /usr/bin/uxplay "iPhone mirroring"
 want /usr/lib/xora/bin/imsg "iPhone texts" optional
-want /usr/lib/xora/scrcpy/scrcpy "Android mirroring" optional
+want /usr/lib/xora/scrcpy/scrcpy "Android mirroring"
+want /usr/libexec/xora/xora-hub "Software Update, Backups, Phone"
+want /usr/bin/restic "Backup engine"
+want /usr/bin/ifuse "iPhone by cable"
+miss="$(ldd /usr/lib/xora/scrcpy/scrcpy /usr/libexec/xora/xora-hub | grep "not found")"
+[[ -z "$miss" ]] || { echo "NO   missing libraries: $miss"; bad=1; }
+/usr/lib/xora/scrcpy/scrcpy --version 2>&1 | head -1 || true
+for t in rpm-ostreed-automatic.timer flatpak-system-update.timer bootc-fetch-apply-updates.timer; do
+    [[ "$(systemctl is-enabled $t 2>&1)" == masked ]] && echo "yes  $t off" || { echo "NO   $t could install by itself"; bad=1; }
+done
 want /usr/bin/firefox Browser
 want /usr/bin/ffmpeg ffmpeg
 want /usr/share/kwin/scripts/xora-snap "Snap picker"

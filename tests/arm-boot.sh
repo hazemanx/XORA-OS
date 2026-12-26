@@ -71,7 +71,7 @@ vm 'echo "machine: $(uname -mr)"; . /etc/os-release; echo "base: $PRETTY_NAME"
 # Opens an app inside the signed-in user's own session (as the PC test does),
 # then notes whether it's really running, and what it said if not.
 as_user() {
-    vm "systemd-run --user -M xora@ --collect --unit=test-$1 $*" 2>&1 | tee -a shots/result.txt
+    vm "systemd-run --user -M xora@ --collect --unit=test-$(basename $1) $*" 2>&1 | tee -a shots/result.txt
     sleep 45
     if vm "pgrep -u xora -f $1" > /dev/null; then echo "APP $1: running" | tee -a shots/result.txt
     else echo "APP $1: NOT running" | tee -a shots/result.txt; vm "journalctl -b --no-pager _UID=\$(id -u xora) | grep -vE '^ +#|Stack trace|Module ' | tail -40; systemctl --user -M xora@ show-environment | grep -E 'DISPLAY|QT_'; ls /run/user/\$(id -u xora) | grep wayland" | tee -a shots/result.txt; fi
@@ -81,6 +81,15 @@ as_user dolphin; sleep 120; shot 3-files; vm 'pkill dolphin'; sleep 10
 as_user systemsettings; sleep 150; shot 4-settings; vm 'pkill systemsettings'; sleep 10
 as_user firefox about:blank; sleep 150; shot 5-browser; vm 'pkill firefox'; sleep 10
 key meta_l; sleep 60; shot 6-apps; key esc
+as_user /usr/libexec/xora/xora-hub update; sleep 90; shot 7-software-update; vm 'pkill xora-hub'; sleep 5
+as_user /usr/libexec/xora/xora-hub backups; sleep 60; shot 8-backups; vm 'pkill xora-hub'; sleep 5
+vm 'echo "scrcpy: $(/usr/lib/xora/scrcpy/scrcpy --version 2>&1 | head -1)"; adb --version | head -1
+    echo "iphone: $(runuser -u xora -- /usr/libexec/xora/iphone-cable status)"
+    echo "update: $(runuser -u xora -- /usr/libexec/xora/update status)"
+    # The backup engine, natively on ARM: save, change, bring back.
+    cd /tmp; mkdir -p bk/src; echo first > bk/src/a; R="restic --insecure-no-password -r /tmp/bk/repo"
+    $R init > /dev/null && $R backup bk/src > /dev/null; echo second > bk/src/a; $R restore latest --target bk/out > /dev/null
+    echo "backup brings back: $(find bk/out -name a -exec cat {} +)"' | tee -a shots/result.txt
 # System only; the apps installed on first start (Office, Mail, Nearby Share)
 # are counted apart, as on the PC. Over the ceiling, the build fails.
 USED="$(vm "df -m /sysroot /boot | awk 'NR>1{s+=\$3} END{print s}'")"; LIMIT=4700

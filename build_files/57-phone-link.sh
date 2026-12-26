@@ -52,10 +52,15 @@ fi
 SCRCPY_VER=v5.1
 case "${ARCH}" in
     x86_64)  SCRCPY_SHA=2baf9aa7ce484f23fea9acde48dc9d339a271c04ba36df301a6741ffa96e769e ;;
-    # TODO: scrcpy publishes no Linux ARM build; build it from source for ARM.
     *)       SCRCPY_SHA=none ;;
 esac
-if fetch "https://github.com/Genymobile/scrcpy/releases/download/${SCRCPY_VER}/scrcpy-linux-${ARCH}-${SCRCPY_VER}.tar.gz" \
+if [[ "${ARCH}" == aarch64 && -x /usr/lib/xora/scrcpy/scrcpy ]]; then
+    # Built from the same release in its own stage (scrcpy/build.sh); adb and
+    # the window library come from Fedora.
+    dnf5 -y install --setopt=install_weak_deps=False SDL3 android-tools libavformat-free libusb1
+    ln -sf /usr/bin/adb /usr/lib/xora/scrcpy/adb
+    note "scrcpy ${SCRCPY_VER}: yes (built for ARM)"
+elif fetch "https://github.com/Genymobile/scrcpy/releases/download/${SCRCPY_VER}/scrcpy-linux-${ARCH}-${SCRCPY_VER}.tar.gz" \
          "${SCRCPY_SHA}" "${TMP}/scrcpy.tar.gz" &&
    tar -xzf "${TMP}/scrcpy.tar.gz" -C "${TMP}"; then
     rm -rf /usr/lib/xora/scrcpy
