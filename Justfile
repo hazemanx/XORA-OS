@@ -187,6 +187,12 @@ ostree-rechunk $target_image=image_name $tag=default_tag:
       --rootfs /rpm-ostree \
       --output "containers-storage:[overlay@/run/host-container-storage+/run/rpm-ostree-storage]localhost/${target_image}:${tag}"
 
+    # Repacking drops the labels. Software Update shows these two: the version,
+    # and what's new in plain words (whatsnew.txt, one line each).
+    printf 'FROM %s\nLABEL org.opencontainers.image.version="44.%s"\nLABEL os.xora.whatsnew="%s"\n' \
+        "localhost/${target_image}:${tag}" "$(date -u +%Y%m%d)" "$(tr -d '"$' < whatsnew.txt | paste -sd'|')" |
+        podman build --pull=never -t "${target_image}:${tag}" -f - .
+
 # Generate Default Tag
 [group('Utility')]
 generate-default-tag $tag=default_tag:
