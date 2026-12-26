@@ -1,32 +1,32 @@
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'cat /tmp/busy.txt'
-top - 14:33:32 up 7 min,  2 users,  load average: 0.11, 0.42, 0.28
-Tasks: 217 total, 1 running, 216 sleep, 0 d-sleep, 0 stopped, 0 zombie
-%Cpu(s):  1.5 us,  2.4 sy,  0.0 ni, 95.6 id,  0.1 wa,  0.1 hi,  0.1 si,  0.1 st 
-MiB Mem :   3892.5 total,    527.4 free,   1239.4 used,   2447.1 buff/cache     
-MiB Swap:   3892.0 total,   3892.0 free,      0.0 used.   2653.1 avail Mem 
+top - 15:47:50 up 7 min,  2 users,  load average: 0.09, 0.45, 0.27
+Tasks: 226 total, 1 running, 225 sleep, 0 d-sleep, 0 stopped, 0 zombie
+%Cpu(s):  0.9 us,  1.7 sy,  0.0 ni, 96.9 id,  0.1 wa,  0.1 hi,  0.1 si,  0.1 st 
+MiB Mem :   3892.6 total,    378.6 free,   1261.7 used,   2573.4 buff/cache     
+MiB Swap:   3892.0 total,   3892.0 free,      0.0 used.   2630.9 avail Mem 
 
     PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
-      1 root      20   0   43352  22588  12148 S   1.9   0.6   0:06.14 systemd
-   1745 dbus      20   0    7808   5980   3180 S   0.4   0.2   0:00.70 dbus-br+
-   1845 root      20   0   20096  11780   8744 S   0.4   0.3   0:00.41 systemd+
-    583 root      20   0   51428  20956  18564 S   0.3   0.5   0:00.61 systemd+
-    688 systemd+  20   0   15908   6952   5884 S   0.2   0.2   0:00.39 systemd+
-     12 root      20   0       0      0      0 I   0.1   0.0   0:00.06 kworker+
-     93 root      20   0       0      0      0 I   0.1   0.0   0:00.36 kworker+
-    965 root      16  -4   21436   3672   2664 S   0.1   0.1   0:00.05 auditd
-   1752 root      20   0  558240  20996  18032 S   0.1   0.5   0:00.30 Network+
+      1 root      20   0   43372  22384  11960 S   0.8   0.6   0:05.48 systemd
+     15 root      20   0       0      0      0 I   0.4   0.0   0:00.89 kworker+
+    579 root      20   0   51824  20928  18324 S   0.3   0.5   0:00.75 systemd+
+   1838 root      20   0   19988  11444   8452 S   0.3   0.3   0:00.38 systemd+
+   1741 dbus      20   0    7804   5740   2932 S   0.2   0.1   0:00.64 dbus-br+
+   1929 root      20   0    9192   6880   5716 S   0.2   0.2   0:00.08 sshd
+   4120 xora      20   0  998320  58872  51428 S   0.2   1.5   0:00.19 org_kde+
+     10 root      20   0       0      0      0 I   0.1   0.0   0:00.04 kworker+
+     46 root      20   0       0      0      0 S   0.1   0.0   0:00.03 kauditd
 
   UNIT LOAD ACTIVE SUB DESCRIPTION
 
 0 loaded units listed.
-NEXT                             LEFT LAST                          PASSED UNIT                         ACTIVATES
-Sat 2026-12-26 14:40:41 UTC      7min -                                  - systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
-Sat 2026-12-26 16:42:14 UTC   2h 8min -                                  - rpm-ostree-countme.timer     rpm-ostree-countme.service
-Sun 2026-12-27 00:00:00 UTC        9h -                                  - unbound-anchor.timer         unbound-anchor.service
-Sun 2026-12-27 00:04:52 UTC        9h -                                  - logrotate.timer              logrotate.service
-Sun 2026-12-27 01:00:00 UTC       10h -                                  - raid-check.timer             raid-check.service
-Mon 2026-12-28 01:24:46 UTC 1 day 10h -                                  - fstrim.timer                 fstrim.service
--                                   - Sat 2026-12-26 14:27:49 UTC 5min ago xora-first-boot-apps.timer   xora-first-boot-apps.service
+NEXT                            LEFT LAST                              PASSED UNIT                         ACTIVATES
+Sat 2026-12-26 15:54:57 UTC     7min -                                      - systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
+Sun 2026-12-27 00:00:00 UTC       8h -                                      - unbound-anchor.timer         unbound-anchor.service
+Sun 2026-12-27 00:02:06 UTC       8h -                                      - logrotate.timer              logrotate.service
+Sun 2026-12-27 01:00:00 UTC       9h -                                      - raid-check.timer             raid-check.service
+Sun 2026-12-27 04:15:31 UTC      12h -                                      - rpm-ostree-countme.timer     rpm-ostree-countme.service
+Mon 2026-12-28 01:05:50 UTC 1 day 9h -                                      - fstrim.timer                 fstrim.service
+-                                  - Sat 2026-12-26 15:42:51 UTC 4min 59s ago xora-first-boot-apps.timer   xora-first-boot-apps.service
 
 7 timers listed.
 Pass --all to see loaded but inactive timers, too.

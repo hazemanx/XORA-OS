@@ -14,23 +14,12 @@ PASS  sees the drive
 PASS  uses the chosen drive
 PASS  first backup finished
 PASS  second backup
-FAIL  keeps both dates (wanted: 2; got: )
-FAIL  old backup still lists the deleted photo (wanted: big.jpg; got: ++ vm 'systemd-run --user --quiet --wait --pipe --collect /usr/libexec/xora/backup list  /Pictures'
-++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --quiet --wait --pipe --collect /usr/libexec/xora/backup list  /Pictures'
-XORA Backups: your files, on a drive you choose, with a history.
-
-  backup status)
-FAIL  brings back a deleted photo (wanted: "ok": true; got: ++ vm 'systemd-run --user --quiet --wait --pipe --collect /usr/libexec/xora/backup restore  /Pictures/big.jpg'
-++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --quiet --wait --pipe --collect /usr/libexec/xora/backup restore  /Pictures/big.jpg'
-XORA Backups: your files, on a drive you choose, with a his)
-FAIL  brings back an old version (wanted: "ok": true; got: ++ vm 'systemd-run --user --quiet --wait --pipe --collect /tmp/r.sh'
-++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --quiet --wait --pipe --collect /tmp/r.sh'
-XORA Backups: your files, on a drive you choose, with a history.
-
-  backup status                 one line of JSON
-  backup drives             )
-FAIL  the old version is right (wanted: first draft; got: )
-FAIL  the photo is whole (wanted: 5000000; got: )
+FAIL  keeps both dates (wanted: 2; got: 3)
+PASS  old backup still lists the deleted photo
+PASS  brings back a deleted photo
+PASS  brings back an old version
+PASS  the old version is right
+PASS  the photo is whole
 PASS  today's file wasn't touched
 PASS  nothing stays running after a backup
 PASS  says the drive is gone
@@ -48,8 +37,6 @@ PASS  installed, waiting for a restart
 PASS  not swapped in under the user
 PASS  new version is running
 PASS  files are still there
-FAIL  going back is set (wanted: "goingBack": true; got: ++ vm 'systemd-run --user --quiet --wait --pipe --collect /usr/libexec/xora/update status'
-++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --quiet --wait --pipe --collect /usr/libexec/xora/update status'
-{"current": {"version": "99.test", "timestamp": 1796357351}, "waiting": {"version": "44.20261204", )
+PASS  going back is set
 PASS  previous version is running again
 PASS  files survived going back
