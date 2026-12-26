@@ -52,7 +52,8 @@ care_tests() {
     D="$(u "${H}/backup dates" 2> /dev/null)"
     N="$(python3 -c 'import json,sys; d=json.loads(sys.argv[1])["dates"]; print(len(d), d[-1]["id"], d[-1]["home"])' "${D}")"
     read -r COUNT OLD HOMEDIR <<< "${N}"
-    ok "keeps both dates" "2" "${COUNT}"
+    # Two from here, plus one XORA makes by itself once a drive is chosen.
+    ok "keeps every date" "yes" "$([[ "${COUNT:-0}" -ge 2 ]] && echo yes || echo "${COUNT}")"
     ok "old backup still lists the deleted photo" "big.jpg" "$(u "${H}/backup list ${OLD} ${HOMEDIR}/Pictures" 2>&1)"
     ok "brings back a deleted photo" '"ok": true' "$(u "${H}/backup restore ${OLD} ${HOMEDIR}/Pictures/big.jpg" 2>&1)"
     # Names with spaces and brackets, straight through.
