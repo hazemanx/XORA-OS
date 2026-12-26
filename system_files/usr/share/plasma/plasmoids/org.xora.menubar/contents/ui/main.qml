@@ -130,6 +130,8 @@ PlasmoidItem {
                     id: helpMenu; visualParent: helpBtn
                     PlasmaExtras.MenuItem { text: "Keyboard Shortcuts"; icon: "input-keyboard"; onClicked: shell.run("systemsettings kcm_keys") }
                     PlasmaExtras.MenuItem { text: "About This Computer"; icon: "computer"; onClicked: shell.run("kinfocenter") }
+                    PlasmaExtras.MenuItem { text: "Software Update…"; icon: "system-software-update"; onClicked: shell.run("/usr/libexec/xora/xora-hub update") }
+                    PlasmaExtras.MenuItem { text: "Backups…"; icon: "drive-harddisk"; onClicked: shell.run("/usr/libexec/xora/xora-hub backups") }
                 }
             }
         }

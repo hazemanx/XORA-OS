@@ -1,0 +1,181 @@
+#!/usr/bin/python3
+"""XORA Software Update: looks for updates and installs them when asked.
+
+  update status          one line of JSON, from what's already known (instant)
+  update check [--notify] look online; with --notify, tell the user if there's
+                         something new (what the daily timer runs)
+  update install         download and install everything found (system + apps)
+  update rollback        go back to the previous XORA version at next restart
+  update auto on|off     automatic updates (on asks for the password)
+  update restart         restart the computer
+
+Nothing is ever installed unless the user clicks, or has turned automatic
+updates on. The new system is written next to the running one and takes over
+at the next restart; the old one stays, which is what "go back" uses.
+"""
+import json, os, subprocess, sys, time
+
+CACHE = os.path.join(os.environ.get("XDG_CACHE_HOME", os.path.expanduser("~/.cache")), "xora", "update.json")
+RUN = os.environ.get("XORA_UPDATE_RUN", "/run/xora-update.json")
+HELPER = "/usr/libexec/xora/update-root"
+
+
+def sh(*cmd, timeout=120):
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+        return p.returncode, p.stdout, p.stderr
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return 1, "", str(e)
+
+
+def load(path, default):
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+
+def deployment(d):
+    if not d:
+        return None
+    ref = d.get("container-image-reference", "")
+    return {"version": d.get("version") or "", "timestamp": d.get("timestamp") or 0,
+            "image": ref.split("docker://")[-1].split("registry:")[-1],
+            "digest": d.get("container-image-reference-digest", ""),
+            "manifest": d.get("base-commit-meta", {}).get("ostree.manifest", "")}
+
+
+def system():
+    """Booted, waiting (installed, needs a restart) and previous versions."""
+    rc, out, _ = sh("rpm-ostree", "status", "--json")
+    booted = waiting = previous = None
+    if rc == 0:
+        deps = json.loads(out).get("deployments", [])
+        at = next((i for i, d in enumerate(deps) if d.get("booted")), None)
+        if at is not None:
+            booted = deployment(deps[at])
+            if at > 0:                      # something is set to start instead
+                waiting = deployment(deps[at - 1])
+            if at + 1 < len(deps):
+                previous = deployment(deps[at + 1])
+    return booted, waiting, previous
+
+
+def size_text(n):
+    return f"{n / 1e9:.1f} GB" if n >= 1e9 else f"{max(1, round(n / 1e6))} MB" if n else ""
+
+
+def look_for_system(booted):
+    """Is a newer image published? Compares fingerprints; needs no password."""
+    if not booted or not booted["image"]:
+        return None, "This copy of XORA isn't connected to an update source."
+    rc, out, err = sh("skopeo", "inspect", "--no-tags", "docker://" + booted["image"])
+    if rc != 0:
+        return None, "Couldn't reach the update server. Check your internet connection."
+    info = json.loads(out)
+    if not info.get("Digest") or info["Digest"] == booted["digest"]:
+        return None, ""
+    labels = info.get("Labels") or {}
+    have = set()
+    try:
+        have = {l["digest"] for l in json.loads(booted["manifest"])["layers"]}
+    except (ValueError, KeyError, TypeError):
+        pass
+    todo = sum(l.get("Size", 0) for l in info.get("LayersData") or [] if l.get("Digest") not in have)
+    notes = [n.strip() for n in labels.get("os.xora.whatsnew", "").split("|") if n.strip()]
+    return {"version": labels.get("org.opencontainers.image.version", ""), "digest": info["Digest"],
+            "created": info.get("Created", ""), "size": size_text(todo),
+            "notes": notes or ["Security and system updates"]}, ""
+
+
+def look_for_apps():
+    rc, out, _ = sh("flatpak", "remote-ls", "--updates", "--system", "--columns=name,application,download-size,options")
+    apps = []
+    for line in out.splitlines() if rc == 0 else []:
+        c = line.split("\t")
+        if len(c) >= 3 and c[0].strip():
+            kind = "part" if len(c) > 3 and "runtime" in c[3] else "app"
+            apps.append({"name": c[0].strip(), "id": c[1].strip(), "size": c[2].replace("\u00a0", " ").strip(), "kind": kind})
+    return apps
+
+
+def auto_on():
+    return sh("systemctl", "is-enabled", "xora-update-auto.timer")[1].strip() == "enabled"
+
+
+def status():
+    booted, waiting, previous = system()
+    seen = load(CACHE, {})
+    run = load(RUN, {})
+    if run.get("phase") not in (None, "done", "failed") and \
+       sh("systemctl", "is-active", "xora-update.service")[1].strip() not in ("active", "activating"):
+        run = {"phase": "failed", "message": "The update stopped before it finished. Try again."}
+    upd = seen.get("system")
+    if upd and booted and upd["digest"] in (booted["digest"], (waiting or {}).get("digest")):
+        upd = None                          # installed since we last looked
+    apps = seen.get("apps", [])
+    if run.get("phase") == "done" and run.get("finished", 0) > seen.get("checked", 0):
+        upd, apps = None, []
+    strip = lambda d: d and {k: d[k] for k in ("version", "timestamp")}
+    going_back = bool(waiting and booted and waiting["timestamp"] < booted["timestamp"])
+    return {"current": strip(booted), "waiting": strip(waiting), "goingBack": going_back,
+            "previous": strip(previous), "system": upd, "apps": apps,
+            "checked": seen.get("checked", 0), "error": seen.get("error", ""),
+            "running": run.get("phase") in ("system", "apps", "starting"),
+            "phase": run.get("phase", ""), "message": run.get("message", ""), "auto": auto_on()}
+
+
+def check(tell=False):
+    booted, _, _ = system()
+    upd, error = look_for_system(booted)
+    apps = look_for_apps()
+    old = load(CACHE, {})
+    os.makedirs(os.path.dirname(CACHE), exist_ok=True)
+    with open(CACHE + ".new", "w") as f:
+        json.dump({"checked": int(time.time()), "system": upd, "apps": apps, "error": error}, f)
+    os.replace(CACHE + ".new", CACHE)
+    s = status()
+    # One message per new version, not one a day.
+    if tell and s["system"] and (old.get("system") or {}).get("digest") != s["system"]["digest"]:
+        v = s["system"]["version"]
+        rc, out, _ = sh("notify-send", "--app-name=Software Update", "--icon=system-software-update",
+                        "--action=open=See What's New", "XORA update ready",
+                        (f"Version {v} is" if v else "A new version is") +
+                        " ready. Nothing installs until you say so.", timeout=600)
+        if out.strip() == "open":
+            sh("systemd-run", "--user", "--collect", "/usr/libexec/xora/xora-hub", "update")
+    return s
+
+
+def helper(*args):
+    rc, _, err = sh("pkexec", HELPER, *args, timeout=600)
+    if rc in (126, 127):
+        return {"ok": False, "message": "Cancelled."}
+    return {"ok": rc == 0, "message": "" if rc == 0 else (err.strip().splitlines() or ["Something went wrong."])[-1]}
+
+
+def main(a):
+    cmd = a[0] if a else "status"
+    if cmd == "status":
+        r = status()
+    elif cmd == "check":
+        r = check("--notify" in a)
+    elif cmd == "install":
+        r = helper("install")
+    elif cmd == "rollback":
+        r = helper("rollback")
+    elif cmd == "auto" and len(a) > 1 and a[1] in ("on", "off"):
+        r = helper("auto-" + a[1])
+    elif cmd == "restart":
+        rc, _, err = sh("systemctl", "reboot")
+        r = {"ok": rc == 0, "message": err.strip()}
+    else:
+        print(__doc__, file=sys.stderr)
+        return 2
+    print(json.dumps(r))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

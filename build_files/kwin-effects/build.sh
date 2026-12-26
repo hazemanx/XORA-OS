@@ -85,18 +85,20 @@ if [[ "${COMPILED}" == 1 ]]; then
     build rounded-corners https://github.com/matinlotfali/KDE-Rounded-Corners
 fi
 
-# XORA Quick Look (our own code, build_files/quicklook): a small Qt program,
-# built against the image's exact Qt like the plugins above.
+# XORA's own small Qt programs, built against the image's exact Qt like the
+# plugins above: Quick Look, and the hub (Software Update, Backups, Phone).
 QD="$(rpm -q --qf '%{VERSION}-%{RELEASE}' qt6-qtdeclarative 2>/dev/null)"
-if [[ -n "${QD}" && "$(rpm -q --qf '%{VERSION}-%{RELEASE}' qt6-qtdeclarative-devel 2>/dev/null)" == "${QD}" && -z "${CHANGED}" ]] &&
-   cp -r /ctx/quicklook /tmp/quicklook &&
-   cmake -S /tmp/quicklook -B /tmp/quicklook/build -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release &&
-   cmake --build /tmp/quicklook/build -j"$(nproc)" &&
-   DESTDIR=/out cmake --install /tmp/quicklook/build; then
-    echo "Built Quick Look"
-else
-    echo "WARNING: Quick Look not built (Qt developer files missing or mismatched)"
-fi
+for own in quicklook hub; do
+    if [[ -n "${QD}" && "$(rpm -q --qf '%{VERSION}-%{RELEASE}' qt6-qtdeclarative-devel 2>/dev/null)" == "${QD}" && -z "${CHANGED}" ]] &&
+       cp -r "/ctx/${own}" "/tmp/${own}" &&
+       cmake -S "/tmp/${own}" -B "/tmp/${own}/build" -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release &&
+       cmake --build "/tmp/${own}/build" -j"$(nproc)" &&
+       DESTDIR=/out cmake --install "/tmp/${own}/build"; then
+        echo "Built ${own}"
+    else
+        echo "WARNING: ${own} not built (Qt developer files missing or mismatched)"
+    fi
+done
 
 # Geometry Change is a script effect: no compiling, just its package folder.
 if git clone -q --depth 1 https://github.com/peterfajdiga/kwin4_effect_geometry_change /tmp/geometry; then

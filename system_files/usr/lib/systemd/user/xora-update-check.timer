@@ -1,0 +1,10 @@
+[Unit]
+Description=XORA: look for updates once a day
+
+[Timer]
+OnStartupSec=45min
+OnUnitActiveSec=24h
+AccuracySec=30min
+
+[Install]
+WantedBy=timers.target

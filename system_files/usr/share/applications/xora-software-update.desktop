@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Software Update
+Comment=Keep XORA and your apps up to date
+Icon=system-software-update
+Exec=/usr/libexec/xora/xora-hub update
+Categories=System;Settings;
+Keywords=update;upgrade;version;rollback;
+StartupWMClass=xora-software-update

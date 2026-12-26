@@ -44,3 +44,16 @@ systemctl mask fedora-atomic-desktop-appstream-cache-refresh.service || true
 # Phone Sync: a 15-minute timer that does nothing unless a paired phone is
 # nearby (and charging, by default). No always-running service.
 systemctl --global enable xora-phone-sync.timer
+
+# Updates only happen when the user says so (Software Update). The base images
+# ship timers that install by themselves; mask them, because first boot turns
+# merely disabled ones back on. bootc's own timer would even restart the
+# computer. XORA's automatic timer stays off until it's ticked in Software
+# Update, which asks for the password.
+systemctl mask rpm-ostreed-automatic.timer flatpak-system-update.timer \
+    bootc-fetch-apply-updates.timer
+systemctl --global mask flatpak-user-update.timer
+systemctl disable xora-update-auto.timer 2>/dev/null || true
+# Once a day: look for updates and say so. Hourly: is the backup drive here?
+# Both finish in seconds and leave nothing running.
+systemctl --global enable xora-update-check.timer xora-backup.timer

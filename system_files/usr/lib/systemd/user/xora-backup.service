@@ -1,0 +1,10 @@
+[Unit]
+Description=XORA Backups (to the drive the user chose, if it's connected)
+ConditionACPower=true
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/xora/backup auto
+Nice=15
+CPUWeight=20
+IOWeight=20
