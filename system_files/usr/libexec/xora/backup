@@ -3,32 +3,51 @@
 
   backup status                 one line of JSON
   backup drives                 drives that could hold the backup
-  backup choose UUID            use this drive
+  backup found UUID             backups on it that other computers made
+  backup choose UUID            use this drive, backups open to anyone who has it
+  backup lock [UUID]            lock the backups (and use this drive); reads
+                                password, recovery key, typed check: one a line
+  backup newkey                 make up a recovery key (nothing is changed)
+  backup savekey                write the recovery key given to a text file
+  backup check                  does this password or recovery key work?
+  backup unlock [--from NAME]   let this computer in, with either of them
+  backup password               set a new password (this computer must be in)
   backup forget                 stop using the drive (its backups stay on it)
   backup now | auto             back up now / what the timer runs
   backup toggle                 automatic backups on or off
   backup dates                  every backup, newest first
   backup list ID PATH           what a folder looked like in that backup
   backup restore ID PATH        bring a file or folder back, into ~/Restored
+                                (all three take --from NAME for backups that
+                                another computer made on this drive)
+
+Passwords come in on standard input, never as part of the command, where
+other programs could see them. A locked backup has three keys that each open
+it: the password, the recovery key, and one kept on this computer
+(~/.config/xora/backup.key). There is no other way in. Before an old key is
+taken away, the new ones are tried first.
 
 The engine is restic: only changes are stored, any drive format works, and
 each backup can be opened on its own. Runs only while backing up. Restoring
 never overwrites anything.
 """
-import datetime, fcntl, json, os, re, socket, subprocess, sys, time
+import datetime, fcntl, json, os, re, secrets, shutil, socket, subprocess, sys, tempfile, time
 
 HOME = os.path.expanduser("~")
 CONF = os.path.join(os.environ.get("XDG_CONFIG_HOME", HOME + "/.config"), "xora", "backup.json")
 STATE = os.path.join(os.environ.get("XDG_STATE_HOME", HOME + "/.local/state"), "xora", "backup.json")
 LOCK = os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "xora-backup.lock")
+KEYFILE = os.path.join(os.path.dirname(CONF), "backup.key")
+RUNTIME = os.environ.get("XDG_RUNTIME_DIR", "/tmp")
+FROM = ""                                   # another computer's backups (--from)
 EVERY = 6 * 3600                            # automatic: at most every 6 hours
 SKIP = [".cache", ".local/share/Trash", ".local/share/containers", ".local/share/baloo",
-        ".var/app/*/cache", ".local/share/flatpak", "Restored"]
+        ".var/app/*/cache", ".local/share/flatpak", "Restored", ".config/xora/backup.key"]
 
 
-def sh(*cmd, timeout=None):
+def sh(*cmd, timeout=None, env=None):
     try:
-        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, env=env)
         return p.returncode, p.stdout, p.stderr
     except (OSError, subprocess.TimeoutExpired) as e:
         return 1, "", str(e)
@@ -88,12 +107,254 @@ def chosen():
     return c, next((d for d in drives() if d["uuid"] == c.get("uuid")), None) if c.get("uuid") else None
 
 
+def folder():
+    return FROM or load(CONF).get("folder") or socket.gethostname()
+
+
 def repo(where):
-    return os.path.join(where, "XORA Backup", load(CONF).get("folder") or socket.gethostname())
+    return os.path.join(where, "XORA Backup", folder())
 
 
-def restic(where, *args, timeout=None):
-    return sh("restic", "--insecure-no-password", "--repo", repo(where), *args, timeout=timeout)
+def write_secret(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    fd = os.open(path + ".new", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w") as f:
+        f.write(text)
+    os.replace(path + ".new", path)
+
+
+def read_secret(path):
+    try:
+        with open(path) as f:
+            return f.read().strip()
+    except OSError:
+        return ""
+
+
+def visitor():                              # key for someone else's backups: gone at sign-out
+    return os.path.join(RUNTIME, "xora-backup-visitor-" + safe_name(FROM))
+
+
+def safe_name(n):
+    return re.sub(r"[^A-Za-z0-9_-]", "_", n)
+
+
+def my_key():
+    if FROM:
+        return read_secret(visitor())
+    return read_secret(KEYFILE) if load(CONF).get("locked") else ""
+
+
+def restic(where, *args, timeout=None, key=None):
+    """key: None = whatever this computer holds, "" = no password."""
+    key = my_key() if key is None else key
+    env = {k: v for k, v in os.environ.items() if not k.startswith("RESTIC_")}
+    base = ["restic", "--repo", repo(where)]
+    if key:
+        env["RESTIC_PASSWORD"] = key
+    else:
+        base.append("--insecure-no-password")
+    return sh(*base, *args, timeout=timeout, env=env)
+
+
+def opens(where, key):
+    return restic(where, "cat", "config", "--no-lock", timeout=120, key=key)[0] == 0
+
+
+# ---- locking -------------------------------------------------------------
+LETTERS = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"  # no I, L, O or U: easy to copy by hand
+OURS = ("xora-password", "xora-recovery", "xora-computer")
+
+
+def new_recovery():
+    return "-".join("".join(secrets.choice(LETTERS) for _ in range(4)) for _ in range(6))
+
+
+def plain(text):
+    return re.sub(r"[\s-]", "", text).upper().translate(str.maketrans("OIL", "011"))
+
+
+def tidy(text):
+    """A recovery key the way it was made, however it was typed; or ""."""
+    t = plain(text)
+    return "-".join(t[i:i + 4] for i in range(0, 24, 4)) if len(t) == 24 and set(t) <= set(LETTERS) else ""
+
+
+def given(lines=1):
+    got = [l.rstrip("\r\n") for l in sys.stdin.read().split("\n")]
+    return (got + [""] * lines)[:lines]
+
+
+def add_key(where, using, kind, new):
+    fd, path = tempfile.mkstemp(dir=RUNTIME, prefix="xora-")
+    try:
+        with os.fdopen(fd, "w") as f:
+            f.write(new)
+        rc = restic(where, "key", "add", "--user", kind, "--host", socket.gethostname(),
+                    "--new-password-file", path, key=using)[0]
+    finally:
+        os.unlink(path)
+    return rc == 0 and opens(where, new)
+
+
+def keys(where, using):
+    rc, out, _ = restic(where, "key", "list", "--json", key=using)
+    return json.loads(out) if rc == 0 else []
+
+
+def drop_keys(where, using, unwanted):
+    return all(restic(where, "key", "remove", k["id"], key=using)[0] == 0
+               for k in keys(where, using) if unwanted(k) and not k.get("current"))
+
+
+def finish_lock(where, mine):
+    """Take away every way in but ours. Until that has worked, the settings
+    say so, and each backup tries again."""
+    if not drop_keys(where, mine, lambda k: k.get("userName") not in OURS) or opens(where, ""):
+        return False
+    c = load(CONF)
+    c.pop("finish", None)
+    save(CONF, c)
+    return True
+
+
+def stale(c, d, where):
+    """Picking a drive starts fresh if it's another drive, or was erased."""
+    return c.get("uuid") != d["uuid"] or (c.get("locked") and where and not os.path.exists(
+        os.path.join(where, "XORA Backup", c.get("folder") or "", "config")))
+
+
+def lock(uuid=None):
+    password, recovery, typed = given(3)
+    recovery = tidy(recovery)
+    if len(password) < 8:
+        return {"ok": False, "message": "Use at least 8 characters."}
+    if password != password.strip():
+        return {"ok": False, "message": "The password can't start or end with a space."}
+    if not recovery or plain(typed) != plain(recovery[-9:]):
+        return {"ok": False, "message": "That doesn't match the end of your recovery key."}
+    c = before = load(CONF)
+    if uuid:
+        d = next((x for x in drives() if x["uuid"] == uuid), None)
+    else:
+        d = chosen()[1]
+    where = mount(d) if d else ""
+    if not where:
+        return {"ok": False, "message": "Plug in your backup drive."}
+    if uuid and stale(c, d, where):
+        c = fresh(c, d)
+    if c.get("locked"):
+        return {"ok": False, "message": "These backups are already locked."}
+    hold = take_turn()
+    if not hold:
+        return {"ok": False, "message": "A backup is running. Try again when it's done."}
+    save(CONF, c)
+    using, made = "", False
+    if not os.path.exists(os.path.join(repo(where), "config")):
+        using, made = secrets.token_urlsafe(32), True   # never open, not even for a moment
+        try:
+            os.makedirs(repo(where), exist_ok=True)
+            rc = restic(where, "init", key=using)[0]
+        except OSError:
+            rc = 1
+        if rc != 0:
+            save(CONF, before)
+            return {"ok": False, "message": "Couldn't set up the drive. Try another one."}
+    mine = secrets.token_urlsafe(32)
+    if not (add_key(where, using, "xora-password", password) and add_key(where, using, "xora-recovery", recovery)
+            and add_key(where, using, "xora-computer", mine)):
+        if made:                            # empty, and made a moment ago
+            shutil.rmtree(repo(where), ignore_errors=True)
+        else:
+            drop_keys(where, using, lambda k: k.get("userName") in OURS)
+        save(CONF, before)                  # or a drive picked to be locked would back up open
+        return {"ok": False, "message": "Couldn't lock the backups. Nothing was lost. Try again."}
+    write_secret(KEYFILE, mine)
+    save(CONF, dict(c, locked=True, finish=True))
+    done = finish_lock(where, mine)
+    sh("systemctl", "--user", "start", "xora-backup.timer", timeout=20)
+    return {"ok": True, "message": "" if done else "Almost done: XORA finishes locking at the next backup."}
+
+
+def which(where, text):
+    """The key that this text is, password or recovery key; or ""."""
+    return next((k for k in (text, tidy(text)) if k and opens(where, k)), "")
+
+
+def unlock():
+    where = need_drive()
+    if not where:
+        return {"ok": False, "message": "Plug in your backup drive."}
+    key = which(where, given()[0])
+    if not key:
+        return {"ok": False, "message": "That password or recovery key didn't open these backups."}
+    if FROM:
+        write_secret(visitor(), key)
+        return {"ok": True, "message": ""}
+    mine = secrets.token_urlsafe(32)
+    if not add_key(where, key, "xora-computer", mine):
+        return {"ok": False, "message": "It's the right one, but this computer couldn't be added. Try again."}
+    write_secret(KEYFILE, mine)
+    save(STATE, dict(load(STATE), error=""))
+    return {"ok": True, "message": ""}
+
+
+def check_key():
+    where = need_drive()
+    if not where:
+        return {"ok": False, "message": "Plug in your backup drive."}
+    ok = bool(which(where, given()[0]))
+    return {"ok": ok, "message": "Yes, that opens your backups." if ok else "No, that doesn't open your backups."}
+
+
+def new_password():
+    where, password = need_drive(), given()[0]
+    if len(password) < 8 or password != password.strip():
+        return {"ok": False, "message": "Use at least 8 characters, with no space at the start or end."}
+    mine = my_key()
+    if not where or not mine or not opens(where, mine):
+        return {"ok": False, "message": "Plug in your backup drive, and unlock it first."}
+    old = {k["id"] for k in keys(where, mine) if k.get("userName") == "xora-password"}
+    if not add_key(where, mine, "xora-password", password):
+        return {"ok": False, "message": "Couldn't set the new password. The old one still works."}
+    drop_keys(where, mine, lambda k: k["id"] in old)
+    return {"ok": True, "message": "Your new password is set. Write it down somewhere safe."}
+
+
+def save_key():
+    recovery = tidy(given()[0])
+    if not recovery:
+        return {"ok": False, "message": "That isn't a recovery key."}
+    path = os.path.join(HOME, "Documents", "XORA Recovery Key.txt")
+    write_secret(path, f"""XORA Backups: recovery key
+
+    {recovery}
+
+This opens your locked backups if you forget your password.
+
+Print this or copy it onto paper, and keep it somewhere safe, away from this
+computer and the backup drive. Then delete this file. Anyone who has this key
+and the drive can open your backups.
+
+If you lose your password, this key and this computer, nobody can open your
+backups. Not even XORA.
+""")
+    return {"ok": True, "message": "", "folder": os.path.dirname(path)}
+
+
+def fresh(c, d):
+    """Settings for a drive that was just picked."""
+    return {"uuid": d["uuid"], "name": d["name"], "auto": c.get("auto", True), "locked": False,
+            "folder": f"{socket.gethostname()}-{secrets.token_hex(2)}"}
+
+
+def others(where):
+    """Backups on this drive that this computer didn't make."""
+    top, mine = os.path.join(where, "XORA Backup"), load(CONF).get("folder")
+    try:
+        return sorted(n for n in os.listdir(top) if n != mine and os.path.exists(os.path.join(top, n, "config")))
+    except OSError:
+        return []
 
 
 def say(title, text):
@@ -109,11 +370,24 @@ def busy():
         return True
 
 
+def take_turn():
+    hold = open(LOCK, "w")
+    for turn in range(10):                  # a status check holds this for a moment
+        try:
+            fcntl.flock(hold, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return hold
+        except OSError:
+            time.sleep(0.3)
+    return None
+
+
 def status():
     c, d = chosen()
     s = load(STATE)
+    locked = bool(c.get("locked"))
     return {"set": bool(c.get("uuid")), "name": c.get("name", ""), "present": bool(d), "size": (d or {}).get("size", 0),
-            "free": (d or {}).get("free", 0), "auto": c.get("auto", True), "running": busy(),
+            "free": (d or {}).get("free", 0), "auto": c.get("auto", True), "locked": locked,
+            "needsKey": locked and not read_secret(KEYFILE), "running": busy(),
             "last": s.get("last", 0), "added": s.get("added", 0), "files": s.get("files", 0), "error": s.get("error", "")}
 
 
@@ -126,21 +400,20 @@ def backup(auto=False):
         return {"ok": True, "message": "Nothing to do."}
     if not d:
         return {"ok": False, "message": f"Plug in {c.get('name') or 'your backup drive'} to back up."}
-    lock = open(LOCK, "w")
-    for turn in range(10):                  # a status check holds this for a moment
-        try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            break
-        except OSError:
-            time.sleep(0.3)
-    else:
+    hold = take_turn()
+    if not hold:
         return {"ok": True, "message": "Already backing up."}
+    c = load(CONF)                          # it may have been locked while we waited
     err = ""
     where = mount(d)
     if not where:
         err = "Couldn't open the drive."
     else:
-        if not os.path.exists(os.path.join(repo(where), "config")):
+        if c.get("locked") and not read_secret(KEYFILE):
+            err = "Open Backups and enter your password or recovery key."
+        elif not os.path.exists(os.path.join(repo(where), "config")) and c.get("locked"):
+            err = "Your backups aren't on this drive any more. Open Backups and choose the drive again."
+        elif not os.path.exists(os.path.join(repo(where), "config")):
             try:
                 os.makedirs(repo(where), exist_ok=True)
                 rc, _, e = restic(where, "init")
@@ -148,6 +421,8 @@ def backup(auto=False):
             except OSError:
                 err = "XORA isn't allowed to save on this drive. Try another one."
         if not err:
+            if c.get("finish"):
+                finish_lock(where, my_key())
             restic(where, "unlock")         # only clears locks left by a pulled drive
             args = ["backup", HOME, "--json", "--one-file-system", "--exclude-caches", "--tag", "xora"]
             for x in SKIP:
@@ -176,9 +451,14 @@ def backup(auto=False):
 
 
 def need_drive():
+    if FROM:                                # any connected drive that has them
+        for d in drives():
+            where = mount(d)
+            if where and os.path.exists(os.path.join(where, "XORA Backup", FROM, "config")):
+                return where
+        return ""
     c, d = chosen()
-    where = mount(d) if d else ""
-    return where
+    return mount(d) if d else ""
 
 
 def dates():
@@ -186,6 +466,8 @@ def dates():
     if not where:
         return {"ok": False, "message": "Plug in your backup drive to see your backups.", "dates": []}
     rc, out, e = restic(where, "snapshots", "--json", "--no-lock", timeout=120)
+    if rc == 12:                            # wrong password: ask for it
+        return {"ok": False, "message": "", "needsKey": True, "dates": []}
     if rc != 0:
         return {"ok": False, "message": "No backups on this drive yet.", "dates": []}
     items = []
@@ -241,6 +523,13 @@ def restore(snap, path):
 
 
 def main(a):
+    global FROM
+    if "--from" in a:
+        i = a.index("--from")
+        FROM = os.path.basename((a + [""])[i + 1])
+        if FROM in ("", ".", ".."):
+            return 2
+        a = a[:i] + a[i + 2:]
     cmd, rest = (a[0], a[1:]) if a else ("status", [])
     if cmd == "status":
         r = status()
@@ -250,16 +539,32 @@ def main(a):
         d = next((x for x in drives() if x["uuid"] == rest[0]), None)
         if d:
             c = load(CONF)
-            c.update(uuid=d["uuid"], name=d["name"], folder=c.get("folder") or socket.gethostname(), auto=c.get("auto", True))
-            save(CONF, c)
-            save(STATE, {})
+            if stale(c, d, mount(d)):
+                save(CONF, fresh(c, d))
+                save(STATE, {})
             sh("systemctl", "--user", "start", "xora-backup.timer", timeout=20)
         r = {"ok": bool(d), "message": "" if d else "That drive isn't connected."}
+    elif cmd == "found" and rest:           # other computers' backups on a drive
+        d = next((x for x in drives() if x["uuid"] == rest[0]), None)
+        where = mount(d) if d else ""
+        r = {"names": others(where) if where else []}
     elif cmd == "forget":
         c = load(CONF)
-        save(CONF, {"folder": c.get("folder"), "auto": c.get("auto", True)})
+        save(CONF, {"auto": c.get("auto", True)})
         save(STATE, {})
         r = {"ok": True, "message": ""}
+    elif cmd == "newkey":
+        r = {"key": new_recovery()}
+    elif cmd == "savekey":
+        r = save_key()
+    elif cmd == "lock":
+        r = lock(rest[0] if rest else None)
+    elif cmd == "unlock":
+        r = unlock()
+    elif cmd == "check":
+        r = check_key()
+    elif cmd == "password":
+        r = new_password()
     elif cmd in ("now", "auto"):
         r = backup(cmd == "auto")
     elif cmd == "toggle":

@@ -27,7 +27,10 @@ public:
 
     // Run a helper; its answer comes back through answered(tag, map).
     // Only these helpers can be started from the screen.
-    Q_INVOKABLE void run(const QString &tag, const QString &helper, const QStringList &args)
+    // Passwords go in "secret", written to the helper's input: command lines
+    // can be read by other programs.
+    Q_INVOKABLE void run(const QString &tag, const QString &helper, const QStringList &args,
+                         const QString &secret = QString())
     {
         static const QStringList allowed{QStringLiteral("update"), QStringLiteral("backup"),
                                          QStringLiteral("phone"), QStringLiteral("phone-sync"),
@@ -46,6 +49,8 @@ public:
                                   {QStringLiteral("message"), QStringLiteral("This part of XORA is missing.")}});
         });
         p->start(QStringLiteral("/usr/libexec/xora/") + helper, args);
+        if (!secret.isEmpty()) p->write(secret.toUtf8());
+        p->closeWriteChannel();
     }
     // Long jobs run on their own, so closing the window doesn't stop them.
     Q_INVOKABLE void runDetached(const QString &unit, const QString &helper, const QStringList &args)

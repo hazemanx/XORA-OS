@@ -51,8 +51,12 @@ Tests: `tests/care.sh`; report `care.txt`, shots 30-45.
   checkbox is off and needs the password. Go Back needs the password and turns
   automatic off. What's new comes from `whatsnew.txt` (edit before a release).
 - **Backups** (`backup`): restic, any USB drive, hourly look, backs up at most
-  every 6 hours. Not encrypted; the screen says so. Restores go to ~/Restored
-  and never overwrite.
+  every 6 hours. Picking a drive asks: Keep It Open or Lock It. Locking shows
+  what can be lost, asks for a tick, a password (8+), shows a recovery key once
+  and checks the last 8 characters were written down. Three keys open a locked
+  backup: password, recovery key, this computer (~/.config/xora/backup.key);
+  no other way in. A drive's backups from another computer can be opened with
+  either of the first two. Restores go to ~/Restored and never overwrite.
 - **iPhone by cable** (`iphone-cable`): photos and videos through
   libimobiledevice and ifuse. Tried only with a pretend phone.
 - Known: the top bar's clock (KDE's) shows up to a minute behind the desktop

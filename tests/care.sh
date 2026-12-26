@@ -43,7 +43,8 @@ care_tests() {
     sleep 12; shot "34-backups-drive-found"
     ok "sees the drive" '"name": "My Passport"' "$(u "${H}/backup drives" 2>&1)"
     # The desktop's own Disks panel pops up and takes the keyboard; close it.
-    keys esc; hub backups; keys tab ret; sleep 5; shot "35-backups-ready"
+    keys esc; hub backups; keys tab ret; sleep 5; shot "35a-open-or-locked"
+    keys tab ret; sleep 5; shot "35-backups-ready"    # Keep It Open
     ok "uses the chosen drive" '"name": "My Passport", "present": true' "$(u "${H}/backup status" 2>&1)"
     keys tab ret; sleep 25; shot "36-backed-up"
     ok "first backup finished" '"last": 17' "$(u "${H}/backup status" 2>&1)"
@@ -52,7 +53,8 @@ care_tests() {
     D="$(u "${H}/backup dates" 2> /dev/null)"
     N="$(python3 -c 'import json,sys; d=json.loads(sys.argv[1])["dates"]; print(len(d), d[-1]["id"], d[-1]["home"])' "${D}")"
     read -r COUNT OLD HOMEDIR <<< "${N}"
-    ok "keeps both dates" "2" "${COUNT}"
+    # Two from here, plus one XORA makes by itself once a drive is chosen.
+    ok "keeps every date" "yes" "$([[ "${COUNT:-0}" -ge 2 ]] && echo yes || echo "${COUNT}")"
     ok "old backup still lists the deleted photo" "big.jpg" "$(u "${H}/backup list ${OLD} ${HOMEDIR}/Pictures" 2>&1)"
     ok "brings back a deleted photo" '"ok": true' "$(u "${H}/backup restore ${OLD} ${HOMEDIR}/Pictures/big.jpg" 2>&1)"
     # Names with spaces and brackets, straight through.
@@ -64,6 +66,7 @@ care_tests() {
     # Bring Back Files: from the button.
     hub backups; keys tab tab ret; sleep 8; shot "37-bring-back-files"
     ok "nothing stays running after a backup" "0" "$(vm 'pgrep -c restic')"
+    lock_tests
     vm "udisksctl unmount --no-user-interaction -b \$(findmnt -rno SOURCE -T '/run/media/xora/My Passport') 2>&1; sync" >> shots/care-log.txt 2>&1
     mon "device_del usbs"; sleep 6; shot "38-drive-unplugged"
     ok "says the drive is gone" '"present": false' "$(u "${H}/backup status" 2>&1)"
@@ -79,6 +82,53 @@ care_tests() {
     hub phone; shot "39-phone"
     vm "pkill -x xora-hub"
     vm "journalctl --user -b --no-pager | grep -iE 'xora-hub|qrc:' | tail -30" > shots/hub-log.txt 2>&1
+}
+
+# Locking: through the screens for the lock itself, then from the outside to
+# make sure it really is locked, and from a "new computer" with only paper.
+words() { local i c; for ((i = 0; i < ${#1}; i++)); do c="${1:i:1}"; keys "${c,,}"; done; }
+as() { vm "cat > /tmp/in; printf '%s\n' '#!/bin/bash' 'exec ${H}/backup $2 < /tmp/in' > /tmp/s.sh; chmod +x /tmp/s.sh; systemd-run --user --quiet --wait --pipe --collect /tmp/s.sh" <<< "$1" 2> /dev/null; }
+lock_tests() {
+    echo "== Locked backups ==" >> "${R}"
+    local name repo key
+    name="$(vm "python3 -c 'import json,os;print(json.load(open(os.path.expanduser(\"~/.config/xora/backup.json\")))[\"folder\"])'")"
+    repo="/run/media/xora/My Passport/XORA Backup/${name}"
+    raw() { vm "systemd-run --user --quiet --wait --pipe --collect restic $1 --no-lock --repo '${repo}' cat config" 2>&1; }
+    ok "open before" '"version"' "$(raw --insecure-no-password)"
+    hub backups; shot "46-not-locked"
+    # Back Up Now, Bring Back, Change Drive, the checkbox, Lock My Backups
+    keys tab tab tab tab tab ret; sleep 2; shot "47-lock-disclaimer"
+    keys tab spc; sleep 1; shot "48-lock-understood"; keys tab ret; sleep 1
+    words testlock1; keys tab; words testlock1; sleep 1; shot "49-lock-password"; keys ret; sleep 4; shot "50-recovery-key"
+    keys tab ret; sleep 6                    # Save a File to Print
+    key="$(vm "grep -oE '([0-9A-Z]{4}-){5}[0-9A-Z]{4}' '/var/home/xora/Documents/XORA Recovery Key.txt'")"
+    ok "recovery key saved to print" "-" "${key}"
+    vm "pkill -x dolphin"; sleep 3; mon "sendkey esc"; sleep 1
+    shot "50b-after-save"
+    keys tab ret; sleep 2                    # I Wrote It Down
+    words "$(tail -c 10 <<< "${key}" | tr -d '-')"; sleep 1; shot "51-check-key"; keys ret; sleep 40; shot "52-locked"
+    ok "screen says locked" '"locked": true, "needsKey": false' "$(u "${H}/backup status" 2>&1)"
+    ok "nobody gets in without a password" "rong password" "$(raw --insecure-no-password)"
+    ok "the password opens it" '"ok": true' "$(as testlock1 check)"
+    ok "the recovery key opens it" '"ok": true' "$(as "${key}" check)"
+    ok "a wrong password doesn't" '"ok": false' "$(as testlock2 check)"
+    vm 'echo "after locking" > "$HOME/Documents/later.txt"'
+    ok "still backs up by itself, no password asked" '"ok": true' "$(u "${H}/backup now" 2>&1)"
+    ok "older backups are still there" '"home"' "$(u "${H}/backup dates" 2>&1)"
+    ok "set a new password" '"ok": true' "$(as "newtest22" password)"
+    ok "the old password stops working" '"ok": false' "$(as testlock1 check)"
+    # The computer is gone. A new one, the drive, and the paper.
+    vm "mkdir -p /tmp/oldpc; mv ~/.config/xora/backup.json ~/.config/xora/backup.key /tmp/oldpc/; rm -f ~/.local/state/xora/backup.json"
+    ok "a new computer sees the old backups" "${name}" "$(u "${H}/backup found \$(lsblk -rno UUID,LABEL | awk '/Passport/{print \$1}')" 2>&1)"
+    ok "and is asked for the password" '"needsKey": true' "$(u "${H}/backup dates --from ${name}" 2>&1)"
+    hub backups 8; keys tab ret; sleep 6; shot "53-new-computer"
+    keys tab tab tab tab ret; sleep 6; shot "54-asks-for-key"  # Look in the old backups
+    keys tab; words "$(tr -d '-' <<< "${key}")"; keys ret; sleep 15; shot "55-old-files-on-new-computer"
+    ok "the recovery key alone lets it in" '"home"' "$(u "${H}/backup dates --from ${name}" 2>&1)"
+    local id; id="$(u "${H}/backup dates --from ${name}" 2> /dev/null | python3 -c 'import json,sys;print(json.load(sys.stdin)["dates"][0]["id"])')"
+    ok "and brings a file back" '"ok": true' "$(u "${H}/backup restore ${id} ${HOMEDIR}/Documents/later.txt --from ${name}" 2>&1)"
+    ok "the file is right" "after locking" "$(vm 'find $HOME/Restored -name later.txt -exec cat {} +')"
+    vm "mv /tmp/oldpc/* ~/.config/xora/"
 }
 
 # A real update from start to finish: publish a slightly newer XORA to a
