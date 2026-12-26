@@ -1,0 +1,2 @@
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'udisksctl unmount --no-user-interaction -b $(findmnt -rno SOURCE -T '\''/run/media/xora/My Passport'\'') 2>&1; sync'
+Unmounted /dev/sda.

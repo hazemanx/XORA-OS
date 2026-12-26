@@ -1,11 +1,11 @@
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'python3 /tmp/irq-top.py /tmp/irq1 /tmp/irq2 60'
-   125.1/s  LOC: Local timer interrupts
-    25.7/s  CAL: Function call interrupts
-     1.4/s  TLB: TLB shootdowns
-     0.5/s  28: PCI-MSIX-0000:00:04.0 4-edge virtio2-req.3
+   125.3/s  LOC: Local timer interrupts
+    26.5/s  CAL: Function call interrupts
+     1.1/s  26: PCI-MSIX-0000:00:04.0 2-edge virtio2-req.1
+     0.5/s  25: PCI-MSIX-0000:00:04.0 1-edge virtio2-req.0
      0.5/s  29: PCI-MSI-0000:00:1f.2 0-edge ahci[0000:00:1f.2]
      0.5/s  RES: Rescheduling interrupts
-     0.3/s  27: PCI-MSIX-0000:00:04.0 3-edge virtio2-req.2
-     0.2/s  25: PCI-MSIX-0000:00:04.0 1-edge virtio2-req.0
-     0.2/s  26: PCI-MSIX-0000:00:04.0 2-edge virtio2-req.1
-     0.1/s  21: IO-APIC 21-fasteoi virtio0
+     0.2/s  21: IO-APIC 21-fasteoi virtio0
+     0.1/s  TLB: TLB shootdowns
+     0.1/s  28: PCI-MSIX-0000:00:04.0 4-edge virtio2-req.3
+     0.1/s  27: PCI-MSIX-0000:00:04.0 3-edge virtio2-req.2

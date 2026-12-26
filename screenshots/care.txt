@@ -1,0 +1,61 @@
+== Nothing installs by itself ==
+PASS  rpm-ostreed-automatic.timer is off
+PASS  flatpak-system-update.timer is off
+PASS  bootc-fetch-apply-updates.timer is off
+PASS  automatic updates start off
+PASS  the daily look is on
+== Software Update ==
+PASS  finds its own version
+PASS  cancelled password changes nothing
+PASS  password turns automatic on
+PASS  turning it off is one click
+== Backups ==
+PASS  sees the drive
+FAIL  uses the chosen drive (wanted: "name": "My Passport", "present": true; got: ++ vm 'systemd-run --user --quiet --wait --pipe --collect /usr/libexec/xora/backup status'
+++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --quiet --wait --pipe --collect /usr/libexec/xora/backup status'
+{"set": false, "name": "", "present": false, "size": 0, "free": 0, "auto": true, "running": false, )
+PASS  first backup finished
+FAIL  second backup (wanted: "ok": true; got: ++ vm 'systemd-run --user --quiet --wait --pipe --collect /usr/libexec/xora/backup now'
+++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --quiet --wait --pipe --collect /usr/libexec/xora/backup now'
+{"ok": false, "message": "Choose a drive first."})
+FAIL  keeps both dates (wanted: 2; got: )
+FAIL  old backup still lists the deleted photo (wanted: big.jpg; got: ++ vm 'systemd-run --user --quiet --wait --pipe --collect /usr/libexec/xora/backup list  /Pictures'
+++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --quiet --wait --pipe --collect /usr/libexec/xora/backup list  /Pictures'
+XORA Backups: your files, on a drive you choose, with a history.
+
+  backup status)
+FAIL  brings back a deleted photo (wanted: "ok": true; got: ++ vm 'systemd-run --user --quiet --wait --pipe --collect /usr/libexec/xora/backup restore  /Pictures/big.jpg'
+++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --quiet --wait --pipe --collect /usr/libexec/xora/backup restore  /Pictures/big.jpg'
+XORA Backups: your files, on a drive you choose, with a his)
+FAIL  brings back an old version (wanted: "ok": true; got: ++ vm 'systemd-run --user --quiet --wait --pipe --collect /tmp/r.sh'
+++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --quiet --wait --pipe --collect /tmp/r.sh'
+XORA Backups: your files, on a drive you choose, with a history.
+
+  backup status                 one line of JSON
+  backup drives             )
+FAIL  the old version is right (wanted: first draft; got: )
+FAIL  the photo is whole (wanted: 5000000; got: )
+PASS  today's file wasn't touched
+PASS  nothing stays running after a backup
+PASS  says the drive is gone
+PASS  asks for the drive
+== iPhone by cable (pretend phone: a folder) ==
+PASS  tools are in
+PASS  no phone, no surprise
+PASS  copies new photos
+PASS  copies only new ones
+PASS  photos are in Phone Backup
+== A real update, and going back ==
+INFO  the published image is public (real computers can update)
+PASS  finds the new version
+FAIL  installed, waiting for a restart (wanted: "waiting": {"version": "99.test"; got: ++ vm 'systemd-run --user --quiet --wait --pipe --collect /usr/libexec/xora/update status'
+++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --quiet --wait --pipe --collect /usr/libexec/xora/update status'
+{"current": {"version": "44.20261204", "timestamp": 1796357351}, "waiting": null, "goingBack": fals)
+PASS  not swapped in under the user
+FAIL  new version is running (wanted: yes; got: no)
+PASS  files are still there
+FAIL  going back is set (wanted: "goingBack": true; got: ++ vm 'systemd-run --user --quiet --wait --pipe --collect /usr/libexec/xora/update status'
+++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --quiet --wait --pipe --collect /usr/libexec/xora/update status'
+{"current": {"version": "44.20261204", "timestamp": 1796357351}, "waiting": null, "goingBack": fals)
+PASS  previous version is running again
+PASS  files survived going back
