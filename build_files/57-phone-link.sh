@@ -57,7 +57,7 @@ esac
 if [[ "${ARCH}" == aarch64 && -x /usr/lib/xora/scrcpy/scrcpy ]]; then
     # Built from the same release in its own stage (scrcpy/build.sh); adb and
     # the window library come from Fedora.
-    dnf5 -y install --setopt=install_weak_deps=False SDL3 android-tools libavformat-free libusb1
+    dnf5 -y install --setopt=install_weak_deps=False SDL3 android-tools libusb1
     ln -sf /usr/bin/adb /usr/lib/xora/scrcpy/adb
     note "scrcpy ${SCRCPY_VER}: yes (built for ARM)"
 elif fetch "https://github.com/Genymobile/scrcpy/releases/download/${SCRCPY_VER}/scrcpy-linux-${ARCH}-${SCRCPY_VER}.tar.gz" \
