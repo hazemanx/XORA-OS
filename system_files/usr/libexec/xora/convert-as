@@ -1,8 +1,10 @@
 #!/bin/bash
 # XORA "Save As" and "Send to Phone As", from the right-click menu in Files.
 #
-#   convert-as <format> <save|phone> FILE...
+#   convert-as <format> <save|phone|to:FOLDER> FILE...
 #
+# "to:FOLDER" is what Nearby uses: copies go there, their paths are printed,
+# and no messages pop up.
 # Makes a converted copy next to each original ("Trip.pdf", or "Trip 2.pdf"
 # if that name is taken) and never touches the original. With "phone", the
 # copy goes to the paired phone through KDE Connect instead, from a temporary
@@ -23,6 +25,7 @@ FORMAT="${1:-}"; MODE="${2:-save}"; shift 2 2>/dev/null || true
 NOTE_ID=0
 notify() { # title, body, [seconds]
     local out
+    [[ "${MODE}" == to:* ]] && return 0
     out="$(gdbus call --session --dest org.freedesktop.Notifications \
         --object-path /org/freedesktop/Notifications \
         --method org.freedesktop.Notifications.Notify \
@@ -31,7 +34,7 @@ notify() { # title, body, [seconds]
     NOTE_ID="$(tr -dc 0-9 <<< "${out#*uint32 }" | head -c 10)"
     [[ -n "${NOTE_ID}" ]] || NOTE_ID=0
 }
-fail() { notify "Couldn't convert" "$1" 8; exit 1; }
+fail() { [[ "${MODE}" == to:* ]] && echo "$1" >&2; notify "Couldn't convert" "$1" 8; exit 1; }
 need() { command -v "$1" > /dev/null || fail "$2"; }
 
 case "${FORMAT}" in
@@ -52,10 +55,12 @@ if [[ "${MODE}" == phone ]]; then
     trap 'systemd-run --user --quiet --on-active=10min rm -rf "${OUTDIR}" 2>/dev/null || true' EXIT
 fi
 
+if [[ "${MODE}" == to:* ]]; then OUTDIR="${MODE#to:}"; mkdir -p "${OUTDIR}" || exit 1; fi
+
 # "Trip.jpg" -> "Trip.pdf"; if taken, "Trip 2.pdf", "Trip 3.pdf"...
 target_for() { # source-path
     local dir base name n=2
-    dir="$(dirname "$1")"; [[ "${MODE}" == phone ]] && dir="${OUTDIR}"
+    dir="$(dirname "$1")"; [[ "${MODE}" != save ]] && dir="${OUTDIR}"
     base="$(basename "$1")"; base="${base%.*}"
     name="${dir}/${base}.${EXT}"
     while [[ -e "${name}" ]]; do name="${dir}/${base} ${n}.${EXT}"; n=$((n + 1)); done
@@ -117,7 +122,7 @@ pdf_pictures() { # source target
         pdftoppm -r 200 "${kind[@]}" -singlefile "${src}" "${dst%.*}"
         return
     fi
-    [[ "${MODE}" == phone && "${pages}" -gt 30 ]] &&
+    [[ "${MODE}" != save && "${pages}" -gt 30 ]] &&
         fail "That PDF has ${pages} pages, too many to send as pictures. Send the PDF itself instead."
     base="$(basename "${src}")"; base="${base%.*}"
     dir="$(dirname "${dst}")/${base} Pages"; f="${dir}"
@@ -217,7 +222,7 @@ else
     for f in "$@"; do
         dst="$(target_for "${f}")"; PAGES_DIR=""
         if convert_one "${f}" "${dst}" && [[ -n "${PAGES_DIR}" ]]; then
-            if [[ "${MODE}" == phone ]]; then
+            if [[ "${MODE}" != save ]]; then
                 while read -r page; do MADE+=("${page}"); done < <(find "${PAGES_DIR}" -type f | sort -V)
             else
                 MADE+=("${PAGES_DIR}")
@@ -232,7 +237,9 @@ fi
 
 [[ ${#MADE[@]} -gt 0 ]] || fail "The file couldn't be converted to ${LABEL}. If it needs a password, open it first and save a copy without one."
 
-if [[ "${MODE}" == phone ]]; then
+if [[ "${MODE}" == to:* ]]; then
+    printf '%s\n' "${MADE[@]}"
+elif [[ "${MODE}" == phone ]]; then
     for f in "${MADE[@]}"; do kdeconnect-cli -d "${DEVICE}" --share "${f}" > /dev/null 2>&1; done
     PHONE="$(kdeconnect-cli -d "${DEVICE}" --name 2>/dev/null || echo "your phone")"
     notify "Sent to ${PHONE}" "${#MADE[@]} ${LABEL} file$([[ ${#MADE[@]} -gt 1 ]] && echo s) on the way." 5

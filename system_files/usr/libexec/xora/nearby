@@ -1,0 +1,863 @@
+#!/usr/bin/python3
+"""XORA Nearby: one pool of people, whatever their device speaks.
+
+  nearby start                 make sure the service is running
+  nearby status                everything the Nearby window shows, one line of JSON
+  nearby formats FILE...       the "Send as" choices that make sense for these files
+  nearby send PERSON FORMAT FILE...
+  nearby text PERSON TEXT
+  nearby answer ID accept|decline
+  nearby cancel ID             stop a transfer, or clear a finished one
+  nearby scan                  look harder (asks every address on this network)
+  nearby always on|off         stay visible while the window is closed
+  nearby name NEW              the name others see
+  nearby join A B / split A    "these two are the same person"
+  nearby stop
+
+Two engines: LocalSend's protocol (phones and computers with LocalSend, and
+other XORA computers), spoken here, and Quick Share (Android, no app), through
+the small xora-quickshare program. The service runs only while the Nearby
+window is open or something is on its way, unless "always" is on. No account,
+no server: files go straight from one device to the other.
+"""
+import hashlib, http.client, http.server, json, mimetypes, os, pwd, queue, re, secrets, shutil, socket
+import ssl, struct, subprocess, sys, tempfile, threading, time, urllib.parse, uuid
+
+CONF = os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config"), "xora", "nearby")
+RUN = os.path.join(os.environ.get("XDG_RUNTIME_DIR") or tempfile.gettempdir(), "xora-nearby")
+SOCK = os.path.join(RUN, "socket")
+QS = os.environ.get("XORA_QUICKSHARE", "/usr/libexec/xora/xora-quickshare")
+CONVERT = os.path.join(os.path.dirname(os.path.realpath(__file__)), "convert-as")
+GROUP, PORT = "224.0.0.167", int(os.environ.get("XORA_NEARBY_PORT", "53317"))
+MPORT = 53317
+API = "/api/localsend/v2/"
+STAY = 25                       # seconds to stay after the window closes
+
+
+# ---- who am I ------------------------------------------------------------------
+
+def default_name():
+    full = pwd.getpwuid(os.getuid()).pw_gecos.split(",")[0].strip()
+    host = socket.gethostname().split(".")[0]
+    return f"{full.split()[0]}'s XORA" if full else (host if host not in ("", "fedora", "localhost") else "XORA")
+
+
+def load_conf():
+    os.makedirs(CONF, mode=0o700, exist_ok=True)
+    try:
+        with open(os.path.join(CONF, "settings.json")) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def save_conf(c):
+    tmp = os.path.join(CONF, "settings.json.new")
+    with open(tmp, "w") as f:
+        json.dump(c, f)
+    os.replace(tmp, os.path.join(CONF, "settings.json"))
+
+
+def identity():
+    """This computer's own key; its fingerprint is how others recognise it."""
+    crt, key = os.path.join(CONF, "cert.pem"), os.path.join(CONF, "key.pem")
+    if not (os.path.exists(crt) and os.path.exists(key)):
+        old = os.umask(0o077)
+        subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "3650", "-subj",
+                        "/CN=LocalSend User", "-keyout", key, "-out", crt], check=True, capture_output=True)
+        os.umask(old)
+    with open(crt) as f:
+        der = ssl.PEM_cert_to_DER_cert(f.read())
+    return crt, key, hashlib.sha256(der).hexdigest().upper()
+
+
+def downloads():
+    p = subprocess.run(["xdg-user-dir", "DOWNLOAD"], capture_output=True, text=True).stdout.strip() \
+        if shutil.which("xdg-user-dir") else ""
+    d = os.environ.get("XORA_NEARBY_INBOX") or p or os.path.expanduser("~/Downloads")
+    os.makedirs(d, exist_ok=True)
+    return d
+
+
+def clean_name(n):
+    """A sender's file name, made safe: only plain folders and names, no way out."""
+    parts = []
+    for p in str(n).replace("\\", "/").split("/"):
+        p = re.sub(r"[\x00-\x1f\x7f]", "", p).strip()
+        if p in ("", ".", ".."):
+            continue
+        parts.append(p.encode()[:200].decode("utf-8", "ignore"))
+    return "/".join(parts[-8:]) or "File"
+
+
+def free_path(folder, name):
+    path = os.path.join(folder, name)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    base, ext = os.path.splitext(path)
+    n = 2
+    while os.path.lexists(path):
+        path = f"{base} {n}{ext}"
+        n += 1
+    return path
+
+
+# ---- the service ----------------------------------------------------------------
+
+class Service:
+    def __init__(self):
+        self.conf = load_conf()
+        self.crt, self.key, self.me = identity()
+        self.lock = threading.RLock()
+        self.seen = {}          # "ls:<fingerprint>" / "qs:<id>" -> device
+        self.jobs = {}          # transfers, both ways
+        self.sessions = {}      # LocalSend sessions coming in
+        self.looked = time.time()
+        self.port = PORT
+        self.qs = None
+        self.tls = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+        self.tls.check_hostname = False
+        self.tls.verify_mode = ssl.CERT_NONE        # checked by fingerprint instead
+        self.tls.load_cert_chain(self.crt, self.key)
+
+    @property
+    def name(self):
+        return self.conf.get("name") or default_name()
+
+    def hello(self, **more):
+        return {"alias": self.name, "version": "2.1", "deviceModel": "XORA", "deviceType": "desktop",
+                "fingerprint": self.me, "port": self.port, "protocol": "https", "download": False, **more}
+
+    # -- finding people --
+
+    def saw(self, d, ip, port=None):
+        fp = str(d.get("fingerprint", ""))
+        if not fp or fp == self.me or not d.get("alias"):
+            return
+        try:
+            port = int(d.get("port") or port or MPORT)
+        except (TypeError, ValueError):
+            return
+        with self.lock:
+            self.seen["ls:" + fp] = {
+                "id": "ls:" + fp, "name": str(d["alias"])[:60], "ip": ip, "port": port, "way": "ls", "fp": fp,
+                "https": d.get("protocol", "https") != "http", "at": time.time(),
+                "kind": {"mobile": "phone", "desktop": "computer", "web": "computer"}.get(d.get("deviceType"), "computer"),
+                "model": str(d.get("deviceModel") or "")[:40]}
+
+    def addresses(self):
+        if os.environ.get("XORA_NEARBY_TEST"):
+            return [("127.0.0.1", 8)]
+        try:
+            j = json.loads(subprocess.run(["ip", "-j", "-4", "addr"], capture_output=True, text=True).stdout)
+        except (OSError, ValueError):
+            j = []
+        return [(a["local"], a.get("prefixlen", 24)) for i in j if "UP" in i.get("flags", [])
+                and not re.match(r"(veth|docker|podman|virbr|br-)", i.get("ifname", ""))
+                for a in i.get("addr_info", []) if a.get("family") == "inet"]
+
+    def announce(self, sock):
+        msg = json.dumps(self.hello(announce=True, announcement=True)).encode()
+        for ip, _ in self.addresses():
+            try:
+                sock.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_IF, socket.inet_aton(ip))
+                sock.sendto(msg, (GROUP, MPORT))
+            except OSError:
+                pass
+
+    def listen_multicast(self):
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEPORT, 1)
+        s.bind(("", MPORT))
+        s.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_TTL, 1)
+        s.settimeout(1)
+        joined, last, tries = set(), 0, 0
+        while True:
+            if time.time() - last > (2 if tries < 3 else 10):
+                for ip, _ in self.addresses():          # networks come and go
+                    if ip not in joined:
+                        try:
+                            s.setsockopt(socket.IPPROTO_IP, socket.IP_ADD_MEMBERSHIP,
+                                         socket.inet_aton(GROUP) + socket.inet_aton(ip))
+                            joined.add(ip)
+                        except OSError:
+                            pass
+                self.announce(s)
+                last, tries = time.time(), tries + 1
+            try:
+                data, (ip, _) = s.recvfrom(8192)
+                d = json.loads(data)
+            except (TimeoutError, OSError, ValueError):
+                continue
+            if not isinstance(d, dict) or d.get("fingerprint") == self.me:
+                continue
+            self.saw(d, ip)
+            if d.get("announce") or d.get("announcement"):
+                threading.Thread(target=self.introduce, args=(ip, d), daemon=True).start()
+
+    def introduce(self, ip, d):
+        try:
+            self.call(ip, int(d.get("port") or MPORT), d.get("protocol") != "http", "register", self.hello(), 3)
+        except (OSError, ValueError, http.client.HTTPException):
+            pass
+
+    def scan(self):
+        jobs = queue.Queue()
+        for ip, _ in self.addresses():
+            if ip.startswith("127."):
+                continue
+            net = ip.rsplit(".", 1)[0]
+            for n in range(1, 255):
+                if f"{net}.{n}" != ip:
+                    jobs.put(f"{net}.{n}")
+
+        def work():
+            while True:
+                try:
+                    ip = jobs.get_nowait()
+                except queue.Empty:
+                    return
+                try:
+                    st, body = self.call(ip, MPORT, True, "register", self.hello(), 0.8)
+                    if st == 200:
+                        self.saw(json.loads(body), ip, MPORT)
+                except (OSError, ValueError, http.client.HTTPException):
+                    pass
+        for _ in range(48):
+            threading.Thread(target=work, daemon=True).start()
+
+    # -- talking to one device --
+
+    def connect(self, ip, port, https, fp=None, timeout=10):
+        if not https:
+            return http.client.HTTPConnection(ip, port, timeout=timeout)
+        c = http.client.HTTPSConnection(ip, port, timeout=timeout, context=self.tls)
+        c.connect()
+        if fp and hashlib.sha256(c.sock.getpeercert(True)).hexdigest().upper() != fp.upper():
+            c.close()
+            raise PermissionError("someone else is answering for this device")
+        return c
+
+    def call(self, ip, port, https, what, body, timeout, fp=None):
+        c = self.connect(ip, port, https, fp, timeout)
+        try:
+            c.request("POST", API + what, json.dumps(body).encode() if body is not None else b"",
+                      {"Content-Type": "application/json"})
+            r = c.getresponse()
+            return r.status, r.read(1 << 20)
+        finally:
+            c.close()
+
+    # -- the pool --
+
+    def people(self):
+        with self.lock:
+            now = time.time()
+            for k in [k for k, d in self.seen.items() if d["way"] == "ls" and now - d["at"] > 40]:
+                del self.seen[k]
+            devs = sorted(self.seen.values(), key=lambda d: d["way"] != "ls")
+            joins = self.conf.get("joined", {})
+            pool = []
+            for d in devs:
+                # The same address on this network is the same device; that's certain.
+                # Anything else is only merged once the user has said so.
+                p = next((p for p in pool if d["ip"] == p["ip"] and d["way"] not in p["ways"] or
+                          joins.get(self.stable(d)) in p["keys"] or
+                          any(joins.get(k) == self.stable(d) for k in p["keys"])), None)
+                if p:
+                    p["ways"][d["way"]] = d["id"]
+                    p["keys"].append(self.stable(d))
+                    if d["kind"] == "phone":
+                        p["kind"] = "phone"
+                else:
+                    pool.append({"id": d["id"], "name": d["name"], "kind": d["kind"], "ip": d["ip"],
+                                 "ways": {d["way"]: d["id"]}, "keys": [self.stable(d)]})
+            star = self.conf.get("recent", {})
+            pool.sort(key=lambda p: (-max(star.get(k, 0) for k in p["keys"]), p["name"].lower()))
+            return pool
+
+    @staticmethod
+    def stable(d):
+        # Quick Share hides behind a new id each time; the name is what lasts.
+        return d["id"] if d["way"] == "ls" else "qs-name:" + d["name"]
+
+    def person(self, pid):
+        return next((p for p in self.people() if pid == p["id"] or pid in p["ways"].values()), None)
+
+    # -- sending --
+
+    def send(self, pid, fmt, files, text=None):
+        p = self.person(pid)
+        if not p:
+            return {"ok": False, "message": "They aren't nearby any more."}
+        files = [os.path.abspath(f) for f in files if os.path.exists(f)]
+        if not files and text is None:
+            return {"ok": False, "message": "That file isn't there any more."}
+        jid = uuid.uuid4().hex[:12]
+        j = {"id": jid, "way": "out", "who": p["name"], "person": p["id"], "state": "getting ready", "done": 0,
+             "total": 0, "files": [os.path.basename(f) for f in files] or ["Message"], "message": "", "at": time.time()}
+        with self.lock:
+            self.jobs[jid] = j
+            rec = self.conf.setdefault("recent", {})
+            for k in p["keys"]:
+                rec[k] = int(time.time())
+            save_conf(self.conf)
+        threading.Thread(target=self.do_send, args=(j, p, fmt, files, text), daemon=True).start()
+        return {"ok": True, "id": jid}
+
+    def do_send(self, j, p, fmt, files, text):
+        tmp = None
+        try:
+            if fmt not in ("", "original") and files:
+                j["state"] = "converting"
+                tmp = tempfile.mkdtemp(prefix="convert-", dir=RUN if free(RUN) > 2e9 else os.path.dirname(CONF))
+                r = subprocess.run([CONVERT, fmt, "to:" + tmp, *files], capture_output=True, text=True)
+                files = [x for x in r.stdout.splitlines() if os.path.isfile(x)]
+                if not files:
+                    raise Stop((r.stderr.strip().splitlines() or ["That file couldn't be converted."])[-1])
+                j["files"] = [os.path.basename(f) for f in files]
+            if j.get("cancel"):
+                raise Stop("Stopped.")
+            try:
+                if "ls" in p["ways"]:
+                    self.send_ls(j, self.seen[p["ways"]["ls"]], files, text)
+                else:
+                    self.send_qs(j, self.seen[p["ways"]["qs"]], files, text)
+            except (OSError, http.client.HTTPException) as e:
+                if j["done"] or "qs" not in p["ways"] or "ls" not in p["ways"] or text is not None:
+                    raise
+                print("second way:", repr(e), file=sys.stderr)
+                self.send_qs(j, self.seen[p["ways"]["qs"]], files, text)
+        except Stop as e:
+            j["state"], j["message"] = ("stopped" if j.get("cancel") else "failed"), str(e)
+        except (OSError, KeyError, http.client.HTTPException, ValueError) as e:
+            print(repr(e), file=sys.stderr)
+            j["state"], j["message"] = "failed", "The connection was lost. Are you both on the same Wi-Fi?"
+            if isinstance(e, PermissionError):
+                j["message"] = "Stopped, because something else on this network answered in their place."
+        finally:
+            j["at"] = time.time()
+            if tmp:
+                shutil.rmtree(tmp, ignore_errors=True)
+
+    def send_ls(self, j, d, files, text):
+        meta, where = {}, {}
+        for f in files:
+            if os.path.isdir(f):
+                base = os.path.dirname(f)
+                for r, _, names in os.walk(f):
+                    for n in names:
+                        where[uuid.uuid4().hex] = (os.path.join(r, n), os.path.relpath(os.path.join(r, n), base))
+            else:
+                where[uuid.uuid4().hex] = (f, os.path.basename(f))
+        where = {k: v for k, v in where.items() if os.path.isfile(v[0])}
+        for k, (f, shown) in where.items():
+            meta[k] = {"id": k, "fileName": shown, "size": os.path.getsize(f),
+                       "fileType": mimetypes.guess_type(f)[0] or "application/octet-stream"}
+        if text is not None:
+            b = text.encode()
+            meta["text"] = {"id": "text", "fileName": "message.txt", "size": len(b), "fileType": "text/plain", "preview": text}
+        j["total"] = sum(m["size"] for m in meta.values())
+        j["state"] = "waiting"
+        st, body = self.call(d["ip"], d["port"], d["https"], "prepare-upload",
+                             {"info": self.hello(), "files": meta}, 180, d["fp"])
+        if st == 204:
+            j["state"], j["done"] = "sent", j["total"]
+            return
+        if st != 200:
+            raise Stop({403: f"{j['who']} said no.", 409: f"{j['who']} is busy with another transfer.",
+                        401: f"{j['who']} asks for a PIN, which XORA doesn't support yet."}.get(st, "It didn't go through."))
+        ans = json.loads(body)
+        j["session"], j["state"] = (d, ans["sessionId"]), "sending"
+        for k, token in ans["files"].items():
+            q = urllib.parse.urlencode({"sessionId": ans["sessionId"], "fileId": k, "token": token})
+            c = self.connect(d["ip"], d["port"], d["https"], d["fp"], 60)
+            try:
+                c.putrequest("POST", API + "upload?" + q)
+                c.putheader("Content-Type", meta[k]["fileType"])
+                c.putheader("Content-Length", str(meta[k]["size"]))
+                c.endheaders()
+                left = meta[k]["size"]
+                if k == "text":
+                    c.send(text.encode())
+                    j["done"] += left
+                else:
+                    with open(where[k][0], "rb") as f:
+                        while left and (b := f.read(min(left, 1 << 18))):
+                            if j.get("cancel"):
+                                raise Stop("Stopped.")
+                            c.send(b)
+                            left -= len(b)
+                            j["done"] += len(b)
+                r = c.getresponse()
+                r.read()
+                if r.status != 200:
+                    raise Stop(f"{j['who']} stopped it." if r.status in (403, 409) else "It didn't all go through.")
+            finally:
+                c.close()
+        j["state"] = "sent"
+
+    # -- receiving --
+
+    def ask(self, who, files, kind, total, text=None):
+        jid = uuid.uuid4().hex[:12]
+        j = {"id": jid, "way": "in", "who": who[:60], "kind": kind, "state": "asking", "done": 0, "total": total,
+             "files": files[:200], "message": "", "at": time.time(), "answer": threading.Event(), "ok": False}
+        if text is not None:
+            j["text"] = text[:20000]
+        with self.lock:
+            self.jobs[jid] = j
+        if time.time() - self.looked > 4:           # nobody is looking: open the window
+            subprocess.Popen(["/usr/libexec/xora/xora-hub", "nearby"], start_new_session=True,
+                             stderr=subprocess.DEVNULL) if os.path.exists("/usr/libexec/xora/xora-hub") else None
+        return j
+
+    def answer(self, jid, yes):
+        j = self.jobs.get(jid)
+        if not j or j["state"] != "asking":
+            return {"ok": False, "message": "That request is over."}
+        j["ok"] = yes
+        if "qs" in j:
+            self.qs_say({"cmd": "answer", "id": j["qs"], "action": "accept" if yes else "reject"})
+            j["state"] = "receiving" if yes else "declined"
+        j["answer"].set()
+        return {"ok": True}
+
+    def cancel(self, jid):
+        j = self.jobs.get(jid)
+        if not j:
+            return {"ok": True}
+        if j["state"] in ("sent", "received", "failed", "stopped", "declined"):
+            del self.jobs[jid]
+            return {"ok": True}
+        j["cancel"] = True
+        if j["state"] == "asking":
+            return self.answer(jid, False)
+        if "qs" in j:
+            self.qs_say({"cmd": "answer", "id": j["qs"], "action": "cancel"})
+        elif "session" in j and j["way"] == "out":
+            d, sid = j["session"]
+            threading.Thread(target=lambda: quiet(self.call, d["ip"], d["port"], d["https"], "cancel?sessionId=" + sid,
+                                                  None, 5, d["fp"]), daemon=True).start()
+        j["state"], j["message"], j["at"] = "stopped", "Stopped.", time.time()
+        return {"ok": True}
+
+    # -- Quick Share --
+
+    def start_qs(self):
+        if not os.access(QS, os.X_OK):
+            return
+        self.qs = subprocess.Popen([QS, self.name, downloads()], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+
+        def listen():
+            for line in self.qs.stdout:
+                try:
+                    self.qs_event(json.loads(line))
+                except (ValueError, KeyError, TypeError) as e:
+                    print("quick share:", repr(e), file=sys.stderr)
+        threading.Thread(target=listen, daemon=True).start()
+
+    def qs_say(self, m):
+        try:
+            self.qs.stdin.write(json.dumps(m) + "\n")
+            self.qs.stdin.flush()
+        except (OSError, AttributeError, ValueError):
+            raise Stop("Quick Share isn't running.")
+
+    def send_qs(self, j, d, files, text):
+        files = [f for f in files if os.path.isfile(f)]
+        if text is not None or not files:
+            raise Stop("Quick Share can only send files.")
+        j["qs"], j["total"], j["state"] = d["addr"], sum(map(os.path.getsize, files)), "waiting"
+        self.qs_say({"cmd": "send", "id": d["addr"], "name": d["name"], "addr": d["addr"], "files": files})
+        while j["state"] in ("waiting", "sending"):
+            time.sleep(0.2)
+            if j["state"] == "waiting" and time.time() - j["at"] > 150:
+                raise Stop(f"{j['who']} didn't answer.")
+
+    def qs_event(self, e):
+        if e["ev"] == "person":
+            with self.lock:
+                if e.get("name") and e.get("present"):
+                    self.seen["qs:" + e["id"]] = {
+                        "id": "qs:" + e["id"], "addr": e["id"], "name": e["name"][:60], "ip": e.get("ip") or "",
+                        "way": "qs", "at": time.time(),
+                        "kind": {"Phone": "phone", "Tablet": "phone"}.get(e.get("rtype"), "computer")}
+                else:
+                    self.seen.pop("qs:" + e["id"], None)
+            return
+        st, meta = e.get("state"), e.get("meta") or {}
+        j = next((j for j in reversed(list(self.jobs.values())) if j.get("qs") == e["id"]
+                  and j["state"] in ("asking", "waiting", "sending", "receiving")), None)
+        if st == "WaitingForUserConsent" and e.get("rtype") == "Inbound":
+            j = self.ask((meta.get("source") or {}).get("name") or "Someone", meta.get("files") or ["Message"],
+                         "phone", meta.get("total_bytes", 0), meta.get("text_description"))
+            j["qs"] = e["id"]
+        if not j:
+            return
+        if meta.get("pin_code"):
+            j["pin"] = meta["pin_code"]
+        if meta.get("total_bytes"):
+            j["total"], j["done"] = meta["total_bytes"], meta.get("ack_bytes", 0)
+        if st == "ReceivingFiles":
+            j["state"] = "receiving"
+        elif st == "SendingFiles":
+            j["state"] = "sending"
+        elif st == "Finished":
+            j["done"], j["state"] = j["total"], "sent" if j["way"] == "out" else "received"
+            if meta.get("text_payload"):
+                j["text"] = meta["text_payload"][:20000]
+            if j["way"] == "in":
+                j["folder"] = downloads()
+        elif st in ("Rejected", "Cancelled", "Disconnected"):
+            j["state"] = "stopped" if j.get("cancel") else "failed"
+            j["message"] = f"{j['who']} said no." if st == "Rejected" else "The other side stopped."
+        j["at"] = time.time()
+
+    # -- what the window asks --
+
+    def status(self):
+        self.looked = time.time()
+        with self.lock:
+            for k in [k for k, j in self.jobs.items() if j["state"] in ("sent", "stopped", "declined")
+                      and time.time() - j["at"] > 60]:
+                del self.jobs[k]
+            jobs = [{k: v for k, v in j.items() if k in ("id", "way", "who", "kind", "state", "done", "total", "files",
+                                                         "message", "pin", "text", "folder", "person")} for j in self.jobs.values()]
+        return {"ok": True, "name": self.name, "always": bool(self.conf.get("always")), "people": self.people(),
+                "jobs": jobs[::-1], "online": any(not a[0].startswith("127.") for a in self.addresses()),
+                "quickshare": bool(self.qs and self.qs.poll() is None)}
+
+    def command(self, a):
+        c, a = a[0], a[1:]
+        if c == "status": return self.status()
+        if c == "send": return self.send(a[0], a[1], a[2:])
+        if c == "text": return self.send(a[0], "original", [], a[1])
+        if c == "answer": return self.answer(a[0], a[1] == "accept")
+        if c == "cancel": return self.cancel(a[0])
+        if c == "scan":
+            threading.Thread(target=self.scan, daemon=True).start()
+            return {"ok": True}
+        if c == "always": self.conf["always"] = a[0] == "on"
+        elif c == "name": self.conf["name"] = re.sub(r"\s+", " ", a[0]).strip()[:40]
+        elif c == "join":
+            x, y = self.person(a[0]), self.person(a[1])
+            if x and y and x is not y:
+                self.conf.setdefault("joined", {})[y["keys"][0]] = x["keys"][0]
+        elif c == "split":
+            p = self.person(a[0])
+            self.conf["joined"] = {k: v for k, v in self.conf.get("joined", {}).items()
+                                   if not p or k not in p["keys"] and v not in p["keys"]}
+        else: return {"ok": False}
+        with self.lock:
+            save_conf(self.conf)
+        return {"ok": True}
+
+    def busy(self):
+        return any(j["state"] in ("asking", "getting ready", "converting", "waiting", "sending", "receiving")
+                   for j in self.jobs.values())
+
+    def main(self):
+        os.makedirs(RUN, mode=0o700, exist_ok=True)
+        srv = None
+        for p in [self.port, *range(self.port + 1, self.port + 6)]:
+            try:
+                srv = Server(("0.0.0.0", p), Handler)
+                self.port = p
+                break
+            except OSError:
+                continue
+        if not srv:
+            sys.exit("no free port")
+        srv.svc = self
+        srv.ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        srv.ctx.load_cert_chain(self.crt, self.key)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        threading.Thread(target=self.listen_multicast, daemon=True).start()
+        self.start_qs()
+        if os.path.exists(SOCK):
+            os.unlink(SOCK)
+        ctl = socket.socket(socket.AF_UNIX)
+        ctl.bind(SOCK)
+        os.chmod(SOCK, 0o600)
+        ctl.listen(8)
+        ctl.settimeout(2)
+        while True:
+            if not self.conf.get("always") and not self.busy() and time.time() - self.looked > STAY:
+                break
+            try:
+                c, _ = ctl.accept()
+            except TimeoutError:
+                continue
+            with c:
+                c.settimeout(5)
+                try:
+                    data = b""
+                    while not data.endswith(b"\n") and (b := c.recv(65536)):
+                        data += b
+                    a = json.loads(data)
+                    if a == ["stop"]:
+                        c.sendall(b'{"ok": true}\n')
+                        break
+                    c.sendall(json.dumps(self.command(a)).encode() + b"\n")
+                except (OSError, ValueError, IndexError) as e:
+                    print(repr(e), file=sys.stderr)
+        if self.qs:
+            self.qs.terminate()
+        os.unlink(SOCK)
+        os._exit(0)
+
+
+class Stop(Exception):
+    pass
+
+
+def quiet(f, *a):
+    try:
+        f(*a)
+    except (OSError, http.client.HTTPException):
+        pass
+
+
+def free(d):
+    try:
+        return shutil.disk_usage(d).free
+    except OSError:
+        return 0
+
+
+class Server(http.server.ThreadingHTTPServer):
+    daemon_threads = True
+    allow_reuse_address = True
+    request_queue_size = 32
+
+    def finish_request(self, request, client):
+        # The handshake happens in the connection's own thread, so one slow
+        # device can't hold up the rest.
+        request.settimeout(30)
+        try:
+            request = self.ctx.wrap_socket(request, server_side=True)
+        except (OSError, ssl.SSLError):
+            return
+        self.RequestHandlerClass(request, client, self)
+
+    def handle_error(self, request, client):
+        pass
+
+
+class Handler(http.server.BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+
+    def log_message(self, *a):
+        pass
+
+    def reply(self, code, body=None):
+        b = json.dumps(body).encode() if body is not None else b""
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(b)))
+        if code >= 400:
+            self.close_connection = True
+            self.send_header("Connection", "close")
+        self.end_headers()
+        self.wfile.write(b)
+        if code >= 400:
+            # Hanging up on someone mid-sentence loses the answer, so hear a
+            # little more first (never kept, never much).
+            self.wfile.flush()
+            self.connection.settimeout(0.5)
+            try:
+                for _ in range(64):
+                    if not self.connection.recv(1 << 18):
+                        break
+            except OSError:
+                pass
+
+    def body(self):
+        n = int(self.headers.get("Content-Length") or 0)
+        if n > 4 << 20:
+            raise ValueError
+        d = json.loads(self.rfile.read(n) or b"{}")
+        if not isinstance(d, dict):
+            raise ValueError
+        return d
+
+    def do_GET(self):
+        if urllib.parse.urlparse(self.path).path in (API + "info", "/api/localsend/v1/info"):
+            return self.reply(200, self.server.svc.hello())
+        self.reply(404, {"message": "Not found"})
+
+    def do_POST(self):
+        svc, u = self.server.svc, urllib.parse.urlparse(self.path)
+        q = {k: v[0] for k, v in urllib.parse.parse_qs(u.query).items()}
+        ip = self.client_address[0]
+        try:
+            what = u.path.removeprefix(API) if u.path.startswith(API) else ""
+            if what == "register":
+                svc.saw(self.body(), ip)
+                return self.reply(200, svc.hello())
+            if what == "prepare-upload":
+                return self.prepare(svc, self.body(), ip)
+            if what == "upload":
+                return self.upload(svc, q, ip)
+            if what == "cancel":
+                s = svc.sessions.get(q.get("sessionId"))
+                if s and s["ip"] == ip:
+                    s["job"].update(state="failed", message="The other side stopped.", cancel=True, at=time.time())
+                return self.reply(200)
+            self.reply(404, {"message": "Not found"})
+        except (ValueError, KeyError, TypeError, AttributeError):
+            self.reply(400, {"message": "Invalid request"})
+
+    def prepare(self, svc, d, ip):
+        files = {str(k): {"name": clean_name(f["fileName"]), "size": max(0, int(f["size"])),
+                          "preview": f.get("preview"), "type": str(f.get("fileType", ""))} for k, f in d["files"].items()}
+        if not files or len(files) > 20000:
+            return self.reply(400, {"message": "No files"})
+        svc.saw(d["info"], ip)
+        if sum(j["state"] == "asking" for j in svc.jobs.values()) >= 3:
+            return self.reply(409, {"message": "Busy"})
+        total = sum(f["size"] for f in files.values())
+        only = next(iter(files.values()))
+        note = only["preview"] if len(files) == 1 and only["type"].startswith("text") and isinstance(only["preview"], str) else None
+        j = svc.ask(str(d["info"].get("alias") or "Someone"), ["Message"] if note is not None else [f["name"] for f in files.values()],
+                    "phone" if d["info"].get("deviceType") == "mobile" else "computer", total, note)
+        if note is not None:            # a message has arrived already; nothing to fetch
+            j["state"] = "received"
+            return self.reply(204)
+        if free(downloads()) < total + 200e6:
+            j.update(state="failed", message="There isn't enough room on this computer.")
+            return self.reply(500, {"message": "Not enough space"})
+        if not j["answer"].wait(120) or not j["ok"]:
+            j["state"] = "declined" if j["answer"].is_set() else "failed"
+            j["message"] = "" if j["answer"].is_set() else "Nobody answered in time."
+            return self.reply(403, {"message": "Declined"})
+        sid = uuid.uuid4().hex
+        tokens = {k: secrets.token_urlsafe(24) for k in files}
+        j["state"], j["folder"] = "receiving", downloads()
+        svc.sessions[sid] = {"ip": ip, "files": files, "tokens": tokens, "job": j, "left": set(files)}
+        self.reply(200, {"sessionId": sid, "files": tokens})
+
+    def upload(self, svc, q, ip):
+        s = svc.sessions.get(q.get("sessionId"))
+        fid = q.get("fileId")
+        if not s or s["ip"] != ip or fid not in s["left"] or not secrets.compare_digest(s["tokens"][fid], q.get("token", "")):
+            return self.reply(403, {"message": "Not allowed"})
+        j, f = s["job"], s["files"][fid]
+        folder = downloads()
+        part = os.path.join(folder, f".{uuid.uuid4().hex}.part")
+        got = 0
+        try:
+            with open(part, "wb") as o:
+                for b in self.chunks():
+                    got += len(b)
+                    if j.get("cancel") or got > f["size"]:
+                        raise Stop
+                    o.write(b)
+                    j["done"] += len(b)
+            if got != f["size"]:
+                raise Stop
+            with svc.lock:
+                os.replace(part, free_path(folder, f["name"]))
+        except (Stop, OSError):
+            quiet(os.unlink, part)
+            if not j.get("cancel"):
+                j.update(state="failed", message="It didn't all arrive.", at=time.time())
+            return self.reply(500, {"message": "Stopped"})
+        s["left"].discard(fid)
+        if not s["left"]:
+            j.update(state="received", at=time.time())
+            del svc.sessions[q["sessionId"]]
+        self.reply(200)
+
+    def chunks(self):
+        if (self.headers.get("Transfer-Encoding") or "").lower() == "chunked":
+            while n := int(self.rfile.readline(64).split(b";")[0], 16):
+                while n:
+                    b = self.rfile.read(min(n, 1 << 18))
+                    if not b:
+                        return
+                    n -= len(b)
+                    yield b
+                self.rfile.readline(4)
+            self.rfile.readline(4)
+            return
+        n = int(self.headers.get("Content-Length") or 0)
+        while n and (b := self.rfile.read(min(n, 1 << 18))):
+            n -= len(b)
+            yield b
+
+
+# ---- commands --------------------------------------------------------------------
+
+DOCS = {".docx", ".doc", ".odt", ".rtf", ".xlsx", ".xls", ".ods", ".pptx", ".ppt", ".odp", ".txt", ".md"}
+PHOTOS = {".jpg", ".jpeg", ".png", ".heic", ".heif", ".webp", ".avif", ".tif", ".tiff", ".bmp"}
+VIDEO = {".mp4", ".mov", ".mkv", ".avi", ".webm", ".m4v"}
+SOUND = {".mp3", ".flac", ".wav", ".m4a", ".ogg", ".opus", ".aac", ".aiff"}
+
+
+def formats(files):
+    """Only choices that make sense for every file picked."""
+    ext = {os.path.splitext(f)[1].lower() for f in files if not os.path.isdir(f)}
+    out = [("original", "As it is")]
+    if not ext or any(os.path.isdir(f) for f in files):
+        return out
+    if ext <= PHOTOS:
+        if len(files) > 1: out.append(("onepdf", "One PDF"))
+        else: out.append(("pdf", "PDF"))
+        if not ext <= {".jpg", ".jpeg"}: out.append(("jpeg", "JPEG"))
+        if ext != {".png"}: out.append(("png", "PNG"))
+    elif ext == {".pdf"}: out += [("pdfpng", "PNG pictures"), ("pdfjpeg", "JPEG pictures")]
+    elif ext <= DOCS: out.append(("docpdf", "PDF"))
+    elif ext <= VIDEO: out.append(("smallmp4", "Smaller MP4"))
+    elif ext <= SOUND:
+        if ext != {".mp3"}: out.append(("mp3", "MP3"))
+    return out
+
+
+def ask_service(a, wait=True):
+    for n in range(40 if wait else 1):
+        try:
+            with socket.socket(socket.AF_UNIX) as s:
+                s.settimeout(8)
+                s.connect(SOCK)
+                s.sendall(json.dumps(a).encode() + b"\n")
+                data = b""
+                while not data.endswith(b"\n") and (b := s.recv(1 << 20)):
+                    data += b
+                return json.loads(data)
+        except (OSError, ValueError):
+            if n == 0 and wait:
+                start()
+            time.sleep(0.15)
+    return {"ok": False, "message": "Nearby isn't running."}
+
+
+def start():
+    os.makedirs(RUN, mode=0o700, exist_ok=True)
+    me = os.path.realpath(__file__)
+    r = subprocess.run(["systemd-run", "--user", "--quiet", "--collect", "--unit=xora-nearby", me, "serve"],
+                       capture_output=True) if shutil.which("systemd-run") and not os.environ.get("XORA_NEARBY_TEST") else None
+    if r is None or (r.returncode and b"already" not in r.stderr):
+        subprocess.Popen([me, "serve"], start_new_session=True, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                         stderr=open(os.path.join(RUN, "log"), "a"))
+
+
+def main(a):
+    if not a or a[0] in ("-h", "--help"):
+        print(__doc__)
+    elif a[0] == "serve":
+        Service().main()
+    elif a[0] == "formats":
+        print(json.dumps({"ok": True, "formats": [{"id": i, "name": n} for i, n in formats(a[1:])]}))
+    elif a[0] == "resume":              # at sign-in, only if "always" is on
+        if load_conf().get("always"):
+            start()
+    elif a[0] == "start":
+        print(json.dumps(ask_service(["status"])))
+    else:
+        print(json.dumps(ask_service(a, wait=a[0] != "stop")))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
