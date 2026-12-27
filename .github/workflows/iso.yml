@@ -48,7 +48,8 @@ jobs:
         run: |
           echo "${{ github.token }}" | sudo podman login ghcr.io -u "${{ github.actor }}" --password-stdin
           sudo git config --global --add safe.directory '*'
-          sudo -E env HARDWARE=pc "$(command -v just)" build xora-os-pc preview 2>&1 | tail -n 60; test "${PIPESTATUS[0]}" = 0
+          sudo -E env HARDWARE=pc "$(command -v just)" build xora-os-pc preview 2>&1 | tee build.log | tail -n 60; test "${PIPESTATUS[0]}" = 0
+          grep -aE "first start|WARNING: first|plasmasetup.prepare$" build.log || true
           sudo -E "$(command -v just)" ostree-rechunk xora-os-pc preview 2>&1 | tail -n 15; test "${PIPESTATUS[0]}" = 0
           sudo podman tag localhost/xora-os-pc:preview "${REPO}:preview-candidate"
           for n in 1 2 3; do sudo podman push -q "${REPO}:preview-candidate" && break; sleep 15; done
