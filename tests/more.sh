@@ -60,7 +60,7 @@ more_tests() {
     vm "systemd-run --user --quiet --collect ${H}/windows-apps run notepad 0 \$HOME/Documents/notes.txt"; sleep 30; shot "73-notepadpp"
     ok "the installed app runs" "notepad++" "$(vm 'pgrep -af "[n]otepad\+\+.exe" | head -2')"
     vm "ps -eo rss,comm --sort=-rss | head -14; free -m" > shots/windows-memory.txt 2>&1
-    vm "pkill -f [n]otepad++.exe"; sleep 6; hub windows 6; shot "74-windows-apps"
+    vm "pkill -f '[n]otepad[+][+][.]exe'"; sleep 12; hub windows 6; shot "74-windows-apps"
     ok "nothing runs when no Windows app is open" "none" "$(vm 'pgrep -f "[w]ineserver|[u]mu-run" || echo none')"
     ok "removes cleanly" '"ok": true' "$(u "${H}/windows-apps removeall" 2>&1)"
     ok "leaves nothing behind" "none" "$(vm 'ls -d $HOME/.local/share/xora/windows $HOME/.local/share/applications/xora-win-* 2> /dev/null || echo none')"
