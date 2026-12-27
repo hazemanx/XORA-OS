@@ -1,0 +1,10 @@
+label: "XORA"
+grub2:
+  timeout: 3
+  entries:
+    - name: "Start XORA"
+      linux: "/images/pxeboot/vmlinuz quiet rhgb root=live:CDLABEL=XORA enforcing=0 rd.live.image"
+      initrd: "/images/pxeboot/initrd.img"
+    - name: "Start XORA (basic graphics, if the screen stays black)"
+      linux: "/images/pxeboot/vmlinuz quiet rhgb root=live:CDLABEL=XORA enforcing=0 rd.live.image nomodeset"
+      initrd: "/images/pxeboot/initrd.img"

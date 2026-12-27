@@ -1,0 +1,14 @@
+/* The web installer in XORA's colours. */
+#badge { inline-size: 80px; block-size: 80px; background-image: url("logo.png"); background-size: contain; background-repeat: no-repeat; }
+#brand::before { content: "XORA"; }
+.anaconda { --brand-default-light: #a78bfa; --brand-default: #7c3aed; --brand-default-dark: #5b21b6; }
+:not(.pf-v6-theme-dark) .anaconda {
+    --pf-t--global--color--brand--default: #7c3aed; --pf-t--global--color--brand--hover: #5b21b6;
+    --pf-t--global--text--color--link--default: #7c3aed; --pf-t--global--text--color--link--hover: #5b21b6;
+}
+.pf-v6-theme-dark .anaconda {
+    --pf-t--global--color--brand--default: #a78bfa; --pf-t--global--color--brand--hover: #c4b5fd;
+    --pf-t--global--text--color--link--default: #a78bfa; --pf-t--global--text--color--link--hover: #c4b5fd;
+}
+.pf-v6-c-page__main-group > .pf-v6-c-page__main-section:first-child { --_text: #f4f2fa; background: #100e16; }
+.logo { background-image: url("logo.png"); background-position: center; filter: none; mix-blend-mode: normal; }

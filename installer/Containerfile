@@ -1,0 +1,12 @@
+# What starts from the XORA USB stick: XORA itself, plus the installer and a
+# copy of the exact image it puts on the computer, so installing needs no
+# download. .github/workflows/iso.yml turns it into an ISO with Titanoboa.
+# Nothing in this folder ends up on an installed computer.
+#   podman build --cap-add sys_admin --security-opt label=disable installer/
+ARG BASE_IMAGE=ghcr.io/hazemanx/xora-os-pc:preview-candidate
+FROM ${BASE_IMAGE}
+# PAYLOAD: what gets copied onto the stick. TRACK: where the installed
+# computer looks for updates.
+ARG PAYLOAD=ghcr.io/hazemanx/xora-os-pc:preview-candidate
+ARG TRACK=ghcr.io/hazemanx/xora-os-pc:preview
+RUN --mount=type=bind,source=.,target=/src PAYLOAD="${PAYLOAD}" TRACK="${TRACK}" /src/build.sh
