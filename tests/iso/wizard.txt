@@ -7,7 +7,26 @@ wait 3
 shot 8b-keyboard
 click 954 735
 wait 3
-shot 8c-dark-theme
+click 783 500
+type Test Person
+click 783 572
+type xora-test-1
+click 783 608
+type xora-test-1
+wait 2
+shot 8c-about-you
 click 954 735
 wait 3
-shot 8d-about-you
+shot 8d-computer-name
+click 954 735
+wait 3
+shot 8e-time
+click 954 735
+wait 4
+shot 8f-next
+click 954 735
+wait 6
+shot 8g-after
+click 954 735
+wait 20
+shot 8h-after

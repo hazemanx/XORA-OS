@@ -31,3 +31,6 @@ for root in ("/usr/lib64/qt6/qml/org/kde/plasmasetup", "/usr/libexec", "/usr/bin
             p.write_bytes(b.replace(old, new)); hits += b.count(old); print("welcome text:", p)
 print("welcome text changed in", hits, "places") if hits else print("WARNING: welcome text not found")
 PY
+
+# The "Dark Theme" page would swap XORA's look for KDE's plain light one.
+find /usr/share -type d -path '*org.kde.plasmasetup.prepare' -prune -print -exec rm -rf {} +
