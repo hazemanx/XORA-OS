@@ -1,7 +1,13 @@
-# The welcome screens on a freshly installed computer.
+# The welcome screens on a freshly installed computer. Next sits at 954,735.
 key ret
 wait 3
-shot 8a-wizard
-key tab
-wait 1
-shot 8b-focus
+shot 8a-language
+click 954 735
+wait 3
+shot 8b-keyboard
+click 954 735
+wait 3
+shot 8c-dark-theme
+click 954 735
+wait 3
+shot 8d-about-you

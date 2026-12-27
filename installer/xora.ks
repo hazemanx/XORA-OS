@@ -9,7 +9,8 @@ rm -rf /mnt/sysroot/boot/efi/EFI/fedora
 
 bootc --source-imgref=containers-storage:@TRACK@ --target-imgref=@TRACK@
 
-bootloader --append "rootflags=compress=zstd:1"
+# quiet rhgb: a calm start instead of scrolling text (Esc still shows it).
+bootloader --append "rootflags=compress=zstd:1 quiet rhgb"
 
 %post --log=/var/log/xora-install.log
 systemctl disable flatpak-add-fedora-repos.service || :
