@@ -9,7 +9,7 @@
 #include <QDateTime>
 #include <QDesktopServices>
 #include <QDir>
-#include <QGuiApplication>
+#include <QApplication>
 #include <QHash>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -97,7 +97,7 @@ private:
 
 int main(int argc, char **argv)
 {
-    QGuiApplication app(argc, argv);
+    QApplication app(argc, argv);      // widgets only for KDE's own file chooser
     const QString page = app.arguments().value(1, QStringLiteral("update"));
     app.setApplicationName(QStringLiteral("xora-hub"));
     app.setApplicationDisplayName(QStringLiteral("XORA"));
