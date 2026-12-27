@@ -55,7 +55,7 @@ sed "s|@TRACK@|${TRACK}|g" /src/xora.ks > /usr/share/xora/installer/xora.ks
 echo '%include /usr/share/xora/installer/xora.ks' >> /usr/share/anaconda/interactive-defaults.ks
 grep -r . /etc/anaconda/profile.d/fedora-k*.conf /etc/anaconda/profile.d/fedora.conf || true
 
-# Room for the installer to work in; the stick itself can't be written to.
+# Room for the installer to work in, since the stick itself can't be written to.
 rm -rf /var/tmp && mkdir -p /var/tmp
 rm -rf /mnt && mkdir -p /mnt
 systemctl enable var-tmp.mount

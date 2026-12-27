@@ -97,7 +97,7 @@ while kill -0 "$(cat "${W}/pid")" 2> /dev/null && (( SECONDS - T0 < 2400 * (SLOW
     sleep 15
     if S="$(vm 40 'cat /run/t/rc 2>/dev/null || echo running; free -m | awk "/^Mem:/{print \$3}"; tail -n1 /run/t/out | cut -c1-110' 2>/dev/null)"; then
         GONE=0; RC="$(sed -n 1p <<< "$S")"; M="$(sed -n 2p <<< "$S")"; (( ${M:-0} > PEAK )) && PEAK=$M
-        echo "$((SECONDS - T0))s mem ${M} MB: $(sed -n 3p <<< "$S")"; [[ "${RC}" != running ]] && break
+        echo "$((SECONDS - T0))s mem ${M} MB: $(sed -n 3p <<< "$S")"; [[ "${RC}" != running ]] && { sleep 40; break; }
     else GONE=$((GONE + 1)); (( GONE > 5 )) && { RC=ended; break; }; fi
 done
 note "install took $((SECONDS - T0)) s, memory peak ${PEAK} MB"
