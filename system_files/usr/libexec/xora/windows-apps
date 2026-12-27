@@ -71,6 +71,8 @@ def apps():
 
 def alive(pid):
     try:
+        if int(pid) <= 0:
+            return False
         os.kill(int(pid), 0)
         return True
     except (OSError, ValueError, TypeError):
@@ -183,7 +185,8 @@ def wine(box, args, cwd=None, update=False):
     path = os.path.join(BOXES, box)
     os.makedirs(path, exist_ok=True)
     env = dict(os.environ, WINEPREFIX=path, GAMEID="umu-xora", PROTONPATH=PROTON, STORE="none",
-               UMU_FOLDERS_PATH=ENG, UMU_RUNTIME_UPDATE="1" if update else "0", UMU_ZENITY="0")
+               UMU_FOLDERS_PATH=ENG, UMU_RUNTIME_UPDATE="1" if update else "0")
+    env.pop("UMU_ZENITY", None)
     env.setdefault("WINEDEBUG", "-all")
     log = open(os.path.join(path, "last-run.log"), "w")
     p = subprocess.Popen(["/usr/bin/python3", UMU_RUN, *args], env=env, cwd=cwd, stdout=log, stderr=log)
