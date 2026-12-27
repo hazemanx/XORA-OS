@@ -1,0 +1,515 @@
+#!/usr/bin/python3
+"""XORA Windows Apps: opens and installs Windows programs, on Intel and ARM.
+
+  windows-apps status            one line of JSON for the Windows Apps page
+  windows-apps install           download the engine (once, about 1 GB)
+  windows-apps open FILE [ARGS]  what a double-click on an .exe or .msi does
+  windows-apps run APP N         start an installed app (its icon in the app grid)
+  windows-apps remove APP        remove one app and everything it saved inside
+  windows-apps removeall         remove every Windows app and the engine
+
+An add-on: nothing is on the computer until "install", and nothing runs unless
+a Windows app is open. The engine is GE-Proton (Wine, plus FEX on ARM, which
+turns Intel code into ARM code), started by umu-launcher. Both are pinned below
+with their fingerprints, so they only change with a XORA update.
+
+Each installed app lives in its own box, so one bad install can't break another.
+Documents, Downloads, Desktop, Pictures, Music and Videos are the real ones.
+"""
+import fcntl, hashlib, json, os, platform, re, shutil, signal, struct, subprocess, sys, tarfile, time
+
+ENGINE = "GE-Proton11-19"
+ENGINE_SHA512 = {
+    "x86_64": "b50f3727df97500a25964e17325383498a9aab774851197cb08f78b3c4dd91a05b40b299b33816eb5dfbadabe8bb8ac988a1cd9890c9aef3c5c2eee596e71dc5",
+    "aarch64": "694e99ec883d267c88fdc01c3eb6b2eb1e0ea3d6ce4dd14411778150f3b6aa532a850ee13374dd6a5f4bd47cb176e69be8f12ea1bc647c576b86810ccf6be131",
+}
+UMU = "1.4.4"
+UMU_SHA256 = "eb590691841f7fad3fc3ad8fd5db4ccb87849fe7948e62b28ece7a4ee48cc851"
+GH = "https://github.com"
+ARCH = platform.machine()
+
+DATA = os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share")
+ROOT = os.path.join(DATA, "xora", "windows")
+ENG = os.path.join(ROOT, "engine")
+PROTON = os.path.join(ENG, f"{ENGINE}-{ARCH}")
+UMU_RUN = os.path.join(ENG, "umu", "umu-run")
+BOXES = os.path.join(ROOT, "apps")
+PROGRESS = os.path.join(ROOT, "progress.json")
+MENU = os.path.join(DATA, "applications")
+ICONS = os.path.join(ROOT, "icons")
+HUB = "/usr/libexec/xora/xora-hub"
+
+
+def out(**k):
+    print(json.dumps(k), flush=True)
+
+
+def ready():
+    return os.path.exists(os.path.join(ENG, "ready-" + ENGINE))
+
+
+def used(path):
+    p = subprocess.run(["du", "-sB1", path], capture_output=True, text=True)
+    try:
+        return int(p.stdout.split()[0])
+    except (IndexError, ValueError):
+        return 0
+
+
+def apps():
+    found = []
+    for box in sorted(os.listdir(BOXES)) if os.path.isdir(BOXES) else []:
+        try:
+            with open(os.path.join(BOXES, box, "app.json")) as f:
+                a = json.load(f)
+        except (OSError, ValueError):
+            continue
+        a["id"] = box
+        found.append(a)
+    return found
+
+
+def alive(pid):
+    try:
+        os.kill(int(pid), 0)
+        return True
+    except (OSError, ValueError, TypeError):
+        return False
+
+
+def status():
+    prog = {}
+    try:
+        with open(PROGRESS) as f:
+            prog = json.load(f)
+    except (OSError, ValueError):
+        pass
+    busy = alive(prog.get("pid"))
+    out(ok=True, supported=ARCH in ENGINE_SHA512, installed=ready(), busy=busy,
+        step=prog.get("step", "") if busy else "", part=prog.get("part", 0) if busy else 0,
+        error="" if busy else prog.get("error", ""), engineSize=used(ENG) if ready() else 0,
+        apps=[{**a, "size": used(os.path.join(BOXES, a["id"]))} for a in apps()])
+
+
+# ---- the engine -------------------------------------------------------------
+
+def progress(step, part=0.0, error=""):
+    os.makedirs(ROOT, exist_ok=True)
+    tmp = PROGRESS + ".new"
+    with open(tmp, "w") as f:
+        json.dump({"step": step, "part": round(part, 3), "error": error,
+                   "pid": 0 if error or step == "" else os.getpid()}, f)
+    os.replace(tmp, PROGRESS)
+
+
+def download(url, path, algo, want, step):
+    """Resumes a broken download; keeps the file only if the fingerprint matches."""
+    part = path + ".part"
+    total = 0
+    head = subprocess.run(["curl", "-fsSLI", "--retry", "3", url], capture_output=True, text=True).stdout
+    for m in re.finditer(r"(?im)^content-length:\s*(\d+)", head):
+        total = int(m.group(1))
+    p = subprocess.Popen(["curl", "-fsSL", "--retry", "5", "--retry-delay", "3", "-C", "-", "-o", part, url])
+    while p.poll() is None:
+        time.sleep(0.5)
+        if total and os.path.exists(part):
+            progress(step, min(1, os.path.getsize(part) / total))
+    if p.returncode:
+        raise RuntimeError("The download stopped. Check your internet connection and try again.")
+    h = hashlib.new(algo)
+    with open(part, "rb") as f:
+        while b := f.read(1 << 20):
+            h.update(b)
+    if h.hexdigest() != want:
+        os.unlink(part)
+        raise RuntimeError("The download was damaged, so XORA threw it away. Try again.")
+    os.replace(part, path)
+
+
+def install():
+    if ARCH not in ENGINE_SHA512:
+        return out(ok=False, message="Windows apps aren't supported on this kind of computer.")
+    os.makedirs(ENG, exist_ok=True)
+    lock = open(os.path.join(ROOT, "lock"), "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        return out(ok=True, message="Already installing.")
+    if ready():
+        return out(ok=True, message="Windows Apps is ready.")
+    try:
+        if shutil.disk_usage(ROOT).free < 6e9:
+            raise RuntimeError("Windows Apps needs about 6 GB free while it installs.")
+        progress("Downloading")
+        u = os.path.join(ENG, "umu.tar")
+        download(f"{GH}/Open-Wine-Components/umu-launcher/releases/download/{UMU}/umu-launcher-{UMU}-zipapp.tar",
+                 u, "sha256", UMU_SHA256, "Downloading")
+        with tarfile.open(u) as t:
+            t.extractall(ENG, filter="data")
+        os.unlink(u)
+        g = os.path.join(ENG, "engine.tar.gz")
+        download(f"{GH}/GloriousEggroll/proton-ge-custom/releases/download/{ENGINE}/{ENGINE}-{ARCH}.tar.gz",
+                 g, "sha512", ENGINE_SHA512[ARCH], "Downloading")
+        progress("Unpacking")
+        for d in os.listdir(ENG):               # an older engine makes way
+            if d.startswith("GE-Proton") or d.startswith("ready-") or d == "new":
+                p = os.path.join(ENG, d)
+                shutil.rmtree(p) if os.path.isdir(p) else os.unlink(p)
+        new = os.path.join(ENG, "new")
+        os.makedirs(new)
+        subprocess.run(["tar", "xzf", g, "-C", new], check=True)
+        os.unlink(g)
+        inner = [d for d in os.listdir(new) if os.path.exists(os.path.join(new, d, "toolmanifest.vdf"))]
+        os.rename(os.path.join(new, inner[0]), PROTON)
+        shutil.rmtree(new)
+        progress("Setting up")
+        # The first box also fetches the engine's own library set.
+        rc = wine("portable", ["createprefix"], update=True)
+        if not os.path.exists(os.path.join(BOXES, "portable", "pfx", "system.reg")):
+            raise RuntimeError(f"Setting up didn't finish (code {rc}). Try again.")
+        open(os.path.join(ENG, "ready-" + ENGINE), "w").close()
+        progress("")
+        out(ok=True, message="Windows Apps is ready. Double-click any .exe or .msi to open it.")
+    except (RuntimeError, OSError, subprocess.CalledProcessError, IndexError, tarfile.TarError) as e:
+        msg = str(e) if isinstance(e, RuntimeError) else "Something went wrong while installing. Try again."
+        print(repr(e), file=sys.stderr)
+        progress("", error=msg)
+        out(ok=False, message=msg)
+
+
+# ---- running things -----------------------------------------------------------
+
+def wine(box, args, cwd=None, update=False):
+    path = os.path.join(BOXES, box)
+    os.makedirs(path, exist_ok=True)
+    env = dict(os.environ, WINEPREFIX=path, GAMEID="umu-xora", PROTONPATH=PROTON, STORE="none",
+               UMU_FOLDERS_PATH=ENG, UMU_RUNTIME_UPDATE="1" if update else "0", UMU_ZENITY="0")
+    env.setdefault("WINEDEBUG", "-all")
+    log = open(os.path.join(path, "last-run.log"), "w")
+    p = subprocess.Popen(["/usr/bin/python3", UMU_RUN, *args], env=env, cwd=cwd, stdout=log, stderr=log)
+    # Quitting XORA's helper closes the app too, not leaving it behind.
+    signal.signal(signal.SIGTERM, lambda *_: p.terminate())
+    rc = p.wait()
+    share_folders(path)
+    return rc
+
+
+def share_folders(path):
+    """Point the box's Documents and so on at the user's real folders."""
+    users = os.path.join(path, "pfx", "drive_c", "users", "steamuser")
+    if not os.path.isdir(users):
+        return
+    for win, xdg in (("Documents", "DOCUMENTS"), ("Downloads", "DOWNLOAD"), ("Desktop", "DESKTOP"),
+                     ("Pictures", "PICTURES"), ("Music", "MUSIC"), ("Videos", "VIDEOS")):
+        real = subprocess.run(["xdg-user-dir", xdg], capture_output=True, text=True).stdout.strip()
+        real = real if real and os.path.realpath(real) != os.path.realpath(os.path.expanduser("~")) \
+            else os.path.join(os.path.expanduser("~"), win)
+        link = os.path.join(users, win)
+        if os.path.islink(link) and os.readlink(link) == real:
+            continue
+        os.makedirs(real, exist_ok=True)
+        if os.path.islink(link):
+            os.unlink(link)
+        elif os.path.isdir(link):
+            for f in os.listdir(link):          # keep anything an installer put there
+                src, dst = os.path.join(link, f), os.path.join(real, f)
+                if f.lower() != "desktop.ini" and not os.path.lexists(dst) and not os.path.islink(src):
+                    shutil.move(src, dst)
+            shutil.rmtree(link, ignore_errors=True)
+        if not os.path.lexists(link):
+            os.symlink(real, link)
+
+
+def winpath(p):
+    return "Z:" + os.path.abspath(p).replace("/", "\\")
+
+
+def unixpath(box, w):
+    """C:\\Program Files\\x.exe in a box -> the real file, whatever its case."""
+    w = w.replace("\\", "/")
+    if len(w) < 3 or w[1] != ":":
+        return None
+    if w[0].lower() == "z":
+        return w[2:]
+    at = os.path.join(BOXES, box, "pfx", "drive_" + w[0].lower())
+    for part in [x for x in w[3:].split("/") if x]:
+        try:
+            names = os.listdir(at)
+        except OSError:
+            return None
+        hit = part if part in names else next((n for n in names if n.lower() == part.lower()), None)
+        if hit is None:
+            return None
+        at = os.path.join(at, hit)
+    return at
+
+
+def notify(title, text):
+    subprocess.run(["notify-send", "-a", "Windows Apps", "-i", "application-x-ms-dos-executable", title, text],
+                   stderr=subprocess.DEVNULL)
+
+
+def open_file(path, extra):
+    path = os.path.abspath(path)
+    if not os.path.isfile(path):
+        return out(ok=False, message="That file isn't there any more.")
+    with open(path, "rb") as f:
+        head = f.read(8)
+    msi = head == b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
+    if not msi and head[:2] != b"MZ":
+        notify("This isn't a Windows app", os.path.basename(path) + " can't be opened. The download may be broken.")
+        return out(ok=False, message="Not a Windows app.")
+    if not ready():
+        os.makedirs(ROOT, exist_ok=True)
+        with open(os.path.join(ROOT, "waiting"), "w") as f:     # opened once the add-on is in
+            f.write(path)
+        subprocess.Popen([HUB, "windows"], start_new_session=True)
+        return out(ok=False, message="Windows Apps isn't installed yet.")
+    inside = os.path.realpath(path).split(os.path.realpath(BOXES) + os.sep)
+    if len(inside) == 2:                        # something already in a box
+        rc = wine(inside[1].split(os.sep)[0], [path, *extra], cwd=os.path.dirname(path))
+        return out(ok=rc == 0)
+    name = product_name(path) if not msi else ""
+    base = os.path.splitext(os.path.basename(path))[0]
+    setup = msi or re.search(r"(?i)set-?up|install", base + " " + (name or "") + " " + version_text(path))
+    if not setup:
+        rc = wine("portable", [path, *extra], cwd=os.path.dirname(path))
+        return out(ok=rc == 0, kind="portable")
+    name = tidy(name or base)
+    box = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:40] or "app"
+    fresh = not os.path.exists(os.path.join(BOXES, box, "app.json"))
+    args = ["msiexec", "/i", winpath(path), *extra] if msi else [path, *extra]
+    rc = wine(box, args, cwd=os.path.dirname(path))
+    icons = make_launchers(box, name)
+    if icons:
+        notify(f"{icons[0]['name']} is installed", "Find it with your other apps.")
+        return out(ok=True, kind="installed", id=box, apps=[i["name"] for i in icons])
+    if fresh:                                   # cancelled, or it put nothing there
+        shutil.rmtree(os.path.join(BOXES, box), ignore_errors=True)
+    return out(ok=False, kind="installer", code=rc, message="Nothing was installed.")
+
+
+def tidy(n):
+    n = re.sub(r"(?i)\b(setup|installer?|install|x64|x86|win(dows)?(32|64)?|amd64|64-?bit|32-?bit)\b", " ", n)
+    n = re.sub(r"[\s._-]*\d+(\.\d+)+.*$", "", n.replace("_", " "))
+    return re.sub(r"\s+", " ", n).strip(" .-_()") or "Windows App"
+
+
+def make_launchers(box, name):
+    """An icon in the app grid for each program the installer put in its Start menu."""
+    top = os.path.join(BOXES, box, "pfx", "drive_c")
+    found, seen = [], set()
+    places = [os.path.join(top, "ProgramData/Microsoft/Windows/Start Menu"),
+              os.path.join(top, "users/steamuser/AppData/Roaming/Microsoft/Windows/Start Menu"),
+              os.path.join(top, "users/Public/Desktop"),
+              os.path.join(top, "users/steamuser/Desktop")]
+    for place in places:
+        for d, _, files in os.walk(place):
+            for f in sorted(files):
+                if not f.lower().endswith(".lnk") or re.search(r"(?i)uninst|readme|help|website|license|manual", f):
+                    continue
+                lnk = read_lnk(os.path.join(d, f))
+                exe = lnk and unixpath(box, lnk["target"])
+                if not exe or not exe.lower().endswith(".exe") or "drive_c" not in exe or exe.lower() in seen:
+                    continue
+                if re.search(r"(?i)unins|setup", os.path.basename(exe)):
+                    continue
+                seen.add(exe.lower())
+                found.append({"name": f[:-4], "exe": lnk["target"], "args": lnk["args"]})
+    if not found:
+        return []
+    forget_launchers(box)
+    os.makedirs(MENU, exist_ok=True)
+    os.makedirs(ICONS, exist_ok=True)
+    for n, a in enumerate(found):
+        exe = unixpath(box, a["exe"])
+        icon = save_icon(exe, os.path.join(ICONS, f"{box}-{n}.png")) or "application-x-ms-dos-executable"
+        clean = a["name"].replace("\n", " ")
+        with open(os.path.join(MENU, f"xora-win-{box}-{n}.desktop"), "w") as f:
+            f.write("[Desktop Entry]\nType=Application\n"
+                    f"Name={clean}\nComment=Windows app\nIcon={icon}\n"
+                    f"Exec=/usr/libexec/xora/windows-apps run {box} {n} %f\n"
+                    f"Categories=X-XORA-Windows;\nStartupWMClass={os.path.basename(exe).lower()}\n")
+    with open(os.path.join(BOXES, box, "app.json"), "w") as f:
+        json.dump({"name": found[0]["name"], "programs": found, "installed": int(time.time())}, f)
+    return found
+
+
+def forget_launchers(box):
+    for d, pat in ((MENU, f"xora-win-{box}-"), (ICONS, f"{box}-")):
+        for f in os.listdir(d) if os.path.isdir(d) else []:
+            if re.fullmatch(re.escape(pat) + r"\d+\.(desktop|png)", f):
+                os.unlink(os.path.join(d, f))
+
+
+def run(box, n, files):
+    a = next((x for x in apps() if x["id"] == box), None)
+    if not a or not ready():
+        subprocess.Popen([HUB, "windows"], start_new_session=True)
+        return out(ok=False)
+    prog = a["programs"][int(n)]
+    exe = unixpath(box, prog["exe"])
+    args = [exe] + (split_args(prog["args"]) if prog["args"] else []) + [winpath(f) if os.path.exists(f) else f for f in files]
+    began = time.time()
+    rc = wine(box, args, cwd=os.path.dirname(exe))
+    if rc not in (0, None) and time.time() - began < 15:
+        notify(f"{prog['name']} closed right away", "This app may not work on XORA yet.")
+    out(ok=rc == 0, code=rc)
+
+
+def split_args(s):
+    return [a or b for a, b in re.findall(r'"([^"]*)"|(\S+)', s)]
+
+
+def remove(box):
+    if not re.fullmatch(r"[a-z0-9-]+", box) or box == "portable" or not os.path.isdir(os.path.join(BOXES, box)):
+        return out(ok=False, message="That app isn't here.")
+    forget_launchers(box)
+    # The shared folders are links; deleting the box never follows them.
+    shutil.rmtree(os.path.join(BOXES, box), ignore_errors=True)
+    out(ok=True, message="Removed. Your own documents were not touched.")
+
+
+def remove_all():
+    for a in apps():
+        forget_launchers(a["id"])
+    shutil.rmtree(ROOT, ignore_errors=True)
+    out(ok=True, message="Windows Apps is gone. Your own documents were not touched.")
+
+
+# ---- reading Windows files ----------------------------------------------------
+
+def version_text(path):
+    """The readable names a Windows program carries about itself."""
+    with open(path, "rb") as f:
+        data = f.read(64 << 20)
+    got = {}
+    for key in ("ProductName", "FileDescription"):
+        k = key.encode("utf-16le") + b"\0\0"
+        i = data.find(k)
+        if i < 0:
+            continue
+        i += len(k)
+        while data[i:i + 2] == b"\0\0" and i < len(data):
+            i += 2
+        end = i
+        while data[end:end + 2] not in (b"\0\0", b"") and end - i < 200:
+            end += 2
+        got[key] = data[i:end].decode("utf-16le", "ignore").strip()
+    version_text.name = got.get("ProductName", "")
+    return " ".join(got.values())
+
+
+def product_name(path):
+    version_text(path)
+    return version_text.name
+
+
+def read_lnk(path):
+    try:
+        with open(path, "rb") as f:
+            d = f.read()
+        if struct.unpack_from("<I", d)[0] != 0x4C:
+            return None
+        flags, at = struct.unpack_from("<I", d, 20)[0], 76
+        if flags & 1:                                   # list of shell items
+            at += 2 + struct.unpack_from("<H", d, at)[0]
+        target = ""
+        if flags & 2:                                   # LinkInfo
+            size, head = struct.unpack_from("<II", d, at)
+            base = struct.unpack_from("<I", d, at + 16)[0]
+            if head >= 0x24:
+                u = struct.unpack_from("<I", d, at + 28)[0]
+                if u:
+                    s = at + u
+                    e = s
+                    while d[e:e + 2] not in (b"\0\0", b""):
+                        e += 2
+                    target = d[s:e].decode("utf-16le", "ignore")
+            if not target and base:
+                target = d[at + base:d.index(b"\0", at + base)].decode("cp1252", "ignore")
+            at += size
+        text = {}
+        for bit, key in ((4, "name"), (8, "rel"), (16, "dir"), (32, "args"), (64, "icon")):
+            if flags & bit:
+                n = struct.unpack_from("<H", d, at)[0]
+                at += 2
+                n *= 2 if flags & 128 else 1
+                text[key] = d[at:at + n].decode("utf-16le" if flags & 128 else "cp1252", "ignore")
+                at += n
+        if not target:                                  # some installers store only this block
+            i = d.find(struct.pack("<II", 0x314, 0xA0000001), at)
+            if i >= 0:
+                target = d[i + 268:i + 788].decode("utf-16le", "ignore").split("\0")[0]
+        return {"target": target, "args": text.get("args", "")} if target else None
+    except (OSError, struct.error, ValueError):
+        return None
+
+
+def save_icon(exe, png):
+    """The biggest icon inside an .exe, as a PNG."""
+    try:
+        with open(exe, "rb") as f:
+            d = f.read()
+        pe = struct.unpack_from("<I", d, 0x3C)[0]
+        nsec, opt = struct.unpack_from("<H", d, pe + 6)[0], struct.unpack_from("<H", d, pe + 20)[0]
+        magic = struct.unpack_from("<H", d, pe + 24)[0]
+        rva = struct.unpack_from("<I", d, pe + 24 + (112 if magic == 0x20B else 96) + 16)[0]
+        secs = [struct.unpack_from("<IIII", d, pe + 24 + opt + 40 * i + 8) for i in range(nsec)]
+
+        def at(r):
+            for vs, va, rs, ro in secs:
+                if va <= r < va + max(vs, rs):
+                    return r - va + ro
+            raise ValueError
+
+        base = at(rva)
+
+        def entries(o):
+            a, b = struct.unpack_from("<HH", d, base + o + 12)
+            return [struct.unpack_from("<II", d, base + o + 16 + 8 * i) for i in range(a + b)]
+
+        def leaf(o):
+            while o & 0x80000000:
+                o = entries(o & 0x7FFFFFFF)[0][1]
+            r, size = struct.unpack_from("<II", d, base + o)
+            return d[at(r):at(r) + size]
+
+        kinds = {k: v for k, v in entries(0)}
+        icons = {k: v for k, v in entries(kinds[3] & 0x7FFFFFFF)}
+        group = leaf(entries(kinds[14] & 0x7FFFFFFF)[0][1])
+        best = max((struct.unpack_from("<BBBBHHIH", group, 6 + 14 * i) for i in range(struct.unpack_from("<H", group, 4)[0])),
+                   key=lambda g: ((g[0] or 256), g[5]))
+        img = leaf(icons[best[7]])
+        if img[:8] != b"\x89PNG\r\n\x1a\n":
+            img = struct.pack("<HHH", 0, 1, 1) + struct.pack("<BBBBHHII", *best[:6], len(img), 22) + img
+            subprocess.run(["magick", "ico:-", "png:" + png], input=img, check=True, stderr=subprocess.DEVNULL)
+        else:
+            with open(png, "wb") as f:
+                f.write(img)
+        return png
+    except (OSError, struct.error, ValueError, KeyError, IndexError, subprocess.CalledProcessError):
+        return None
+
+
+def main(a):
+    if a[:1] == ["status"]: status()
+    elif a[:1] == ["install"]:
+        install()
+        waiting = os.path.join(ROOT, "waiting")
+        if ready() and os.path.exists(waiting):
+            with open(waiting) as f:
+                path = f.read()
+            os.unlink(waiting)
+            open_file(path, [])
+    elif a[:1] == ["open"] and len(a) > 1: open_file(a[1], a[2:])
+    elif a[:1] == ["run"] and len(a) > 2: run(a[1], a[2], a[3:])
+    elif a[:1] == ["remove"] and len(a) == 2: remove(a[1])
+    elif a[:1] == ["removeall"]: remove_all()
+    else:
+        print(__doc__)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
