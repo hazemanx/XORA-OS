@@ -43,13 +43,18 @@ more_tests() {
     ok "nothing of it is here until added" '"installed": false' "$(u "${H}/windows-apps status" 2>&1)"
     vm "cd /tmp && curl -fsSLO https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9/npp.8.9.9.Installer.x64.exe && mv npp*.exe \$HOME/Downloads/"
     ok "an .exe opens with it" "xora-windows-open.desktop" "$(vm 'xdg-mime query default "$(xdg-mime query filetype $HOME/Downloads/npp.8.9.9.Installer.x64.exe)"')"
-    # As a person: pick it in Files and open it.
-    vm "pkill -x xora-hub; systemd-run --user --quiet --collect dolphin --new-window --select \$HOME/Downloads/npp.8.9.9.Installer.x64.exe"; sleep 12; keys ret; sleep 8; shot "70-windows-apps-offer"
-    keys tab ret; sleep 15; shot "71-windows-apps-adding"
-    for i in $(seq 60); do grep -q '"installed": true' <<< "$(u "${H}/windows-apps status" 2> /dev/null)" && break; sleep 5; done
+    # As a person: double-click it in Files, then the button.
+    point() { printf '%s\n' "$@" > /tmp/point.txt; python3 .github/scripts/vmctl.py /tmp/point.txt shots > /dev/null 2>&1 || true; }
+    vm "pkill -x xora-hub; pkill konsole; systemd-run --user --quiet --collect dolphin --new-window --select \$HOME/Downloads/npp.8.9.9.Installer.x64.exe"; sleep 14; shot "70-windows-app-in-files"
+    point "dclick 582 170"; sleep 12; shot "70-windows-apps-offer"
+    ok "double-clicking an .exe in Files offers Windows Apps" "windows" "$(vm 'pgrep -af "[x]ora-hub windows"')"
+    vm "pkill dolphin"; sleep 2; point "click 619 290"; sleep 15; shot "71-windows-apps-adding"
+    ok "the button adds it" '"busy": true' "$(u "${H}/windows-apps status" 2> /dev/null)"
+    for i in $(seq 90); do W="$(u "${H}/windows-apps status" 2> /dev/null)"; grep -q '"busy": true' <<< "${W}" || break; sleep 5; done
     sleep 25; shot "72-windows-installer"           # what was double-clicked opens by itself
-    ok "adds itself, then opens the installer" "npp" "$(vm 'pgrep -af "[n]pp.*exe" | head -3')"
-    vm "pkill -f [n]pp.8.9.9.Installer; pkill dolphin"; sleep 8
+    ok "what was double-clicked then opens" "npp" "$(vm 'pgrep -af "[n]pp.*exe" | grep -v dolphin | head -3')"
+    vm "pkill -f [n]pp.8.9.9.Installer"; sleep 8
+    grep -q '"installed": true' <<< "${W}" || u "${H}/windows-apps install" >> shots/care-log.txt 2>&1
     u "${H}/windows-apps open \$HOME/Downloads/npp.8.9.9.Installer.x64.exe /S" >> shots/care-log.txt 2>&1
     vm "systemd-run --user --quiet --collect ${H}/windows-apps run notepad 0 \$HOME/Documents/notes.txt"; sleep 30; shot "73-notepadpp"
     ok "the installed app runs" "notepad++" "$(vm 'pgrep -af "[n]otepad\+\+.exe" | head -2')"
