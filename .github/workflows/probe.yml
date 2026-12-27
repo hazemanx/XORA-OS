@@ -8,8 +8,20 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - run: |
-          podman run --rm ghcr.io/hazemanx/xora-os-pc:preview-candidate bash -c '
-          rpm -q plasma-setup; ls -la /usr/share/wallpapers /usr/share/wallpapers/Next/contents /usr/share/wallpapers/Next/contents/*
-          rpm -ql plasma-setup | grep -vE "locale|licenses" | head -80
-          grep -rlaE "Plasma Desktop</b>|XORA OS</b>|Welcome to<br" /usr/bin /usr/libexec /usr/lib64/qt6 /usr/lib64/*setup* /usr/share/plasma* /usr/share/kpackage 2>/dev/null | head
-          for f in $(rpm -ql plasma-setup | grep -E "\.so|/bin/|libexec"); do [ -f $f ] && echo "$f $(grep -c "Plasma Desktop" $f)"; done'
+          cat > p.py <<'P'
+          import subprocess,re
+          for f in subprocess.run("rpm -ql plasma-setup",shell=True,capture_output=True,text=True).stdout.split():
+              try: b=open(f,'rb').read()
+              except Exception: continue
+              for name,enc in (("utf8","utf-8"),("utf16","utf-16-le")):
+                  for t in ("Plasma Desktop","Welcome to<br","wallpapers/","5120x2880","XORA OS"):
+                      e=t.encode(enc)
+                      for m in re.finditer(re.escape(e),b):
+                          s=b[max(0,m.start()-60):m.end()+100]
+                          print(f,name,hex(m.start()),t,repr(s.decode(enc if name=="utf16" and m.start()%2==0 else "latin1","replace"))[:200])
+          P
+          podman run --rm -v $PWD:/w:Z ghcr.io/hazemanx/xora-os-pc:preview-candidate bash -c '
+          rpm -q --changelog plasma-setup | head -12
+          python3 /w/p.py
+          find /usr/share/wallpapers/F44 /usr/share/wallpapers/XORA /usr/share/backgrounds -maxdepth 5 | head -60
+          find / -xdev \( -name 5120x2880.png -o -name 1440x2960.png -o -name 5120x2880.jxl \) 2>/dev/null'
