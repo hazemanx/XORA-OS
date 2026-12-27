@@ -1,7 +1,7 @@
-1879 /usr/bin/bash -c pgrep -af live-welcome\|kdialog; free -m; df -h /run /var/tmp; cat /etc/anaconda/profile.d/xora.conf | head -5; systemctl --failed --no-pager
+1885 /usr/bin/bash -c pgrep -af live-welcome\|kdialog; free -m; df -h /run /var/tmp; cat /etc/anaconda/profile.d/xora.conf | head -5; systemctl --failed --no-pager
                total        used        free      shared  buff/cache   available
-Mem:            7886        1805        5041         695        1972        6080
-Swap:           7885           0        7885
+Mem:            7884        1811        5033         695        1972        6072
+Swap:           7883           0        7883
 Filesystem      Size  Used Avail Use% Mounted on
 tmpfs           1.6G  630M  948M  40% /run
 tmpfs           3.9G     0  3.9G   0% /var/tmp
