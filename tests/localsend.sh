@@ -18,7 +18,7 @@ for _ in $(seq 120); do J="$(x status | python3 -c "import json,sys; print(next(
 [[ -n "$J" ]] && ok "XORA asks: $(x status | python3 -c "import json,sys; j=json.load(sys.stdin)['jobs'][0]; print(j['who'],j['files'])")" || { bad "no request reached XORA"; tail -5 "$W/l.out"; }
 x answer "$J" accept > /dev/null; wait; cmp "$W/clip.mp4" "$W/x/in/clip.mp4" && cmp "$W/hello.txt" "$W/x/in/hello.txt" && ok "files from the real LocalSend arrive identical" || { bad "receive"; tail -5 "$W/l.out"; x status; }
 echo "== XORA sends to them"
-cat > "$W/pty.py" <<'PY'
+cat > "$W/theirs.py" <<'PY'
 import os, pty, select, sys, time
 pid, fd = pty.fork()
 if pid == 0: os.execv(sys.argv[1], [sys.argv[1]])
@@ -31,7 +31,7 @@ while time.time() < end:
     if os.path.exists(sys.argv[2]): time.sleep(3); break
 os.kill(pid, 9); open(sys.argv[3], "wb").write(out)
 PY
-( l python3 "$W/pty.py" "$C" "$W/l/in/hello.txt" "$W/pty.out" ) &
+( l python3 "$W/theirs.py" "$C" "$W/l/in/hello.txt" "$W/pty.out" ) &
 for _ in $(seq 60); do P="$(x status | python3 -c "import json,sys; print(next((p['id'] for p in json.load(sys.stdin)['people'] if p['name']=='Real LocalSend'),''))")"; [[ -n "$P" ]] && break; sleep 0.5; done
 [[ -n "$P" ]] && ok "XORA finds the real LocalSend" || bad "not found: $(x status)"
 sleep 2; x send "$P" original "$W/clip.mp4" "$W/hello.txt"; wait

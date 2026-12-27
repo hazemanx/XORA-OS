@@ -28,6 +28,14 @@ for p in ("core_lib/src/hdl/outbound.rs", "core_lib/src/hdl/mdns.rs"):
     s = open(p).read(); n += s.count("sys_metrics::host::get_hostname()?")
     open(p, "w").write(s.replace("sys_metrics::host::get_hostname()?", 'std::env::var("XORA_QUICKSHARE_NAME")?'))
 assert n == 3, n
+# A network name can't have spaces or apostrophes; people's names do.
+p = "core_lib/src/hdl/mdns.rs"; s = open(p).read(); old = """            &name,
+            &hostname,
+"""
+assert old in s
+open(p, "w").write(s.replace(old, """            &name,
+            &format!("xora-{}.local.", String::from_utf8_lossy(&endpoint_id).to_lowercase()),
+"""))
 # Never switch Bluetooth on behind the user's back.
 p = "core_lib/src/hdl/blea.rs"; s = open(p).read()
 assert "adapter.set_powered(true).await?;" in s
@@ -35,7 +43,9 @@ open(p, "w").write(s.replace("adapter.set_powered(true).await?;", 'if !adapter.i
 PY
 git diff --stat; git diff core_lib/src/hdl/inbound.rs
 cd ..; cp rquickshare/core_lib/Cargo.lock . 2>/dev/null || true
-cargo build --release 2>&1 | tail -30
+# The locked bluer doesn't compile with current Rust; its next fix release does.
+cargo update -p bluer 2>&1 | tail -3
+cargo build --release 2>&1 | tail -30; test "${PIPESTATUS[0]}" = 0
 test -x target/release/xora-quickshare
 install -D -m 0755 target/release/xora-quickshare "${OUT}/usr/libexec/xora/xora-quickshare"
 install -D -m 0644 rquickshare/LICENSE "${OUT}/usr/share/licenses/xora-quickshare/LICENSE"
