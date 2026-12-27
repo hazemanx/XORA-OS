@@ -10,7 +10,7 @@ set -ouex pipefail
 KVER="$(rpm -q --qf '%{version}-%{release}.%{arch}' kernel-core)"
 V="${KVER%%-*}"; R="${KVER#*-}"; A="${R##*.}"; R="${R%.*}"
 W="$(mktemp -d)"
-curl -fsSL --retry 5 --retry-delay 5 -o "${W}/k.rpm" \
+curl -fsSL --retry 8 --retry-all-errors --retry-delay 5 -o "${W}/k.rpm" \
     "https://kojipkgs.fedoraproject.org/packages/kernel/${V}/${R}/${A}/kernel-core-${KVER}.rpm"
 rpm -qp --qf '%{name}-%{version}-%{release}.%{arch}\n' "${W}/k.rpm" | grep -qx "kernel-core-${KVER}"
 (cd "${W}" && rpm2cpio k.rpm | cpio -idm "./lib/modules/${KVER}/vmlinuz" "./usr/lib/modules/${KVER}/vmlinuz")
