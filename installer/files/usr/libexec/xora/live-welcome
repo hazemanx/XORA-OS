@@ -1,0 +1,7 @@
+#!/bin/bash
+# The first thing someone sees after starting from the XORA USB stick.
+sleep 3
+kdialog --title "Welcome to XORA" --icon /usr/share/xora/xora-mark.svg \
+    --yes-label "Install XORA" --no-label "Try It First" \
+    --yesno "<b>XORA is running from your USB drive.</b><br><br>Look around first, or put it on this computer now. Nothing on this computer changes until you choose a disk and confirm.<br><br>Anything you do while trying it is gone after a restart." \
+    && exec liveinst

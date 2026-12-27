@@ -1,0 +1,119 @@
+#!/bin/bash
+# Uses the XORA ISO the way a person would, on a pretend PC with Secure Boot
+# on: start from it as a USB drive, look around, open the installer, install
+# to the empty disk, unplug the USB, start the computer, make an account in
+# the welcome screens and reach the desktop.
+#   run.sh ISO OUTDIR
+# The install itself is answered from a file (the clicks a person makes in the
+# installer), but uses the same settings, copy and update source as the real one.
+set -uo pipefail
+ISO="$(realpath "$1")"; mkdir -p "$2"; OUT="$(realpath "$2")"
+HERE="$(cd "$(dirname "$0")" && pwd)"
+W="$(mktemp -d)"; R="${OUT}/result.txt"; : > "${R}"; BAD=0
+ok() { echo "ok    $*" | tee -a "${R}"; }
+bad() { echo "FAIL  $*" | tee -a "${R}"; BAD=1; }
+note() { echo "note  $*" | tee -a "${R}"; }
+QMP=/tmp/qmp.sock; QGA="${W}/qga.sock"
+qemu-img create -q -f qcow2 "${W}/disk.qcow2" 60G
+cp /usr/share/OVMF/OVMF_VARS_4M.ms.fd "${W}/vars.fd"
+
+start() {   # start usb | start disk
+    local usb=()
+    [[ "$1" == usb ]] && usb=(-drive "file=${ISO},format=raw,if=none,id=usb,snapshot=on"
+        -device "usb-storage,bus=xhci.0,drive=usb,removable=on,bootindex=0")
+    rm -f "${QMP}" "${QGA}"
+    qemu-system-x86_64 -machine q35,smm=on,accel=kvm -cpu host -smp 4 -m "${MEM:-8192}" \
+        -global driver=cfi.pflash01,property=secure,value=on \
+        -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.ms.fd \
+        -drive if=pflash,format=raw,file="${W}/vars.fd" \
+        -device qemu-xhci,id=xhci -device usb-tablet,bus=xhci.0 "${usb[@]}" \
+        -drive file="${W}/disk.qcow2",if=none,id=disk -device virtio-blk-pci,drive=disk,bootindex=1 \
+        -device virtio-vga,xres=1440,yres=900 -display none \
+        -nic user,model=virtio-net-pci -device virtio-rng-pci -device virtio-serial-pci \
+        -chardev socket,path="${QGA}",server=on,wait=off,id=qga0 \
+        -device virtserialport,chardev=qga0,name=org.qemu.guest_agent.0 \
+        -serial file:"${OUT}/serial-$1.log" -qmp unix:"${QMP}",server=on,wait=off \
+        -pidfile "${W}/pid" -daemonize
+}
+stop() { kill "$(cat "${W}/pid" 2>/dev/null)" 2>/dev/null; sleep 4; }
+trap 'stop; rm -rf "${W}"' EXIT
+qmp() { python3 "${HERE}/qga.py" qmp "${QMP}" "$1"; }
+shot() { qmp "{\"execute\":\"screendump\",\"arguments\":{\"filename\":\"${OUT}/$1.png\",\"format\":\"png\"}}" || true; }
+vm() { python3 "${HERE}/qga.py" exec "${QGA}" "$1" "$2"; }
+answer() { local t=$SECONDS; until python3 "${HERE}/qga.py" ping "${QGA}"; do (( SECONDS - t > $1 )) && return 1; sleep 3; done; UP=$((SECONDS - t)); }
+drive() { python3 "${HERE}/../../.github/scripts/vmctl.py" "$1" "${OUT}"; for f in "${OUT}"/*.ppm; do [[ -e "$f" ]] && convert "$f" "${f%.ppm}.png" && rm -f "$f"; done; }
+
+echo "== 1. Start from the USB drive"
+start usb
+for i in 1 2 3 4 5 6; do sleep 5; shot "1-usb-start-${i}"; done
+if answer 420; then ok "starts from USB (answered about $((UP + 30)) s after power-on)"; else
+    shot 1-usb-stuck; bad "the USB drive never got to a running system"; tail -c 3000 "${OUT}/serial-usb.log"; exit 1; fi
+vm 60 'mokutil --sb-state' | tee -a "${R}"
+vm 60 'mokutil --sb-state' | grep -q enabled && ok "Secure Boot is on, and XORA starts with it" || bad "Secure Boot wasn't on in this test"
+for _ in $(seq 40); do vm 30 'pgrep -u liveuser -x plasmashell' > /dev/null && break; sleep 5; done
+vm 30 'pgrep -u liveuser -x plasmashell' > /dev/null && ok "desktop opens by itself, no password" || bad "no desktop on the USB"
+sleep 35; shot 2-welcome
+vm 60 'pgrep -af live-welcome\|kdialog; free -m; df -h /run /var/tmp; cat /etc/anaconda/profile.d/xora.conf | head -5; systemctl --failed --no-pager' > "${OUT}/live.txt" 2>&1
+vm 60 'pkill kdialog; true'; sleep 3; shot 3-try-it
+
+echo "== 2. Open the installer"
+U='uid=$(id -u liveuser); runuser -u liveuser -- env XDG_RUNTIME_DIR=/run/user/$uid DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$uid/bus systemd-run --user --quiet --collect'
+vm 60 "${U} gtk-launch xora-install || ${U} liveinst"
+sleep 80; shot 4-installer
+vm 60 'pgrep -af anaconda | head' | tee "${OUT}/installer-processes.txt"
+grep -q anaconda "${OUT}/installer-processes.txt" && ok "the installer opens" || bad "the installer didn't open"
+if [[ -f "${HERE}/installer.txt" ]]; then drive "${HERE}/installer.txt"; fi
+vm 60 'tail -40 /tmp/anaconda.log; echo; pkill -f "anaconda|liveinst"; sleep 5; pkill -9 -f "anaconda|liveinst"; rm -rf /run/anaconda /tmp/anaconda*.log; true' > "${OUT}/installer-open.txt" 2>&1
+
+echo "== 3. Install"
+vm 60 'cat > /var/tmp/test.ks <<EOF
+cmdline
+lang en_US.UTF-8
+keyboard us
+timezone America/New_York --utc
+ignoredisk --only-use=vda
+zerombr
+clearpart --all --initlabel --drives=vda
+autopart --type=btrfs --noswap
+rootpw --lock
+%include /usr/share/xora/installer/xora.ks
+EOF
+for p in $(pidof qemu-ga); do echo -1000 > /proc/$p/oom_score_adj; done
+mkdir -p /run/t; systemd-run --quiet --unit=xt bash -c "dbus-run-session -- anaconda --cmdline --kickstart /var/tmp/test.ks > /run/t/out 2>&1; echo \$? > /run/t/rc"'
+T0=$SECONDS; GONE=0; RC=none; PEAK=0
+while (( SECONDS - T0 < 2400 )); do
+    sleep 15
+    if S="$(vm 40 'cat /run/t/rc 2>/dev/null || echo running; free -m | awk "/^Mem:/{print \$3}"; tail -n1 /run/t/out | cut -c1-110' 2>/dev/null)"; then
+        GONE=0; RC="$(sed -n 1p <<< "$S")"; M="$(sed -n 2p <<< "$S")"; (( ${M:-0} > PEAK )) && PEAK=$M
+        echo "$((SECONDS - T0))s mem ${M} MB: $(sed -n 3p <<< "$S")"; [[ "${RC}" != running ]] && break
+    else GONE=$((GONE + 1)); (( GONE > 5 )) && { RC=ended; break; }; fi
+done
+note "install took $((SECONDS - T0)) s, memory peak ${PEAK} MB, ended: ${RC}"
+shot 5-after-install
+vm 60 'tail -150 /run/t/out; echo ----; cat /tmp/anaconda.log /tmp/program.log 2>/dev/null | tail -300' > "${OUT}/install.log" 2>&1
+stop
+
+echo "== 4. What's on the disk now"
+sudo modprobe nbd max_part=16; sudo qemu-nbd -r -c /dev/nbd0 "${W}/disk.qcow2"; sleep 3
+{ sudo lsblk -o NAME,SIZE,FSTYPE,LABEL /dev/nbd0
+  mkdir -p "${W}/m"; for p in /dev/nbd0p*; do
+    if sudo mount -o ro "$p" "${W}/m" 2>/dev/null; then echo "== $p"; sudo find "${W}/m" -maxdepth 4 \( -name '*.origin' -o -name '*.efi' -o -path '*loader/entries*' \) ; sudo find "${W}/m" -maxdepth 6 -name '*.origin' -exec cat {} +; sudo du -sh "${W}/m"; sudo umount "${W}/m"; fi; done
+} > "${OUT}/disk.txt" 2>&1
+sudo qemu-nbd -d /dev/nbd0 > /dev/null; sleep 2
+cat "${OUT}/disk.txt"
+grep -q 'xora-os-pc:preview' "${OUT}/disk.txt" && ok "XORA is on the disk and gets updates from its own source" || bad "no XORA install found on the disk"
+
+echo "== 5. Unplug the USB and start the computer"
+start disk
+for i in 1 2 3 4 5 6 7 8; do sleep 5; shot "6-first-start-${i}"; done
+answer 240 && ok "the installed computer starts by itself (Secure Boot on)" || bad "the installed computer didn't answer"
+sleep 40; shot 7-first-screen
+[[ -f "${HERE}/wizard.txt" ]] && drive "${HERE}/wizard.txt"
+vm 90 'mokutil --sb-state; bootc status; systemctl --failed --no-pager; cat /etc/fstab; systemd-analyze; free -m; df -h / /var /boot; ls -l /etc/plasma-setup-done; getent passwd | tail -3; ls /var/home; loginctl list-sessions; cat /etc/os-release | head -4; hostname' > "${OUT}/installed.txt" 2>&1
+cat "${OUT}/installed.txt"
+if [[ -f "${HERE}/wizard.txt" ]]; then
+    vm 60 'pgrep -x plasmashell > /dev/null && getent passwd 1000' && ok "account made in the welcome screens, and the desktop is up" || bad "didn't reach the desktop on the installed computer"
+    sleep 60; shot 9-installed-desktop
+fi
+vm 60 'echo XORATEST > /var/tmp/x; systemctl reboot' > /dev/null 2>&1
+exit "${BAD}"

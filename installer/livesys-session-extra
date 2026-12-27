@@ -1,0 +1,5 @@
+# Read by livesys when the stick starts, before "liveuser" signs in:
+# "Install XORA" takes the place of Fedora's installer icon.
+rm -f /home/liveuser/Desktop/liveinst.desktop /home/liveuser/.local/share/applications/liveinst.desktop
+mkdir -p /home/liveuser/Desktop
+install -m 0755 /usr/share/applications/xora-install.desktop /home/liveuser/Desktop/

@@ -1,14 +1,16 @@
 // XORA's own screens for looking after the computer: Software Update,
-// Backups and Phone. One small Qt program that quits with its window; the
+// Backups, Phone, Nearby, Windows Apps and Get Apps. One small Qt program that quits with its window; the
 // work is done by the helpers in /usr/libexec/xora, which answer in JSON.
 //
-//   xora-hub update|backups|phone
+//   xora-hub update|backups|phone|nearby [FILE...]|windows|apps
 
+#include <QClipboard>
 #include <QDate>
 #include <QDateTime>
 #include <QDesktopServices>
 #include <QDir>
 #include <QGuiApplication>
+#include <QHash>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QLocale>
@@ -22,8 +24,9 @@ class Hub : public QObject
 {
     Q_OBJECT
     Q_PROPERTY(QString page MEMBER m_page CONSTANT)
+    Q_PROPERTY(QStringList files MEMBER m_files CONSTANT)
 public:
-    explicit Hub(const QString &page) : m_page(page) {}
+    Hub(const QString &page, const QStringList &files) : m_page(page), m_files(files) {}
 
     // Run a helper; its answer comes back through answered(tag, map).
     // Only these helpers can be started from the screen.
@@ -34,7 +37,8 @@ public:
     {
         static const QStringList allowed{QStringLiteral("update"), QStringLiteral("backup"),
                                          QStringLiteral("phone"), QStringLiteral("phone-sync"),
-                                         QStringLiteral("iphone-cable")};
+                                         QStringLiteral("iphone-cable"), QStringLiteral("nearby"),
+                                         QStringLiteral("windows-apps"), QStringLiteral("get-apps")};
         if (!allowed.contains(helper)) return;
         auto *p = new QProcess(this);
         connect(p, &QProcess::finished, this, [this, p, tag] {
@@ -60,6 +64,14 @@ public:
         QProcess::startDetached(QStringLiteral("systemd-run"), a + args);
     }
     Q_INVOKABLE void openFolder(const QString &path) const { QDesktopServices::openUrl(QUrl::fromLocalFile(path)); }
+    Q_INVOKABLE void openStore() const { QProcess::startDetached(QStringLiteral("plasma-discover"), {}); }
+    Q_INVOKABLE void openUrl(const QString &url) const
+    {
+        const QUrl u(url);
+        if (u.scheme() == QLatin1String("https") || u.scheme() == QLatin1String("http")) QDesktopServices::openUrl(u);
+    }
+    Q_INVOKABLE QString localPath(const QUrl &url) const { return url.toLocalFile(); }
+    Q_INVOKABLE void copy(const QString &text) const { QGuiApplication::clipboard()->setText(text); }
     Q_INVOKABLE QString home() const { return QDir::homePath(); }
     Q_INVOKABLE QString size(double bytes) const
     {
@@ -80,6 +92,7 @@ Q_SIGNALS:
 
 private:
     QString m_page;
+    QStringList m_files;
 };
 
 int main(int argc, char **argv)
@@ -88,10 +101,14 @@ int main(int argc, char **argv)
     const QString page = app.arguments().value(1, QStringLiteral("update"));
     app.setApplicationName(QStringLiteral("xora-hub"));
     app.setApplicationDisplayName(QStringLiteral("XORA"));
-    app.setDesktopFileName(page == QLatin1String("backups") ? QStringLiteral("xora-backups")
-                           : page == QLatin1String("phone") ? QStringLiteral("xora-phone-backup")
-                                                            : QStringLiteral("xora-software-update"));
-    Hub hub(page);
+    static const QHash<QString, QString> launcher{
+        {QStringLiteral("backups"), QStringLiteral("xora-backups")},
+        {QStringLiteral("phone"), QStringLiteral("xora-phone-backup")},
+        {QStringLiteral("nearby"), QStringLiteral("xora-nearby")},
+        {QStringLiteral("windows"), QStringLiteral("xora-windows-apps")},
+        {QStringLiteral("apps"), QStringLiteral("xora-get-apps")}};
+    app.setDesktopFileName(launcher.value(page, QStringLiteral("xora-software-update")));
+    Hub hub(page, app.arguments().mid(2));
     QQmlApplicationEngine engine;
     engine.rootContext()->setContextProperty(QStringLiteral("hub"), &hub);
     engine.load(QUrl(QStringLiteral("qrc:/main.qml")));

@@ -42,7 +42,7 @@ jobs:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     # Same runner as the disk builds (see build-disk.yml).
     runs-on: ubuntu-24.04
-    timeout-minutes: 110
+    timeout-minutes: 150
     permissions:
       contents: write
       packages: write
@@ -514,7 +514,7 @@ jobs:
 
           # Software Update, Backups and Phone (tests/care.sh).
           source tests/care.sh
-          [[ "${HEALTH}" == ok ]] && { care_tests || true; cat shots/care.txt; }
+          [[ "${HEALTH}" == ok ]] && { care_tests || true; source tests/more.sh; more_tests || true; cat shots/care.txt; }
 
           # Experiment, only when the desktop is down: take the compiled window
           # plugins out (temporary overlay, gone at reboot), restart the login

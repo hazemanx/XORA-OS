@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Notification Center
+Comment=Notifications, weather and calendar
+Icon=preferences-desktop-notification
+Exec=/usr/libexec/xora/open-widget org.xora.today
+NoDisplay=true
+StartupNotify=false
+# Super+N, like Windows.
+X-KDE-Shortcuts=Meta+N

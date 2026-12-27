@@ -1,0 +1,17 @@
+[package]
+name = "xora-quickshare"
+version = "1.0.0"
+edition = "2021"
+license = "GPL-3.0-only"
+
+[dependencies]
+rqs_lib = { path = "rquickshare/core_lib" }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Service
+MimeType=application/octet-stream;inode/directory;
+Actions=xoraNearby
+X-KDE-Priority=TopLevel
+
+[Desktop Action xoraNearby]
+Name=Send with Nearby
+Icon=/usr/share/xora/nearby.svg
+Exec=/usr/libexec/xora/xora-hub nearby %F

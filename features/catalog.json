@@ -2,17 +2,17 @@
   "about": "XORA features. 'base' ships with the system. 'default' installs once on first boot. 'addon' is chosen by the user in the Features hub and removes cleanly.",
   "features": [
     {
-      "id": "localsend",
-      "name": "Nearby Share",
-      "what": "Send files to any phone or computer nearby, no account, no cloud (AirDrop-style)",
-      "repo": "https://github.com/localsend/localsend",
-      "license": "Apache-2.0",
+      "id": "nearby",
+      "name": "Nearby",
+      "what": "Send files and messages to phones and computers nearby. One pool of people over LocalSend's protocol and Quick Share; no account, no cloud. Runs only while its window is open unless you choose otherwise.",
+      "repo": "https://github.com/Martichou/rquickshare",
+      "license": "GPL-3.0 (Quick Share part)",
       "install": {
-        "type": "flatpak",
-        "id": "org.localsend.localsend_app"
+        "type": "image",
+        "script": "build_files/nearby/build.sh"
       },
-      "approx_size_mb": 35,
-      "tier": "default"
+      "tier": "base",
+      "category": "Tools"
     },
     {
       "id": "terminal",
@@ -54,7 +54,8 @@
       },
       "approx_size_mb": 600,
       "tier": "default",
-      "group": "work"
+      "group": "work",
+      "category": "Work"
     },
     {
       "id": "thunderbird",
@@ -68,7 +69,8 @@
       },
       "approx_size_mb": 300,
       "tier": "default",
-      "group": "work"
+      "group": "work",
+      "category": "Work"
     },
     {
       "id": "teams",
@@ -82,7 +84,8 @@
       },
       "approx_size_mb": 250,
       "tier": "bundle",
-      "group": "work"
+      "group": "work",
+      "category": "Work"
     },
     {
       "id": "zoom",
@@ -96,7 +99,8 @@
       },
       "approx_size_mb": 600,
       "tier": "bundle",
-      "group": "work"
+      "group": "work",
+      "category": "Work"
     },
     {
       "id": "slack",
@@ -110,7 +114,8 @@
       },
       "approx_size_mb": 400,
       "tier": "bundle",
-      "group": "work"
+      "group": "work",
+      "category": "Work"
     },
     {
       "id": "clip",
@@ -139,6 +144,258 @@
       },
       "approx_size_mb": 1,
       "tier": "base"
+    },
+    {
+      "id": "windows-apps",
+      "name": "Windows Apps",
+      "what": "Opens .exe and .msi files on Intel and ARM (GE-Proton with FEX on ARM, started by umu-launcher). Downloaded only when added; nothing runs unless a Windows app is open.",
+      "repo": "https://github.com/GloriousEggroll/proton-ge-custom",
+      "license": "BSD-3-Clause and others (GE-Proton), GPL-3.0 (umu-launcher)",
+      "install": {
+        "type": "on-demand",
+        "command": "/usr/libexec/xora/windows-apps install"
+      },
+      "approx_size_mb": 3000,
+      "tier": "addon",
+      "category": "Tools"
+    },
+    {
+      "id": "gimp",
+      "name": "GIMP",
+      "what": "Edit photos, close to Photoshop",
+      "repo": "https://gitlab.gnome.org/GNOME/gimp",
+      "license": "GPL-3.0",
+      "install": {
+        "type": "flatpak",
+        "id": "org.gimp.GIMP"
+      },
+      "approx_size_mb": 350,
+      "tier": "bundle",
+      "category": "Photo & Design"
+    },
+    {
+      "id": "krita",
+      "name": "Krita",
+      "what": "Draw and paint",
+      "repo": "https://invent.kde.org/graphics/krita",
+      "license": "GPL-3.0",
+      "install": {
+        "type": "flatpak",
+        "id": "org.kde.krita"
+      },
+      "approx_size_mb": 450,
+      "tier": "bundle",
+      "category": "Photo & Design"
+    },
+    {
+      "id": "inkscape",
+      "name": "Inkscape",
+      "what": "Logos and vector art, close to Illustrator",
+      "repo": "https://gitlab.com/inkscape/inkscape",
+      "license": "GPL-3.0",
+      "install": {
+        "type": "flatpak",
+        "id": "org.inkscape.Inkscape"
+      },
+      "approx_size_mb": 350,
+      "tier": "bundle",
+      "category": "Photo & Design"
+    },
+    {
+      "id": "darktable",
+      "name": "Darktable",
+      "what": "Develop RAW photos, close to Lightroom",
+      "repo": "https://github.com/darktable-org/darktable",
+      "license": "GPL-3.0",
+      "install": {
+        "type": "flatpak",
+        "id": "org.darktable.Darktable"
+      },
+      "approx_size_mb": 250,
+      "tier": "bundle",
+      "category": "Photo & Design"
+    },
+    {
+      "id": "scribus",
+      "name": "Scribus",
+      "what": "Lay out flyers and magazines, close to InDesign",
+      "repo": "https://github.com/scribusproject/scribus",
+      "license": "GPL-2.0",
+      "install": {
+        "type": "flatpak",
+        "id": "net.scribus.Scribus"
+      },
+      "approx_size_mb": 250,
+      "tier": "bundle",
+      "category": "Photo & Design"
+    },
+    {
+      "id": "kdenlive",
+      "name": "Kdenlive",
+      "what": "Edit video, close to Premiere",
+      "repo": "https://invent.kde.org/multimedia/kdenlive",
+      "license": "GPL-3.0",
+      "install": {
+        "type": "flatpak",
+        "id": "org.kde.kdenlive"
+      },
+      "approx_size_mb": 350,
+      "tier": "bundle",
+      "category": "Video"
+    },
+    {
+      "id": "obs",
+      "name": "OBS Studio",
+      "what": "Record and stream",
+      "repo": "https://github.com/obsproject/obs-studio",
+      "license": "GPL-2.0",
+      "install": {
+        "type": "flatpak",
+        "id": "com.obsproject.Studio"
+      },
+      "approx_size_mb": 350,
+      "tier": "bundle",
+      "category": "Video"
+    },
+    {
+      "id": "handbrake",
+      "name": "HandBrake",
+      "what": "Shrink and convert video",
+      "repo": "https://github.com/HandBrake/HandBrake",
+      "license": "GPL-2.0",
+      "install": {
+        "type": "flatpak",
+        "id": "fr.handbrake.ghb"
+      },
+      "approx_size_mb": 100,
+      "tier": "bundle",
+      "category": "Video"
+    },
+    {
+      "id": "vlc",
+      "name": "VLC",
+      "what": "Plays any video",
+      "repo": "https://code.videolan.org/videolan/vlc",
+      "license": "GPL-2.0",
+      "install": {
+        "type": "flatpak",
+        "id": "org.videolan.VLC"
+      },
+      "approx_size_mb": 120,
+      "tier": "bundle",
+      "category": "Video"
+    },
+    {
+      "id": "audacity",
+      "name": "Audacity",
+      "what": "Record and edit sound",
+      "repo": "https://github.com/audacity/audacity",
+      "license": "GPL-3.0",
+      "install": {
+        "type": "flatpak",
+        "id": "org.audacityteam.Audacity"
+      },
+      "approx_size_mb": 100,
+      "tier": "bundle",
+      "category": "Music"
+    },
+    {
+      "id": "ardour",
+      "name": "Ardour",
+      "what": "A full recording studio",
+      "repo": "https://github.com/Ardour/ardour",
+      "license": "GPL-2.0",
+      "install": {
+        "type": "flatpak",
+        "id": "org.ardour.Ardour"
+      },
+      "approx_size_mb": 250,
+      "tier": "bundle",
+      "category": "Music"
+    },
+    {
+      "id": "lmms",
+      "name": "LMMS",
+      "what": "Make beats, close to FL Studio",
+      "repo": "https://github.com/LMMS/lmms",
+      "license": "GPL-2.0",
+      "install": {
+        "type": "flatpak",
+        "id": "io.lmms.LMMS"
+      },
+      "approx_size_mb": 200,
+      "tier": "bundle",
+      "category": "Music"
+    },
+    {
+      "id": "blender",
+      "name": "Blender",
+      "what": "3D, animation and effects",
+      "repo": "https://projects.blender.org/blender/blender",
+      "license": "GPL-3.0",
+      "install": {
+        "type": "flatpak",
+        "id": "org.blender.Blender"
+      },
+      "approx_size_mb": 900,
+      "tier": "bundle",
+      "category": "3D"
+    },
+    {
+      "id": "freecad",
+      "name": "FreeCAD",
+      "what": "Design parts and products, close to AutoCAD",
+      "repo": "https://github.com/FreeCAD/FreeCAD",
+      "license": "LGPL-2.1",
+      "install": {
+        "type": "flatpak",
+        "id": "org.freecad.FreeCAD"
+      },
+      "approx_size_mb": 700,
+      "tier": "bundle",
+      "category": "3D"
+    },
+    {
+      "id": "vscode",
+      "name": "VS Code",
+      "what": "Write code",
+      "repo": "https://github.com/microsoft/vscode",
+      "license": "Proprietary",
+      "install": {
+        "type": "flatpak",
+        "id": "com.visualstudio.code"
+      },
+      "approx_size_mb": 400,
+      "tier": "bundle",
+      "category": "Code"
+    },
+    {
+      "id": "signal",
+      "name": "Signal",
+      "what": "Private messages and calls",
+      "repo": "https://github.com/signalapp/Signal-Desktop",
+      "license": "AGPL-3.0",
+      "install": {
+        "type": "flatpak",
+        "id": "org.signal.Signal"
+      },
+      "approx_size_mb": 250,
+      "tier": "bundle",
+      "category": "Chat"
+    },
+    {
+      "id": "discord",
+      "name": "Discord",
+      "what": "Talk and hang out",
+      "repo": "https://discord.com",
+      "license": "Proprietary",
+      "install": {
+        "type": "flatpak",
+        "id": "com.discordapp.Discord"
+      },
+      "approx_size_mb": 250,
+      "tier": "bundle",
+      "category": "Chat"
     }
   ],
   "ideas_only": [

@@ -1,0 +1,62 @@
+# Nearby, Get Apps, Windows Apps, Notification Center and Settings, tried in
+# the signed-in session. Sourced by screenshots.yml after care.sh (uses its
+# u, ok, hub, keys helpers and the same report).
+more_tests() {
+    echo "== Notification Center ==" >> "${R}"
+    ok "the clock is XORA's" "org.xora.today" "$(vm 'grep -h plugin= ~/.config/plasma-org.kde.plasma.desktop-appletsrc | sort -u | tr "\n" " "')"
+    vm "for i in 1 2 3; do gdbus call --session --dest org.freedesktop.Notifications --object-path /org/freedesktop/Notifications --method org.freedesktop.Notifications.Notify 'Mail' 0 'mail-message' \"Message \$i\" 'Lunch on Friday?' '[]' '{}' 2000; done" > /dev/null 2>&1
+    sleep 8; mon "sendkey meta_l-n"; sleep 4; shot "61-notification-center"
+    # The clock turns with the minute, not later.
+    vm 'while [ "$(date +%S)" != 58 ]; do sleep 0.2; done'; mon "sendkey esc"; sleep 6; vm "date '+%l:%M %p'" > shots/clock.txt; shot "62-clock-after-the-minute"
+    convert shots/62-clock-after-the-minute.png -crop 320x30+1120+0 +repage -scale 300% shots/62-clock-close.png 2> /dev/null
+
+    echo "== Nearby ==" >> "${R}"
+    # A second pretend person on this computer, with their own identity.
+    vm "mkdir -p /tmp/ben/r /tmp/ben/in; printf '%s\n' '#!/bin/bash' 'exec env XDG_CONFIG_HOME=/tmp/ben/c XDG_RUNTIME_DIR=/tmp/ben/r XORA_NEARBY_INBOX=/tmp/ben/in XORA_NEARBY_PORT=53319 XORA_QUICKSHARE=/none ${H}/nearby \"\$@\"' > /tmp/ben/n; chmod +x /tmp/ben/n; /tmp/ben/n name \"Ben's phone\""
+    vm "echo hello > \$HOME/Documents/notes.txt"
+    vm "pkill -x xora-hub"; vm "systemd-run --user --quiet --collect ${H}/xora-hub nearby \$HOME/Send-docs/letter.docx"; sleep 4
+    local i P J; for i in $(seq 20); do vm "/tmp/ben/n status" > /dev/null; P="$(u "${H}/nearby status" 2> /dev/null | python3 -c "import json,sys;print(next((p['id'] for p in json.load(sys.stdin)['people'] if p['name']==\"Ben's phone\"),''))" 2> /dev/null)"; [[ -n "${P}" ]] && break; sleep 1; done
+    ok "sees someone nearby" "ls:" "${P}"; sleep 3; shot "63-nearby"
+    ok "Quick Share is on too" '"quickshare": true' "$(u "${H}/nearby status" 2>&1)"
+    u "${H}/nearby send ${P} docpdf \$HOME/Send-docs/letter.docx" > /dev/null 2>&1
+    for i in $(seq 30); do J="$(vm "/tmp/ben/n status" | python3 -c "import json,sys;print(next((j['id'] for j in json.load(sys.stdin)['jobs'] if j['state']=='asking'),''))" 2> /dev/null)"; [[ -n "${J}" ]] && break; sleep 1; done
+    shot "64-nearby-waiting"; vm "/tmp/ben/n answer ${J} accept" > /dev/null; sleep 4; shot "65-nearby-sent"
+    ok "a Word file arrives as a PDF" "PDF document" "$(vm 'file /tmp/ben/in/*')"
+    # Ben sends something back while the window is closed: it opens and asks.
+    vm "pkill -x xora-hub"; local M; M="$(vm "/tmp/ben/n status" | python3 -c "import json,sys;print(json.load(sys.stdin)['people'][0]['id'])" 2> /dev/null)"
+    sleep 6; vm "echo from ben > /tmp/ben/photo.txt; /tmp/ben/n send ${M} original /tmp/ben/photo.txt" > /dev/null; sleep 7; shot "66-someone-sends"
+    keys tab ret; sleep 4; shot "67-accepted"
+    ok "accepting puts it in Downloads" "from ben" "$(vm 'cat $HOME/Downloads/photo.txt 2>&1')"
+    vm "/tmp/ben/n stop; pkill -x xora-hub"; sleep 32
+    ok "nothing runs once Nearby is closed" "none" "$(vm 'pgrep -f "xora/nearby serve|xora-quickshare" || echo none')"
+
+    echo "== Settings and Get Apps ==" >> "${R}"
+    vm "systemd-run --user --quiet systemsettings"; sleep 9; shot "68-settings"; vm "pkill systemsettings"
+    u "${H}/get-apps status" > shots/get-apps.json 2>&1
+    ok "the list is there" '"name": "GIMP"' "$(cat shots/get-apps.json)"
+    hub apps 9; shot "69-get-apps"
+    ok "gets an app" '"ok": true' "$(u "${H}/get-apps get handbrake" 2>&1)"
+    ok "it's installed" "fr.handbrake.ghb" "$(vm 'flatpak list --app --columns=application')"
+    ok "removes it" "was removed" "$(u "${H}/get-apps remove handbrake" 2>&1)"
+
+    echo "== Windows Apps ==" >> "${R}"
+    ok "nothing of it is here until added" '"installed": false' "$(u "${H}/windows-apps status" 2>&1)"
+    vm "cd /tmp && curl -fsSLO https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9/npp.8.9.9.Installer.x64.exe && mv npp*.exe \$HOME/Downloads/"
+    ok "an .exe opens with it" "xora-windows-open.desktop" "$(vm 'xdg-mime query default "$(xdg-mime query filetype $HOME/Downloads/npp.8.9.9.Installer.x64.exe)"')"
+    vm "systemd-run --user --quiet --collect xdg-open \$HOME/Downloads/npp.8.9.9.Installer.x64.exe"; sleep 7; shot "70-windows-apps-offer"
+    keys tab ret; sleep 15; shot "71-windows-apps-adding"
+    for i in $(seq 60); do grep -q '"installed": true' <<< "$(u "${H}/windows-apps status" 2> /dev/null)" && break; sleep 5; done
+    sleep 25; shot "72-windows-installer"           # what was double-clicked opens by itself
+    ok "adds itself, then opens the installer" "npp" "$(vm 'pgrep -af "npp.*exe" | head -3')"
+    vm "pkill -f npp.8.9.9.Installer"; sleep 8
+    u "${H}/windows-apps open \$HOME/Downloads/npp.8.9.9.Installer.x64.exe /S" >> shots/care-log.txt 2>&1
+    vm "systemd-run --user --quiet --collect ${H}/windows-apps run notepad 0 \$HOME/Documents/notes.txt"; sleep 30; shot "73-notepadpp"
+    ok "the installed app runs" "notepad++" "$(vm 'pgrep -af "notepad\+\+.exe" | head -2')"
+    vm "ps -eo rss,comm --sort=-rss | head -14; free -m" > shots/windows-memory.txt 2>&1
+    vm "pkill -f notepad++.exe"; sleep 6; hub windows 6; shot "74-windows-apps"
+    ok "nothing runs when no Windows app is open" "none" "$(vm 'pgrep -f "wineserver|umu-run" || echo none')"
+    ok "removes cleanly" '"ok": true' "$(u "${H}/windows-apps removeall" 2>&1)"
+    ok "leaves nothing behind" "none" "$(vm 'ls -d $HOME/.local/share/xora/windows $HOME/.local/share/applications/xora-win-* 2> /dev/null || echo none')"
+    vm "pkill -x xora-hub"
+    vm "journalctl --user -b --no-pager | grep -iE 'xora-hub|qrc:|org.xora|nearby' | tail -60" > shots/more-log.txt 2>&1
+}

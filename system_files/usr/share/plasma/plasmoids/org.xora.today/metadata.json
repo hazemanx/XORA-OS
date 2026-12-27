@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "XORA" }],
+        "Category": "Date and Time",
+        "Description": "The time and date; click for notifications, the weather and a calendar",
+        "Icon": "preferences-system-time",
+        "Id": "org.xora.today",
+        "License": "GPL-2.0-or-later",
+        "Name": "Clock and Notification Center",
+        "Version": "0.1",
+        "FormFactors": ["panel"]
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

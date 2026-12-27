@@ -1,0 +1,40 @@
+---
+# Opens real Windows apps with XORA's Windows Apps add-on, on an ARM and an
+# Intel machine. Publishes nothing but pictures of the test.
+name: Windows apps check
+on:
+  workflow_dispatch:
+  push:
+    branches: [screenshots, windows-apps]
+    paths:
+      - '.github/workflows/windows-apps.yml'
+      - 'system_files/usr/libexec/xora/windows-apps'
+      - 'tests/windows.sh'
+permissions:
+  contents: write
+jobs:
+  windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04-arm, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: |
+          sudo apt-get update; sudo apt-get install -y xvfb openbox xdotool imagemagick x11-utils xdg-user-dirs unzip libnotify-bin bubblewrap mesa-vulkan-drivers libgl1-mesa-dri
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          command -v magick || sudo ln -s "$(command -v convert)" /usr/local/bin/magick
+          Xvfb :9 -screen 0 1280x800x24 +extension GLX > /dev/null 2>&1 & sleep 2; DISPLAY=:9 openbox > /dev/null 2>&1 & sleep 1
+          export DISPLAY=:9 XDG_RUNTIME_DIR=/run/user/$(id -u); xdg-user-dirs-update
+          bash tests/windows.sh win 2>&1 | tee win.txt; R=${PIPESTATUS[0]}; mv win.txt win/result.txt; exit "$R"
+      - name: Keep the pictures where they can be read
+        if: always()
+        run: |
+          for n in 1 2 3 4 5; do
+            rm -rf /tmp/b; git clone -q --depth 1 --branch ci-logs "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" /tmp/b
+            D="/tmp/b/windows-$(uname -m)"; rm -rf "$D"; cp -r win "$D"
+            git -C /tmp/b add -A; git -C /tmp/b -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "windows apps: run ${GITHUB_RUN_NUMBER}" || true
+            git -C /tmp/b push -q origin ci-logs && exit 0; sleep $((n * 5))
+          done

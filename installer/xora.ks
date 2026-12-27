@@ -1,0 +1,16 @@
+# What the XORA installer puts on the computer: the copy on the stick, which
+# then gets its updates from @TRACK@.
+
+# An older Fedora-based system on a reused start-up partition would make the
+# start-up loader's setup fail.
+%pre-install --erroronfail
+rm -rf /mnt/sysroot/boot/efi/EFI/fedora
+%end
+
+bootc --source-imgref=containers-storage:@TRACK@ --target-imgref=@TRACK@
+
+bootloader --append "rootflags=compress=zstd:1"
+
+%post --log=/var/log/xora-install.log
+systemctl disable flatpak-add-fedora-repos.service || :
+%end

@@ -1,0 +1,11 @@
+[Unit]
+Description=Working space for the installer
+
+[Mount]
+What=tmpfs
+Where=/var/tmp
+Type=tmpfs
+Options=size=50%%,nr_inodes=1m
+
+[Install]
+WantedBy=local-fs.target

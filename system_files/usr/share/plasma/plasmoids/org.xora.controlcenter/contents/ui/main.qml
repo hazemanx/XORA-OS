@@ -1,6 +1,6 @@
 // XORA Control Center: the everyday switches in one panel, like the Mac's
 // Control Center and Windows' Quick Settings (Super+A).
-//   Wi-Fi · Bluetooth · Nearby Share · Do Not Disturb · Night Light ·
+//   Wi-Fi · Bluetooth · Nearby · Do Not Disturb · Night Light ·
 //   Shortcuts · Capture
 //   Display brightness (when the screen has adjustable brightness) · Sound
 // It talks to the same system parts as Plasma's own Wi-Fi, Bluetooth,
@@ -263,9 +263,9 @@ PlasmoidItem {
                     }
                     Tile {
                         iconName: "file:///usr/share/xora/nearby.svg"
-                        title: "Nearby Share"
+                        title: "Nearby"
                         detail: "Send and receive"
-                        onClicked: { root.expanded = false; shell.run("flatpak run org.localsend.localsend_app") }
+                        onClicked: { root.expanded = false; shell.run("/usr/libexec/xora/xora-hub nearby") }
                     }
                     Tile {
                         iconName: "smartphone"
