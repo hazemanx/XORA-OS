@@ -38,7 +38,7 @@ PASS  they're on the drive
 == Archive ==
 PASS  moved off this computer
 PASS  it's on the drive
-INFO  room on this computer: 15977 MB before, 16931 MB after
+INFO  room on this computer: 15959 MB before, 16912 MB after
 PASS  the space really is free
 == Locked backups ==
 PASS  open before
@@ -63,7 +63,7 @@ PASS  the archive is still there and comes back
 PASS  every file is identical
 PASS  a photo deleted from the phone is still on the drive
 PASS  delete an archive
-INFO  most memory a backup used: 101 MB (ceiling 250)
+INFO  most memory a backup used: 99 MB (ceiling 250)
 PASS  backups stay light on memory
 PASS  no index kept on this computer
 PASS  says the drive is gone
@@ -88,8 +88,7 @@ PASS  double-clicking an .exe in Files offers Windows Apps
 PASS  the button adds it
 PASS  what was double-clicked then opens
 PASS  the installed app runs
-FAIL  nothing runs when no Windows app is open (wanted: none; got: 28662
-28738)
+PASS  nothing runs when no Windows app is open
 PASS  removes cleanly
 PASS  leaves nothing behind
 == A real update, and going back ==
