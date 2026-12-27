@@ -38,9 +38,10 @@ Column {
             width: parent.width
             text: page.i.tools === false ? "This part of XORA is missing."
                 : page.copying || page.i.busy ? "Keep it plugged in. Closing this window stops the copy; it picks up where it left off."
-                : page.i.trusted ? "Copies new photos and videos into Phone Backup. Nothing on the phone is changed."
+                : page.i.trusted ? (page.i.toDrive ? "Copies new photos and videos straight to your backup drive, so they take no room here. Nothing on the phone is changed."
+                                                    : "Copies new photos and videos into Phone Backup on this computer. Nothing on the phone is changed.")
                 : page.i.connected ? "Unlock the phone, then tap Trust when it asks."
-                : "Plug your iPhone in to copy its photos and videos here. No iCloud, no account."
+                : "Plug your iPhone in to save its photos and videos. No iCloud, no account."
         }
         Body { width: parent.width; visible: !!page.i.last; text: page.i.last ? "Last copied " + hub.when(page.i.last) + " from " + page.i.lastName + "." : "" }
         Body { width: parent.width; visible: page.note !== ""; text: page.note; opacity: 1; color: "#ffb4a8" }
@@ -60,7 +61,7 @@ Column {
         Title { width: parent.width; text: page.a.paired ? page.a.name + (page.a.reachable ? " is nearby" : " isn't nearby") : "Android, over Wi-Fi" }
         Body {
             width: parent.width
-            text: !page.a.paired ? "Pair an Android phone from the phone menu in the top bar, and it backs up by itself at home."
+            text: !page.a.paired ? "Pair an Android phone from the phone menu in the top bar, and it backs up by itself at home while your drive is connected."
                 : page.a.busy ? "Backing up now…"
                 : page.a.lastBackup ? "Last backed up " + hub.when(page.a.lastBackup) + "." : "Not backed up yet."
         }
@@ -72,7 +73,9 @@ Column {
         Check { visible: page.a.paired === true; checked: page.a.onlyCharging === true; text: "Only while the phone is charging"; onToggled: page.flip("charging") }
     }
     Panel {
-        Body { width: parent.width; text: "Phone Backup is a normal folder, so Backups keeps its history too." }
-        XButton { text: "Open Phone Backup"; onClicked: hub.openFolder(hub.home() + "/Phone Backup") }
+        Body { width: parent.width; text: page.a.toDrive === false ? "Phone copies go into the Phone Backup folder on this computer, and take up room here."
+                                                                  : "Phone copies go straight to your backup drive. Find them in Backups, under Phone Files." }
+        Check { checked: page.a.toDrive === false; text: "Keep phone copies on this computer instead"; onToggled: page.flip("computer") }
+        XButton { visible: page.a.toDrive === false; text: "Open Phone Backup"; onClicked: hub.openFolder(hub.home() + "/Phone Backup") }
     }
 }

@@ -407,8 +407,8 @@ jobs:
           vm "set -e; P=/tmp/fake-phone/Internal; mkdir -p \$P/DCIM/Camera \$P/Download \$P/Music \$P/DCIM/.thumbnails; echo a > \$P/DCIM/Camera/IMG_1.jpg; echo b > \$P/DCIM/Camera/IMG_2.jpg; echo c > \$P/Download/report.pdf; echo d > \$P/Music/song.flac; echo t > \$P/DCIM/.thumbnails/x" > /dev/null 2>&1 || true
           {
             echo "== Status =="; vm "XORA_SYNC_TEST_SOURCE=/tmp/fake-phone /usr/libexec/xora/phone-sync status"
-            echo "== First backup =="; vm "XORA_SYNC_TEST_SOURCE=/tmp/fake-phone /usr/libexec/xora/phone-sync now"
-            echo "== Second backup =="; vm "XORA_SYNC_TEST_SOURCE=/tmp/fake-phone /usr/libexec/xora/phone-sync now"
+            echo "== First backup =="; vm "XORA_SYNC_TO=true XORA_SYNC_TEST_SOURCE=/tmp/fake-phone /usr/libexec/xora/phone-sync now"
+            echo "== Second backup =="; vm "XORA_SYNC_TO=true XORA_SYNC_TEST_SOURCE=/tmp/fake-phone /usr/libexec/xora/phone-sync now"
             echo "== Backup folder =="; vm "cd \"\$HOME/Phone Backup\" && find . -type f | sort"
             echo "== Phone untouched =="; vm "find /tmp/fake-phone -type f | wc -l"
             echo "== Timer =="; vm "systemctl --user is-enabled xora-phone-sync.timer; systemctl --user is-active xora-phone-sync.timer"

@@ -25,8 +25,19 @@ Column {
     property bool asking: false         // for the password or recovery key
     property string what: ""            // "", "check" or "password": a small form
     property string good: ""
+    property string kind: "home"        // what's being looked through: "home", "phone" or "" for all
+    property bool freeing: false        // the "big things" list is open
+    property var big: null              // null while it's being worked out
+    property var archives: []
+    property string jobFolder: ""
+    property string sure: ""            // waiting for a second click on this one
+    property bool jobAsked: false
+    property real jobSeen: 0            // when the last finished job ended
+    readonly property string job: s.job || (jobAsked ? "Getting ready" : "")
+    function startJob(what, x) { sure = ""; note = ""; good = ""; folder = ""; jobFolder = ""; jobSeen = s.jobAt || 0; jobAsked = true; hub.runDetached("xora-backup-job", "backup", [what, x]) }
+    function loadArchives() { hub.run("b-archives", "backup", ["archives"]) }
     function args(a) { return from === "" ? a : a.concat(["--from", from]) }
-    function openDates() { folder = ""; note = ""; hub.run("b-dates", "backup", args(["dates"])) }
+    function openDates(k) { kind = k === undefined ? (from === "" ? "home" : "") : k; folder = ""; note = ""; hub.run("b-dates", "backup", args(["dates"])) }
     function startLock(id) { note = ""; picked = null; choosing = false; locking = true; lockSteps.begin(id) }
     readonly property bool plain: !choosing && !browsing && !locking && !asking && picked === null
     readonly property bool ready: s.set !== undefined
@@ -42,7 +53,18 @@ Column {
         function onAnswered(tag, d) {
             if (tag === "b-status") {
                 if (d.set === undefined) return
+                const was = page.s.job || ""
+                const first = page.s.set === undefined
                 page.s = d; page.started = false
+                if (d.job) page.jobAsked = false
+                else if (was !== "" || (page.jobAsked && d.jobAt !== page.jobSeen)) {
+                    page.jobAsked = false
+                    page.note = d.jobOk ? "" : d.jobDone; page.good = d.jobOk ? d.jobDone : ""
+                    page.jobFolder = d.jobFolder || ""
+                    page.loadArchives()
+                    if (page.freeing) { page.big = null; hub.run("b-big", "backup", ["biggest"]) }
+                }
+                if (first && d.set && d.present && !d.needsKey) page.loadArchives()
                 if (!d.set && page.plain) page.findDrives()
                 if (d.needsKey && d.present && page.plain) page.asking = true
             } else if (tag === "b-drives") page.drives = d.drives || []
@@ -55,17 +77,19 @@ Column {
                 page.good = d.ok ? d.message : ""; page.note = d.ok ? "" : d.message || ""
                 if (d.ok) { page.what = ""; formIn.text = "" }
             }
+            else if (tag === "b-big") page.big = d.items || []
+            else if (tag === "b-archives") page.archives = d.items || []
             else if (tag === "b-simple") page.refresh()
             else if (tag === "b-dates") {
                 if (d.needsKey) { page.asking = true; return }
-                page.note = d.message || ""; page.dates = d.dates || []; page.at = 0
+                page.note = d.message || ""; page.dates = (d.dates || []).filter((x) => page.kind === "" || x.kind === page.kind); page.at = 0
                 page.browsing = page.dates.length > 0
                 if (page.browsing) page.show(page.dates[0].home)
             } else if (tag === "b-list") { page.items = d.items || []; page.loading = false; page.note = d.message || "" }
             else if (tag === "b-restore") { page.loading = false; page.folder = d.folder || ""; page.note = d.ok ? "" : d.message }
         }
     }
-    Timer { interval: 2000; repeat: true; running: page.plain && (page.running || (page.ready && page.s.set && !page.s.present)) || page.choosing
+    Timer { interval: 2000; repeat: true; running: page.plain && (page.running || page.job !== "" || (page.ready && page.s.set && !page.s.present)) || page.choosing
         onTriggered: { if (page.choosing) hub.run("b-drives", "backup", ["drives"]); else page.refresh() } }
 
     // ---- choose a drive
@@ -87,13 +111,13 @@ Column {
     // ---- open or locked
     Panel {
         visible: page.picked !== null
-        Title { width: parent.width; text: "Should your backups be locked?" }
-        Body { width: parent.width; text: "Keep It Open: nothing to remember. But anyone who has the drive can see your files." }
-        Body { width: parent.width; text: "Lock It: only your password, a recovery key or this computer opens them. If you lose all three, your backups are gone for good." }
+        Title { width: parent.width; text: page.picked ? "Back up to " + page.picked.name + "?" : "" }
+        Body { width: parent.width; text: "XORA backs up by itself whenever the drive is connected, and keeps about a month of older versions." }
+        Body { width: parent.width; text: "Anyone who has the drive can see your files. If that worries you, you can lock them with a password." }
         Row {
             spacing: 10
-            XButton { text: "Keep It Open"; onClicked: hub.run("b-choose", "backup", ["choose", page.picked.uuid]) }
-            XButton { text: "Lock It…"; onClicked: page.startLock(page.picked.uuid) }
+            XButton { primary: true; text: "Start"; onClicked: hub.run("b-choose", "backup", ["choose", page.picked.uuid]) }
+            XButton { text: "Lock with a Password…"; onClicked: page.startLock(page.picked.uuid) }
             XButton { text: "Cancel"; onClicked: { page.picked = null; page.refresh() } }
         }
     }
@@ -128,7 +152,7 @@ Column {
         visible: page.ready && page.s.set && page.plain
         Title {
             width: parent.width
-            text: page.running ? "Backing up…" : page.s.last ? "Backed up " + hub.when(page.s.last) : "Ready for the first backup"
+            text: page.running && page.job === "" ? "Backing up…" : page.s.last ? "Backed up " + hub.when(page.s.last) : "Ready for the first backup"
         }
         Body {
             width: parent.width
@@ -142,13 +166,65 @@ Column {
             XButton { primary: true; enabled: page.s.present === true && !page.running; text: "Back Up Now"
                 onClicked: { page.started = true; hub.runDetached("xora-backup-now", "backup", ["now"]) } }
             XButton { enabled: page.s.present === true && !!page.s.last && !page.running; text: "Bring Back Files…"
-                onClicked: page.openDates() }
+                onClicked: page.openDates("home") }
+            XButton { visible: page.s.phones === true; enabled: page.s.present === true && !page.running; text: "Phone Files…"
+                onClicked: page.openDates("phone") }
             XButton { enabled: !page.running; text: "Change Drive"; onClicked: page.findDrives() }
         }
         Check {
             checked: page.s.auto === true
             text: "Back up by itself whenever the drive is connected"
             onToggled: hub.run("b-simple", "backup", ["toggle"])
+        }
+    }
+    // ---- free up space: big things move to the drive and come back on a click
+    Panel {
+        visible: page.ready && page.s.set && page.plain
+        Title { width: parent.width; font.pixelSize: 15; text: page.job !== "" ? page.job + "…" : "Free up space" }
+        Body { width: parent.width
+            text: page.job !== "" ? "Leave the drive plugged in. You can close this window."
+                : "Move big things to the drive and bring them back when you need them. XORA checks the copy before it frees any space here." }
+        XButton { visible: page.job === "" && !page.freeing; enabled: page.s.present === true && !page.running; text: "Show Big Files"
+            onClicked: { page.freeing = true; page.big = null; hub.run("b-big", "backup", ["biggest"]) } }
+        Body { visible: page.freeing && page.job === "" && (page.big === null || page.big.length === 0); width: parent.width
+            text: page.big === null ? "Looking…" : "Nothing big here. This computer is already light." }
+        Repeater {
+            model: page.freeing && page.job === "" && page.big !== null ? page.big : []
+            Item {
+                required property var modelData
+                width: parent.width; height: 38
+                Text { width: parent.width - 270; elide: Text.ElideMiddle; anchors.verticalCenter: parent.verticalCenter
+                    text: modelData.name + "  ·  " + modelData.place; color: Theme.text; font.family: Theme.family; font.pixelSize: 13 }
+                Body { anchors { right: move.left; rightMargin: 12; verticalCenter: parent.verticalCenter } text: hub.size(modelData.size) }
+                XButton { id: move; anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                    primary: page.sure === modelData.path; enabled: page.s.present === true && !page.running
+                    text: page.sure === modelData.path ? "Yes, Move It" : "Move to Drive"
+                    onClicked: { if (page.sure === modelData.path) page.startJob("archive", modelData.path); else page.sure = modelData.path } }
+            }
+        }
+        Body { visible: page.freeing && page.job === "" && page.sure !== "" && page.sure.charAt(0) === "/"; width: parent.width; opacity: 1
+            text: "It leaves this computer, so the drive will hold the only copy. If the drive is lost or breaks, it's gone." }
+    }
+    Panel {
+        visible: page.ready && page.s.set && page.plain && page.s.present === true && page.archives.length > 0
+        Title { width: parent.width; font.pixelSize: 15; text: "Archived on the drive" }
+        Repeater {
+            model: page.archives
+            Item {
+                required property var modelData
+                width: parent.width; height: 38
+                Text { width: parent.width - 330; elide: Text.ElideMiddle; anchors.verticalCenter: parent.verticalCenter
+                    text: modelData.name; color: Theme.text; font.family: Theme.family; font.pixelSize: 13 }
+                Body { anchors { right: acts.left; rightMargin: 12; verticalCenter: parent.verticalCenter } text: hub.size(modelData.size) }
+                Row {
+                    id: acts
+                    anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                    spacing: 8
+                    XButton { enabled: page.job === "" && !page.running; text: "Bring Back"; onClicked: page.startJob("bringback", modelData.id) }
+                    XButton { enabled: page.job === "" && !page.running; text: page.sure === modelData.id ? "Delete for Good?" : "Delete"
+                        onClicked: { if (page.sure === modelData.id) page.startJob("drop", modelData.id); else page.sure = modelData.id } }
+                }
+            }
         }
     }
     Panel {
@@ -174,16 +250,16 @@ Column {
     // ---- bring files back
     Panel {
         visible: page.browsing
-        Title { width: parent.width; text: page.dates.length ? "Your files from " + hub.when(page.dates[page.at].time) : "" }
+        Title { width: parent.width; text: page.dates.length ? (page.dates[page.at].kind === "home" ? "Your files from " : page.dates[page.at].name + ", ") + hub.when(page.dates[page.at].time) : "" }
         Row {
             spacing: 10
-            XButton { text: "‹ Older"; enabled: page.at < page.dates.length - 1; onClicked: { page.at++; page.show(page.dir) } }
-            XButton { text: "Newer ›"; enabled: page.at > 0; onClicked: { page.at--; page.show(page.dir) } }
+            XButton { text: "‹ Older"; enabled: page.at < page.dates.length - 1; onClicked: { page.at++; page.show(page.dir.startsWith(page.dates[page.at].home) ? page.dir : page.dates[page.at].home) } }
+            XButton { text: "Newer ›"; enabled: page.at > 0; onClicked: { page.at--; page.show(page.dir.startsWith(page.dates[page.at].home) ? page.dir : page.dates[page.at].home) } }
             XButton { text: "Up a Folder"; enabled: page.dates.length > 0 && page.dir !== page.dates[page.at].home
                 onClicked: page.show(page.dir.substring(0, page.dir.lastIndexOf("/"))) }
             XButton { text: "Done"; onClicked: { page.browsing = false; page.note = ""; if (page.from !== "") { page.from = ""; page.findDrives() } else page.refresh() } }
         }
-        Body { width: parent.width; text: page.dates.length ? "Home" + page.dir.substring(page.dates[page.at].home.length).replace(/\//g, "  ›  ") : "" }
+        Body { width: parent.width; text: page.dates.length ? page.dates[page.at].name + page.dir.substring(page.dates[page.at].home.length).replace(/\//g, "  ›  ") : "" }
         Body { visible: page.loading || page.items.length === 0; text: page.loading ? "One moment…" : "Nothing here in this backup." }
         Repeater {
             model: page.browsing ? page.items : []
@@ -204,6 +280,6 @@ Column {
         visible: page.folder !== "" || page.note !== "" || page.good !== ""
         Body { width: parent.width; opacity: 1; color: page.note !== "" ? "#ffb4a8" : Theme.text
             text: page.note !== "" ? page.note : page.folder !== "" ? "Done. It's in your Restored folder; nothing you have now was changed." : page.good }
-        XButton { visible: page.folder !== ""; text: "Show Me"; onClicked: hub.openFolder(page.folder) }
+        XButton { visible: page.folder !== "" || page.jobFolder !== ""; text: "Show Me"; onClicked: hub.openFolder(page.folder !== "" ? page.folder : page.jobFolder) }
     }
 }

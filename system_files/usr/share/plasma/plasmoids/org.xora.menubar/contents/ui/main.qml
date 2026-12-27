@@ -111,7 +111,7 @@ PlasmoidItem {
                     PlasmaExtras.MenuItem { text: "Music"; icon: "folder-music"; onClicked: root.files("$HOME/Music") }
                     PlasmaExtras.MenuItem { separator: true }
                     PlasmaExtras.MenuItem { text: "Applications"; icon: "view-app-grid"; onClicked: root.shortcut("plasmashell", "activate application launcher") }
-                    PlasmaExtras.MenuItem { text: "Phone Backup"; icon: "smartphone"; onClicked: root.files("$HOME/Phone Backup") }
+                    PlasmaExtras.MenuItem { text: "Phone Backup"; icon: "smartphone"; onClicked: shell.run("/usr/libexec/xora/xora-hub phone") }
                     PlasmaExtras.MenuItem { text: "Network"; icon: "network-workgroup"; onClicked: root.files("remote:/") }
                     PlasmaExtras.MenuItem { text: "Trash"; icon: "user-trash"; onClicked: root.files("trash:/") }
                 }

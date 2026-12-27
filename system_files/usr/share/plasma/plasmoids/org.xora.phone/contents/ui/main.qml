@@ -240,7 +240,7 @@ PlasmoidItem {
                 visible: root.st.android.paired
                 icon.name: "folder-cloud"
                 text: "Open Phone Backup"
-                onClicked: root.act('xdg-open "$HOME/Phone Backup"', true)
+                onClicked: root.act("/usr/libexec/xora/xora-hub phone", true)
             }
 
             Kirigami.Separator { Layout.fillWidth: true; Layout.topMargin: Kirigami.Units.smallSpacing }

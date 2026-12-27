@@ -17,6 +17,16 @@
   backup toggle                 automatic backups on or off
   backup dates                  every backup, newest first
   backup list ID PATH           what a folder looked like in that backup
+  backup biggest                the biggest things in the home folder
+  backup archive PATH           move something big to the drive, for good, and
+                                free its space here (only after the drive's copy
+                                has been read back and matches exactly)
+  backup archives               what's archived
+  backup bringback ID           put an archived thing back where it was
+  backup drop ID                delete an archived thing from the drive
+  backup ready                  can the drive take something right now?
+  backup phone NAME PATH...     phone files straight to the drive, nothing kept
+                                on this computer
   backup restore ID PATH        bring a file or folder back, into ~/Restored
                                 (all three take --from NAME for backups that
                                 another computer made on this drive)
@@ -31,7 +41,8 @@ The engine is restic: only changes are stored, any drive format works, and
 each backup can be opened on its own. Runs only while backing up. Restoring
 never overwrites anything.
 """
-import datetime, fcntl, json, os, re, secrets, shutil, socket, subprocess, sys, tempfile, time
+import datetime, fcntl, hashlib, json, os, re, resource, secrets, shutil, socket, stat, subprocess
+import sys, tarfile, tempfile, time
 
 HOME = os.path.expanduser("~")
 CONF = os.path.join(os.environ.get("XDG_CONFIG_HOME", HOME + "/.config"), "xora", "backup.json")
@@ -145,16 +156,31 @@ def my_key():
     return read_secret(KEYFILE) if load(CONF).get("locked") else ""
 
 
-def restic(where, *args, timeout=None, key=None):
+# Light on purpose: a small memory target, two threads at most, one file read
+# at a time, and no copy of the drive's index kept on this computer.
+LIGHT = {"GOMEMLIMIT": "160MiB", "GOGC": "20", "GOMAXPROCS": "2", "RESTIC_READ_CONCURRENCY": "1"}
+
+
+def command(where, key=None):
     """key: None = whatever this computer holds, "" = no password."""
     key = my_key() if key is None else key
     env = {k: v for k, v in os.environ.items() if not k.startswith("RESTIC_")}
-    base = ["restic", "--repo", repo(where)]
+    env.update(LIGHT)
+    base = ["restic", "--no-cache", "--repo", repo(where)]
     if key:
         env["RESTIC_PASSWORD"] = key
     else:
         base.append("--insecure-no-password")
+    return base, env
+
+
+def restic(where, *args, timeout=None, key=None):
+    base, env = command(where, key)
     return sh(*base, *args, timeout=timeout, env=env)
+
+
+def peak():                                 # most memory a helper has used, in MB
+    return resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss // 1024
 
 
 def opens(where, key):
@@ -388,7 +414,299 @@ def status():
     return {"set": bool(c.get("uuid")), "name": c.get("name", ""), "present": bool(d), "size": (d or {}).get("size", 0),
             "free": (d or {}).get("free", 0), "auto": c.get("auto", True), "locked": locked,
             "needsKey": locked and not read_secret(KEYFILE), "running": busy(),
-            "last": s.get("last", 0), "added": s.get("added", 0), "files": s.get("files", 0), "error": s.get("error", "")}
+            "last": s.get("last", 0), "added": s.get("added", 0), "files": s.get("files", 0), "error": s.get("error", ""),
+            "phones": s.get("phones", False), "job": job_now(), "jobDone": s.get("jobDone", ""),
+            "jobOk": s.get("jobOk", True), "jobAt": s.get("jobAt", 0), "jobFolder": s.get("jobFolder", ""), "peak": s.get("peak", 0)}
+
+
+def prepare(c, where):
+    """Make sure the drive can take a backup; says what's wrong, or ""."""
+    if not where:
+        return "Couldn't open the drive."
+    there = os.path.exists(os.path.join(repo(where), "config"))
+    if c.get("locked") and not read_secret(KEYFILE):
+        return "Open Backups and enter your password or recovery key."
+    if not there and c.get("locked"):
+        return "Your backups aren't on this drive any more. Open Backups and choose the drive again."
+    if not there:
+        try:
+            os.makedirs(repo(where), exist_ok=True)
+            rc, _, e = restic(where, "init")
+            if rc != 0:
+                return "Couldn't set up the drive. " + (e.strip().splitlines() or [""])[-1]
+        except OSError:
+            return "XORA isn't allowed to save on this drive. Try another one."
+    if c.get("finish"):
+        finish_lock(where, my_key())
+    restic(where, "unlock")                 # only clears locks left by a pulled drive
+    return ""
+
+
+def begin():
+    """For jobs that write to the drive: (turn, where, what's wrong)."""
+    c, d = chosen()
+    if not c.get("uuid"):
+        return None, "", "Choose a backup drive in Backups first."
+    if not d:
+        return None, "", f"Plug in {c.get('name') or 'your backup drive'} first."
+    hold = take_turn()
+    if not hold:
+        return None, "", "The drive is busy with a backup. Try again when it's done."
+    where = mount(d)
+    return hold, where, prepare(load(CONF), where)
+
+
+def summary(out):
+    for line in out.splitlines():
+        if '"message_type":"summary"' in line:
+            return json.loads(line)
+    return {}
+
+
+def trouble(e):
+    return "The drive is full." if "no space left" in e.lower() else (e.strip().splitlines() or ["Something went wrong."])[-1]
+
+
+# ---- phones: straight to the drive ---------------------------------------
+def phone(name, paths):
+    """Phone copies are never thinned out: a photo deleted from the phone
+    stays on the drive. Only new files take up space."""
+    paths = [os.path.abspath(p) for p in paths if os.path.isdir(p)]
+    if not paths:
+        return {"ok": False, "message": "Nothing to copy.", "copied": 0}
+    hold, where, err = begin()
+    if err:
+        return {"ok": False, "message": err, "copied": 0}
+    name = re.sub(r"[,\n]", " ", name).strip() or "Phone"
+    # A phone looks like a new device each time it's plugged in: go by name,
+    # size and date, or every photo would be read again.
+    rc, out, e = restic(where, "backup", *paths, "--json", "--tag", "phone,name:" + name,
+                        "--ignore-inode", "--ignore-ctime", "--exclude", ".*")
+    t = summary(out)
+    n = t.get("files_new", 0) + t.get("files_changed", 0)
+    if rc in (0, 3) and t.get("snapshot_id"):
+        if n == 0:                          # nothing new: don't add an empty date
+            restic(where, "forget", t["snapshot_id"])
+        else:
+            save(STATE, dict(load(STATE), phones=True))
+    save(STATE, dict(load(STATE), peak=max(peak(), load(STATE).get("peak", 0))))
+    return {"ok": rc == 0, "message": "" if rc == 0 else "The copy stopped early. " + trouble(e), "copied": n}
+
+
+# ---- archive: move big things off this computer --------------------------
+STANDARD = ("Desktop", "Documents", "Downloads", "Music", "Pictures", "Videos", "Public", "Templates", "Phone Backup")
+JOB = os.path.join(RUNTIME, "xora-backup-job.json")
+
+
+def job(text):
+    save(JOB, {"text": text, "pid": os.getpid()})
+
+
+def job_now():
+    j = load(JOB)
+    return j.get("text", "") if j.get("pid") and os.path.exists(f"/proc/{j['pid']}") else ""
+
+
+def size_of(path):
+    total, todo = 0, [path]
+    while todo:
+        p = todo.pop()
+        try:
+            st = os.lstat(p)
+            total += st.st_blocks * 512
+            if stat.S_ISDIR(st.st_mode):
+                todo += [x.path for x in os.scandir(p)]
+        except OSError:
+            pass
+    return total
+
+
+def biggest():
+    found = []
+    for top in os.scandir(HOME):
+        if top.name.startswith(".") or top.is_symlink():
+            continue
+        if top.name in STANDARD and top.is_dir():
+            found += [x.path for x in os.scandir(top.path) if not x.name.startswith(".") and not x.is_symlink()]
+        else:
+            found.append(top.path)
+    items = [{"path": p, "name": os.path.basename(p), "place": os.path.basename(os.path.dirname(p)) if os.path.dirname(p) != HOME else "Home",
+              "size": size_of(p)} for p in found]
+    items = [i for i in items if i["size"] >= 50e6]
+    return sorted(items, key=lambda i: -i["size"])[:10]
+
+
+def archivable(path):
+    """The path if it's the user's own to move, or ""."""
+    path = os.path.normpath(path)
+    rel = os.path.relpath(path, HOME)
+    first = rel.split(os.sep)[0]
+    if rel == "." or first.startswith(".") or rel in STANDARD or not os.path.lexists(path):
+        return ""
+    if os.path.realpath(path) != os.path.join(os.path.realpath(HOME), rel):
+        return ""                           # reached through a link
+    return path
+
+
+def survey(path):
+    """Every file under path: what it is, so a change can be noticed."""
+    seen, dev = {}, os.lstat(path).st_dev
+    todo = [path]
+    while todo:
+        p = todo.pop()
+        st = os.lstat(p)
+        kind = stat.S_IFMT(st.st_mode)
+        if kind not in (stat.S_IFREG, stat.S_IFDIR, stat.S_IFLNK) or st.st_dev != dev:
+            raise OSError("it holds something that can't be archived: " + os.path.basename(p))
+        seen["" if p == path else os.path.relpath(p, path)] = (kind, st.st_size if kind == stat.S_IFREG else 0,
+                                                               st.st_mtime_ns, st.st_ino)
+        if kind == stat.S_IFDIR:
+            todo += [x.path for x in os.scandir(p)]
+    return seen
+
+
+def hashed(f):
+    h = hashlib.sha256()
+    while chunk := f.read(1 << 20):
+        h.update(chunk)
+    return h.hexdigest()
+
+
+def same_on_drive(where, snap, path, seen):
+    """Read the whole copy back from the drive and compare it, file by file."""
+    single = seen[""][0] == stat.S_IFREG
+    base, env = command(where)
+    args = ["dump", "--no-lock", snap, path] if single else ["dump", "--no-lock", "--archive", "tar", f"{snap}:{path}", "/"]
+    p = subprocess.Popen(base + args, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=env)
+    left = {k for k in seen if k}
+    good = True
+    try:
+        if single:
+            with open(path, "rb") as f:
+                good = hashed(p.stdout) == hashed(f)
+        else:
+            with tarfile.open(fileobj=p.stdout, mode="r|") as t:
+                for m in t:
+                    rel = os.path.normpath(m.name.lstrip("/"))
+                    if rel == ".":
+                        continue
+                    kind = seen.get(rel, (None,))[0]
+                    full = os.path.join(path, rel)
+                    if m.isdir():
+                        good = kind == stat.S_IFDIR
+                    elif m.issym():
+                        good = kind == stat.S_IFLNK and os.readlink(full) == m.linkname
+                    elif m.isreg() and kind == stat.S_IFREG:
+                        with open(full, "rb") as f:
+                            good = hashed(t.extractfile(m)) == hashed(f)
+                    else:
+                        good = False
+                    if not good:
+                        break
+                    left.discard(rel)
+    except (OSError, tarfile.TarError):
+        good = False
+    if not good:
+        p.kill()
+    p.stdout.close()
+    return p.wait() == 0 and good and not left
+
+
+def archive(path):
+    path = archivable(path)
+    if not path:
+        return {"ok": False, "message": "That can't be archived. Pick a file or folder of your own."}
+    name = os.path.basename(path)
+    hold, where, err = begin()
+    if err:
+        return {"ok": False, "message": err}
+    try:
+        job(f"Copying {name} to the drive")
+        seen = survey(path)
+        size = size_of(path)
+        rc, out, e = restic(where, "backup", path, "--json", "--tag", "archive")
+        snap = summary(out).get("snapshot_id", "")
+        if rc != 0 or not snap:
+            if snap:
+                restic(where, "forget", snap)
+            return {"ok": False, "message": f"{name} wasn't moved, and nothing here was changed. " + trouble(e)}
+        job(f"Checking the copy of {name}")
+        os.sync()
+        if not same_on_drive(where, snap, path, seen) or survey(path) != seen:
+            restic(where, "forget", snap)
+            return {"ok": False, "message": f"{name} changed or didn't copy perfectly, so it stays on this computer. Try again."}
+        job(f"Freeing up space from {name}")
+        if seen[""][0] == stat.S_IFDIR:
+            shutil.rmtree(path)
+        else:
+            os.unlink(path)
+    except OSError as e:
+        return {"ok": False, "message": f"{name} couldn't be archived: {e.strerror or e}."}
+    finally:
+        save(STATE, dict(load(STATE), peak=max(peak(), load(STATE).get("peak", 0))))
+    space = f"{size / 1e9:.1f} GB" if size >= 1e9 else f"{max(1, round(size / 1e6))} MB"
+    return {"ok": True, "message": f"{name} is on the drive, and {space} is free again here."}
+
+
+def snapshots(where):
+    rc, out, _ = restic(where, "snapshots", "--json", "--no-lock", timeout=120)
+    return rc, (json.loads(out) or []) if rc == 0 else []
+
+
+def when(x):
+    t = re.sub(r"\.\d+", "", x["time"]).replace("Z", "+00:00")
+    return int(datetime.datetime.fromisoformat(t).timestamp())
+
+
+def archives():
+    where = need_drive()
+    if not where:
+        return {"ok": False, "message": "Plug in your backup drive to see what's archived.", "items": []}
+    items = [{"id": x["short_id"], "time": when(x), "path": x["paths"][0], "name": os.path.basename(x["paths"][0]),
+              "size": (x.get("summary") or {}).get("total_bytes_processed", 0)}
+             for x in snapshots(where)[1] if "archive" in (x.get("tags") or [])]
+    return {"ok": True, "message": "", "items": sorted(items, key=lambda i: -i["time"])}
+
+
+def bring_back(snap):
+    item = next((i for i in archives()["items"] if i["id"] == snap), None)
+    if not item:
+        return {"ok": False, "message": "Plug in your backup drive."}
+    if item["size"] * 1.02 > shutil.disk_usage(HOME).free - 1e9:
+        return {"ok": False, "message": "There isn't enough room on this computer to bring that back."}
+    hold, where, err = begin()
+    if err:
+        return {"ok": False, "message": err}
+    job(f"Bringing back {item['name']}")
+    home, name = os.path.dirname(item["path"]), item["name"]
+    if not os.path.isdir(home) or not os.access(home, os.W_OK) or os.path.lexists(item["path"]):
+        home = os.path.join(HOME, "Restored")   # its old place is gone or taken
+        os.makedirs(home, exist_ok=True)
+        n = 2
+        while os.path.lexists(os.path.join(home, name)):
+            name, n = f"{n} {item['name']}", n + 1
+    # Built up next to its place, then put there in one step.
+    tmp = tempfile.mkdtemp(prefix=".xora-restoring-", dir=home)
+    try:
+        pattern = "/" + re.sub(r"([\\*?\[\]])", r"\\\1", item["name"])
+        rc, _, e = restic(where, "restore", f"{snap}:{os.path.dirname(item['path'])}", "--no-lock", "--verify",
+                          "--target", tmp, "--include", pattern)
+        if rc != 0 or not os.path.lexists(os.path.join(tmp, item["name"])):
+            return {"ok": False, "message": f"Couldn't bring {item['name']} back. It's still on the drive."}
+        os.rename(os.path.join(tmp, item["name"]), os.path.join(home, name))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return {"ok": True, "message": f"{item['name']} is back.", "folder": home}
+
+
+def drop(snap):
+    if not any(i["id"] == snap for i in archives()["items"]):
+        return {"ok": False, "message": "That isn't archived on this drive."}
+    hold, where, err = begin()
+    if err:
+        return {"ok": False, "message": err}
+    rc, _, e = restic(where, "forget", snap, "--prune")
+    return {"ok": rc == 0, "message": "Deleted from the drive." if rc == 0 else trouble(e)}
 
 
 def backup(auto=False):
@@ -403,46 +721,25 @@ def backup(auto=False):
     hold = take_turn()
     if not hold:
         return {"ok": True, "message": "Already backing up."}
-    c = load(CONF)                          # it may have been locked while we waited
-    err = ""
+    c, s = load(CONF), load(STATE)          # they may have changed while we waited
     where = mount(d)
-    if not where:
-        err = "Couldn't open the drive."
-    else:
-        if c.get("locked") and not read_secret(KEYFILE):
-            err = "Open Backups and enter your password or recovery key."
-        elif not os.path.exists(os.path.join(repo(where), "config")) and c.get("locked"):
-            err = "Your backups aren't on this drive any more. Open Backups and choose the drive again."
-        elif not os.path.exists(os.path.join(repo(where), "config")):
-            try:
-                os.makedirs(repo(where), exist_ok=True)
-                rc, _, e = restic(where, "init")
-                err = "" if rc == 0 else "Couldn't set up the drive. " + (e.strip().splitlines() or [""])[-1]
-            except OSError:
-                err = "XORA isn't allowed to save on this drive. Try another one."
-        if not err:
-            if c.get("finish"):
-                finish_lock(where, my_key())
-            restic(where, "unlock")         # only clears locks left by a pulled drive
-            args = ["backup", HOME, "--json", "--one-file-system", "--exclude-caches", "--tag", "xora"]
-            for x in SKIP:
-                args += ["--exclude", os.path.join(HOME, x)]
-            rc, out, e = restic(where, *args)
-            total = {}
-            for line in out.splitlines():
-                if '"message_type":"summary"' in line:
-                    total = json.loads(line)
-            if total.get("snapshot_id"):    # code 3: done, but a few files were unreadable
-                s.update(last=int(time.time()), added=total.get("data_added", 0),
-                         files=total.get("files_new", 0) + total.get("files_changed", 0))
-                prune = [] if time.time() - s.get("pruned", 0) < 7 * 86400 else ["--prune"]
-                if prune:
-                    s["pruned"] = int(time.time())
-                restic(where, "forget", "--tag", "xora", "--keep-last", "4", "--keep-daily", "30",
-                       "--keep-weekly", "52", "--keep-monthly", "24", *prune)
-            else:
-                full = "no space left" in e.lower()
-                err = "The drive is full." if full else "The backup didn't finish. " + (e.strip().splitlines() or [""])[-1]
+    err = prepare(c, where)
+    if not err:
+        args = ["backup", HOME, "--json", "--one-file-system", "--exclude-caches", "--tag", "xora"]
+        for x in SKIP:
+            args += ["--exclude", os.path.join(HOME, x)]
+        rc, out, e = restic(where, *args)
+        total = summary(out)
+        if total.get("snapshot_id"):    # code 3: done, but a few files were unreadable
+            s.update(peak=max(peak(), s.get("peak", 0)), last=int(time.time()), added=total.get("data_added", 0),
+                     files=total.get("files_new", 0) + total.get("files_changed", 0))
+            prune = [] if time.time() - s.get("pruned", 0) < 7 * 86400 else ["--prune"]
+            if prune:
+                s["pruned"] = int(time.time())
+            restic(where, "forget", "--tag", "xora", "--keep-last", "4", "--keep-daily", "7",
+                   "--keep-weekly", "4", *prune)    # about a month; archives and phones stay
+        else:
+            err = "The backup didn't finish. " + trouble(e)
     s["error"] = err
     save(STATE, s)
     if err:
@@ -472,8 +769,11 @@ def dates():
         return {"ok": False, "message": "No backups on this drive yet.", "dates": []}
     items = []
     for x in json.loads(out) or []:
-        t = re.sub(r"\.\d+", "", x["time"]).replace("Z", "+00:00")
-        items.append({"id": x["short_id"], "time": int(datetime.datetime.fromisoformat(t).timestamp()), "home": x["paths"][0]})
+        tags = x.get("tags") or []
+        kind = "archive" if "archive" in tags else "phone" if "phone" in tags else "home"
+        top = os.path.dirname(x["paths"][0]) if kind == "archive" else os.path.commonpath(x["paths"])
+        name = next((t[5:] for t in tags if t.startswith("name:")), "Archive" if kind == "archive" else "Home")
+        items.append({"id": x["short_id"], "time": when(x), "home": top, "kind": kind, "name": name})
     return {"ok": True, "message": "", "dates": sorted(items, key=lambda i: -i["time"])}
 
 
@@ -572,6 +872,23 @@ def main(a):
         c["auto"] = not c.get("auto", True)
         save(CONF, c)
         r = {"ok": True, "message": ""}
+    elif cmd == "biggest":
+        r = {"items": biggest()}
+    elif cmd == "archives":
+        r = archives()
+    elif cmd in ("archive", "bringback", "drop") and len(rest) == 1:
+        save(STATE, dict(load(STATE), jobDone="", jobFolder=""))
+        r = {"archive": archive, "bringback": bring_back, "drop": drop}[cmd](rest[0])
+        save(STATE, dict(load(STATE), jobDone=r["message"], jobAt=time.time(), jobOk=r["ok"], jobFolder=r.get("folder", "")))
+        if cmd != "drop":
+            say("Archive" if r["ok"] else "Archive didn't finish", r["message"])
+    elif cmd == "phone" and len(rest) >= 2:
+        r = phone(rest[0], rest[1:])
+    elif cmd == "ready":
+        c, d = chosen()
+        ok = bool(d) and not (c.get("locked") and not read_secret(KEYFILE))
+        r = {"ok": ok, "message": "" if ok else "Choose a backup drive in Backups first." if not c.get("uuid")
+             else "Open Backups and enter your password or recovery key." if d else f"Plug in {c.get('name')} first."}
     elif cmd == "dates":
         r = dates()
     elif cmd == "list" and len(rest) == 2:

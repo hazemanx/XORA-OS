@@ -57,6 +57,13 @@ Tests: `tests/care.sh`; report `care.txt`, shots 30-45.
   backup: password, recovery key, this computer (~/.config/xora/backup.key);
   no other way in. A drive's backups from another computer can be opened with
   either of the first two. Restores go to ~/Restored and never overwrite.
+  Kept light (T's rule): about a month of history, no index on the computer,
+  small memory target, ceiling 250 MB in the test.
+- **Archive** (same helper: biggest, archive, bringback, drop): moves big things
+  to the drive. The copy is read back and compared file by file before anything
+  here is deleted. Archives and phone copies are never thinned out.
+- **Phone copies** go straight to the backup drive, not this computer, unless
+  "Keep phone copies on this computer instead" is ticked.
 - **iPhone by cable** (`iphone-cable`): photos and videos through
   libimobiledevice and ifuse. Tried only with a pretend phone.
 - Known: the top bar's clock (KDE's) shows up to a minute behind the desktop
