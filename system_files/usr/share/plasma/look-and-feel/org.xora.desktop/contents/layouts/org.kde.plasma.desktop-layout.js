@@ -47,16 +47,20 @@ bar.addWidget("org.xora.phone");
 // Capture: Screenshot, Record Screen, Clip. Super+Shift+5 opens it, like the
 // Mac (the widget sets its own shortcut the first time it loads).
 bar.addWidget("org.xora.capture");
-bar.addWidget("org.kde.plasma.systemtray");
+// Notifications live behind the clock, so their own icon stays out of sight
+// (it still shows the pop-ups).
+var tray = bar.addWidget("org.kde.plasma.systemtray");
+var trayBox = desktopById(tray.readConfig("SystrayContainmentId"));
+if (trayBox) {
+    trayBox.currentConfigGroup = ["General"];
+    trayBox.writeConfig("hiddenItems", ["org.kde.plasma.notifications"]);
+}
 // Control Center: Wi-Fi, Bluetooth, Do Not Disturb, brightness, sound
 // (Super+A, like Quick Settings on Windows).
 bar.addWidget("org.xora.controlcenter");
-var clock = bar.addWidget("org.kde.plasma.digitalclock");
-clock.currentConfigGroup = ["Appearance"];
-clock.writeConfig("showDate", "true");
-clock.writeConfig("dateDisplayFormat", "BesideTime");
-clock.writeConfig("dateFormat", "custom");
-clock.writeConfig("customDateFormat", "ddd MMM d");
+// Clock. Click for Notification Center: notifications, weather, calendar
+// (Super+N).
+bar.addWidget("org.xora.today");
 
 // Dock: centered, floating, sized to its icons, always visible (like a Mac).
 // Messages, Browser, Files, then a divider and the app grid.

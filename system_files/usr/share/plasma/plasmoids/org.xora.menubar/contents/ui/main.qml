@@ -4,6 +4,9 @@
 // desktop's menus instead (titled "Files"), the way Finder's are always
 // there on a Mac:
 // File, Edit, View, Go, Window, Help.
+// Apps that keep their menus to themselves (Office, Mail) get two plain ones,
+// File and Window, so the bar is never empty and every app closes, zooms and
+// moves the same way.
 import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.plasmoid
@@ -28,6 +31,11 @@ PlasmoidItem {
     readonly property string appName: appInFront
         ? (tasks.data(tasks.activeTask, TaskManager.AbstractTasksModel.AppName)
            || tasks.data(tasks.activeTask, Qt.DisplayRole) || "") : "Files"
+
+    // Does the app in front hand its menus to the top bar?
+    readonly property bool ownMenus: appInFront
+        && !!tasks.data(tasks.activeTask, TaskManager.AbstractTasksModel.ApplicationMenuObjectPath)
+    function win(what) { if (tasks.activeTask.valid) tasks[what](tasks.activeTask) }
 
     P5Support.DataSource {
         id: shell
@@ -112,6 +120,7 @@ PlasmoidItem {
                     PlasmaExtras.MenuItem { separator: true }
                     PlasmaExtras.MenuItem { text: "Applications"; icon: "view-app-grid"; onClicked: root.shortcut("plasmashell", "activate application launcher") }
                     PlasmaExtras.MenuItem { text: "Phone Backup"; icon: "smartphone"; onClicked: shell.run("/usr/libexec/xora/xora-hub phone") }
+                    PlasmaExtras.MenuItem { text: "Nearby"; icon: "file:///usr/share/xora/nearby.svg"; onClicked: shell.run("/usr/libexec/xora/xora-hub nearby") }
                     PlasmaExtras.MenuItem { text: "Network"; icon: "network-workgroup"; onClicked: root.files("remote:/") }
                     PlasmaExtras.MenuItem { text: "Trash"; icon: "user-trash"; onClicked: root.files("trash:/") }
                 }
@@ -132,6 +141,37 @@ PlasmoidItem {
                     PlasmaExtras.MenuItem { text: "About This Computer"; icon: "computer"; onClicked: shell.run("kinfocenter") }
                     PlasmaExtras.MenuItem { text: "Software Update…"; icon: "system-software-update"; onClicked: shell.run("/usr/libexec/xora/xora-hub update") }
                     PlasmaExtras.MenuItem { text: "Backups…"; icon: "drive-harddisk"; onClicked: shell.run("/usr/libexec/xora/xora-hub backups") }
+                    PlasmaExtras.MenuItem { text: "Get Apps…"; icon: "org.kde.discover"; onClicked: shell.run("/usr/libexec/xora/xora-hub apps") }
+                }
+            }
+        }
+
+        // ---- Plain menus for apps that keep theirs inside the window -------
+        RowLayout {
+            visible: root.appInFront && !root.ownMenus
+            spacing: 0
+            MenuTitle {
+                id: appFileBtn; text: "File"; menu: appFileMenu
+                PlasmaExtras.Menu {
+                    id: appFileMenu; visualParent: appFileBtn
+                    PlasmaExtras.MenuItem { text: "New Window"; icon: "window-new"; onClicked: root.win("requestNewInstance") }
+                    PlasmaExtras.MenuItem { text: "Open a File…"; icon: "document-open"; onClicked: root.files("$HOME/Documents") }
+                    PlasmaExtras.MenuItem { separator: true }
+                    PlasmaExtras.MenuItem { text: "Close Window"; icon: "window-close"; onClicked: root.win("requestClose") }
+                }
+            }
+            MenuTitle {
+                id: appWindowBtn; text: "Window"; menu: appWindowMenu
+                PlasmaExtras.Menu {
+                    id: appWindowMenu; visualParent: appWindowBtn
+                    PlasmaExtras.MenuItem { text: "Minimize"; icon: "window-minimize"; onClicked: root.win("requestToggleMinimized") }
+                    PlasmaExtras.MenuItem { text: "Zoom"; icon: "window-maximize"; onClicked: root.win("requestToggleMaximized") }
+                    PlasmaExtras.MenuItem { text: "Full Screen"; icon: "view-fullscreen"; onClicked: root.win("requestToggleFullScreen") }
+                    PlasmaExtras.MenuItem { separator: true }
+                    PlasmaExtras.MenuItem { text: "Left Half"; icon: "view-split-left-right"; onClicked: root.shortcut("kwin", "Window Quick Tile Left") }
+                    PlasmaExtras.MenuItem { text: "Right Half"; icon: "view-split-left-right"; onClicked: root.shortcut("kwin", "Window Quick Tile Right") }
+                    PlasmaExtras.MenuItem { separator: true }
+                    PlasmaExtras.MenuItem { text: "Show All Windows"; icon: "view-grid"; onClicked: root.shortcut("kwin", "Overview") }
                 }
             }
         }

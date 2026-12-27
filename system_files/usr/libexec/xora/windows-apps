@@ -188,6 +188,7 @@ def wine(box, args, cwd=None, update=False):
                UMU_FOLDERS_PATH=ENG, UMU_RUNTIME_UPDATE="1" if update else "0")
     env.pop("UMU_ZENITY", None)
     env.setdefault("WINEDEBUG", "-all")
+    env.setdefault("PROTON_USE_XALIA", "0")     # gamepad-to-mouse helper, about 150 MB
     log = open(os.path.join(path, "last-run.log"), "w")
     p = subprocess.Popen(["/usr/bin/python3", UMU_RUN, *args], env=env, cwd=cwd, stdout=log, stderr=log)
     # Quitting XORA's helper closes the app too, not leaving it behind.

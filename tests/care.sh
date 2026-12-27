@@ -83,6 +83,7 @@ care_tests() {
 # computer. The iPhone is a folder standing in for one.
 tree() { vm "cd \"\$HOME/Videos/Road Trip\" 2>/dev/null && { find . | sort; find . -type f -exec sha256sum {} + | sort; readlink link; } | sha256sum"; }
 archive_tests() {
+    local out
     echo "== Phone files straight to the drive ==" >> "${R}"
     vm 'mkdir -p /tmp/iph/DCIM/100APPLE; echo a > /tmp/iph/DCIM/100APPLE/IMG_0001.HEIC; echo b > /tmp/iph/DCIM/100APPLE/IMG_0002.MOV'
     ok "tools are in" '"tools":true' "$(u "${H}/iphone-cable status" 2>&1)"
@@ -94,6 +95,16 @@ archive_tests() {
     ok "then the next one" '"copied":1' "$(u "${ip}" 2>&1)"
     ok "nothing kept on this computer" "none" "$(vm 'find $HOME -name "IMG_000*" | grep . || echo none')"
     ok "Android goes there too" "Test Phone: 3 new" "$(u "env XORA_SYNC_TEST_SOURCE=/tmp/fake-phone ${H}/phone-sync now" 2>&1)"
+
+    echo "== Free up space on the phone ==" >> "${R}"
+    local fp="env XORA_SYNC_TEST_SOURCE=/tmp/fake-phone ${H}/phone-sync"
+    vm 'cd /tmp/fake-phone/Internal/DCIM/Camera && head -c 3000000 /dev/urandom > OLD_1.mp4 && head -c 2000000 /dev/urandom > OLD_2.jpg && echo keep > notes-old.txt && touch -d "60 days ago" OLD_1.mp4 OLD_2.jpg notes-old.txt; sha256sum OLD_1.mp4 | cut -c1-20 > /tmp/old.sum'
+    ok "says how much" '"count": 2, "size": 5000000' "$(u "${fp} space 30" 2>&1)"
+    ok "moves only old photos" "2 photos and videos are now only on your drive" "$(u "${fp} freespace 30" 2>&1)"
+    ok "new photos and other files stay" "IMG_1.jpg IMG_2.jpg notes-old.txt" "$(vm 'ls /tmp/fake-phone/Internal/DCIM/Camera | tr "\n" " "')"
+    out="$(u "${H}/backup dates" 2> /dev/null | python3 -c 'import json,sys;d=[x for x in json.load(sys.stdin)["dates"] if x["kind"]=="phone" and "Test Phone" in x["name"]];print(d[0]["id"], d[0]["home"])')"
+    u "${H}/backup dates" >> shots/care-log.txt 2>&1
+    ok "they're on the drive" "OLD_1.mp4" "$(u "${H}/backup list ${out}/Camera" 2>&1)"
 
     echo "== Archive ==" >> "${R}"
     vm 'mkdir -p "$HOME/Videos/Road Trip/empty" && cd "$HOME/Videos/Road Trip" && head -c 900000000 /dev/urandom > "clip 1.mov" && head -c 100000000 /dev/urandom > clip2.mov && ln -s "clip 1.mov" link'

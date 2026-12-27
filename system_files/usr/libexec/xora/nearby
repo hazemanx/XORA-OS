@@ -447,7 +447,8 @@ class Service:
     def start_qs(self):
         if not os.access(QS, os.X_OK):
             return
-        self.qs = subprocess.Popen([QS, self.name, downloads()], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+        self.qs = subprocess.Popen([QS, self.name, downloads()], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True,
+                                   env=dict(os.environ, XORA_QUICKSHARE_PORT="53323"))    # the firewall knows this one
 
         def listen():
             for line in self.qs.stdout:

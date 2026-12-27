@@ -20,9 +20,14 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=tmpfs,dst=/tmp \
     /ctx/kwin-effects/build.sh
 
+# Quick Share for Nearby (Android phones, no app needed).
+FROM quay.io/fedora/fedora:${FEDORA_VERSION} AS nearby
+RUN --mount=type=bind,from=ctx,source=/,target=/ctx bash /ctx/nearby/build.sh
+
 # Fedora Atomic Kinoite (KDE Plasma) with Universal Blue's codec and hardware fixes.
 FROM ghcr.io/ublue-os/kinoite-main:${FEDORA_VERSION}
 COPY --from=kwin-effects /out/ /
+COPY --from=nearby /out/ /
 
 # Which XORA product this image is for. One folder per product in hardware/.
 # Set by the build workflow: pc, mac-intel (more to come).

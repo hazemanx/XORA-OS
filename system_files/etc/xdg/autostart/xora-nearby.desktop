@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Nearby
+Comment=Stays visible to people nearby, only if that was chosen in Nearby
+Exec=/usr/libexec/xora/nearby resume
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2
