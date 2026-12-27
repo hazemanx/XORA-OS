@@ -818,7 +818,7 @@ def formats(files):
 
 
 def ask_service(a, wait=True):
-    for n in range(40 if wait else 1):
+    for n in range(150 if wait else 1):        # slow machines need a while the first time
         try:
             with socket.socket(socket.AF_UNIX) as s:
                 s.settimeout(8)
