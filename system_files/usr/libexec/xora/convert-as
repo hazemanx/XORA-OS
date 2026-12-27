@@ -137,6 +137,15 @@ office_run() { # run the Office app's converter, shut off from the network and t
 }
 
 office_convert() { # source target kind
+    # Modern documents are zip files. Without this, the converter would turn a
+    # broken or locked one into pages of gibberish.
+    case "${1,,}" in *.docx|*.xlsx|*.pptx|*.odt|*.ods|*.odp)
+        case "$(head -c 4 -- "$1" | od -An -tx1 | tr -d ' \n')" in
+            504b0304) ;;
+            d0cf11e0) fail "$(basename "$1") is locked with a password. Open it, save a copy without one, and try again." ;;
+            *)        return 1 ;;
+        esac ;;
+    esac
     local src="$1" dst="$2" kind="$3" cache="${XDG_CACHE_HOME:-$HOME/.cache}/xora/office" work ext stamp out code
     if ! flatpak info "${OFFICE}" > /dev/null 2>&1; then
         libreoffice_convert "$@"; return
