@@ -1,0 +1,29 @@
+---
+# Compiles and tests XORA Nearby on Intel and ARM: against itself, and against
+# the real LocalSend. Publishes nothing.
+name: Nearby check
+on:
+  workflow_dispatch:
+  push:
+    branches: [screenshots, nearby]
+    paths: ['.github/workflows/nearby.yml', 'build_files/nearby/**', 'system_files/usr/libexec/xora/nearby', 'tests/nearby.sh', 'tests/quickshare.sh', 'tests/localsend.sh']
+permissions:
+  contents: read
+jobs:
+  nearby:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-24.04, ubuntu-24.04-arm]}}
+    runs-on: ${{ matrix.os }}
+    container: quay.io/fedora/fedora:44
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: dnf5 -y install --setopt=install_weak_deps=False git openssl iproute procps-ng python3 diffutils rustup tar findutils
+      - name: Nearby between two pretend computers
+        run: bash tests/nearby.sh
+      - name: Compile Quick Share
+        run: bash build_files/nearby/build.sh "$PWD/build_files/nearby" /tmp/out
+      - name: Quick Share between two pretend devices
+        run: bash tests/quickshare.sh /tmp/out/usr/libexec/xora/xora-quickshare
+      - name: Against the real LocalSend
+        if: always()
+        run: bash tests/localsend.sh
