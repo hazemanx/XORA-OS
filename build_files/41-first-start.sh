@@ -33,3 +33,6 @@ PY
 
 # The "Dark Theme" page would swap XORA's look for KDE's plain light one.
 find /usr/share -type d -path '*org.kde.plasmasetup.prepare' -prune -print -exec rm -rf {} +
+
+# A plain check mark on the "Completed" page, where KDE's dragons are.
+find /usr/share -name konqi-calling.png -print -exec cp /usr/share/xora/first-start.png {} \;

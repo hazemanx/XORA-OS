@@ -17,16 +17,14 @@ wait 2
 shot 8c-about-you
 click 954 735
 wait 3
-shot 8d-computer-name
-click 954 735
-wait 3
-shot 8e-time
+shot 8d-time
 click 954 735
 wait 4
-shot 8f-next
-click 954 735
-wait 6
-shot 8g-after
+shot 8e-completed
 click 954 735
 wait 20
-shot 8h-after
+shot 8f-sign-in
+type xora-test-1
+key ret
+wait 45
+shot 8g-desktop
