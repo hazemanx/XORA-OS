@@ -2,16 +2,16 @@
 == Status ==
 + vm 'XORA_SYNC_TEST_SOURCE=/tmp/fake-phone /usr/libexec/xora/phone-sync status'
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'XORA_SYNC_TEST_SOURCE=/tmp/fake-phone /usr/libexec/xora/phone-sync status'
-{"paired":true,"id":"test","name":"Test Phone","reachable":true,"charge":100,"charging":true,"lastBackup":0,"busy":false,"photos":true,"documents":true,"music":false,"onlyCharging":true}
+{"paired":true,"id":"test","name":"Test Phone","reachable":true,"charge":100,"charging":true,"lastBackup":0,"busy":false,"photos":true,"documents":true,"music":false,"onlyCharging":true,"toDrive":true}
 + echo '== First backup =='
 == First backup ==
-+ vm 'XORA_SYNC_TEST_SOURCE=/tmp/fake-phone /usr/libexec/xora/phone-sync now'
-+ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'XORA_SYNC_TEST_SOURCE=/tmp/fake-phone /usr/libexec/xora/phone-sync now'
++ vm 'XORA_SYNC_TO=true XORA_SYNC_TEST_SOURCE=/tmp/fake-phone /usr/libexec/xora/phone-sync now'
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'XORA_SYNC_TO=true XORA_SYNC_TEST_SOURCE=/tmp/fake-phone /usr/libexec/xora/phone-sync now'
 Test Phone: 3 new
 + echo '== Second backup =='
 == Second backup ==
-+ vm 'XORA_SYNC_TEST_SOURCE=/tmp/fake-phone /usr/libexec/xora/phone-sync now'
-+ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'XORA_SYNC_TEST_SOURCE=/tmp/fake-phone /usr/libexec/xora/phone-sync now'
++ vm 'XORA_SYNC_TO=true XORA_SYNC_TEST_SOURCE=/tmp/fake-phone /usr/libexec/xora/phone-sync now'
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'XORA_SYNC_TO=true XORA_SYNC_TEST_SOURCE=/tmp/fake-phone /usr/libexec/xora/phone-sync now'
 Test Phone: 0 new
 + echo '== Backup folder =='
 == Backup folder ==

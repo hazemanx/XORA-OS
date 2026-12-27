@@ -22,6 +22,19 @@ PASS  the old version is right
 PASS  the photo is whole
 PASS  today's file wasn't touched
 PASS  nothing stays running after a backup
+== Phone files straight to the drive ==
+PASS  tools are in
+PASS  no phone, no surprise
+PASS  copies new photos
+PASS  copies only new ones
+PASS  then the next one
+PASS  nothing kept on this computer
+PASS  Android goes there too
+== Archive ==
+PASS  moved off this computer
+PASS  it's on the drive
+INFO  room on this computer:  1570 MB before,  2523 MB after
+PASS  the space really is free
 == Locked backups ==
 PASS  open before
 PASS  recovery key saved to print
@@ -39,14 +52,17 @@ PASS  and is asked for the password
 PASS  the recovery key alone lets it in
 PASS  and brings a file back
 PASS  the file is right
+== After locking, a month of thinning out, and a clean-up ==
+PASS  back up and clean up
+PASS  the archive is still there and comes back
+PASS  every file is identical
+PASS  a photo deleted from the phone is still on the drive
+PASS  delete an archive
+INFO  most memory a backup used: 101 MB (ceiling 250)
+PASS  backups stay light on memory
+FAIL  no index kept on this computer (wanted: none; got: 8.0K	/var/home/xora/.cache/restic)
 PASS  says the drive is gone
 PASS  asks for the drive
-== iPhone by cable (pretend phone: a folder) ==
-PASS  tools are in
-PASS  no phone, no surprise
-PASS  copies new photos
-PASS  copies only new ones
-PASS  photos are in Phone Backup
 == A real update, and going back ==
 INFO  the published image is public (real computers can update)
 PASS  finds the new version
