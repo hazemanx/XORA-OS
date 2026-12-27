@@ -1,0 +1,13 @@
+# XORA: Send to Phone As > Pictures (JPEG). Made by build; see /usr/libexec/xora/convert-as.
+[Desktop Entry]
+Type=Service
+X-KDE-ServiceTypes=KonqPopupMenu/Plugin
+MimeType=application/pdf;
+X-KDE-Submenu=Send to Phone As
+TryExec=pdftoppm
+Actions=go;
+
+[Desktop Action go]
+Name=Pictures (JPEG)
+Icon=image-jpeg
+Exec=/usr/libexec/xora/convert-as pdfjpeg phone %F
