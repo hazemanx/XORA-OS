@@ -1,0 +1,35 @@
+Dec 27 02:55:59 ip-10-0-2-15.us-west-2.compute.internal systemd[1]: Starting xora-update.service - XORA Software Update (started by the user, or by automatic updates when turned on)...
+Dec 27 02:55:59 ip-10-0-2-15.us-west-2.compute.internal podman[3207]: 2026-12-27 02:55:59.431285376 +0000 UTC m=+0.084639120 system refresh
+Dec 27 02:55:59 ip-10-0-2-15.us-west-2.compute.internal bootc[3190]: Fetching ostree-unverified-registry:ghcr.io/hazemanx/xora-os-pc:test-screenshots
+Dec 27 02:55:59 ip-10-0-2-15.us-west-2.compute.internal update-root[3190]: layers already present: 262; layers needed: 1 (192 bytes)
+Dec 27 02:55:59 ip-10-0-2-15.us-west-2.compute.internal bootc[3190]: Pulling new image: ostree-unverified-registry:ghcr.io/hazemanx/xora-os-pc:test-screenshots
+Dec 27 02:55:59 ip-10-0-2-15.us-west-2.compute.internal bootc[3190]: layers already present: 262; layers needed: 1 (192 bytes)
+Dec 27 02:56:00 ip-10-0-2-15.us-west-2.compute.internal ostree[3232]: Starting syncfs for system repo
+Dec 27 02:56:00 ip-10-0-2-15.us-west-2.compute.internal ostree[3232]: Completed syncfs() for system repo in 56 ms
+Dec 27 02:56:23 ip-10-0-2-15.us-west-2.compute.internal bootc[3190]: Starting syncfs for system repo
+Dec 27 02:56:23 ip-10-0-2-15.us-west-2.compute.internal bootc[3190]: Completed syncfs() for system repo in 328 ms
+Dec 27 02:56:27 ip-10-0-2-15.us-west-2.compute.internal bootc[3190]: Successfully imported image: ostree-unverified-registry:ghcr.io/hazemanx/xora-os-pc:test-screenshots
+Dec 27 02:56:27 ip-10-0-2-15.us-west-2.compute.internal bootc[3190]: Staging image for deployment: ostree-unverified-registry:ghcr.io/hazemanx/xora-os-pc:test-screenshots (digest: sha256:2eb75811d17c25bfe40277aa2c6949274f7040524106b596f32de5108396fd91)
+Dec 27 02:56:48 ip-10-0-2-15.us-west-2.compute.internal bootc[3190]: Created deployment; subtasks: checkout=5.4s composefs=5.6s etc=286ms
+Dec 27 02:56:48 ip-10-0-2-15.us-west-2.compute.internal bootc[3190]: Starting syncfs for system repo
+Dec 27 02:56:48 ip-10-0-2-15.us-west-2.compute.internal bootc[3190]: Completed syncfs() for system repo in 165 ms
+Dec 27 02:56:48 ip-10-0-2-15.us-west-2.compute.internal bootc[3190]: completed task in 12 seconds: Deploying
+Dec 27 02:56:48 ip-10-0-2-15.us-west-2.compute.internal update-root[3190]: Deploying...done (12 seconds)
+Dec 27 02:56:48 ip-10-0-2-15.us-west-2.compute.internal bootc[3190]: Starting cleanup of old images and deployments
+Dec 27 02:56:51 ip-10-0-2-15.us-west-2.compute.internal update-root[3190]: Pruned images: 0 (layers: 0, objsize: 529 bytes)
+Dec 27 02:56:51 ip-10-0-2-15.us-west-2.compute.internal update-root[3190]: Queued for next boot: ghcr.io/hazemanx/xora-os-pc:test-screenshots
+Dec 27 02:56:51 ip-10-0-2-15.us-west-2.compute.internal update-root[3190]:   Version: 99.test
+Dec 27 02:56:51 ip-10-0-2-15.us-west-2.compute.internal update-root[3190]:   Digest: sha256:2eb75811d17c25bfe40277aa2c6949274f7040524106b596f32de5108396fd91
+Dec 27 02:56:51 ip-10-0-2-15.us-west-2.compute.internal update-root[3190]: Total new layers: 263   Size: 4.3 GB
+Dec 27 02:56:51 ip-10-0-2-15.us-west-2.compute.internal update-root[3190]: Removed layers:   0     Size: 0 bytes
+Dec 27 02:56:51 ip-10-0-2-15.us-west-2.compute.internal update-root[3190]: Added layers:     1     Size: 192 bytes
+Dec 27 02:56:52 ip-10-0-2-15.us-west-2.compute.internal update-root[3645]: Nothing to update.
+Dec 27 02:56:54 ip-10-0-2-15.us-west-2.compute.internal flatpak[3645]: libostree pull from 'flathub' for appstream2/x86_64 complete
+                                                                       security: GPG: summary+commit 
+                                                                       security: SIGN: disabled http: TLS
+                                                                       delta: parts: 2 loose: 4
+                                                                       transfer: secs: 2 size: 51.6 MB
+Dec 27 02:56:54 ip-10-0-2-15.us-west-2.compute.internal flatpak[3645]: system: Pulled appstream2/x86_64 from flathub
+Dec 27 02:56:55 ip-10-0-2-15.us-west-2.compute.internal systemd[1]: xora-update.service: Deactivated successfully.
+Dec 27 02:56:55 ip-10-0-2-15.us-west-2.compute.internal systemd[1]: Finished xora-update.service - XORA Software Update (started by the user, or by automatic updates when turned on).
+Dec 27 02:56:55 ip-10-0-2-15.us-west-2.compute.internal systemd[1]: xora-update.service: Consumed 40.210s CPU time over 56.642s wall clock time, 1G memory peak.
