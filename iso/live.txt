@@ -1,0 +1,15 @@
+1882 /usr/bin/bash -c pgrep -af live-welcome\|kdialog; free -m; df -h /run /var/tmp; cat /etc/anaconda/profile.d/xora.conf | head -5; systemctl --failed --no-pager
+               total        used        free      shared  buff/cache   available
+Mem:            7886        1808        5038         695        1972        6078
+Swap:           7885           0        7885
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           1.6G  630M  948M  40% /run
+tmpfs           3.9G     0  3.9G   0% /var/tmp
+# The installer's settings on the XORA USB stick.
+[Profile]
+profile_id = xora
+base_profile = fedora-kinoite
+
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
