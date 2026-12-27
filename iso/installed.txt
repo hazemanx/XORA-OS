@@ -2,20 +2,22 @@ SecureBoot enabled
   UNIT LOAD ACTIVE SUB DESCRIPTION
 
 0 loaded units listed.
-UUID=b7518472-5dc4-475e-9c84-dba846fb1f78 /boot auto ro 0 0
+UUID=634ceb78-3d9a-4b45-afcc-4efe6dc10a24 /boot auto ro 0 0
                total        used        free      shared  buff/cache   available
-Mem:            7886        1417        5141         102        1666        6469
+Mem:            7886        1220        5289          92        1706        6666
 Swap:           7885           0        7885
 Filesystem      Size  Used Avail Use% Mounted on
 composefs        32M   32M     0 100% /
 /dev/vda3        58G  5.1G   51G   9% /var
 /dev/vda2       2.0G  252M  1.6G  14% /boot
+-rw-r--r--. 1 root root 48 Dec 27 09:45 /etc/plasma-setup-done
 unbound:x:963:963:Unbound DNS resolver:/var/lib/unbound:/sbin/nologin
 usbmuxd:x:113:113:usbmuxd user:/:/usr/sbin/nologin
 vboxadd:x:962:1::/var/run/vboxadd:/usr/sbin/nologin
-SESSION UID USER         SEAT  LEADER CLASS         TTY  IDLE SINCE
-      1 968 plasma-setup seat0 1980   user          tty1 no   -
-      2 968 plasma-setup -     2002   manager-early -    no   -
+person
+SESSION UID USER        SEAT  LEADER CLASS         TTY  IDLE SINCE
+      3 967 plasmalogin -     2814   manager-early -    no   -
+     c1 967 plasmalogin seat0 2800   greeter       tty1 no   -
 
 2 sessions listed.
 NAME="XORA OS"
@@ -24,5 +26,4 @@ RELEASE_TYPE=stable
 ID=fedora
 /usr/bin/bash: line 1: bootc: command not found
 Failed to get timestamp properties: Access denied
-ls: cannot access '/etc/plasma-setup-done': No such file or directory
 /usr/bin/bash: line 1: hostname: command not found
