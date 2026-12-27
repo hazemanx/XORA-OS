@@ -152,7 +152,7 @@ Column {
         visible: page.ready && page.s.set && page.plain
         Title {
             width: parent.width
-            text: page.running ? "Backing up…" : page.s.last ? "Backed up " + hub.when(page.s.last) : "Ready for the first backup"
+            text: page.running && page.job === "" ? "Backing up…" : page.s.last ? "Backed up " + hub.when(page.s.last) : "Ready for the first backup"
         }
         Body {
             width: parent.width

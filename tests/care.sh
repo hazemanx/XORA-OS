@@ -137,7 +137,7 @@ lock_tests() {
     local name repo key
     name="$(vm "python3 -c 'import json,os;print(json.load(open(os.path.expanduser(\"~/.config/xora/backup.json\")))[\"folder\"])'")"
     repo="/run/media/xora/My Passport/XORA Backup/${name}"
-    raw() { vm "systemd-run --user --quiet --wait --pipe --collect restic $1 --no-lock --repo '${repo}' cat config" 2>&1; }
+    raw() { vm "systemd-run --user --quiet --wait --pipe --collect restic $1 --no-cache --no-lock --repo '${repo}' cat config" 2>&1; }
     ok "open before" '"version"' "$(raw --insecure-no-password)"
     hub backups; shot "46-not-locked"
     # Back Up Now, Bring Back, Phone Files, Change Drive, the checkbox, Show
