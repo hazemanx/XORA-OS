@@ -19,6 +19,7 @@
   uses it like a person (USB start with Secure Boot, install, first start,
   account, sign in, desktop). Only a full pass publishes `xora-os-pc:preview`,
   which installed PCs update from. Branch `iso` runs just this. UEFI PCs only.
+- First full pass: ISO run 52102731094 (2026-12-27).
 - **First start** (`build_files/41-first-start.sh`): Fedora's Plasma Setup keeps
   its texts and wallpaper path as UTF-16 inside the program and is patched by
   Fedora (Default wallpaper, .jxl), so upstream's source misleads. The script
@@ -49,7 +50,7 @@
 Tracked apart so design and testing don't blur the functionality number.
 | Score | Now | What it counts |
 |---|---|---|
-| Functionality | ~70% | What the OS can do, working on the test machine |
+| Functionality | PC ~88%, ARM ~80% (2026-12-27) | What the OS can do, working on the test machine |
 | Design | ~10% | XORA's own look (icons, font, water wallpapers, sounds, restyle); only colors/wallpaper/font picked so far |
 | Testing | ~35% | Automated test machine every push (strong); real hardware, real phones, battery, sleep, drivers: not started |
 
