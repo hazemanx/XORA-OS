@@ -33,7 +33,7 @@ PASS  Android goes there too
 == Archive ==
 PASS  moved off this computer
 PASS  it's on the drive
-INFO  room on this computer:  1570 MB before,  2523 MB after
+INFO  room on this computer:  1577 MB before,  2530 MB after
 PASS  the space really is free
 == Locked backups ==
 PASS  open before
@@ -60,7 +60,7 @@ PASS  a photo deleted from the phone is still on the drive
 PASS  delete an archive
 INFO  most memory a backup used: 101 MB (ceiling 250)
 PASS  backups stay light on memory
-FAIL  no index kept on this computer (wanted: none; got: 8.0K	/var/home/xora/.cache/restic)
+PASS  no index kept on this computer
 PASS  says the drive is gone
 PASS  asks for the drive
 == A real update, and going back ==

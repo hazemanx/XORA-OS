@@ -1,32 +1,32 @@
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'cat /tmp/busy.txt'
-top - 23:50:37 up 7 min,  2 users,  load average: 0.09, 0.21, 0.15
-Tasks: 216 total, 1 running, 215 sleep, 0 d-sleep, 0 stopped, 0 zombie
-%Cpu(s):  0.3 us,  0.3 sy,  0.0 ni, 99.2 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
-MiB Mem :   3892.5 total,    507.3 free,   1242.1 used,   2470.1 buff/cache     
-MiB Swap:   3892.0 total,   3892.0 free,      0.0 used.   2650.5 avail Mem 
+top - 01:20:49 up 7 min,  2 users,  load average: 0.17, 0.57, 0.36
+Tasks: 217 total, 1 running, 216 sleep, 0 d-sleep, 0 stopped, 0 zombie
+%Cpu(s):  2.8 us,  2.6 sy,  0.0 ni, 93.8 id,  0.1 wa,  0.2 hi,  0.2 si,  0.2 st 
+MiB Mem :   3890.6 total,    387.9 free,   1251.7 used,   2570.7 buff/cache     
+MiB Swap:   3890.0 total,   3890.0 free,      0.0 used.   2638.9 avail Mem 
 
     PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
-      1 root      20   0   43348  22592  12172 S   0.2   0.6   0:04.08 systemd
-    693 systemd+  20   0   15908   7268   6192 S   0.1   0.2   0:00.24 systemd+
-   1980 root      20   0  534784   7712   7012 S   0.1   0.2   0:00.07 power-p+
-   3635 xora      20   0 3190288 526640 242076 S   0.1  13.2   0:03.60 plasmas+
-   3700 xora      20   0  549256  54220  47200 S   0.1   1.4   0:00.10 kaccess
-   5410 xora      20   0  235848   6108   3960 R   0.1   0.2   0:00.01 top
-   5525 root      20   0   18064  13272  11048 S   0.1   0.3   0:00.01 sshd-se+
-      2 root      20   0       0      0      0 S   0.0   0.0   0:00.02 kthreadd
-      3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_wo+
+      1 root      20   0   43368  22568  12092 S   2.3   0.6   0:05.64 systemd
+    579 root      20   0   51820  21244  18640 S   1.0   0.5   0:00.97 systemd+
+   1746 dbus      20   0    7808   5828   3032 S   0.5   0.1   0:00.80 dbus-br+
+   1877 root      20   0   19980  11664   8656 S   0.5   0.3   0:00.43 systemd+
+    922 root      16  -4   21436   3508   2500 S   0.3   0.1   0:00.10 auditd
+   1939 root      20   0    9192   6844   5676 S   0.3   0.2   0:00.13 sshd
+   3621 xora      20   0 3184660 519564 236784 S   0.3  13.0   0:06.12 plasmas+
+   5499 root      20   0   18024  13248  11024 S   0.3   0.3   0:00.03 sshd-se+
+   3603 xora      20   0 1534608  88984  74448 S   0.2   2.2   0:00.58 kded6
 
   UNIT LOAD ACTIVE SUB DESCRIPTION
 
 0 loaded units listed.
-NEXT                           LEFT LAST                          PASSED UNIT                         ACTIVATES
-Sat 2026-12-26 23:57:47 UTC    7min -                                  - systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
-Sun 2026-12-27 00:00:00 UTC    9min -                                  - unbound-anchor.timer         unbound-anchor.service
-Sun 2026-12-27 00:52:54 UTC 1h 2min -                                  - logrotate.timer              logrotate.service
-Sun 2026-12-27 01:00:00 UTC 1h 9min -                                  - raid-check.timer             raid-check.service
-Sun 2026-12-27 11:00:06 UTC     11h -                                  - rpm-ostree-countme.timer     rpm-ostree-countme.service
-Mon 2026-12-28 00:03:57 UTC     24h -                                  - fstrim.timer                 fstrim.service
--                                 - Sat 2026-12-26 23:44:51 UTC 5min ago xora-first-boot-apps.timer   xora-first-boot-apps.service
+NEXT                            LEFT LAST                          PASSED UNIT                         ACTIVATES
+Sun 2026-12-27 01:27:57 UTC     7min -                                  - systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
+Sun 2026-12-27 02:36:28 UTC 1h 15min -                                  - rpm-ostree-countme.timer     rpm-ostree-countme.service
+Mon 2026-12-28 00:00:00 UTC      22h -                                  - unbound-anchor.timer         unbound-anchor.service
+Mon 2026-12-28 00:00:24 UTC      22h -                                  - fstrim.timer                 fstrim.service
+Mon 2026-12-28 00:00:37 UTC      22h -                                  - logrotate.timer              logrotate.service
+Sun 2027-01-03 01:00:00 UTC   6 days -                                  - raid-check.timer             raid-check.service
+-                                  - Sun 2026-12-27 01:15:37 UTC 5min ago xora-first-boot-apps.timer   xora-first-boot-apps.service
 
 7 timers listed.
 Pass --all to see loaded but inactive timers, too.
