@@ -4,7 +4,7 @@
 set -euxo pipefail
 SRC="${1:-/ctx/nearby}"; OUT="${2:-/out}"
 if command -v dnf5 > /dev/null; then
-    dnf5 -y install --setopt=install_weak_deps=False git cargo gcc protobuf-compiler dbus-devel pkgconf-pkg-config perl-interpreter
+    dnf5 -y install --setopt=install_weak_deps=False git cargo gcc protobuf-compiler dbus-devel pkgconf-pkg-config perl-interpreter python3
 fi
 W="$(mktemp -d)"; cp -r "${SRC}/Cargo.toml" "${SRC}/src" "${W}/"; cd "${W}"
 git init -q rquickshare; cd rquickshare
