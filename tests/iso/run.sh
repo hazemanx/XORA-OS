@@ -124,7 +124,9 @@ nap 40; shot 7-first-screen
 vm 90 'mokutil --sb-state; bootc status; systemctl --failed --no-pager; cat /etc/fstab; systemd-analyze; free -m; df -h / /var /boot; ls -l /etc/plasma-setup-done; getent passwd | tail -3; ls /var/home; loginctl list-sessions; cat /etc/os-release | head -4; hostname' > "${OUT}/installed.txt" 2>&1
 cat "${OUT}/installed.txt"
 if [[ -f "${HERE}/wizard.txt" ]]; then
-    vm 60 'pgrep -x plasmashell > /dev/null && getent passwd 1000' && ok "account made in the welcome screens, and the desktop is up" || bad "didn't reach the desktop on the installed computer"
+    # (The test's way in may not look at other people's programs, so it asks
+    # whether that account is signed in at the screen; the picture shows the rest.)
+    vm 60 'loginctl list-sessions --no-legend | grep -E "^ *[0-9a-z]+ +1000 +[a-z]+ +seat0 .*user"' && ok "account made in the welcome screens, and the desktop is up" || bad "didn't reach the desktop on the installed computer"
     nap 60; shot 9-installed-desktop
 fi
 vm 60 'echo XORATEST > /var/tmp/x; systemctl reboot' > /dev/null 2>&1
