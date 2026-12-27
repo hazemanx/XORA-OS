@@ -28,7 +28,7 @@ more_tests() {
     keys tab ret; sleep 4; shot "67-accepted"
     ok "accepting puts it in Downloads" "from ben" "$(vm 'cat $HOME/Downloads/photo.txt 2>&1')"
     vm "/tmp/ben/n stop; pkill -x xora-hub"; sleep 32
-    ok "nothing runs once Nearby is closed" "none" "$(vm 'pgrep -f "xora/nearby serve|xora-quickshare" || echo none')"
+    ok "nothing runs once Nearby is closed" "none" "$(vm 'pgrep -f "[x]ora/nearby serve|[x]ora-quickshare" || echo none')"
 
     echo "== Settings and Get Apps ==" >> "${R}"
     vm "systemd-run --user --quiet systemsettings"; sleep 9; shot "68-settings"; vm "pkill systemsettings"
@@ -43,18 +43,19 @@ more_tests() {
     ok "nothing of it is here until added" '"installed": false' "$(u "${H}/windows-apps status" 2>&1)"
     vm "cd /tmp && curl -fsSLO https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9/npp.8.9.9.Installer.x64.exe && mv npp*.exe \$HOME/Downloads/"
     ok "an .exe opens with it" "xora-windows-open.desktop" "$(vm 'xdg-mime query default "$(xdg-mime query filetype $HOME/Downloads/npp.8.9.9.Installer.x64.exe)"')"
-    vm "systemd-run --user --quiet --collect xdg-open \$HOME/Downloads/npp.8.9.9.Installer.x64.exe"; sleep 7; shot "70-windows-apps-offer"
+    # As a person: pick it in Files and open it.
+    vm "pkill -x xora-hub; systemd-run --user --quiet --collect dolphin --new-window --select \$HOME/Downloads/npp.8.9.9.Installer.x64.exe"; sleep 12; keys ret; sleep 8; shot "70-windows-apps-offer"
     keys tab ret; sleep 15; shot "71-windows-apps-adding"
     for i in $(seq 60); do grep -q '"installed": true' <<< "$(u "${H}/windows-apps status" 2> /dev/null)" && break; sleep 5; done
     sleep 25; shot "72-windows-installer"           # what was double-clicked opens by itself
-    ok "adds itself, then opens the installer" "npp" "$(vm 'pgrep -af "npp.*exe" | head -3')"
-    vm "pkill -f npp.8.9.9.Installer"; sleep 8
+    ok "adds itself, then opens the installer" "npp" "$(vm 'pgrep -af "[n]pp.*exe" | head -3')"
+    vm "pkill -f [n]pp.8.9.9.Installer; pkill dolphin"; sleep 8
     u "${H}/windows-apps open \$HOME/Downloads/npp.8.9.9.Installer.x64.exe /S" >> shots/care-log.txt 2>&1
     vm "systemd-run --user --quiet --collect ${H}/windows-apps run notepad 0 \$HOME/Documents/notes.txt"; sleep 30; shot "73-notepadpp"
-    ok "the installed app runs" "notepad++" "$(vm 'pgrep -af "notepad\+\+.exe" | head -2')"
+    ok "the installed app runs" "notepad++" "$(vm 'pgrep -af "[n]otepad\+\+.exe" | head -2')"
     vm "ps -eo rss,comm --sort=-rss | head -14; free -m" > shots/windows-memory.txt 2>&1
-    vm "pkill -f notepad++.exe"; sleep 6; hub windows 6; shot "74-windows-apps"
-    ok "nothing runs when no Windows app is open" "none" "$(vm 'pgrep -f "wineserver|umu-run" || echo none')"
+    vm "pkill -f [n]otepad++.exe"; sleep 6; hub windows 6; shot "74-windows-apps"
+    ok "nothing runs when no Windows app is open" "none" "$(vm 'pgrep -f "[w]ineserver|[u]mu-run" || echo none')"
     ok "removes cleanly" '"ok": true' "$(u "${H}/windows-apps removeall" 2>&1)"
     ok "leaves nothing behind" "none" "$(vm 'ls -d $HOME/.local/share/xora/windows $HOME/.local/share/applications/xora-win-* 2> /dev/null || echo none')"
     vm "pkill -x xora-hub"

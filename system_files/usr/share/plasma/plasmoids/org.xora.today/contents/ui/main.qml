@@ -260,7 +260,7 @@ PlasmoidItem {
                 GridLayout {
                     columns: 7; columnSpacing: 0; rowSpacing: 0
                     Layout.fillWidth: true
-                    Repeater { model: 7; Quiet { required property int index; Layout.fillWidth: true; horizontalAlignment: Text.AlignHCenter; text: Qt.locale().dayName((root.firstDay + index) % 7, Locale.NarrowFormat) } }
+                    Repeater { model: 7; Quiet { required property int index; Layout.fillWidth: true; Layout.preferredWidth: 1; horizontalAlignment: Text.AlignHCenter; text: Qt.locale().dayName((root.firstDay + index) % 7, Locale.NarrowFormat) } }
                     Repeater {
                         model: 42
                         Item {
@@ -268,6 +268,7 @@ PlasmoidItem {
                             readonly property date day: new Date(root.shown.getFullYear(), root.shown.getMonth(), 1 - (root.shown.getDay() - root.firstDay + 7) % 7 + index)
                             readonly property bool today: day.toDateString() === root.now.toDateString()
                             Layout.fillWidth: true
+                            Layout.preferredWidth: 1
                             Layout.preferredHeight: 28
                             Rectangle { anchors.centerIn: parent; width: 26; height: 26; radius: 13; visible: parent.today; color: Theme.accentStrong }
                             Label13 { anchors.centerIn: parent; text: parent.day.getDate(); opacity: parent.day.getMonth() === root.shown.getMonth() ? 1 : 0.35; font.weight: parent.today ? Font.Bold : Font.Normal }
