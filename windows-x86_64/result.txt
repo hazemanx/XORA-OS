@@ -1,0 +1,46 @@
+x86_64, page size 4096, 4 cores
+RuntimeError("Setting up didn't finish (code 0). Try again.")
+{"ok": false, "message": "Setting up didn't finish (code 0). Try again."}
+{"ok": true, "supported": true, "installed": false, "busy": true, "step": "", "part": 0.0, "error": "", "engineSize": 0, "apps": []}
+note  engine installed in 16 s
+FAIL  engine
+  File "/home/runner/.local/share/xora/windows/engine/umu/umu-run/umu/umu_runtime.py", line 244, in _install_umu
+    move(parts, tempdir)
+  File "/usr/lib/python3.12/shutil.py", line 906, in move
+    copy_function(src, real_dst)
+  File "/usr/lib/python3.12/shutil.py", line 475, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+  File "/usr/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/.cache/umu/.go4bzt4_/SteamLinuxRuntime_4.tar.xz.parts'
+ERROR: [Errno 2] No such file or directory: '/home/runner/.local/share/xora/windows/engine/umu/steamrt4/toolmanifest.vdf'
+Traceback (most recent call last):
+  File "/home/runner/.local/share/xora/windows/engine/umu/umu-run/__main__.py", line 95, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/runner/.local/share/xora/windows/engine/umu/umu-run/__main__.py", line 90, in main
+    return umu_run(args)
+           ^^^^^^^^^^^^^
+  File "/home/runner/.local/share/xora/windows/engine/umu/umu-run/umu/umu_run.py", line 1046, in umu_run
+    command: tuple[str, ...] = build_command(env, layer, opts)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/share/xora/windows/engine/umu/umu-run/umu/umu_run.py", line 380, in build_command
+    if (launch_client := layer.launch_client) and env.get("UMU_CONTAINER_NSENTER") == "1":
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/share/xora/windows/engine/umu/umu-run/umu/umu_runtime.py", line 621, in launch_client
+    if self.runtime:
+       ^^^^^^^^^^^^
+  File "/home/runner/.local/share/xora/windows/engine/umu/umu-run/umu/umu_runtime.py", line 583, in runtime
+    self._runtime = self._resolve(self._shim)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/share/xora/windows/engine/umu/umu-run/umu/umu_runtime.py", line 576, in _resolve
+    return CompatLayer(self.required_runtime.path, shim)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/share/xora/windows/engine/umu/umu-run/umu/umu_runtime.py", line 553, in __init__
+    with Path(path).joinpath("toolmanifest.vdf").open(encoding="utf-8") as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/.local/share/xora/windows/engine/umu/steamrt4/toolmanifest.vdf'
