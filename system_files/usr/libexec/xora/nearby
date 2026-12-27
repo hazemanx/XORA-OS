@@ -511,8 +511,9 @@ class Service:
             if j["way"] == "in":
                 j["folder"] = downloads()
         elif st in ("Rejected", "Cancelled", "Disconnected"):
+            asked = j["state"] == "waiting"         # some phones just hang up to say no
             j["state"] = "stopped" if j.get("cancel") else "failed"
-            j["message"] = f"{j['who']} said no." if st == "Rejected" else "The other side stopped."
+            j["message"] = f"{j['who']} said no." if st == "Rejected" or asked else "The other side stopped."
         j["at"] = time.time()
 
     # -- what the window asks --
