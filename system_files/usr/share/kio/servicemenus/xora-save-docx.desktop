@@ -4,7 +4,7 @@ Type=Service
 X-KDE-ServiceTypes=KonqPopupMenu/Plugin
 MimeType=application/vnd.oasis.opendocument.text;application/msword;application/rtf;text/rtf;
 X-KDE-Submenu=Save As
-TryExec=soffice
+TryExec=/var/lib/flatpak/exports/bin/org.onlyoffice.desktopeditors
 Actions=go;
 
 [Desktop Action go]

@@ -1,0 +1,13 @@
+# XORA: Save As > Pictures (PNG). Made by build; see /usr/libexec/xora/convert-as.
+[Desktop Entry]
+Type=Service
+X-KDE-ServiceTypes=KonqPopupMenu/Plugin
+MimeType=application/pdf;
+X-KDE-Submenu=Save As
+TryExec=pdftoppm
+Actions=go;
+
+[Desktop Action go]
+Name=Pictures (PNG)
+Icon=image-png
+Exec=/usr/libexec/xora/convert-as pdfpng save %F

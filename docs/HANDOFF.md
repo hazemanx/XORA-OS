@@ -70,6 +70,14 @@ Tests: `tests/care.sh`; report `care.txt`, shots 30-45.
   clock card on the test machine; cause not found yet. Firmware updates aren't
   in Software Update yet (the App Store shows them).
 
+## Send as / Save As for documents (2026-12-26)
+`convert-as` also turns PDF pages into PNG or JPEG pictures (`pdfpng`,
+`pdfjpeg`; more than one page goes into a "<name> Pages" folder) and Word,
+Excel, PowerPoint, OpenDocument and text files into PDF, using the converter
+inside the Office app (`x2t` in the ONLYOFFICE Flatpak) with no window and no
+network. No LibreOffice needed. Quick test on Intel and ARM: "Send as check"
+workflow, `tests/convert.sh`.
+
 ## Terminal + Developer Tools (run 64, verified)
 - **Terminal** is a standard app again (Konsole kept from the base, named
   "Terminal", XORA profile: Breeze colours, 12 pt mono, no in-window menu bar
