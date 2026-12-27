@@ -1,0 +1,15 @@
+name: Probe
+on:
+  push:
+    branches: [probe]
+permissions: {contents: read}
+jobs:
+  p:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          podman run --rm ghcr.io/hazemanx/xora-os-pc:preview-candidate bash -c '
+          rpm -q plasma-setup; ls -la /usr/share/wallpapers /usr/share/wallpapers/Next/contents /usr/share/wallpapers/Next/contents/*
+          rpm -ql plasma-setup | grep -vE "locale|licenses" | head -80
+          grep -rlaE "Plasma Desktop</b>|XORA OS</b>|Welcome to<br" /usr/bin /usr/libexec /usr/lib64/qt6 /usr/lib64/*setup* /usr/share/plasma* /usr/share/kpackage 2>/dev/null | head
+          for f in $(rpm -ql plasma-setup | grep -E "\.so|/bin/|libexec"); do [ -f $f ] && echo "$f $(grep -c "Plasma Desktop" $f)"; done'
