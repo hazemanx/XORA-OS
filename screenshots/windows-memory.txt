@@ -1,0 +1,18 @@
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'ps -eo rss,comm --sort=-rss | head -14; free -m'
+  RSS COMMAND
+586244 plasmashell
+231836 polkit-kde-auth
+219120 kwin_wayland
+195536 xora-hub
+85060 explorer.exe
+56572 notepad++.exe
+42684 python3
+39692 python3
+38612 krunner
+34812 kded6
+33096 systemd-journal
+31164 umu.exe
+29616 tabtip.exe
+               total        used        free      shared  buff/cache   available
+Mem:            3890        1838         118          75        2284        2051
+Swap:           3889        1228        2661
