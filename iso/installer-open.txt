@@ -1,41 +1,41 @@
-12:34:50,994 INF misc: Writing the runtime configuration to: /run/anaconda/anaconda.conf
-12:34:51,004 INF core.dbus: Connecting to the Anaconda bus at unix:path=/tmp/dbus-hAs0sNw0bH,guid=3e3be722e5a3ab2e5975b83f6b3105eb.
-12:34:53,406 INF main: Found a kickstart file: /usr/share/anaconda/interactive-defaults.ks
-12:34:53,420 INF startup_utils: Parsing kickstart: /usr/share/anaconda/interactive-defaults.ks
-12:34:53,532 WRN kickstart: Command bootc will be parsed in DBus module.
-12:34:53,532 WRN kickstart: Command bootloader will be parsed in DBus module.
-12:34:53,556 DBG payload.rpmostreepayload: The flatpak source is not available.
-12:34:53,564 DBG anaconda: setting display mode to GUI
-12:34:53,570 DBG localization: setting locale to: en_US.UTF-8
-12:34:53,580 INF core.threads: Running Thread: AnaWaitForConnectingNMThread (140629503243968)
-12:34:53,580 DBG anaconda: changing display mode from GUI to GUI
-12:34:53,580 INF anaconda: Display mode is set to 'interactive graphical mode'.
-12:34:53,591 INF startup_utils: check_memory(): total:8014, needed:320
-12:34:53,591 INF startup_utils: check_memory(): total:8014, graphical:410
-12:34:53,596 INF network: got 0 NTP servers from DHCP
-12:34:53,599 INF core.threads: Thread Done: AnaWaitForConnectingNMThread (140629503243968)
-12:34:53,632 DBG core.storage: LABEL=OEMDRV matches [] for devicetree=None and disks_only=True
-12:34:53,633 INF core.threads: Running Thread: AnaStorageThread (140629503243968)
-12:34:53,639 INF core.threads: Running Thread: AnaTimeInitThread (140629477856960)
-12:34:53,668 DBG payload.manager: Restarting payload thread
-12:34:53,669 INF core.threads: Running Thread: AnaPayloadRestartThread (140629468415680)
-12:34:53,669 INF startup_utils: Geolocation is enabled.
-12:34:53,670 INF core.threads: Running Thread: AnaPayloadThread (140629460022976)
-12:34:53,670 INF core.threads: Thread Done: AnaPayloadRestartThread (140629468415680)
-12:34:53,677 DBG startup_utils: Skip the time synchronization.
-12:34:54,052 INF core.threads: Thread Done: AnaStorageThread (140629503243968)
-12:34:54,063 INF core.threads: Thread Done: AnaPayloadThread (140629460022976)
-12:34:54,201 INF startup_utils: Geoloc: using timezone determined by geolocation
-12:34:54,203 INF startup_utils: Geoloc: skipping locale because of use_geolocation configuration
-12:34:54,203 DBG ui.webui: Waiting for all threads to finish...
-12:34:54,204 DBG core.threads: Waiting for thread AnaTimeInitThread to exit
-12:35:04,079 INF core.threads: Thread Done: AnaTimeInitThread (140629477856960)
-12:35:04,080 DBG ui.webui: web-ui: starting cockpit web view
-12:35:04,081 DBG ui.webui: web-ui: watching webui-desktop pid on live environment
-12:35:04,083 WRN misc: /usr/lib64/python3.14/site-packages/gi/overrides/GLib.py:959: PyGIDeprecationWarning: Calling child_watch_add without priority as first argument is deprecated
+13:40:36,617 INF misc: Writing the runtime configuration to: /run/anaconda/anaconda.conf
+13:40:36,629 INF core.dbus: Connecting to the Anaconda bus at unix:path=/tmp/dbus-rucRn0uvZU,guid=86c4d5c515c4ec370664e61f6b311554.
+13:40:39,047 INF main: Found a kickstart file: /usr/share/anaconda/interactive-defaults.ks
+13:40:39,063 INF startup_utils: Parsing kickstart: /usr/share/anaconda/interactive-defaults.ks
+13:40:39,179 WRN kickstart: Command bootc will be parsed in DBus module.
+13:40:39,180 WRN kickstart: Command bootloader will be parsed in DBus module.
+13:40:39,205 DBG payload.rpmostreepayload: The flatpak source is not available.
+13:40:39,214 DBG anaconda: setting display mode to GUI
+13:40:39,220 DBG localization: setting locale to: en_US.UTF-8
+13:40:39,230 INF core.threads: Running Thread: AnaWaitForConnectingNMThread (140154462168768)
+13:40:39,230 DBG anaconda: changing display mode from GUI to GUI
+13:40:39,230 INF anaconda: Display mode is set to 'interactive graphical mode'.
+13:40:39,244 INF startup_utils: check_memory(): total:8012, needed:320
+13:40:39,245 INF startup_utils: check_memory(): total:8012, graphical:410
+13:40:39,247 INF network: got 0 NTP servers from DHCP
+13:40:39,252 INF core.threads: Thread Done: AnaWaitForConnectingNMThread (140154462168768)
+13:40:39,283 DBG core.storage: LABEL=OEMDRV matches [] for devicetree=None and disks_only=True
+13:40:39,284 INF core.threads: Running Thread: AnaStorageThread (140154462168768)
+13:40:39,289 INF core.threads: Running Thread: AnaTimeInitThread (140154235061952)
+13:40:39,311 DBG payload.manager: Restarting payload thread
+13:40:39,311 INF core.threads: Running Thread: AnaPayloadRestartThread (140154225620672)
+13:40:39,312 INF startup_utils: Geolocation is enabled.
+13:40:39,312 INF core.threads: Running Thread: AnaPayloadThread (140154217227968)
+13:40:39,313 INF core.threads: Thread Done: AnaPayloadRestartThread (140154225620672)
+13:40:39,319 DBG startup_utils: Skip the time synchronization.
+13:40:39,708 INF core.threads: Thread Done: AnaStorageThread (140154462168768)
+13:40:39,721 INF core.threads: Thread Done: AnaPayloadThread (140154217227968)
+13:40:40,773 INF startup_utils: Geoloc: using timezone determined by geolocation
+13:40:40,777 INF startup_utils: Geoloc: skipping locale because of use_geolocation configuration
+13:40:40,778 DBG ui.webui: Waiting for all threads to finish...
+13:40:40,778 DBG core.threads: Waiting for thread AnaTimeInitThread to exit
+13:40:49,737 INF core.threads: Thread Done: AnaTimeInitThread (140154235061952)
+13:40:49,737 DBG ui.webui: web-ui: starting cockpit web view
+13:40:49,737 DBG ui.webui: web-ui: watching webui-desktop pid on live environment
+13:40:49,739 WRN misc: /usr/lib64/python3.14/site-packages/gi/overrides/GLib.py:959: PyGIDeprecationWarning: Calling child_watch_add without priority as first argument is deprecated
   warnings.warn(
 
-12:35:04,087 WRN misc: /usr/lib64/python3.14/site-packages/gi/events.py:803: DeprecationWarning: 'asyncio.AbstractEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+13:40:49,741 WRN misc: /usr/lib64/python3.14/site-packages/gi/events.py:803: DeprecationWarning: 'asyncio.AbstractEventLoopPolicy' is deprecated and slated for removal in Python 3.16
   AbstractEventLoopPolicy = getattr(asyncio, "AbstractEventLoopPolicy", object)
 
 
