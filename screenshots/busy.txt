@@ -1,0 +1,32 @@
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'cat /tmp/busy.txt'
+top - 08:43:39 up 7 min,  2 users,  load average: 0.53, 0.54, 0.30
+Tasks: 221 total, 1 running, 220 sleep, 0 d-sleep, 0 stopped, 0 zombie
+%Cpu(s):  1.9 us,  1.7 sy,  0.0 ni, 95.9 id,  0.1 wa,  0.1 hi,  0.1 si,  0.1 st 
+MiB Mem :   3890.6 total,    514.0 free,   1239.1 used,   2458.9 buff/cache     
+MiB Swap:   3890.0 total,   3890.0 free,      0.0 used.   2651.4 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+      1 root      20   0   43372  22620  12240 S   1.1   0.6   0:04.80 systemd
+    577 root      20   0   51448  20940  18528 S   0.6   0.5   0:00.78 systemd+
+    683 systemd+  20   0   15908   7256   6188 S   0.2   0.2   0:00.37 systemd+
+    901 root      16  -4   21564   3520   2500 S   0.2   0.1   0:00.08 auditd
+   1742 dbus      20   0    7804   5892   3092 S   0.2   0.1   0:00.62 dbus-br+
+   1867 root      20   0   20012  11760   8736 S   0.2   0.3   0:00.35 systemd+
+   1935 root      20   0    9192   6736   5572 S   0.2   0.2   0:00.10 sshd
+   5129 root      20   0   15988   7596   6476 S   0.2   0.2   0:00.02 systemd+
+   5130 root      20   0   16088   7304   6196 S   0.2   0.2   0:00.02 systemd+
+
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+NEXT                          LEFT LAST                          PASSED UNIT                         ACTIVATES
+Sun 2026-12-27 08:50:48 UTC   7min -                                  - systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
+Mon 2026-12-28 00:00:00 UTC    15h -                                  - unbound-anchor.timer         unbound-anchor.service
+Mon 2026-12-28 00:05:02 UTC    15h -                                  - fstrim.timer                 fstrim.service
+Mon 2026-12-28 00:08:27 UTC    15h -                                  - logrotate.timer              logrotate.service
+Mon 2026-12-28 05:48:11 UTC    21h -                                  - rpm-ostree-countme.timer     rpm-ostree-countme.service
+Sun 2027-01-03 01:00:00 UTC 6 days -                                  - raid-check.timer             raid-check.service
+-                                - Sun 2026-12-27 08:37:55 UTC 5min ago xora-first-boot-apps.timer   xora-first-boot-apps.service
+
+7 timers listed.
+Pass --all to see loaded but inactive timers, too.
