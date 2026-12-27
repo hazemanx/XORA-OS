@@ -11,11 +11,16 @@
 #   phone-sync toggle KIND  turn Photos, Documents or Music on or off, or
 #                           "computer": keep copies here instead of the drive
 #
+#   phone-sync space DAYS      how much room photos older than DAYS take up
+#   phone-sync freespace DAYS  delete those from the phone, each one only
+#                           after its copy on the drive was read back and
+#                           matches (see "backup freephone"). Never automatic.
+#
 # What gets copied: Photos & Videos (DCIM, Pictures, Movies), Documents
 # (Documents, Download) and Music. They go straight to the backup drive
 # (/usr/libexec/xora/backup), so they take no room on this computer; or, if
 # the user chose that, into ~/Phone Backup/<phone name>/. Only new or changed
-# files are copied; nothing on the phone is changed or deleted, and files
+# files are copied; copying changes nothing on the phone, and files
 # deleted on the phone stay in the backup.
 #
 # Test machines: XORA_SYNC_TEST_SOURCE=<folder> stands in for a phone.
@@ -220,6 +225,36 @@ case "${1:-status}" in
             backup_one "${id}" "${name}"
         done
         ;;
+    space|freespace)
+        days="${2:-30}"; [[ "${days}" =~ ^[0-9]+$ ]] || exit 2
+        line="$(phones | awk -F'\t' '$3 == 1' | head -1)"
+        [[ -n "${line}" ]] || { echo '{"ok":false,"message":"Your phone isn'"'"'t nearby.","count":0,"size":0}'; exit 0; }
+        IFS=$'\t' read -r id name _ <<< "${line}"
+        if [[ "$1" == freespace ]]; then
+            to_drive || { echo '{"ok":false,"message":"Turn off \"Keep phone copies on this computer\" first: old photos move to your backup drive."}'; exit 0; }
+            drive_ready || { echo '{"ok":false,"message":"Plug in your backup drive first."}'; exit 0; }
+            exec 9> "${LOCK}"; flock -w 3 9 || { echo '{"ok":false,"message":"Your phone is being backed up. Try again when it'"'"'s done."}'; exit 0; }
+            echo running > "${STATE}/${id}.busy"
+        fi
+        mnt="$(mount_phone "${id}")" || { rm -f "${STATE}/${id}.busy"; echo '{"ok":false,"message":"The phone'"'"'s photos couldn'"'"'t be opened. Unlock it and try again.","count":0,"size":0}'; exit 0; }
+        res="$(storage_roots "${mnt}" | while read -r root; do
+            [[ -d "${root}/DCIM" ]] || continue
+            if [[ "$1" == space ]]; then "${BACKUP}" phonespace "${root}/DCIM" "${days}"
+            else "${BACKUP}" freephone "${name}" "${days}" "${root}/DCIM" 9>&-; fi
+        done)"
+        unmount_phone "${id}"; [[ "$1" == freespace ]] && rm -f "${STATE}/${id}.busy"
+        agg="$(python3 -c '
+import json, sys
+r = [json.loads(l) for l in sys.argv[2].splitlines() if l.startswith("{")]
+if sys.argv[1] == "space":
+    print(json.dumps({"ok": True, "count": sum(x["count"] for x in r), "size": sum(x["size"] for x in r)}))
+else:
+    print(json.dumps({"ok": any(x["ok"] for x in r), "message": " ".join(dict.fromkeys(x["message"] for x in r)) or "No photos found.",
+                      "count": sum(x["count"] for x in r), "freed": sum(x["freed"] for x in r)}))' "$1" "${res}")"
+        echo "${agg}"
+        [[ "$1" == freespace ]] && notify "${name}" "$(sed -nE 's/.*"message": "([^"]*)".*/\1/p' <<< "${agg}")"
+        true
+        ;;
     toggle)
         case "${2:-}" in
             photos)    cur="$(cfg What photos true)" ;;
@@ -232,5 +267,5 @@ case "${1:-status}" in
         esac
         set_cfg What "$2" "$([[ ${cur} == true ]] && echo false || echo true)"
         ;;
-    *) echo "usage: phone-sync status|now|auto|toggle KIND" >&2; exit 2 ;;
+    *) echo "usage: phone-sync status|now|auto|space DAYS|freespace DAYS|toggle KIND" >&2; exit 2 ;;
 esac

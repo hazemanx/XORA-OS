@@ -1,0 +1,98 @@
+#!/usr/bin/python3
+"""XORA Get Apps: a short, hand-picked list from features/catalog.json.
+
+  get-apps status       the list, what's installed and what this computer can run
+  get-apps get ID...    install (ID can be a whole category, "@Video")
+  get-apps remove ID
+
+The App Store has everything else. Installs through Flathub, like the store.
+"""
+import fcntl, json, os, subprocess, sys, time
+
+CATALOG = "/usr/share/xora/features.json"
+RUN = os.environ.get("XDG_RUNTIME_DIR", "/tmp")
+CACHE = os.path.join(os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache"), "xora")
+JOB = os.path.join(RUN, "xora-get-apps.json")
+
+
+def sh(*c, timeout=60):
+    try:
+        p = subprocess.run(c, capture_output=True, text=True, timeout=timeout)
+        return p.returncode, p.stdout, p.stderr
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return 1, "", str(e)
+
+
+def catalog():
+    with open(CATALOG) as f:
+        c = json.load(f)
+    return [x for x in c["features"] if x["install"]["type"] == "flatpak" and x.get("category")]
+
+
+def offered():
+    """What Flathub has for this kind of computer; asked at most once a day."""
+    path = os.path.join(CACHE, "flathub.json")
+    try:
+        if time.time() - os.path.getmtime(path) < 86400:
+            with open(path) as f:
+                return set(json.load(f))
+    except (OSError, ValueError):
+        pass
+    rc, out, _ = sh("flatpak", "remote-ls", "--system", "--app", "--columns=application", "flathub", timeout=90)
+    ids = set(out.split())
+    if rc == 0 and ids:
+        os.makedirs(CACHE, exist_ok=True)
+        with open(path, "w") as f:
+            json.dump(sorted(ids), f)
+    return ids
+
+
+def job():
+    try:
+        with open(JOB) as f:
+            j = json.load(f)
+        return j if os.path.exists(f"/proc/{j['pid']}") else {"message": j.get("message", "")}
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
+def note(**k):
+    with open(JOB + ".new", "w") as f:
+        json.dump(dict(k, pid=os.getpid()), f)
+    os.replace(JOB + ".new", JOB)
+
+
+def main(a):
+    if a[:1] == ["status"]:
+        have, can, j = set(sh("flatpak", "list", "--app", "--columns=application")[1].split()), offered(), job()
+        r = {"ok": True, "online": bool(can), "now": j.get("now", ""), "queue": j.get("queue", []), "message": j.get("message", ""),
+             "apps": [{"id": x["id"], "name": x["name"], "what": x["what"], "category": x["category"], "size": x.get("approx_size_mb", 0) * 1e6,
+                       "installed": x["install"]["id"] in have, "runs": not can or x["install"]["id"] in can or x["install"]["id"] in have}
+                      for x in catalog()]}
+    elif a[:1] == ["get"] and len(a) > 1:
+        lock = open(os.path.join(RUN, "xora-get-apps.lock"), "w")
+        fcntl.flock(lock, fcntl.LOCK_EX)            # one after another
+        can = offered()
+        todo = [x for x in catalog() if (x["id"] in a or "@" + x["category"] in a) and (not can or x["install"]["id"] in can)]
+        bad = []
+        for n, x in enumerate(todo):
+            note(now=x["id"], queue=[y["id"] for y in todo[n + 1:]])
+            rc, _, e = sh("flatpak", "install", "--system", "--noninteractive", "-y", "flathub", x["install"]["id"], timeout=3600)
+            if rc != 0:
+                print(e, file=sys.stderr)
+                bad.append(x["name"])
+        msg = f"Couldn't get {', '.join(bad)}. Check your internet connection and try again." if bad else ""
+        note(message=msg)
+        r = {"ok": not bad, "message": msg}
+    elif a[:1] == ["remove"] and len(a) == 2:
+        x = next((x for x in catalog() if x["id"] == a[1]), None)
+        rc = sh("flatpak", "uninstall", "--system", "--noninteractive", "-y", x["install"]["id"], timeout=600)[0] if x else 1
+        r = {"ok": rc == 0, "message": f"{x['name']} was removed." if rc == 0 else "That couldn't be removed."}
+    else:
+        print(__doc__)
+        return 2
+    print(json.dumps(r))
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

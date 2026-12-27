@@ -1,4 +1,4 @@
-// XORA: Software Update, Backups, Phone. Plain look; the design phase restyles it.
+// XORA: Software Update, Backups, Phone, Nearby, Get Apps, Windows Apps. Plain look; the design phase restyles it.
 import QtQuick
 import QtQuick.Window
 import org.xora.ui
@@ -14,7 +14,10 @@ Window {
     readonly property var pages: [
         { id: "update", name: "Software Update", file: "UpdatePage.qml" },
         { id: "backups", name: "Backups", file: "BackupPage.qml" },
-        { id: "phone", name: "Phone", file: "PhonePage.qml" }]
+        { id: "phone", name: "Phone", file: "PhonePage.qml" },
+        { id: "nearby", name: "Nearby", file: "NearbyPage.qml" },
+        { id: "apps", name: "Get Apps", file: "AppsPage.qml" },
+        { id: "windows", name: "Windows Apps", file: "WindowsPage.qml" }]
 
     Shortcut { sequences: [StandardKey.Close]; onActivated: Qt.quit() }
 

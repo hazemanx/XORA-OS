@@ -27,6 +27,10 @@
   backup ready                  can the drive take something right now?
   backup phone NAME PATH...     phone files straight to the drive, nothing kept
                                 on this computer
+  backup phonespace DCIM DAYS   how much old photos take up on the phone
+  backup freephone NAME DAYS DCIM   delete photos older than DAYS from the
+                                phone, each only after its copy on the drive has
+                                been read back and matches exactly
   backup restore ID PATH        bring a file or folder back, into ~/Restored
                                 (all three take --from NAME for backups that
                                 another computer made on this drive)
@@ -493,6 +497,85 @@ def phone(name, paths):
     return {"ok": rc == 0, "message": "" if rc == 0 else "The copy stopped early. " + trouble(e), "copied": n}
 
 
+PHOTO = (".jpg", ".jpeg", ".png", ".heic", ".heif", ".dng", ".webp", ".gif", ".avif",
+         ".mp4", ".mov", ".m4v", ".3gp", ".mkv", ".webm")
+
+
+def old_photos(dcim, days):
+    """Photos and videos on the phone that are at least this many days old."""
+    found, limit = {}, time.time() - days * 86400
+    for top, dirs, names in os.walk(dcim):
+        dirs[:] = [d for d in dirs if not d.startswith(".")]
+        for n in names:
+            p = os.path.join(top, n)
+            if n.startswith(".") or not n.lower().endswith(PHOTO) or os.path.islink(p):
+                continue
+            st = os.stat(p)
+            if st.st_mtime < limit:
+                found[os.path.relpath(p, dcim)] = st
+    return found
+
+
+def free_phone(name, days, dcim):
+    """Delete old photos from the phone, each one only after reading its copy
+    back from the drive and finding it identical to the one on the phone."""
+    dcim, days = os.path.normpath(dcim), max(7, int(days))
+    none = {"freed": 0, "count": 0, "kept": 0}
+    if os.path.basename(dcim) != "DCIM" or not os.path.isdir(dcim):
+        return {"ok": False, "message": "The phone's photos couldn't be opened.", **none}
+    first = phone(name, [dcim])                 # anything new goes to the drive first
+    if not first["ok"]:
+        return {"ok": False, "message": "Nothing was deleted. " + first["message"], **none}
+    hold, where, err = begin()
+    if err:
+        return {"ok": False, "message": err, **none}
+    old = old_photos(dcim, days)
+    if not old:
+        return {"ok": True, "message": f"No photos older than {days} days on {name}.", **none}
+    tag = "name:" + (re.sub(r"[,\n]", " ", name).strip() or "Phone")
+    snaps = sorted((x for x in snapshots(where)[1] if tag in (x.get("tags") or [])), key=when, reverse=True)
+    storage = os.path.basename(os.path.dirname(dcim))
+    freed = count = 0
+    left = dict(old)
+    for x in snaps[:3]:
+        top = next((p for p in x["paths"] if os.path.basename(p) == "DCIM" and os.path.basename(os.path.dirname(p)) == storage), None) \
+            or next((p for p in x["paths"] if os.path.basename(p) == "DCIM" and len([q for q in x["paths"] if os.path.basename(q) == "DCIM"]) == 1), None)
+        if not top or not left:
+            continue
+        base, env = command(where)
+        p = subprocess.Popen(base + ["dump", "--no-lock", "--archive", "tar", f"{x['short_id']}:{top}", "/"],
+                             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=env)
+        try:
+            with tarfile.open(fileobj=p.stdout, mode="r|") as t:
+                for m in t:
+                    rel = os.path.normpath(m.name.lstrip("/"))
+                    st = left.get(rel)
+                    if not st or not m.isreg() or m.size != st.st_size:
+                        continue
+                    full = os.path.join(dcim, rel)
+                    job(f"Checking and freeing photos on {name} ({count + 1} of {len(old)})")
+                    with open(full, "rb") as f:
+                        if hashed(t.extractfile(m)) != hashed(f):
+                            continue
+                    now = os.stat(full)
+                    if (now.st_size, now.st_mtime) != (st.st_size, st.st_mtime):
+                        continue
+                    os.unlink(full)
+                    del left[rel]
+                    freed, count = freed + st.st_size, count + 1
+        except (OSError, tarfile.TarError):
+            break                               # phone or drive went away: stop, delete nothing more
+        finally:
+            p.kill()
+            p.stdout.close()
+            p.wait()
+    space = f"{freed / 1e9:.1f} GB" if freed >= 1e9 else f"{max(1, round(freed / 1e6))} MB"
+    text = f"{count} photos and videos are now only on your drive. {name} has {space} more room." if count else "Nothing was deleted."
+    if left:
+        text += f" {len(left)} stayed on the phone because their copies couldn't be checked."
+    return {"ok": count > 0, "message": text, "freed": freed, "count": count, "kept": len(left)}
+
+
 # ---- archive: move big things off this computer --------------------------
 STANDARD = ("Desktop", "Documents", "Downloads", "Music", "Pictures", "Videos", "Public", "Templates", "Phone Backup")
 JOB = os.path.join(RUNTIME, "xora-backup-job.json")
@@ -884,6 +967,11 @@ def main(a):
             say("Archive" if r["ok"] else "Archive didn't finish", r["message"])
     elif cmd == "phone" and len(rest) >= 2:
         r = phone(rest[0], rest[1:])
+    elif cmd == "phonespace" and len(rest) == 2:
+        o = old_photos(rest[0], max(7, int(rest[1])))
+        r = {"ok": True, "count": len(o), "size": sum(x.st_size for x in o.values())}
+    elif cmd == "freephone" and len(rest) == 3:
+        r = free_phone(*rest)
     elif cmd == "ready":
         c, d = chosen()
         ok = bool(d) and not (c.get("locked") and not read_secret(KEYFILE))
