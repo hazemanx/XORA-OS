@@ -1,0 +1,22 @@
+NAME      SIZE FSTYPE LABEL
+nbd0       60G        
+├─nbd0p1  600M vfat   
+├─nbd0p2    2G ext4   
+└─nbd0p3 57.4G btrfs  anaconda
+== /dev/nbd0p1
+/tmp/tmp.noBkCTqvxR/m/EFI/fedora/grubia32.efi
+/tmp/tmp.noBkCTqvxR/m/EFI/fedora/grubx64.efi
+/tmp/tmp.noBkCTqvxR/m/EFI/fedora/mmia32.efi
+/tmp/tmp.noBkCTqvxR/m/EFI/fedora/shimia32.efi
+/tmp/tmp.noBkCTqvxR/m/EFI/fedora/mmx64.efi
+/tmp/tmp.noBkCTqvxR/m/EFI/fedora/shim.efi
+/tmp/tmp.noBkCTqvxR/m/EFI/fedora/shimx64.efi
+/tmp/tmp.noBkCTqvxR/m/EFI/BOOT/fbia32.efi
+/tmp/tmp.noBkCTqvxR/m/EFI/BOOT/fbx64.efi
+14M	/tmp/tmp.noBkCTqvxR/m
+== /dev/nbd0p2
+252M	/tmp/tmp.noBkCTqvxR/m
+== /dev/nbd0p3
+[origin]
+container-image-reference=ostree-unverified-registry:ghcr.io/hazemanx/xora-os-pc:preview
+7.5G	/tmp/tmp.noBkCTqvxR/m
