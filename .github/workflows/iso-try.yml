@@ -31,14 +31,21 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm; sleep 2; sudo chmod 666 /dev/kvm
           ls /usr/share/OVMF
-      - name: Get the ISO
+      - name: Which ISO
+        id: which
         env:
           GH_TOKEN: ${{ github.token }}
           RUN: ${{ inputs.run }}
         run: |
           # Without a run given, the newest ISO there is.
           [[ -n "${RUN}" ]] || RUN="$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?name=XORA-OS-PC.iso&per_page=1" --jq '.artifacts[0].workflow_run.id')"
-          echo "ISO from run ${RUN}"; gh run download "${RUN}" -R "${GITHUB_REPOSITORY}" -n XORA-OS-PC.iso -D iso; ls -lh iso
+          echo "ISO from run ${RUN}"; echo "run=${RUN}" >> "${GITHUB_OUTPUT}"
+      - uses: actions/download-artifact@v8
+        with:
+          name: XORA-OS-PC.iso
+          path: iso
+          run-id: ${{ steps.which.outputs.run }}
+          github-token: ${{ github.token }}
       - name: Start, install, start again
         run: |
           bash tests/iso/run.sh "$(find iso -name '*.iso' | head -1)" shots
@@ -54,7 +61,14 @@ jobs:
             git -C /tmp/b push -q origin ci-logs && exit 0; sleep $((n * 5))
           done; exit 1
       - name: Make this the preview version computers update to
-        if: success() && inputs.promote
+        # When only the test changed, still fine: the newest ISO was made from
+        # the candidate, unless a newer ISO build has pushed another one since.
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRIED: ${{ steps.which.outputs.run }}
         run: |
+          NEWEST="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/iso.yml/runs?per_page=1" --jq '.workflow_runs[0].id')"
+          [[ "${NEWEST}" == "${TRIED}" ]] || { echo "a newer ISO build is under way; not publishing"; exit 0; }
           echo "${{ github.token }}" | skopeo login ghcr.io -u "${{ github.actor }}" --password-stdin
           skopeo copy --all "docker://${REPO}:preview-candidate" "docker://${REPO}:preview"

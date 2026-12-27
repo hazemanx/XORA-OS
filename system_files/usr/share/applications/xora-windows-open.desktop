@@ -2,7 +2,7 @@
 Type=Application
 Name=Windows Apps
 Comment=Open a Windows app
-Icon=application-x-ms-dos-executable
+Icon=xora-windows-apps
 Exec=/usr/libexec/xora/windows-apps open %f
 MimeType=application/vnd.microsoft.portable-executable;application/x-ms-dos-executable;application/x-msdownload;application/x-msi;application/x-ms-installer;
 NoDisplay=true
