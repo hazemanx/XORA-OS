@@ -46,7 +46,8 @@ more_tests() {
     # As a person: double-click it in Files, then the button.
     point() { printf '%s\n' "$@" > /tmp/point.txt; python3 .github/scripts/vmctl.py /tmp/point.txt shots > /dev/null 2>&1 || true; }
     vm "pkill -x xora-hub; pkill konsole; systemd-run --user --quiet --collect dolphin --new-window --select \$HOME/Downloads/npp.8.9.9.Installer.x64.exe"; sleep 14; shot "70-windows-app-in-files"
-    point "dclick 582 170"; sleep 12; shot "70-windows-apps-offer"
+    point "dclick 582 170"; sleep 5; shot "70-windows-app-asks"   # Files asks before starting any app
+    point "click 720 491"; sleep 10; shot "70-windows-apps-offer"
     ok "double-clicking an .exe in Files offers Windows Apps" "windows" "$(vm 'pgrep -af "[x]ora-hub windows"')"
     vm "pkill dolphin"; sleep 2; point "click 619 290"; sleep 15; shot "71-windows-apps-adding"
     ok "the button adds it" '"busy": true' "$(u "${H}/windows-apps status" 2> /dev/null)"
