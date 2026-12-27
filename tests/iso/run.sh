@@ -87,21 +87,22 @@ zerombr
 clearpart --all --initlabel --drives=vda
 autopart --type=btrfs --noswap
 rootpw --lock
+poweroff
 %include /usr/share/xora/installer/xora.ks
 EOF
 for p in $(pidof qemu-ga); do echo -1000 > /proc/$p/oom_score_adj; done
 mkdir -p /run/t; systemd-run --quiet --unit=xt bash -c "dbus-run-session -- anaconda --cmdline --kickstart /var/tmp/test.ks > /run/t/out 2>&1; echo \$? > /run/t/rc"'
 T0=$SECONDS; GONE=0; RC=none; PEAK=0
-while (( SECONDS - T0 < 2400 * (SLOW > 1 ? 3 : 1) )); do
+while kill -0 "$(cat "${W}/pid")" 2> /dev/null && (( SECONDS - T0 < 2400 * (SLOW > 1 ? 3 : 1) )); do
     sleep 15
     if S="$(vm 40 'cat /run/t/rc 2>/dev/null || echo running; free -m | awk "/^Mem:/{print \$3}"; tail -n1 /run/t/out | cut -c1-110' 2>/dev/null)"; then
         GONE=0; RC="$(sed -n 1p <<< "$S")"; M="$(sed -n 2p <<< "$S")"; (( ${M:-0} > PEAK )) && PEAK=$M
         echo "$((SECONDS - T0))s mem ${M} MB: $(sed -n 3p <<< "$S")"; [[ "${RC}" != running ]] && break
     else GONE=$((GONE + 1)); (( GONE > 5 )) && { RC=ended; break; }; fi
 done
-note "install took $((SECONDS - T0)) s, memory peak ${PEAK} MB, ended: ${RC}"
-shot 5-after-install
-vm 60 'tail -150 /run/t/out; echo ----; cat /tmp/anaconda.log /tmp/program.log 2>/dev/null | tail -300' > "${OUT}/install.log" 2>&1
+note "install took $((SECONDS - T0)) s, memory peak ${PEAK} MB"
+kill -0 "$(cat "${W}/pid")" 2> /dev/null && { shot 5-after-install; bad "the install didn't finish by itself"
+vm 60 'tail -150 /run/t/out; echo ----; cat /tmp/anaconda.log /tmp/program.log 2>/dev/null | tail -300' > "${OUT}/install.log" 2>&1; }
 stop
 
 echo "== 4. What's on the disk now"

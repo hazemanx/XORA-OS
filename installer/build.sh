@@ -29,6 +29,10 @@ DRACUT_NO_XATTR=1 dracut --force --zstd --reproducible --no-hostonly \
 sed -i 's/^livesys_session=.*/livesys_session=kde/' /etc/sysconfig/livesys
 grep -qx livesys_session=kde /etc/sysconfig/livesys
 systemctl enable livesys.service livesys-late.service
+# Straight to the desktop. (livesys edits Fedora's own sign-in file for this;
+# XORA has its own, so say it here.)
+printf '\n[Autologin]\nUser=liveuser\nSession=plasma\nRelogin=true\n' >> /etc/plasmalogin.conf
+cat /etc/plasmalogin.conf
 touch /etc/plasma-setup-done        # no "create your account" on the stick
 
 cp -rv /src/files/. /
