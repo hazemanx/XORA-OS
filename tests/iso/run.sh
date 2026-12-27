@@ -13,28 +13,37 @@ W="$(mktemp -d)"; R="${OUT}/result.txt"; : > "${R}"; BAD=0
 ok() { echo "ok    $*" | tee -a "${R}"; }
 bad() { echo "FAIL  $*" | tee -a "${R}"; BAD=1; }
 note() { echo "note  $*" | tee -a "${R}"; }
-QMP=/tmp/qmp.sock; QGA="${W}/qga.sock"
+QMP=/tmp/qmp.sock; QGA="${W}/qga.sock"; SLOW=1
 qemu-img create -q -f qcow2 "${W}/disk.qcow2" 60G
-cp /usr/share/OVMF/OVMF_VARS_4M.ms.fd "${W}/vars.fd"
+if [[ "$(uname -m)" == aarch64 ]]; then
+    # GitHub's ARM machines usually can't lend their processor: emulated, slow.
+    CODE=/usr/share/AAVMF/AAVMF_CODE.fd; cp /usr/share/AAVMF/AAVMF_VARS.fd "${W}/vars.fd"
+    if [[ -w /dev/kvm ]]; then M=(-machine virt,accel=kvm -cpu host); else M=(-machine virt -accel tcg,thread=multi -cpu max,pauth-impdef=on); SLOW=8; fi
+    PC=(qemu-system-aarch64 "${M[@]}" -device virtio-gpu-pci,xres=1440,yres=900)
+else
+    CODE=/usr/share/OVMF/OVMF_CODE_4M.ms.fd; cp /usr/share/OVMF/OVMF_VARS_4M.ms.fd "${W}/vars.fd"
+    PC=(qemu-system-x86_64 -machine q35,smm=on,accel=kvm -cpu host -global driver=cfi.pflash01,property=secure,value=on
+        -device virtio-vga,xres=1440,yres=900)
+fi
 
 start() {   # start usb | start disk
     local usb=()
     [[ "$1" == usb ]] && usb=(-drive "file=${ISO},format=raw,if=none,id=usb,snapshot=on"
         -device "usb-storage,bus=xhci.0,drive=usb,removable=on,bootindex=0")
     rm -f "${QMP}" "${QGA}"
-    qemu-system-x86_64 -machine q35,smm=on,accel=kvm -cpu host -smp 4 -m "${MEM:-8192}" \
-        -global driver=cfi.pflash01,property=secure,value=on \
-        -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.ms.fd \
+    "${PC[@]}" -smp 4 -m "${MEM:-8192}" \
+        -drive if=pflash,format=raw,readonly=on,file="${CODE}" \
         -drive if=pflash,format=raw,file="${W}/vars.fd" \
-        -device qemu-xhci,id=xhci -device usb-tablet,bus=xhci.0 "${usb[@]}" \
-        -drive file="${W}/disk.qcow2",if=none,id=disk -device virtio-blk-pci,drive=disk,bootindex=1 \
-        -device virtio-vga,xres=1440,yres=900 -display none \
+        -device qemu-xhci,id=xhci -device usb-tablet,bus=xhci.0 -device usb-kbd,bus=xhci.0 "${usb[@]}" \
+        -drive file="${W}/disk.qcow2",if=none,id=disk,cache=unsafe -device virtio-blk-pci,drive=disk,bootindex=1 \
+        -display none \
         -nic user,model=virtio-net-pci -device virtio-rng-pci -device virtio-serial-pci \
         -chardev socket,path="${QGA}",server=on,wait=off,id=qga0 \
         -device virtserialport,chardev=qga0,name=org.qemu.guest_agent.0 \
         -serial file:"${OUT}/serial-$1.log" -qmp unix:"${QMP}",server=on,wait=off \
         -pidfile "${W}/pid" -daemonize
 }
+nap() { sleep $(( $1 * SLOW )); }
 stop() { kill "$(cat "${W}/pid" 2>/dev/null)" 2>/dev/null; sleep 4; }
 trap 'stop; rm -rf "${W}"' EXIT
 qmp() { python3 "${HERE}/qga.py" qmp "${QMP}" "$1"; }
@@ -46,20 +55,22 @@ drive() { python3 "${HERE}/../../.github/scripts/vmctl.py" "$1" "${OUT}"; for f 
 echo "== 1. Start from the USB drive"
 start usb
 for i in 1 2 3 4 5 6; do sleep 5; shot "1-usb-start-${i}"; done
-if answer 420; then ok "starts from USB (answered about $((UP + 30)) s after power-on)"; else
+if answer $((420 * SLOW)); then ok "starts from USB (answered about $((UP + 30)) s after power-on)"; else
     shot 1-usb-stuck; bad "the USB drive never got to a running system"; tail -c 3000 "${OUT}/serial-usb.log"; exit 1; fi
+if [[ "$(uname -m)" == x86_64 ]]; then
 vm 60 'mokutil --sb-state' | tee -a "${R}"
 vm 60 'mokutil --sb-state' | grep -q enabled && ok "Secure Boot is on, and XORA starts with it" || bad "Secure Boot wasn't on in this test"
-for _ in $(seq 40); do vm 30 'pgrep -u liveuser -x plasmashell' > /dev/null && break; sleep 5; done
+fi
+for _ in $(seq $((40 * SLOW))); do vm 30 'pgrep -u liveuser -x plasmashell' > /dev/null && break; sleep 5; done
 vm 30 'pgrep -u liveuser -x plasmashell' > /dev/null && ok "desktop opens by itself, no password" || bad "no desktop on the USB"
-sleep 35; shot 2-welcome
+nap 35; shot 2-welcome
 vm 60 'pgrep -af live-welcome\|kdialog; free -m; df -h /run /var/tmp; cat /etc/anaconda/profile.d/xora.conf | head -5; systemctl --failed --no-pager' > "${OUT}/live.txt" 2>&1
 vm 60 'pkill kdialog; true'; sleep 3; shot 3-try-it
 
 echo "== 2. Open the installer"
 U='uid=$(id -u liveuser); runuser -u liveuser -- env XDG_RUNTIME_DIR=/run/user/$uid DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$uid/bus systemd-run --user --quiet --collect'
 vm 60 "${U} gtk-launch xora-install || ${U} liveinst"
-sleep 80; shot 4-installer
+nap 80; shot 4-installer
 vm 60 'pgrep -af anaconda | head' | tee "${OUT}/installer-processes.txt"
 grep -q anaconda "${OUT}/installer-processes.txt" && ok "the installer opens" || bad "the installer didn't open"
 if [[ -f "${HERE}/installer.txt" ]]; then drive "${HERE}/installer.txt"; fi
@@ -81,7 +92,7 @@ EOF
 for p in $(pidof qemu-ga); do echo -1000 > /proc/$p/oom_score_adj; done
 mkdir -p /run/t; systemd-run --quiet --unit=xt bash -c "dbus-run-session -- anaconda --cmdline --kickstart /var/tmp/test.ks > /run/t/out 2>&1; echo \$? > /run/t/rc"'
 T0=$SECONDS; GONE=0; RC=none; PEAK=0
-while (( SECONDS - T0 < 2400 )); do
+while (( SECONDS - T0 < 2400 * (SLOW > 1 ? 3 : 1) )); do
     sleep 15
     if S="$(vm 40 'cat /run/t/rc 2>/dev/null || echo running; free -m | awk "/^Mem:/{print \$3}"; tail -n1 /run/t/out | cut -c1-110' 2>/dev/null)"; then
         GONE=0; RC="$(sed -n 1p <<< "$S")"; M="$(sed -n 2p <<< "$S")"; (( ${M:-0} > PEAK )) && PEAK=$M
@@ -101,19 +112,19 @@ sudo modprobe nbd max_part=16; sudo qemu-nbd -r -c /dev/nbd0 "${W}/disk.qcow2"; 
 } > "${OUT}/disk.txt" 2>&1
 sudo qemu-nbd -d /dev/nbd0 > /dev/null; sleep 2
 cat "${OUT}/disk.txt"
-grep -q 'xora-os-pc:preview' "${OUT}/disk.txt" && ok "XORA is on the disk and gets updates from its own source" || bad "no XORA install found on the disk"
+grep -qE 'xora-os-(pc|arm):preview' "${OUT}/disk.txt" && ok "XORA is on the disk and gets updates from its own source" || bad "no XORA install found on the disk"
 
 echo "== 5. Unplug the USB and start the computer"
 start disk
 for i in 1 2 3 4 5 6 7 8; do sleep 5; shot "6-first-start-${i}"; done
-answer 240 && ok "the installed computer starts by itself (Secure Boot on)" || bad "the installed computer didn't answer"
-sleep 40; shot 7-first-screen
+answer $((240 * SLOW)) && ok "the installed computer starts by itself (Secure Boot on)" || bad "the installed computer didn't answer"
+nap 40; shot 7-first-screen
 [[ -f "${HERE}/wizard.txt" ]] && drive "${HERE}/wizard.txt"
 vm 90 'mokutil --sb-state; bootc status; systemctl --failed --no-pager; cat /etc/fstab; systemd-analyze; free -m; df -h / /var /boot; ls -l /etc/plasma-setup-done; getent passwd | tail -3; ls /var/home; loginctl list-sessions; cat /etc/os-release | head -4; hostname' > "${OUT}/installed.txt" 2>&1
 cat "${OUT}/installed.txt"
 if [[ -f "${HERE}/wizard.txt" ]]; then
     vm 60 'pgrep -x plasmashell > /dev/null && getent passwd 1000' && ok "account made in the welcome screens, and the desktop is up" || bad "didn't reach the desktop on the installed computer"
-    sleep 60; shot 9-installed-desktop
+    nap 60; shot 9-installed-desktop
 fi
 vm 60 'echo XORATEST > /var/tmp/x; systemctl reboot' > /dev/null 2>&1
 exit "${BAD}"

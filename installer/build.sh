@@ -6,6 +6,10 @@ set -euxo pipefail
 : "${PAYLOAD:?}" "${TRACK:?}"
 
 mkdir -p "$(realpath /root)" /var/lib/rpm-state
+case "$(uname -m)" in
+    x86_64)  CD=grub2-efi-x64-cdboot; GCD=gcdx64.efi; GRUB=grubx64.efi; BOOT=BOOTX64.EFI ;;
+    aarch64) CD=grub2-efi-aa64-cdboot; GCD=gcdaa64.efi; GRUB=grubaa64.efi; BOOT=BOOTAA64.EFI ;;
+esac
 
 # The copy to install. Files it shares with the live system are stored once
 # on the ISO, so this costs far less than its size.
@@ -16,7 +20,7 @@ podman images
 # Booting from a stick, the signed-in "try it" session, and the installer.
 dnf5 -y install dracut-live livesys-scripts anaconda-live firefox \
     libblockdev-btrfs libblockdev-lvm libblockdev-dm \
-    grub2-efi-x64-cdboot qemu-guest-agent
+    "${CD}" qemu-guest-agent
 kernel="$(find /usr/lib/modules -mindepth 1 -maxdepth 1 -type d -printf '%f\n')"
 test "$(wc -l <<< "${kernel}")" = 1
 DRACUT_NO_XATTR=1 dracut --force --zstd --reproducible --no-hostonly \
@@ -68,9 +72,9 @@ grep -q xora-install.desktop "${layout}"
 # Start-up files, laid out like Fedora's own ISOs, so Secure Boot stays on.
 mkdir -p /boot/efi
 cp -av /usr/lib/efi/*/*/EFI /boot/efi/
-cp -v /boot/efi/EFI/fedora/gcdx64.efi /boot/efi/EFI/BOOT/grubx64.efi
+cp -v "/boot/efi/EFI/fedora/${GCD}" "/boot/efi/EFI/BOOT/${GRUB}"
 rm -v /boot/efi/EFI/BOOT/fb*.efi
-test -f /boot/efi/EFI/BOOT/BOOTX64.EFI
+test -f "/boot/efi/EFI/BOOT/${BOOT}"
 mkdir -p /usr/lib/bootc-image-builder
 cp /src/iso.yaml /usr/lib/bootc-image-builder/iso.yaml
 dnf5 clean all
