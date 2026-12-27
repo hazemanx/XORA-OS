@@ -9,7 +9,8 @@ mkdir -p test shots; ssh-keygen -q -t ed25519 -N "" -f test/key
 truncate -s 24G disk.raw
 BOOTC=(sudo podman run --rm --privileged --pid=host --security-opt label=type:unconfined_t
     -v /dev:/dev -v /var/lib/containers:/var/lib/containers -v "$PWD:/out")
-OPTS=(--generic-image --root-ssh-authorized-keys /out/test/key.pub
+# Installed copies ask here for updates (see .github/workflows/arm.yml).
+OPTS=(--generic-image --target-imgref ghcr.io/hazemanx/xora-os-arm:preview --root-ssh-authorized-keys /out/test/key.pub
     --karg systemd.wants=sshd.service --karg systemd.mask=xora-first-boot-apps.timer
     --karg systemd.mask=flatpak-system-update.timer --karg console=tty0 --karg console=ttyAMA0)
 # The system disk is compressed as it's written (btrfs zstd, light setting).
@@ -83,6 +84,9 @@ as_user firefox about:blank; sleep 150; shot 5-browser; vm 'pkill firefox'; slee
 key meta_l; sleep 60; shot 6-apps; key esc
 as_user /usr/libexec/xora/xora-hub update; sleep 90; shot 7-software-update; vm 'pkill xora-hub'; sleep 5
 as_user /usr/libexec/xora/xora-hub backups; sleep 60; shot 8-backups; vm 'pkill xora-hub'; sleep 5
+as_user /usr/libexec/xora/xora-hub nearby; sleep 60; shot 9-nearby
+vm 'echo "nearby: $(systemd-run --user -M xora@ --quiet --wait --pipe --collect /usr/libexec/xora/nearby status | cut -c1-300)"; pkill xora-hub' | tee -a shots/result.txt
+key meta_l-n; sleep 60; shot 10-notification-center; key esc
 vm 'echo "scrcpy: $(/usr/lib/xora/scrcpy/scrcpy --version 2>&1 | head -1)"; adb --version | head -1
     echo "iphone: $(runuser -u xora -- /usr/libexec/xora/iphone-cable status)"
     echo "update: $(runuser -u xora -- /usr/libexec/xora/update status)"

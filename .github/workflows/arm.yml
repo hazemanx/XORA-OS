@@ -1,6 +1,7 @@
 ---
 # Builds the ARM image on GitHub's ARM machines and checks it.
-# Publishes nothing: no packages, no pushes to other branches.
+# When every check passes, it becomes the version ARM computers update to
+# (ghcr.io/hazemanx/xora-os-arm:preview).
 name: ARM build
 on:
   workflow_dispatch:
@@ -11,6 +12,7 @@ concurrency:
   cancel-in-progress: true
 permissions:
   contents: read
+  packages: write
 jobs:
   arm:
     name: Build XORA (radxa, aarch64)
@@ -39,7 +41,8 @@ jobs:
           [[ "${PIPESTATUS[0]}" == 0 ]] || exit 1
           # Repacking drops the version label, and without it the service that
           # updates the start-up files can't read the install record.
-          printf 'FROM %s\nLABEL org.opencontainers.image.version="44.%s"\n' "$I" "$(date -u +%Y%m%d)" \
+          # The second label is what Software Update shows as What's New.
+          printf 'FROM %s\nLABEL org.opencontainers.image.version="44.%s"\nLABEL os.xora.whatsnew="%s"\n' "$I" "$(date -u +%Y%m%d)" "$(tr -d '"$' < whatsnew.txt | paste -sd'|')" \
             | sudo podman build --pull=never -t "$I" -f - .
           sudo podman inspect "$I" --format '{{index .Labels "org.opencontainers.image.version"}}'
       - name: Check what made it in
@@ -61,3 +64,11 @@ jobs:
         with:
           name: arm-boot
           path: shots
+      - name: Make this the version ARM computers update to
+        run: |
+          R=ghcr.io/hazemanx/xora-os-arm
+          echo "${{ github.token }}" | sudo podman login ghcr.io -u "${{ github.actor }}" --password-stdin
+          sudo podman tag localhost/xora-os-radxa:latest "$R:preview"
+          for n in 1 2 3; do sudo podman push -q "$R:preview" && break; sleep 20; done
+          # A computer asks without signing in, so check exactly that.
+          sudo podman logout ghcr.io; skopeo inspect --no-tags "docker://$R:preview" | jq '{Name,Digest,Created,Labels:.Labels["os.xora.whatsnew"]}'
