@@ -438,12 +438,13 @@ def read_lnk(path):
                 n = struct.unpack_from("<H", d, at)[0]
                 at += 2
                 n *= 2 if flags & 128 else 1
-                text[key] = d[at:at + n].decode("utf-16le" if flags & 128 else "cp1252", "ignore")
+                text[key] = d[at:at + n].decode("utf-16le" if flags & 128 else "cp1252", "ignore").split("\0")[0].strip()
                 at += n
         if not target:                                  # some installers store only this block
             i = d.find(struct.pack("<II", 0x314, 0xA0000001), at)
             if i >= 0:
                 target = d[i + 268:i + 788].decode("utf-16le", "ignore").split("\0")[0]
+        target = target.split("\0")[0]
         return {"target": target, "args": text.get("args", "")} if target else None
     except (OSError, struct.error, ValueError):
         return None

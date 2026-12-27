@@ -5,7 +5,7 @@
 set -uo pipefail
 W=system_files/usr/libexec/xora/windows-apps; OUT="${1:-win}"; mkdir -p "${OUT}" "$HOME/Documents" "$HOME/Downloads"
 BAD=0; ok() { echo "ok    $*"; }; bad() { echo "FAIL  $*"; BAD=1; }
-shot() { import -window root "${OUT}/$1.png" 2>/dev/null; }
+shot() { xdotool mousemove 1279 799; import -window root "${OUT}/$1.png" 2>/dev/null; }
 sudo mkdir -p /usr/libexec/xora; sudo cp "$W" /usr/libexec/xora/
 W=/usr/libexec/xora/windows-apps
 echo "$(uname -m), page size $(getconf PAGESIZE), $(nproc) cores"
