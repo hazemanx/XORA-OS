@@ -1,0 +1,18 @@
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'ps -eo rss,comm --sort=-rss | head -14; free -m'
+  RSS COMMAND
+556484 plasmashell
+233140 polkit-kde-auth
+203152 kwin_wayland
+39080 krunner
+35676 kded6
+33968 systemd-journal
+31184 kwalletd6
+29184 kioworker
+25192 ksecretd
+24288 xdg-desktop-por
+19240 org_kde_powerde
+19108 flatpak-system-
+18824 kactivitymanage
+               total        used        free      shared  buff/cache   available
+Mem:            3892        1555        1324          48        1333        2337
+Swap:           3891        1229        2662

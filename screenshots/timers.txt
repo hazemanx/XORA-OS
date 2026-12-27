@@ -1,0 +1,23 @@
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemctl --user list-timers --all --no-pager; systemctl list-timers --all --no-pager'
+NEXT                         LEFT LAST                           PASSED UNIT                         ACTIVATES
+Sun 2026-12-27 10:46:43 UTC  7min Sun 2026-12-27 10:30:24 UTC  8min ago xora-phone-sync.timer        xora-phone-sync.service
+Sun 2026-12-27 11:03:39 UTC 24min -                                   - xora-update-check.timer      xora-update-check.service
+Mon 2026-12-28 10:23:57 UTC   23h Sun 2026-12-27 10:23:57 UTC 15min ago systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
+-                               - -                                   - flatpak-user-update.timer    -
+-                               - Sun 2026-12-27 10:21:13 UTC 18min ago grub-boot-success.timer      grub-boot-success.service
+-                               - -                                   - xora-backup.timer            xora-backup.service
+
+6 timers listed.
+NEXT                          LEFT LAST                           PASSED UNIT                         ACTIVATES
+Mon 2026-12-28 00:00:00 UTC    13h -                                   - unbound-anchor.timer         unbound-anchor.service
+Mon 2026-12-28 00:28:57 UTC    13h -                                   - logrotate.timer              logrotate.service
+Mon 2026-12-28 01:31:23 UTC    14h -                                   - fstrim.timer                 fstrim.service
+Mon 2026-12-28 10:03:47 UTC    23h -                                   - rpm-ostree-countme.timer     rpm-ostree-countme.service
+Mon 2026-12-28 10:29:34 UTC    23h Sun 2026-12-27 10:29:34 UTC  9min ago systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
+Sun 2027-01-03 01:00:00 UTC 6 days -                                   - raid-check.timer             raid-check.service
+-                                - -                                   - dnf-makecache.timer          dnf-makecache.service
+-                                - -                                   - flatpak-system-update.timer  -
+-                                - -                                   - rpm-ostreed-automatic.timer  -
+-                                - Sun 2026-12-27 10:17:13 UTC 22min ago xora-first-boot-apps.timer   xora-first-boot-apps.service
+
+10 timers listed.
