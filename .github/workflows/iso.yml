@@ -11,7 +11,7 @@ on:
     paths:
       - '.github/workflows/iso.yml'
       - 'installer/**'
-      - 'tests/iso/**'
+      - 'whatsnew.txt'
 concurrency:
   group: iso-${{ github.ref }}
   cancel-in-progress: true
@@ -66,7 +66,10 @@ jobs:
           image-ref: localhost/xora-live:latest
           iso-dest: XORA-OS-PC.iso
       - name: Name and fingerprint
+        env:
+          MADE: ${{ steps.iso.outputs.iso-dest }}
         run: |
+          mv "${MADE}" XORA-OS-PC.iso
           ls -lh XORA-OS-PC.iso; sha256sum XORA-OS-PC.iso | tee XORA-OS-PC.iso.sha256
           sudo podman image prune -af > /dev/null || true; df -h
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -81,38 +84,12 @@ jobs:
           archive: false
           retention-days: 90
   try:
-    name: Use it on a pretend PC
     needs: build
-    runs-on: ubuntu-24.04
-    timeout-minutes: 100
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: ublue-os/remove-unwanted-software@695eb75bc387dbcd9685a8e72d23439d8686cba6
-      - name: Install QEMU
-        run: |
-          sudo apt-get update; sudo apt-get install -y qemu-system-x86 qemu-utils ovmf imagemagick
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm; sleep 2; sudo chmod 666 /dev/kvm
-          ls /usr/share/OVMF
-      - uses: actions/download-artifact@v8
-        with:
-          name: XORA-OS-PC.iso
-      - name: Start, install, start again
-        run: |
-          ls -lh; bash tests/iso/run.sh "$(find . -name '*.iso' | head -1)" shots
-      - name: Keep the pictures where they can be read
-        if: always()
-        run: |
-          mkdir -p shots; echo "run ${GITHUB_RUN_ID} sha ${GITHUB_SHA}" > shots/run.txt
-          rm -f shots/*.ppm
-          for n in 1 2 3 4 5; do
-            rm -rf /tmp/b; git clone -q --depth 1 --branch ci-logs "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" /tmp/b
-            rm -rf /tmp/b/iso; cp -r shots /tmp/b/iso
-            git -C /tmp/b add -A; git -C /tmp/b -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "iso: run ${GITHUB_RUN_NUMBER}" || true
-            git -C /tmp/b push -q origin ci-logs && exit 0; sleep $((n * 5))
-          done; exit 1
-      - name: Make this the preview version computers update to
-        if: success()
-        run: |
-          echo "${{ github.token }}" | skopeo login ghcr.io -u "${{ github.actor }}" --password-stdin
-          skopeo copy --all "docker://${REPO}:preview-candidate" "docker://${REPO}:preview"
+    uses: ./.github/workflows/iso-try.yml
+    with:
+      run: ${{ github.run_id }}
+      promote: true
+    permissions:
+      contents: write
+      packages: write
+      actions: read
