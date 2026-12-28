@@ -1243,8 +1243,10 @@
 "Windows",
 "Mac"
 ],
-"how": "untested",
-"say": "No version for XORA. Try it with Windows Apps before you rely on it. Plugins need checking one by one.",
+"how": "tested",
+"say": "XORA has tested the 2026 version: it installs, plays, saves and exports. Your own plugins need checking one by one.",
+"arch": ["x86_64"],
+"arm": "Works on XORA computers with an Intel or AMD chip, not on ARM yet.",
 "files": [
 "flp"
 ]
@@ -1329,6 +1331,7 @@
 "Mac"
 ],
 "how": "native",
+"say": "XORA has tested it: get it from the App Store. It opens, plays, saves and exports your songs.",
 "flatpak": "fm.reaper.Reaper",
 "files": [
 "rpp"

@@ -1,0 +1,23 @@
+{
+ "about": "One tested setup per Windows app. windows-apps reads this when an installer is opened. match: the installer's own product name. engine: which translator to use when the usual one can't. fonts: Windows font names the app insists on, filled with the computer's own fonts. files: what a double-click opens in the app.",
+ "engines": {
+  "wine-11.23": {
+   "x86_64": {
+    "url": "https://github.com/Kron4ek/Wine-Builds/releases/download/11.23/wine-11.23-staging-amd64-wow64.tar.xz",
+    "sha256": "fc14d129e6c8944b2f0bfe92740ca114ddfd4c6c4b513703fb7eff6b050fcfc8"
+   }
+  }
+ },
+ "recipes": [
+  {
+   "id": "fl-studio",
+   "name": "FL Studio",
+   "match": "^FL Studio",
+   "engine": "wine-11.23",
+   "why": "FL Studio 26.1.4 and newer check their own signature; Wine reads it correctly since 11.21.",
+   "fonts": {"arialbd.ttf": "Liberation Sans:bold", "verdana.ttf": "Liberation Sans", "msgothic.ttc": "Noto Sans CJK JP"},
+   "main": "FL64.exe",
+   "files": {"flp": "FL Studio project"}
+  }
+ ]
+}
