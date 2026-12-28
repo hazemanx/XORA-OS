@@ -1,32 +1,32 @@
 == Day in the life ==
-Memory at the start: 1764 MB used of 3892
+Memory at the start: 1742 MB used of 3892
 Network: +++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'curl -sI -m 10 https://www.apple.com | head -1'
 HTTP/2 200 
 
 == Morning: browser + Files side by side ==
-Browser: 10762 /usr/lib64/firefox/firefox https://en.wikipedia.org/wi
-Memory with browser + Files: 2404 MB used of 3892
+Browser: 10737 /usr/lib64/firefox/firefox https://en.wikipedia.org/wi
+Memory with browser + Files: 2288 MB used of 3892
 
 == Coder ==
 Terminal app: Name=Terminal
 Before Developer Tools: git yes, python3 yes, gcc no, make no, node no, cargo no, 
-Install Developer Tools: Developer Tools are ready: C and C++ (gcc, clang), make and cmake, Node.js, Python, Rust, Go. (60 s)
+Install Developer Tools: Developer Tools are ready: C and C++ (gcc, clang), make and cmake, Node.js, Python, Rust, Go. (48 s)
 Compile and run: +++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'cd $HOME/Code && gcc hello.c -o hello && ./hello; node -e "console.log(\"Node works\")"; python3 -c "print(\"Python works\")"; echo "fn main(){println!(\"Rust works\");}" > hi.rs && rustc -o hi hi.rs && ./hi; make --version | head -1'|C works|Node works|Python works|Rust works|GNU Make 4.4.1|
 Saved and run: +++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'python3 $HOME/Code/hello.py'
 Hello, XORA
-Install VS Code from the store:  (49 s)
-Memory with VS Code: 2475 MB used of 3892
+Install VS Code from the store:  (50 s)
+Memory with VS Code: 2135 MB used of 3892
 
 == Office ==
-Memory with Office: 1696 MB used of 3892
+Memory with Office: 1623 MB used of 3892
 
 == Creator ==
-Install Kdenlive (video) + GIMP (photo) from the store:  (40 s)
-Memory with the video editor: 1462 MB used of 3892
-Memory with the photo editor: 1526 MB used of 3892
+Install Kdenlive (video) + GIMP (photo) from the store:  (37 s)
+Memory with the video editor: 1386 MB used of 3892
+Memory with the photo editor: 1431 MB used of 3892
 Music file: /var/home/xora/Send-test/Voice.mp3
 
 == Busy afternoon: browser, Files, Office, VS Code, Music all open ==
-Memory with five apps open: 2445 MB used of 3892
-Biggest programs (MB): firefox 453, code 260, code 221, code 219, code 219, Isolated 191, plasmashell 163, Privileged 156, 
-Memory after closing everything: 1260 MB used of 3892
+Memory with five apps open: 2381 MB used of 3892
+Biggest programs (MB): firefox 457, code 254, code 215, code 201, Isolated 194, code 185, DesktopEditors 166, plasmashell 157, 
+Memory after closing everything: 1207 MB used of 3892
