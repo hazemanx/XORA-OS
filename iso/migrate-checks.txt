@@ -1,7 +1,7 @@
 PASS  knows it's Windows, and whose
-FAIL  counts files, not hidden ones: wanted {'Documents': 5, 'Photos': 5, 'Music': 2, 'Videos': 1, 'Other files': 3}, got {'Documents': 4, 'Photos': 5, 'Music': 2, 'Videos': 1, 'Other files': 3}
+PASS  counts files, not hidden ones
 PASS  photos add up to the byte
-FAIL  one OneDrive file is only online: wanted 1, got 0
+PASS  one OneDrive file is only online
 PASS  the OneDrive file kept on the computer counts as a normal one
 PASS  nothing unreadable
 PASS  every app, and only the apps
