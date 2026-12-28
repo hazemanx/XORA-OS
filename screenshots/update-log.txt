@@ -1,35 +1,35 @@
-Dec 28 10:03:35 fedora systemd[1]: Starting xora-update.service - XORA Software Update (started by the user, or by automatic updates when turned on)...
-Dec 28 10:03:36 fedora podman[3204]: 2026-12-28 10:03:36.370866007 +0000 UTC m=+0.091615886 system refresh
-Dec 28 10:03:36 fedora bootc[3187]: Fetching ostree-unverified-registry:ghcr.io/hazemanx/xora-os-pc:test-screenshots
-Dec 28 10:03:36 fedora update-root[3187]: layers already present: 263; layers needed: 1 (182 bytes)
-Dec 28 10:03:36 fedora bootc[3187]: Pulling new image: ostree-unverified-registry:ghcr.io/hazemanx/xora-os-pc:test-screenshots
-Dec 28 10:03:36 fedora bootc[3187]: layers already present: 263; layers needed: 1 (182 bytes)
-Dec 28 10:03:37 fedora ostree[3229]: Starting syncfs for system repo
-Dec 28 10:03:37 fedora ostree[3229]: Completed syncfs() for system repo in 133 ms
-Dec 28 10:04:04 fedora bootc[3187]: Starting syncfs for system repo
-Dec 28 10:04:06 fedora bootc[3187]: Completed syncfs() for system repo in 2095 ms
-Dec 28 10:04:12 fedora bootc[3187]: Successfully imported image: ostree-unverified-registry:ghcr.io/hazemanx/xora-os-pc:test-screenshots
-Dec 28 10:04:12 fedora bootc[3187]: Staging image for deployment: ostree-unverified-registry:ghcr.io/hazemanx/xora-os-pc:test-screenshots (digest: sha256:84a0ecf56c00af028740e92d1f0be64f59688b87aa103c33166232b27219548e)
-Dec 28 10:04:47 fedora bootc[3187]: Created deployment; subtasks: checkout=7.6s composefs=11.4s etc=478ms
-Dec 28 10:04:47 fedora bootc[3187]: Starting syncfs for system repo
-Dec 28 10:04:47 fedora bootc[3187]: Completed syncfs() for system repo in 670 ms
-Dec 28 10:04:47 fedora bootc[3187]: completed task in 21 seconds: Deploying
-Dec 28 10:04:47 fedora update-root[3187]: Deploying...done (21 seconds)
-Dec 28 10:04:47 fedora bootc[3187]: Starting cleanup of old images and deployments
-Dec 28 10:04:50 fedora update-root[3187]: Pruned images: 0 (layers: 0, objsize: 529 bytes)
-Dec 28 10:04:50 fedora update-root[3187]: Queued for next boot: ghcr.io/hazemanx/xora-os-pc:test-screenshots
-Dec 28 10:04:50 fedora update-root[3187]:   Version: 99.test
-Dec 28 10:04:50 fedora update-root[3187]:   Digest: sha256:84a0ecf56c00af028740e92d1f0be64f59688b87aa103c33166232b27219548e
-Dec 28 10:04:50 fedora update-root[3187]: Total new layers: 263   Size: 4.3 GB
-Dec 28 10:04:50 fedora update-root[3187]: Removed layers:   0     Size: 0 bytes
-Dec 28 10:04:50 fedora update-root[3187]: Added layers:     1     Size: 182 bytes
-Dec 28 10:04:50 fedora update-root[3845]: Nothing to update.
-Dec 28 10:04:53 fedora flatpak[3845]: libostree pull from 'flathub' for appstream2/x86_64 complete
+Dec 28 17:25:30 fedora systemd[1]: Starting xora-update.service - XORA Software Update (started by the user, or by automatic updates when turned on)...
+Dec 28 17:25:31 fedora podman[3216]: 2026-12-28 17:25:31.286429237 +0000 UTC m=+0.158985882 system refresh
+Dec 28 17:25:31 fedora bootc[3199]: Fetching ostree-unverified-registry:ghcr.io/hazemanx/xora-os-pc:test-screenshots
+Dec 28 17:25:31 fedora update-root[3199]: layers already present: 263; layers needed: 1 (184 bytes)
+Dec 28 17:25:31 fedora bootc[3199]: Pulling new image: ostree-unverified-registry:ghcr.io/hazemanx/xora-os-pc:test-screenshots
+Dec 28 17:25:31 fedora bootc[3199]: layers already present: 263; layers needed: 1 (184 bytes)
+Dec 28 17:25:33 fedora ostree[3251]: Starting syncfs for system repo
+Dec 28 17:25:33 fedora ostree[3251]: Completed syncfs() for system repo in 122 ms
+Dec 28 17:26:28 fedora bootc[3199]: Starting syncfs for system repo
+Dec 28 17:26:28 fedora bootc[3199]: Completed syncfs() for system repo in 976 ms
+Dec 28 17:26:37 fedora bootc[3199]: Successfully imported image: ostree-unverified-registry:ghcr.io/hazemanx/xora-os-pc:test-screenshots
+Dec 28 17:26:37 fedora bootc[3199]: Staging image for deployment: ostree-unverified-registry:ghcr.io/hazemanx/xora-os-pc:test-screenshots (digest: sha256:4495c817a02f5dfa97853635b2dca303ed6071cc4bec0f63895b06db2b8e833f)
+Dec 28 17:27:38 fedora bootc[3199]: Created deployment; subtasks: checkout=14.3s composefs=20.6s etc=1.1s
+Dec 28 17:27:38 fedora bootc[3199]: Starting syncfs for system repo
+Dec 28 17:27:38 fedora bootc[3199]: Completed syncfs() for system repo in 143 ms
+Dec 28 17:27:38 fedora bootc[3199]: completed task in 38 seconds: Deploying
+Dec 28 17:27:38 fedora update-root[3199]: Deploying...done (38 seconds)
+Dec 28 17:27:38 fedora bootc[3199]: Starting cleanup of old images and deployments
+Dec 28 17:27:42 fedora update-root[3199]: Pruned images: 0 (layers: 0, objsize: 529 bytes)
+Dec 28 17:27:42 fedora update-root[3199]: Queued for next boot: ghcr.io/hazemanx/xora-os-pc:test-screenshots
+Dec 28 17:27:42 fedora update-root[3199]:   Version: 99.test
+Dec 28 17:27:42 fedora update-root[3199]:   Digest: sha256:4495c817a02f5dfa97853635b2dca303ed6071cc4bec0f63895b06db2b8e833f
+Dec 28 17:27:42 fedora update-root[3199]: Total new layers: 263   Size: 4.3 GB
+Dec 28 17:27:42 fedora update-root[3199]: Removed layers:   0     Size: 0 bytes
+Dec 28 17:27:42 fedora update-root[3199]: Added layers:     1     Size: 184 bytes
+Dec 28 17:27:43 fedora update-root[4342]: Nothing to update.
+Dec 28 17:27:48 fedora flatpak[4342]: libostree pull from 'flathub' for appstream2/x86_64 complete
                                       security: GPG: summary+commit 
                                       security: SIGN: disabled http: TLS
                                       delta: parts: 2 loose: 4
-                                      transfer: secs: 2 size: 51.6 MB
-Dec 28 10:04:55 fedora flatpak[3845]: system: Pulled appstream2/x86_64 from flathub
-Dec 28 10:04:56 fedora systemd[1]: xora-update.service: Deactivated successfully.
-Dec 28 10:04:56 fedora systemd[1]: Finished xora-update.service - XORA Software Update (started by the user, or by automatic updates when turned on).
-Dec 28 10:04:56 fedora systemd[1]: xora-update.service: Consumed 57.938s CPU time over 1min 20.751s wall clock time, 1G memory peak.
+                                      transfer: secs: 4 size: 51.6 MB
+Dec 28 17:27:50 fedora flatpak[4342]: system: Pulled appstream2/x86_64 from flathub
+Dec 28 17:27:52 fedora systemd[1]: xora-update.service: Deactivated successfully.
+Dec 28 17:27:52 fedora systemd[1]: Finished xora-update.service - XORA Software Update (started by the user, or by automatic updates when turned on).
+Dec 28 17:27:52 fedora systemd[1]: xora-update.service: Consumed 1min 46.239s CPU time over 2min 21.496s wall clock time, 1G memory peak.
