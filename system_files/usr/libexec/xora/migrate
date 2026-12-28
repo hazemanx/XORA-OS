@@ -378,7 +378,7 @@ def cloud(path, st, link):
     onedrive = False
     if link:
         try:
-            onedrive = "onedrive" in os.readlink(path).lower()
+            onedrive = bool(re.search("onedrive|0x9000[0-9a-f]01a", os.readlink(path), re.I))
         except OSError:
             pass
         if not onedrive:
@@ -474,8 +474,9 @@ def opened(dev):
             at = [m for m in d.get("mountpoints") or [] if m]
             if at:
                 return at[0], False
-    # The usual way first; the older Windows-drive reader copes with some more.
-    for how in ([], ["-t", "ntfs"]):
+    # The kernel's own reader first: it opens OneDrive files that are on the
+    # drive. The other one copes with some drives that one won't.
+    for how in (["-t", "ntfs3"], [], ["-t", "ntfs"]):
         rc, out, err = sh("udisksctl", "mount", "-b", dev, "-o", "ro", *how, timeout=180)
         m = re.search(r" at (.+?)\.?$", out.strip())
         if rc == 0 and m:
