@@ -38,7 +38,7 @@ PASS  they're on the drive
 == Archive ==
 PASS  moved off this computer
 PASS  it's on the drive
-INFO  room on this computer: 15959 MB before, 16912 MB after
+INFO  room on this computer: 15967 MB before, 16920 MB after
 PASS  the space really is free
 == Locked backups ==
 PASS  open before
@@ -63,7 +63,7 @@ PASS  the archive is still there and comes back
 PASS  every file is identical
 PASS  a photo deleted from the phone is still on the drive
 PASS  delete an archive
-INFO  most memory a backup used: 99 MB (ceiling 250)
+INFO  most memory a backup used: 100 MB (ceiling 250)
 PASS  backups stay light on memory
 PASS  no index kept on this computer
 PASS  says the drive is gone
@@ -81,6 +81,10 @@ PASS  the list is there
 PASS  gets an app
 PASS  it's installed
 PASS  removes it
+== Migration ==
+PASS  looks at a Mac folder
+PASS  saves the report in Documents
+PASS  says what a file is without opening it
 == Windows Apps ==
 PASS  nothing of it is here until added
 PASS  an .exe opens with it
