@@ -1,6 +1,6 @@
 aarch64, page size 4096, 4 cores
 {"ok": true, "message": "Windows Apps is ready. Double-click any .exe or .msi to open it."}
-{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 2723594240, "apps": []}
+{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 2723590144, "apps": []}
 note  engine installed in 34 s
 ok    engine installs
 369M	/home/runner/.local/share/xora/windows/apps
@@ -8,14 +8,14 @@ ok    engine installs
 0	/home/runner/.local/share/xora/windows/lock
 4.0K	/home/runner/.local/share/xora/windows/progress.json
 total 16552
--rw-r--r-- 1 runner runner 2003456 Dec 28 15:57 7z2606-x64.msi
--rw-r--r-- 1 runner runner 7028968 Dec 28 15:57 npp.8.9.9.Installer.x64.exe
--rw-r--r-- 1 runner runner 7906415 Dec 28 15:57 npp.8.9.9.portable.zip
+-rw-r--r-- 1 runner runner 2003456 Dec 28 16:07 7z2606-x64.msi
+-rw-r--r-- 1 runner runner 7028968 Dec 28 16:07 npp.8.9.9.Installer.x64.exe
+-rw-r--r-- 1 runner runner 7906415 Dec 28 16:07 npp.8.9.9.portable.zip
 {"ok": true, "kind": "installed", "id": "notepad", "apps": ["Notepad++"]}
-note  Notepad++ installed in 7 s
+note  Notepad++ installed in 6 s
 {"ok": true, "kind": "installed", "id": "7z2606", "apps": ["7-Zip File Manager"]}
-note  7-Zip (msi) installed in 4 s
-{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 2723594240, "apps": [{"name": "7-Zip File Manager", "programs": [{"name": "7-Zip File Manager", "exe": "C:\\Program Files\\7-Zip\\7zFM.exe", "args": ""}], "installed": 1798473454, "id": "7z2606", "size": 394309632}, {"name": "Notepad++", "programs": [{"name": "Notepad++", "exe": "C:\\Program Files\\Notepad++\\notepad++.exe", "args": ""}], "installed": 1798473450, "id": "notepad", "size": 411119616}]}
+note  7-Zip (msi) installed in 5 s
+{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 2723590144, "apps": [{"name": "7-Zip File Manager", "programs": [{"name": "7-Zip File Manager", "exe": "C:\\Program Files\\7-Zip\\7zFM.exe", "args": ""}], "installed": 1798474074, "id": "7z2606", "size": 394309632}, {"name": "Notepad++", "programs": [{"name": "Notepad++", "exe": "C:\\Program Files\\Notepad++\\notepad++.exe", "args": ""}], "installed": 1798474069, "id": "notepad", "size": 411185152}]}
 == /home/runner/.local/share/applications/xora-win-7z2606-0.desktop
 [Desktop Entry]
 Type=Application
@@ -38,21 +38,21 @@ StartupWMClass=notepad++.exe
 /home/runner/.local/share/xora/windows/icons/notepad-0.png: PNG image data, 256 x 256, 8-bit/color RGBA, non-interlaced
 ok    Notepad++ gets an icon in the app grid
 ok    7-Zip (.msi) gets an icon
-note  Notepad++ window after 4 s
+note  Notepad++ window after 3 s
 WM_CLASS(STRING) = "steam_app_xora", "steam_app_xora"
 _NET_WM_NAME(UTF8_STRING) = "Z:\\home\\runner\\Documents\\note.txt - Notepad++ [Administrator]"
 start
 typed in a Windows app on aarch64ok    types and saves into the real Documents folder
-117156 C:\windows\system32\explorer.exe /desktop
-94416 C:\Program Files\Notepad++\notepad++.exe Z:\home\runner\Documents\note.txt
-51520 c:\windows\system32\umu.exe /home/runner/.local/share/xora/windows/apps/notepad/pfx/drive_c/Program Files/Notepad++/notepad++.exe Z:\h
-37000 python3 /home/runner/.local/share/xora/windows/engine/GE-Proton11-19-aarch64/proton waitforexitandrun /home/runner/.local/share/xora/w
-33808 /usr/bin/python3 /home/runner/.local/share/xora/windows/engine/umu/umu-run /home/runner/.local/share/xora/windows/apps/notepad/pfx/dri
-33468 C:\windows\system32\tabtip.exe
+117252 C:\windows\system32\explorer.exe /desktop
+94920 C:\Program Files\Notepad++\notepad++.exe Z:\home\runner\Documents\note.txt
+51516 c:\windows\system32\umu.exe /home/runner/.local/share/xora/windows/apps/notepad/pfx/drive_c/Program Files/Notepad++/notepad++.exe Z:\h
+36996 python3 /home/runner/.local/share/xora/windows/engine/GE-Proton11-19-aarch64/proton waitforexitandrun /home/runner/.local/share/xora/w
+33812 /usr/bin/python3 /home/runner/.local/share/xora/windows/engine/umu/umu-run /home/runner/.local/share/xora/windows/apps/notepad/pfx/dri
+33464 C:\windows\system32\tabtip.exe
 30924 C:\windows\system32\winedevice.exe
-19664 C:\windows\system32\plugplay.exe
+19596 C:\windows\system32\plugplay.exe
                total        used        free      shared  buff/cache   available
-Mem:           15941        1362        8846          49        6037       14579
+Mem:           15941        1367        8784          50        6095       14573
 Swap:           3071           0        3071
 {"ok": true, "code": 0}
 ok    nothing runs after the app is closed
