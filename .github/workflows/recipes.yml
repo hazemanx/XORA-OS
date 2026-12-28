@@ -1,0 +1,40 @@
+# Tries real creative apps with Windows Apps. Publishes only pictures and notes.
+name: Recipes check
+on:
+  workflow_dispatch:
+  push:
+    branches: [recipes]
+    paths: ['.github/workflows/recipes.yml', 'tests/recipes/**']
+permissions:
+  contents: write
+concurrency:
+  group: recipes
+  cancel-in-progress: true
+jobs:
+  fl:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [ge, wine]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: FL Studio
+        run: |
+          sudo apt-get update; sudo apt-get install -y xvfb openbox xdotool imagemagick x11-utils xdg-user-dirs unzip libnotify-bin bubblewrap mesa-vulkan-drivers libgl1-mesa-dri libvulkan1 libfreetype6 libxcomposite1 libxcursor1 libxi6 libxrandr2 libxinerama1 libgnutls30t64 pulseaudio pulseaudio-utils sox p7zip-full
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          command -v magick || sudo ln -s "$(command -v convert)" /usr/local/bin/magick
+          Xvfb :9 -screen 0 1600x900x24 +extension GLX > /dev/null 2>&1 & sleep 2; DISPLAY=:9 openbox > /dev/null 2>&1 & sleep 1
+          export DISPLAY=:9 XDG_RUNTIME_DIR=/run/user/$(id -u); xdg-user-dirs-update; mkdir -p out
+          bash tests/recipes/fl-try.sh ${{ matrix.engine }} out 2>&1 | tee out-result.txt; R=${PIPESTATUS[0]}; mv out-result.txt out/result.txt; exit "$R"
+      - name: Keep the pictures where they can be read
+        if: always()
+        run: |
+          find out -size +3M -delete
+          for n in 1 2 3 4 5 6; do
+            rm -rf /tmp/b; git clone -q --depth 1 --branch ci-logs "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" /tmp/b
+            D="/tmp/b/recipes/fl-${{ matrix.engine }}"; rm -rf "$D"; mkdir -p /tmp/b/recipes; cp -r out "$D"
+            git -C /tmp/b add -A; git -C /tmp/b -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "recipes: run ${GITHUB_RUN_NUMBER}" || true
+            git -C /tmp/b push -q origin ci-logs && exit 0; sleep $((n * 5))
+          done
