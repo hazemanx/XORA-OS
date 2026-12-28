@@ -1,25 +1,72 @@
-note  installed in 24 s
+note  installed in 25 s
         Arch: aarch64
      Version: 7.85
    Installed: 3.2 MB
 ok    installs
+[Context]
+shared=network;ipc;
+sockets=x11;pulseaudio;
+devices=all;
+filesystems=xdg-run/pipewire-0;home;
+lrwxrwxrwx 1 runner runner 19 Dec 28 12:26 /run/user/1001/pulse -> ../../flatpak/pulse
+unix:/run/flatpak/pulse/native
+# Add a specific named PulseAudio pcm and ctl (typically useful for testing)
+
+pcm.pulse {
+	@args [ DEVICE ]
+	@args.DEVICE {
+		type string
+		default ""
+	}
+	type pulse
+	device $DEVICE
+	hint {
+		show {
+			@func refer
+			name defaults.namehint.basic
+		}
+		description "PulseAudio Sound Server"
+	}
+}
+
+ctl.pulse {
+/usr/lib/aarch64-linux-gnu/libpulse-mainloop-glib.so.0
+/usr/lib/aarch64-linux-gnu/libpulse-mainloop-glib.so.0.0.6
+/usr/lib/aarch64-linux-gnu/libpulse-simple.so.0
+/usr/lib/aarch64-linux-gnu/libpulse-simple.so.0.1.1
+/usr/lib/aarch64-linux-gnu/libpulse.so.0
+/usr/lib/aarch64-linux-gnu/libpulse.so.0.24.3
+
+/usr/lib/aarch64-linux-gnu/alsa-lib/:
+libasound_module_conf_pulse.so
+libasound_module_ctl_arcam_av.so
+libasound_module_ctl_oss.so
+libasound_module_ctl_pipewire.so
+libasound_module_ctl_pulse.so
+libasound_module_pcm_oss.so
+libasound_module_pcm_pipewire.so
+libasound_module_pcm_pulse.so
+libasound_module_pcm_upmix.so
+libasound_module_pcm_usb_stream.so
+libasound_module_pcm_vdownmix.so
+/home/runner/.var/app/fm.reaper.Reaper/config/REAPER/reaper-midihw-linux.ini
+/home/runner/.var/app/fm.reaper.Reaper/config/REAPER/reaper-vstplugins_arm64.ini
+/home/runner/.var/app/fm.reaper.Reaper/config/REAPER/reaper-mouse.ini
+/home/runner/.var/app/fm.reaper.Reaper/config/REAPER/reaper-fxtags.ini
+/home/runner/.var/app/fm.reaper.Reaper/config/REAPER/reaper.ini
+/home/runner/.var/app/fm.reaper.Reaper/config/REAPER/reaper-jsfx.ini
+/home/runner/.var/app/fm.reaper.Reaper/config/REAPER/reaper-reginfo2.ini
    song - REAPER v7.85 - EVALUATION LICENSE
    Error opening devices
    About REAPER v7.85/linux-aarch64 rev 19ce87 (Nov  5 2026)
    REAPER New Version Notification
-popup About REAPER v7.85/linux-aarch64 rev 19ce87 (Nov  5 2026)
-popup About REAPER v7.85/linux-aarch64 rev 19ce87 (Nov  5 2026)
-popup About REAPER v7.85/linux-aarch64 rev 19ce87 (Nov  5 2026)
    song - REAPER v7.85 - EVALUATION LICENSE
-   Error opening devices
-   About REAPER v7.85/linux-aarch64 rev 19ce87 (Nov  5 2026)
-   REAPER New Version Notification
 ok    opens a song
 note  loudest 0.000000
 FAIL  no sound
-187192 /app/extra/REAPER/reaper /home/runner/Music/song.rpp
- 3204 bash tests/recipes/reaper-try.sh out
-FAIL  save
+186204 /app/extra/REAPER/reaper /home/runner/Music/song.rpp
+ 3208 bash tests/recipes/reaper-try.sh out
+ok    saves
 
 Input File     : '/home/runner/Music/export.wav'
 Channels       : 2
