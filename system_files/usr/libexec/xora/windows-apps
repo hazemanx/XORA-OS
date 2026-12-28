@@ -343,12 +343,14 @@ LEFTOVERS = r"\\windows\\|edgeupdate|msedgewebview2|crashpad|audiocpl"
 
 def in_box(path, want, but=None):
     """Is a program of this box running whose name fits?"""
-    box = b"WINEPREFIX=" + os.fsencode(path)
+    box = os.path.realpath(path)                # /home and /var/home are the same place on XORA
+    homes = {box, os.path.realpath(os.path.join(box, "pfx"))}
     for pid in filter(str.isdigit, os.listdir("/proc")):
         try:
             with open(f"/proc/{pid}/environ", "rb") as f:
-                if not any(e.rstrip(b"/") in (box, box + b"/pfx") for e in f.read().split(b"\0")):
-                    continue
+                at = next((e[11:] for e in f.read().split(b"\0") if e.startswith(b"WINEPREFIX=")), b"")
+            if not at or os.path.realpath(os.fsdecode(at)) not in homes:
+                continue
             with open(f"/proc/{pid}/cmdline", "rb") as f:
                 cmd = f.read().split(b"\0")
         except OSError:
