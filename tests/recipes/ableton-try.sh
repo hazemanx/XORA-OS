@@ -19,7 +19,7 @@ if sys.argv[2]!="usual": r["engine"]=sys.argv[2]
 b["recipes"].append(r); json.dump(b,open("/tmp/recipes.json","w"))
 X
 export XORA_RECIPES=/tmp/recipes.json; $W install | tail -1
-t=$SECONDS; timeout 1200 $W open "$S" /quiet /norestart & J=$!; for i in $(seq 78); do sleep 15; kill -0 $J 2>/dev/null || break; (( i % 12 == 4 )) && { shot "1-install-$i"; wins; }; done; wait $J; say "installer done in $((SECONDS-t)) s"
+t=$SECONDS; timeout 1200 $W open "$S" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- & J=$!; for i in $(seq 78); do sleep 15; kill -0 $J 2>/dev/null || break; (( i % 12 == 4 )) && { shot "1-install-$i"; wins; }; done; wait $J; say "installer done in $((SECONDS-t)) s"
 $W status | cut -c1-500; B="$(ls "$HERE/apps" | grep -i ableton | head -1)"; find "$HERE/apps/$B/drive_c" -iname 'Ableton Live*.exe' | head; du -sh "$HERE/apps/$B"
 [[ -e "$HERE/apps/$B/app.json" ]] && ok "installs" || { bad install; tail -40 "$HERE/apps/$B/last-run.log"; exit 1; }
 t=$SECONDS; $W run "$B" 0 > /dev/null 2>&1 & for i in 20 40 60 90 120; do while (( SECONDS - t < i )); do sleep 1; done; shot "2-open-$i"; say "at $i s"; wins; done

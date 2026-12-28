@@ -279,7 +279,7 @@ def forget_file_types(box):
 
 # ---- running things -----------------------------------------------------------
 
-def wine(box, args, cwd=None, update=False):
+def wine(box, args, cwd=None, update=False, settle=5):
     path = os.path.join(BOXES, box)
     os.makedirs(path, exist_ok=True)
     env = dict(os.environ, WINEPREFIX=path, GAMEID="umu-xora", PROTONPATH=PROTON, STORE="none",
@@ -296,12 +296,50 @@ def wine(box, args, cwd=None, update=False):
         cmd = [os.path.join(own, "bin", "wine"), *args]
     else:
         cmd = ["/usr/bin/python3", UMU_RUN, *args]
+    here = open(os.path.join(path, "running"), "w")
+    fcntl.flock(here, fcntl.LOCK_SH)
     p = subprocess.Popen(cmd, env=env, cwd=cwd, stdout=log, stderr=log)
     # Quitting XORA's helper closes the app too, not leaving it behind.
     signal.signal(signal.SIGTERM, lambda *_: p.terminate())
     rc = p.wait()
+    if own and args[:1] != ["wineboot"]:
+        close_box(own, path, here, settle)
     share_folders(path)
     return rc
+
+
+def close_box(own, path, here, settle):
+    """Nothing runs once an app is closed, not even updaters it brought along."""
+    try:
+        fcntl.flock(here, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        return                                  # another window from this box is still open
+    server, env = os.path.join(own, "bin", "wineserver"), dict(os.environ, WINEPREFIX=path)
+    while True:
+        try:
+            subprocess.run([server, "-w"], env=env, timeout=settle, stderr=subprocess.DEVNULL)
+            return
+        except subprocess.TimeoutExpired:
+            if not still_open(path):
+                subprocess.run([server, "-k"], env=env, stderr=subprocess.DEVNULL)
+                return
+
+
+def still_open(path):
+    """Is a real program of this box still going (some start another one and quit)?"""
+    want = b"WINEPREFIX=" + os.fsencode(path)
+    for pid in filter(str.isdigit, os.listdir("/proc")):
+        try:
+            with open(f"/proc/{pid}/environ", "rb") as f:
+                if want not in f.read().split(b"\0"):
+                    continue
+            with open(f"/proc/{pid}/cmdline", "rb") as f:
+                cmd = f.read().split(b"\0")[0].decode("utf-8", "replace").lower()
+        except OSError:
+            continue
+        if ".exe" in cmd and not re.search(r"\\windows\\|edgeupdate|msedgewebview2|crashpad", cmd):
+            return True
+    return False
 
 
 def user_dir(path):
@@ -411,7 +449,7 @@ def open_file(path, extra):
             msg = str(e) if isinstance(e, RuntimeError) else "Something went wrong while getting it ready. Try again."
             notify(f"{r['name']} wasn't installed", msg)
             return out(ok=False, message=msg)
-    rc = wine(box, args, cwd=os.path.dirname(path))
+    rc = wine(box, args, cwd=os.path.dirname(path), settle=30)   # installers may finish parts on their own
     icons = make_launchers(box, name)
     if icons:
         notify(f"{icons[0]['name']} is installed", "Find it with your other apps.")
