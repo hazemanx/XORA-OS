@@ -20,7 +20,8 @@ Window {
         { id: "nearby", name: "Nearby", file: "NearbyPage.qml" },
         { id: "apps", name: "Get Apps", file: "AppsPage.qml" },
         { id: "windows", name: "Windows Apps", file: "WindowsPage.qml" },
-        { id: "migration", name: "Migration", file: "MigrationPage.qml" }]
+        { id: "migration", name: "Migration", file: "MigrationPage.qml" },
+        { id: "speed", name: "Speed Test", file: "SpeedPage.qml" }]
 
     Shortcut { sequences: [StandardKey.Close]; onActivated: Qt.quit() }
 

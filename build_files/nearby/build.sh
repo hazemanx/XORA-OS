@@ -50,3 +50,9 @@ test -x target/release/xora-quickshare
 install -D -m 0755 target/release/xora-quickshare "${OUT}/usr/libexec/xora/xora-quickshare"
 install -D -m 0644 rquickshare/LICENSE "${OUT}/usr/share/licenses/xora-quickshare/LICENSE"
 ls -l "${OUT}/usr/libexec/xora/"
+
+# The Speed Test's engine: clang -O2, the same as on every other machine.
+command -v dnf5 > /dev/null && dnf5 -y install --setopt=install_weak_deps=False clang
+mkdir -p "${OUT}/usr/lib/xora"
+clang -O2 -s -o "${OUT}/usr/lib/xora/speed" "$(dirname "${SRC}")/speed/speed.c" -lm -lpthread
+"${OUT}/usr/lib/xora/speed" 0.1 | tail -1 | grep -q '"ok": true'

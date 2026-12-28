@@ -7,7 +7,7 @@ on:
 permissions: {contents: read}
 jobs:
   m1:
-    strategy: {fail-fast: false, matrix: {os: [macos-15, macos-latest, macos-15, ubuntu-24.04-arm], n: [1, 2]}}
+    strategy: {fail-fast: false, matrix: {os: [macos-15, macos-latest, ubuntu-24.04-arm], n: [1]}}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
@@ -18,8 +18,9 @@ jobs:
           cat > clk.c <<'C'
           #include <stdio.h>
           #include <time.h>
-          int main(){for(int k=0;k<6;k++){struct timespec a,b;clock_gettime(CLOCK_MONOTONIC,&a);unsigned long x=1;long n=400000000;for(long i=0;i<n;i+=8){__asm__ volatile("add %0,%0,#1\nadd %0,%0,#1\nadd %0,%0,#1\nadd %0,%0,#1\nadd %0,%0,#1\nadd %0,%0,#1\nadd %0,%0,#1\nadd %0,%0,#1":"+r"(x));}clock_gettime(CLOCK_MONOTONIC,&b);printf("GHz %.2f\n",n/((b.tv_sec-a.tv_sec)*1e9+(b.tv_nsec-a.tv_nsec)));}}
+          int main(){for(int k=0;k<1;k++){struct timespec a,b;clock_gettime(CLOCK_MONOTONIC,&a);unsigned long x=1;long n=150000000;for(long i=0;i<n;i+=8){__asm__ volatile("add %0,%0,#1\nadd %0,%0,#1\nadd %0,%0,#1\nadd %0,%0,#1\nadd %0,%0,#1\nadd %0,%0,#1\nadd %0,%0,#1\nadd %0,%0,#1":"+r"(x));}clock_gettime(CLOCK_MONOTONIC,&b);printf("GHz %.2f\n",n/((b.tv_sec-a.tv_sec)*1e9+(b.tv_nsec-a.tv_nsec)));}}
           C
-          clang -O2 clk.c -o clk && ./clk
-          for i in $(seq 12); do ./speed 0.9 | python3 -c 'import json,sys;d=json.load(sys.stdin);print("ONE"," ".join("%s=%.1f"%(t["id"],t["one"]) for t in d["tests"]))'; done
-          ./clk | tail -2
+          clang -O2 clk.c -o clk
+          # The clock right before and after each short run: speed per GHz holds
+          # still even when the rented machine doesn't.
+          for i in $(seq 40); do a=$(./clk); r=$(./speed 0.3); b=$(./clk); echo "$a $b $(python3 -c 'import json,sys;print("ONE"," ".join("%s=%.1f"%(t["id"],t["one"]) for t in json.loads(sys.argv[1])["tests"]))' "$r")"; done
