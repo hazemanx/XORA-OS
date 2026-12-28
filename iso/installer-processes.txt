@@ -1,10 +1,10 @@
-2595 /usr/bin/bash /usr/libexec/anaconda/webui-desktop -t live
-2596 /usr/bin/python3 /sbin/anaconda --liveinst --graphical
-2607 /usr/bin/bash /usr/libexec/anaconda/cockpit-coproc-wrapper.sh 127.0.0.1
-2625 dbus-daemon --print-address --syslog --config-file=/usr/share/anaconda/dbus/anaconda-bus.conf
-2628 python3 -m pyanaconda.modules.boss
-2649 python3 -m pyanaconda.modules.network
-2651 python3 -m pyanaconda.modules.services
-2655 python3 -m pyanaconda.modules.users
-2661 python3 -m pyanaconda.modules.runtime
-2665 python3 -m pyanaconda.modules.security
+2305 /usr/bin/bash /usr/libexec/anaconda/webui-desktop -t live
+2306 /usr/bin/python3 /sbin/anaconda --liveinst --graphical
+2320 /usr/bin/bash /usr/libexec/anaconda/cockpit-coproc-wrapper.sh 127.0.0.1
+2335 dbus-daemon --print-address --syslog --config-file=/usr/share/anaconda/dbus/anaconda-bus.conf
+2338 python3 -m pyanaconda.modules.boss
+2358 python3 -m pyanaconda.modules.services
+2361 python3 -m pyanaconda.modules.users
+2362 python3 -m pyanaconda.modules.storage
+2365 python3 -m pyanaconda.modules.network
+2367 python3 -m pyanaconda.modules.runtime
