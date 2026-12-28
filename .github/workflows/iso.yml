@@ -96,3 +96,23 @@ jobs:
       contents: write
       packages: write
       actions: read
+  tidy:
+    # Only after this ISO passed: older ones of the same kind go, so they don't
+    # pile up. Computers never use these files to update or go back.
+    name: Keep only the newest ISO
+    needs: try
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: |
+          A="repos/${GITHUB_REPOSITORY}/actions"
+          for n in XORA-OS-PC.iso XORA-OS-PC.iso.sha256; do
+            mine="$(gh api "${A}/runs/${GITHUB_RUN_ID}/artifacts?per_page=100" --jq ".artifacts[] | select(.name == \"${n}\" and .expired == false) | .id" | sort -n | tail -1)"
+            [[ -n "${mine}" ]] || { echo "no ${n} in this run, leaving the rest alone"; continue; }
+            gh api --paginate "${A}/artifacts?per_page=100&name=${n}" --jq ".artifacts[] | select(.expired == false and .id < ${mine}) | .id" |
+              while read -r id; do gh api -X DELETE "${A}/artifacts/${id}" && echo "removed ${n} ${id}"; done
+          done
