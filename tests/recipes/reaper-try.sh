@@ -33,10 +33,11 @@ cat > ~/Music/song.rpp <<X
   >
 >
 X
-$R ~/Music/song.rpp > "$OUT/run.txt" 2>&1 & sleep 30; shot 1-open; wins
-for _ in 1 2 3; do N="$(xdotool search --onlyvisible --name 'About REAPER|evaluat|licen|Audio device|REAPER Query|Warning' 2>/dev/null | tail -1)"; [[ -z "$N" ]] && break; echo "popup $(xdotool getwindowname "$N")"; sleep 6; xdotool windowfocus "$N" key Escape; sleep 3; done
+flatpak info --show-permissions fm.reaper.Reaper | head -12; flatpak run --command=sh fm.reaper.Reaper -c 'ls -la $XDG_RUNTIME_DIR/pulse; echo $PULSE_SERVER; cat /etc/asound.conf /usr/share/alsa/alsa.conf.d/*pulse* 2>/dev/null | head -20; ls /usr/lib/*/libpulse*.so* /usr/lib/*/alsa-lib/ | head -20'
+$R ~/Music/song.rpp > "$OUT/run.txt" 2>&1 & sleep 30; cat "$OUT/run.txt"; find ~/.var/app/fm.reaper.Reaper -iname 'reaper*.ini' | head; grep -iE 'audio|alsa|pulse|linux' ~/.var/app/fm.reaper.Reaper/config/REAPER/reaper.ini; shot 1-open; wins
+sleep 6; for _ in 1 2 3 4 5 6; do N="$(xdotool search --onlyvisible --name 'About REAPER|Error opening|New Version|Warning' 2>/dev/null | tail -1)"; [[ -z "$N" ]] && break; xdotool windowactivate --sync "$N" key --clearmodifiers alt+F4; sleep 2; done
 shot 2-ready; wins; M="$(xdotool search --onlyvisible --name 'REAPER v' | head -1)"; [[ -n "$M" ]] && ok "opens a song" || bad "no window"
-xdotool windowfocus "$M"; xdotool key space; sleep 2; timeout 8 parec -d out.monitor --format=s16le --rate=44100 --channels=2 > /tmp/r.raw; shot 3-playing
+xdotool windowactivate --sync "$M"; xdotool key space; sleep 2; timeout 8 parec -d out.monitor --format=s16le --rate=44100 --channels=2 > /tmp/r.raw; shot 3-playing
 V=$(sox -t raw -r 44100 -e signed -b 16 -c 2 /tmp/r.raw -n stat 2>&1 | awk '/Maximum amplitude/{print $3}'); echo "note  loudest $V"; loud "$V" && ok "plays" || bad "no sound"
 ps -eo rss,args --sort=-rss | grep -i reaper | grep -v grep | head -2 | cut -c1-90
 xdotool key space; sleep 1; xdotool key ctrl+t; sleep 2; xdotool key Escape; B=$(md5sum < ~/Music/song.rpp); xdotool key ctrl+s; sleep 4; shot 4-saved; [[ "$B" != "$(md5sum < ~/Music/song.rpp)" ]] && ok "saves" || bad "save"
