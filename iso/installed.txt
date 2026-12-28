@@ -2,28 +2,30 @@ SecureBoot enabled
   UNIT LOAD ACTIVE SUB DESCRIPTION
 
 0 loaded units listed.
-UUID=24b4be82-5143-4ffd-83d4-67b48c0ba64e /boot auto ro 0 0
+UUID=b44b54b2-ca77-4ded-8197-97ba54d7ddc3 /boot auto ro 0 0
                total        used        free      shared  buff/cache   available
-Mem:            7884        1268        2042          73        4908        6616
-Swap:           7883           0        7883
+Mem:            7886        1272        2042          74        4907        6614
+Swap:           7885           0        7885
 Filesystem      Size  Used Avail Use% Mounted on
 composefs        32M   32M     0 100% /
 /dev/vda3        58G  7.5G   49G  14% /var
 /dev/vda2       2.0G  252M  1.6G  14% /boot
--rw-r--r--. 1 root root 48 Dec 28 17:10 /etc/plasma-setup-done
+-rw-r--r--. 1 root root 48 Dec 28 17:53 /etc/plasma-setup-done
 unbound:x:963:963:Unbound DNS resolver:/var/lib/unbound:/sbin/nologin
 usbmuxd:x:113:113:usbmuxd user:/:/usr/sbin/nologin
 vboxadd:x:962:1::/var/run/vboxadd:/usr/sbin/nologin
 testperson
 SESSION  UID USER       SEAT  LEADER CLASS   TTY  IDLE SINCE
-      4 1000 testperson seat0 3012   user    tty2 no   -
-      5 1000 testperson -     3018   manager -    no   -
+      4 1000 testperson seat0 3018   user    tty2 no   -
+      5 1000 testperson -     3030   manager -    no   -
 
 2 sessions listed.
 NAME="XORA OS"
 VERSION="44.20261204.0 (Kinoite)"
 RELEASE_TYPE=stable
 ID=fedora
+Failed to get default target: Access denied
+ls: cannot access '/etc/systemd/system/default.target': No such file or directory
 /usr/bin/bash: line 1: bootc: command not found
 Failed to get timestamp properties: Access denied
 /usr/bin/bash: line 1: hostname: command not found
