@@ -303,6 +303,8 @@ def verdict(k):
     """How one app from the list does on this computer: (group, what to do)."""
     how, say = k["how"], k.get("say", "")
     if how == "tested":
+        if ARCH not in k.get("arch", [ARCH]):
+            return "no", k.get("arm") or f"It works with Windows Apps, but not on {CHIP} computer yet."
         return "works", say or "XORA has tested this one. Add Windows Apps, then install it like on Windows."
     if how == "native":
         if ARCH in k.get("arch", []):

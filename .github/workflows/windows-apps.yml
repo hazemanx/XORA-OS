@@ -5,7 +5,7 @@ name: Windows apps check
 on:
   workflow_dispatch:
   push:
-    branches: [screenshots, windows-apps]
+    branches: [screenshots, windows-apps, recipes]
     paths:
       - '.github/workflows/windows-apps.yml'
       - 'system_files/usr/libexec/xora/windows-apps'

@@ -15,6 +15,9 @@ with their fingerprints, so they only change with a XORA update.
 
 Each installed app lives in its own box, so one bad install can't break another.
 Documents, Downloads, Desktop, Pictures, Music and Videos are the real ones.
+
+Some apps need more than the engine gives them. windows-recipes.json holds one
+tested setup per app, used by itself when that app's installer is opened.
 """
 import fcntl, hashlib, json, os, platform, re, shutil, signal, struct, subprocess, sys, tarfile, time
 
@@ -38,6 +41,7 @@ PROGRESS = os.path.join(ROOT, "progress.json")
 MENU = os.path.join(DATA, "applications")
 ICONS = os.path.join(ROOT, "icons")
 HUB = "/usr/libexec/xora/xora-hub"
+RECIPES = os.environ.get("XORA_RECIPES", "/usr/share/xora/windows-recipes.json")
 
 
 def out(**k):
@@ -179,9 +183,103 @@ def install():
         out(ok=False, message=msg)
 
 
+# ---- recipes: a tested setup for one app ----------------------------------------
+
+def book():
+    try:
+        with open(RECIPES) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {"engines": {}, "recipes": []}
+
+
+def recipe_for(name):
+    return next((r for r in book()["recipes"] if re.search(r["match"], name or "")), None)
+
+
+def recipe_of(box):
+    try:
+        with open(os.path.join(BOXES, box, "recipe")) as f:
+            want = f.read().strip()
+    except OSError:
+        return None
+    return next((r for r in book()["recipes"] if r["id"] == want), None)
+
+
+def recipe_engine(r):
+    """The folder of the recipe's own translator, or None for the usual one."""
+    return os.path.join(ENG, r["engine"]) if r and r.get("engine") else None
+
+
+def get_recipe_engine(r):
+    where = recipe_engine(r)
+    if not where or os.path.exists(os.path.join(where, "bin", "wine")):
+        return
+    e = book()["engines"][r["engine"]][ARCH]
+    tmp, new = where + ".tar.xz", where + ".new"
+    notify(f"Getting {r['name']} ready", "XORA is downloading what it needs. This happens once.")
+    try:
+        download(e["url"], tmp, "sha256", e["sha256"], f"Getting {r['name']} ready")
+        shutil.rmtree(new, ignore_errors=True)
+        os.makedirs(new)
+        subprocess.run(["tar", "xJf", tmp, "-C", new, "--strip-components=1"], check=True)
+        os.unlink(tmp)
+        os.rename(new, where)
+    finally:
+        progress("")
+
+
+def prepare(box, r):
+    """A new box set up the recipe's way, before the installer runs."""
+    path = os.path.join(BOXES, box)
+    os.makedirs(path, exist_ok=True)
+    with open(os.path.join(path, "recipe"), "w") as f:
+        f.write(r["id"])
+    if recipe_engine(r) and not os.path.lexists(os.path.join(path, "pfx")):
+        os.symlink(".", os.path.join(path, "pfx"))
+    if not os.path.exists(os.path.join(path, "system.reg")):
+        wine(box, ["wineboot", "-i"])
+    fonts = os.path.join(path, "pfx", "drive_c", "windows", "Fonts")
+    os.makedirs(fonts, exist_ok=True)
+    for name, like in r.get("fonts", {}).items():
+        font = subprocess.run(["fc-match", "-f", "%{file}", like], capture_output=True, text=True).stdout
+        if font and not os.path.lexists(os.path.join(fonts, name)):
+            shutil.copyfile(font, os.path.join(fonts, name))
+
+
+def file_types(box, r, desktop):
+    """Double-clicking the app's own files opens the app."""
+    kinds = []
+    for ext, what in (r or {}).get("files", {}).items():
+        kind = f"application/x-xora-{box}-{ext}"
+        where = os.path.join(DATA, "mime", "packages")
+        os.makedirs(where, exist_ok=True)
+        with open(os.path.join(where, f"xora-win-{box}-{ext}.xml"), "w") as f:
+            f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
+                    '<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">\n'
+                    f'<mime-type type="{kind}"><comment>{what}</comment><glob pattern="*.{ext}" weight="80"/></mime-type>\n'
+                    '</mime-info>\n')
+        kinds.append(kind)
+    if kinds:
+        subprocess.run(["update-mime-database", os.path.join(DATA, "mime")], stderr=subprocess.DEVNULL)
+        for k in kinds:
+            subprocess.run(["xdg-mime", "default", desktop, k], stderr=subprocess.DEVNULL)
+    return kinds
+
+
+def forget_file_types(box):
+    where, gone = os.path.join(DATA, "mime", "packages"), False
+    for f in os.listdir(where) if os.path.isdir(where) else []:
+        if f.startswith(f"xora-win-{box}-"):
+            os.unlink(os.path.join(where, f))
+            gone = True
+    if gone:
+        subprocess.run(["update-mime-database", os.path.join(DATA, "mime")], stderr=subprocess.DEVNULL)
+
+
 # ---- running things -----------------------------------------------------------
 
-def wine(box, args, cwd=None, update=False):
+def wine(box, args, cwd=None, update=False, settle=5, done=None, name=""):
     path = os.path.join(BOXES, box)
     os.makedirs(path, exist_ok=True)
     env = dict(os.environ, WINEPREFIX=path, GAMEID="umu-xora", PROTONPATH=PROTON, STORE="none",
@@ -190,17 +288,89 @@ def wine(box, args, cwd=None, update=False):
     env.setdefault("WINEDEBUG", "-all")
     env.setdefault("PROTON_USE_XALIA", "0")     # gamepad-to-mouse helper, about 150 MB
     log = open(os.path.join(path, "last-run.log"), "w")
-    p = subprocess.Popen(["/usr/bin/python3", UMU_RUN, *args], env=env, cwd=cwd, stdout=log, stderr=log)
+    own = recipe_engine(recipe_of(box))
+    if own:
+        env["PATH"] = os.path.join(own, "bin") + ":" + env.get("PATH", "/usr/bin")
+        # No menu entries or old web and .NET prompts from Wine itself.
+        env.setdefault("WINEDLLOVERRIDES", "winemenubuilder.exe=d;mscoree=d;mshtml=d")
+        cmd = [os.path.join(own, "bin", "wine"), *args]
+    else:
+        cmd = ["/usr/bin/python3", UMU_RUN, *args]
+    here = open(os.path.join(path, "running"), "w")
+    fcntl.flock(here, fcntl.LOCK_SH)
+    p = subprocess.Popen(cmd, env=env, cwd=cwd, stdout=log, stderr=log)
     # Quitting XORA's helper closes the app too, not leaving it behind.
     signal.signal(signal.SIGTERM, lambda *_: p.terminate())
+    seen = gone = idle = 0
+    while name and p.poll() is None:            # an installer: say so when it's finished, even if
+        time.sleep(2)                           # it left something open (often the app itself)
+        if in_box(path, re.escape(name.lower()), r"\\umu\.exe"):
+            seen, gone = 1, 0
+        elif seen:
+            gone += 1
+        if gone == 3:
+            done()
+        idle = 0 if gone < 3 or in_box(path, r"\.exe", LEFTOVERS) else idle + 1
+        if idle == 15:                          # only helpers are left: close them
+            p.terminate()
+            name = ""
     rc = p.wait()
+    if own and args[:1] != ["wineboot"]:
+        close_box(own, path, here, settle)
     share_folders(path)
     return rc
 
 
+def close_box(own, path, here, settle):
+    """Nothing runs once an app is closed, not even updaters it brought along."""
+    try:
+        fcntl.flock(here, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        return                                  # another window from this box is still open
+    server, env = os.path.join(own, "bin", "wineserver"), dict(os.environ, WINEPREFIX=path)
+    while True:
+        try:
+            subprocess.run([server, "-w"], env=env, timeout=settle, stderr=subprocess.DEVNULL)
+            return
+        except subprocess.TimeoutExpired:
+            if not in_box(path, r"\.exe", LEFTOVERS):
+                subprocess.run([server, "-k"], env=env, stderr=subprocess.DEVNULL)
+                return
+
+
+LEFTOVERS = r"\\windows\\|edgeupdate|msedgewebview2|crashpad|audiocpl"
+
+
+def in_box(path, want, but=None):
+    """Is a program of this box running whose name fits?"""
+    box = os.path.realpath(path)                # /home and /var/home are the same place on XORA
+    homes = {box, os.path.realpath(os.path.join(box, "pfx"))}
+    for pid in filter(str.isdigit, os.listdir("/proc")):
+        try:
+            with open(f"/proc/{pid}/environ", "rb") as f:
+                at = next((e[11:] for e in f.read().split(b"\0") if e.startswith(b"WINEPREFIX=")), b"")
+            if not at or os.path.realpath(os.fsdecode(at)) not in homes:
+                continue
+            with open(f"/proc/{pid}/cmdline", "rb") as f:
+                cmd = f.read().split(b"\0")
+        except OSError:
+            continue
+        first = cmd[0].decode("utf-8", "replace").lower()
+        if re.match(r"[a-z]:\\", first) and re.search(want, first) and not (but and re.search(but, first)):
+            return True
+    return False
+
+
+def user_dir(path):
+    """The user's folder in a box: Proton always calls it steamuser, Wine uses the real name."""
+    top = os.path.join(path, "pfx", "drive_c", "users")
+    names = [n for n in (os.listdir(top) if os.path.isdir(top) else []) if n != "Public"]
+    return os.path.join(top, "steamuser" if "steamuser" in names or not names else names[0])
+
+
 def share_folders(path):
     """Point the box's Documents and so on at the user's real folders."""
-    users = os.path.join(path, "pfx", "drive_c", "users", "steamuser")
+    users = user_dir(path)
     if not os.path.isdir(users):
         return
     for win, xdg in (("Documents", "DOCUMENTS"), ("Downloads", "DOWNLOAD"), ("Desktop", "DESKTOP"),
@@ -275,18 +445,42 @@ def open_file(path, extra):
         return out(ok=rc == 0)
     name = product_name(path) if not msi else ""
     base = os.path.splitext(os.path.basename(path))[0]
-    setup = msi or re.search(r"(?i)set-?up|install", base + " " + (name or "") + " " + version_text(path))
+    setup = msi or re.search(r"(?i)set-?up|install", base + " " + (name or "") + " " + version_text(path)) \
+        or installer_kind(path)
     if not setup:
         rc = wine("portable", [path, *extra], cwd=os.path.dirname(path))
         return out(ok=rc == 0, kind="portable")
     name = tidy(name or base)
+    r = recipe_for(name)
+    if r and r.get("engine") and ARCH not in book()["engines"].get(r["engine"], {}):
+        notify(f"{r['name']} doesn't work on this computer yet", "It needs a PC with an Intel or AMD chip for now.")
+        return out(ok=False, message=f"{r['name']} doesn't work on this kind of computer yet.")
     box = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:40] or "app"
     fresh = not os.path.exists(os.path.join(BOXES, box, "app.json"))
     args = ["msiexec", "/i", winpath(path), *extra] if msi else [path, *extra]
-    rc = wine(box, args, cwd=os.path.dirname(path))
-    icons = make_launchers(box, name)
+    if r and fresh:
+        try:
+            get_recipe_engine(r)
+            prepare(box, r)
+        except (RuntimeError, OSError, KeyError, subprocess.CalledProcessError) as e:
+            print(repr(e), file=sys.stderr)
+            shutil.rmtree(os.path.join(BOXES, box), ignore_errors=True)
+            msg = str(e) if isinstance(e, RuntimeError) else "Something went wrong while getting it ready. Try again."
+            notify(f"{r['name']} wasn't installed", msg)
+            return out(ok=False, message=msg)
+    icons = []
+
+    def finished():
+        icons[:] = make_launchers(box, name)
+        if icons:
+            notify(f"{icons[0]['name']} is installed", "Find it with your other apps.")
+
+    # Installers may finish parts on their own, so they get longer to settle.
+    rc = wine(box, args, cwd=os.path.dirname(path), settle=30, done=finished,
+              name="msiexec.exe" if msi else os.path.basename(path))
+    if not icons:
+        finished()
     if icons:
-        notify(f"{icons[0]['name']} is installed", "Find it with your other apps.")
         return out(ok=True, kind="installed", id=box, apps=[i["name"] for i in icons])
     if fresh:                                   # cancelled, or it put nothing there
         shutil.rmtree(os.path.join(BOXES, box), ignore_errors=True)
@@ -295,18 +489,18 @@ def open_file(path, extra):
 
 def tidy(n):
     n = re.sub(r"(?i)\b(setup|installer?|install|x64|x86|win(dows)?(32|64)?|amd64|64-?bit|32-?bit)\b", " ", n)
-    n = re.sub(r"[\s._-]*\d+(\.\d+)+.*$", "", n.replace("_", " "))
+    n = re.sub(r"[\s._-]*\d+(\.\d+)+.*$|\s*\$\w+.*$", "", n.replace("_", " "))
     return re.sub(r"\s+", " ", n).strip(" .-_()") or "Windows App"
 
 
 def make_launchers(box, name):
     """An icon in the app grid for each program the installer put in its Start menu."""
-    top = os.path.join(BOXES, box, "pfx", "drive_c")
+    top, me = os.path.join(BOXES, box, "pfx", "drive_c"), user_dir(os.path.join(BOXES, box))
     found, seen = [], set()
     places = [os.path.join(top, "ProgramData/Microsoft/Windows/Start Menu"),
-              os.path.join(top, "users/steamuser/AppData/Roaming/Microsoft/Windows/Start Menu"),
+              os.path.join(me, "AppData/Roaming/Microsoft/Windows/Start Menu"),
               os.path.join(top, "users/Public/Desktop"),
-              os.path.join(top, "users/steamuser/Desktop")]
+              os.path.join(me, "Desktop")]
     for place in places:
         for d, _, files in os.walk(place):
             for f in sorted(files):
@@ -323,6 +517,10 @@ def make_launchers(box, name):
     if not found:
         return []
     forget_launchers(box)
+    r = recipe_of(box)
+    if r and r.get("main"):                     # the app itself first, its helpers after
+        found.sort(key=lambda a: not a["exe"].lower().endswith("\\" + r["main"].lower()))
+    kinds = file_types(box, r, f"xora-win-{box}-0.desktop")
     os.makedirs(MENU, exist_ok=True)
     os.makedirs(ICONS, exist_ok=True)
     for n, a in enumerate(found):
@@ -333,7 +531,8 @@ def make_launchers(box, name):
             f.write("[Desktop Entry]\nType=Application\n"
                     f"Name={clean}\nComment=Windows app\nIcon={icon}\n"
                     f"Exec=/usr/libexec/xora/windows-apps run {box} {n} %f\n"
-                    f"Categories=X-XORA-Windows;\nStartupWMClass={os.path.basename(exe).lower()}\n")
+                    f"Categories=X-XORA-Windows;\n" + (f"MimeType={';'.join(kinds)};\n" if kinds and n == 0 else "") +
+                    f"StartupWMClass={os.path.basename(exe).lower()}\n")
     with open(os.path.join(BOXES, box, "app.json"), "w") as f:
         json.dump({"name": found[0]["name"], "programs": found, "installed": int(time.time())}, f)
     return found
@@ -370,18 +569,31 @@ def remove(box):
         return out(ok=False, message="That app isn't here.")
     forget_launchers(box)
     # The shared folders are links; deleting the box never follows them.
+    forget_file_types(box)
+    own = recipe_engine(recipe_of(box))
     shutil.rmtree(os.path.join(BOXES, box), ignore_errors=True)
+    if own and not any(recipe_engine(recipe_of(a["id"])) == own for a in apps()):
+        shutil.rmtree(own, ignore_errors=True)  # nobody else uses it
     out(ok=True, message="Removed. Your own documents were not touched.")
 
 
 def remove_all():
     for a in apps():
         forget_launchers(a["id"])
+        forget_file_types(a["id"])
     shutil.rmtree(ROOT, ignore_errors=True)
     out(ok=True, message="Windows Apps is gone. Your own documents were not touched.")
 
 
 # ---- reading Windows files ----------------------------------------------------
+
+def installer_kind(path):
+    """Installers that don't say so in their name (FL Studio) are known by the kit they were made with."""
+    with open(path, "rb") as f:
+        head = f.read(4 << 20)
+    return any(m in head for m in (b"Nullsoft.NSIS.exehead", b"NullsoftInst", b"Inno Setup Setup Data", b"JR.Inno.Setup",
+                                   b".wixburn", b"InstallShield"))
+
 
 def version_text(path):
     """The readable names a Windows program carries about itself."""
