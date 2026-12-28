@@ -119,7 +119,7 @@ fi
 # The final image starts it only once an iPhone is paired.
 ANCS_VER=1.1.4
 if command -v cargo > /dev/null &&
-   { for n in 1 2 3 4 5 6; do     # codeberg.org is sometimes away for a few minutes
+   { for n in 1 2; do     # codeberg.org is sometimes away for a few minutes
       rm -rf /tmp/ancs
       git clone -q --depth 1 --branch "${ANCS_VER}" https://codeberg.org/chf/ancs-client.git /tmp/ancs && break
       git clone -q --depth 1 --branch "v${ANCS_VER}" https://codeberg.org/chf/ancs-client.git /tmp/ancs && break
@@ -132,7 +132,16 @@ if command -v cargo > /dev/null &&
         { mkdir -p /out/usr/share/licenses/ancs-client; cp /tmp/ancs/LICENSE* /out/usr/share/licenses/ancs-client/ 2>/dev/null || true; }
     echo "Built ancs-client ${ANCS_VER}"
 else
-    echo "WARNING: ancs-client not built"
+    # Codeberg has been away for a day at a time. This is the same version,
+    # built here earlier (see build_files/parts/README.md).
+    HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; P="${HERE}/parts/ancs-client-${ANCS_VER}.$(uname -m).xz"
+    mkdir -p /out/usr/bin /out/usr/share/licenses/ancs-client
+    if [[ -f "${P}" ]] && python3 -c 'import lzma,sys; open(sys.argv[2],"wb").write(lzma.open(sys.argv[1]).read())' "${P}" /out/usr/bin/ancs-client; then
+        chmod 0755 /out/usr/bin/ancs-client; cp "${HERE}/parts/ancs-client.LICENSE" /out/usr/share/licenses/ancs-client/LICENSE
+        echo "Kept copy of ancs-client ${ANCS_VER} used"
+    else
+        rm -f /out/usr/bin/ancs-client; echo "WARNING: ancs-client not built"
+    fi
 fi
 
 # Every compiled file, so the final image can drop them if versions differ.
