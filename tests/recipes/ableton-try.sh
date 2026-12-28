@@ -30,7 +30,8 @@ find "$HERE/apps/$B/drive_c" -iname '*.als' | head -20
 A="$(find "$HERE/apps/$B/drive_c" -iname '*.als' -ipath '*demo*' | head -1)"; echo "set: $A"
 t=$SECONDS; $W run "$B" 0 ${A:+"$A"} > /dev/null 2>&1 & sleep 45; shot 2-open; wins
 xdotool mousemove 661 687 click 1; sleep 15; shot 3-in; wins
-xdotool key space; sleep 5; timeout 12 parec -d out.monitor --format=s16le --rate=44100 --channels=2 > /tmp/a.raw; shot 4-play
+for _ in $(seq 30); do sleep 5; xdotool search --onlyvisible --name '^$' > /dev/null || break; done; sleep 60; shot 3-library; wins
+xdotool mousemove 1514 86 click 1; sleep 5; timeout 12 parec -d out.monitor --format=s16le --rate=44100 --channels=2 > /tmp/a.raw; shot 4-play
 sox -t raw -r 44100 -e signed -b 16 -c 2 /tmp/a.raw /tmp/a.wav; V=$(sox /tmp/a.wav -n stat 2>&1 | awk '/Maximum amplitude/{print $3}'); say "loudest $V"; awk -v l="${V:-0}" 'BEGIN{exit !(l>0.02)}' && ok "plays" || bad "no sound"
 xdotool search --onlyvisible --name 'Ableton|Live|Untitled' > /dev/null && ok "opens" || bad "no window"
 ps -eo rss,args --sort=-rss | grep -i 'live' | grep -v grep | head -3 | cut -c1-120
