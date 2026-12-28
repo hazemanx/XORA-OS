@@ -68,9 +68,9 @@ for u in xora-first-boot-apps.service bootloader-update.service rpm-ostree-count
 done
 systemctl --global disable xora-update-check.timer xora-backup.timer xora-phone-sync.timer
 
-# "Install XORA" first in the dock.
+# "Install XORA" and "Check This Computer" first in the dock.
 layout=/usr/share/plasma/look-and-feel/org.xora.desktop/contents/layouts/org.kde.plasma.desktop-layout.js
-sed -i 's|^    "applications:org.kde.kdeconnect.sms.desktop",|    "applications:xora-install.desktop",\n&|' "${layout}"
+sed -i 's|^    "applications:org.kde.kdeconnect.sms.desktop",|    "applications:xora-install.desktop",\n    "applications:xora-check.desktop",\n&|' "${layout}"
 grep -q xora-install.desktop "${layout}"
 
 # Start-up files, laid out like Fedora's own ISOs, so Secure Boot stays on.

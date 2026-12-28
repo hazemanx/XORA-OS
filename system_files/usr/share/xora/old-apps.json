@@ -1,0 +1,2542 @@
+{
+"about": "What XORA says about apps on an old Windows or Mac computer. 'how': tested (tried on XORA), native (made for this kind of system; 'arch' is filled in from Flathub by tests/migrate/arches.py), builtin (XORA already does it), web, swap (another way), untested, no. Say 'untested' when unsure. 'files' are work files that point at the app.",
+"checked": "2026-12-28",
+"apps": [
+{
+"name": "Google Chrome",
+"area": "Everyday",
+"match": "^google chrome|com\\.google\\.chrome",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "com.google.Chrome",
+"arch": [
+"aarch64",
+"x86_64"
+]
+},
+{
+"name": "Microsoft Edge",
+"area": "Everyday",
+"match": "^microsoft ?edge(?!.*(update|webview))|com\\.microsoft\\.edgemac",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "com.microsoft.Edge",
+"arm": "Not ready for ARM yet. The Browser that comes with XORA opens the same sites.",
+"arch": [
+"x86_64"
+]
+},
+{
+"name": "Firefox",
+"area": "Everyday",
+"match": "firefox",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "builtin",
+"say": "It's XORA's Browser already."
+},
+{
+"name": "Safari",
+"area": "Everyday",
+"match": "^safari$",
+"on": [
+"Mac"
+],
+"how": "builtin",
+"say": "XORA has its own Browser. In Safari, export your bookmarks first (File, then Export)."
+},
+{
+"name": "Brave",
+"area": "Everyday",
+"match": "^brave",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "com.brave.Browser",
+"arch": [
+"aarch64",
+"x86_64"
+]
+},
+{
+"name": "Opera",
+"area": "Everyday",
+"match": "^opera",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "com.opera.Opera",
+"arm": "Not made for ARM. The Browser that comes with XORA opens the same sites.",
+"arch": [
+"x86_64"
+]
+},
+{
+"name": "Vivaldi",
+"area": "Everyday",
+"match": "^vivaldi",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "com.vivaldi.Vivaldi",
+"arch": [
+"aarch64",
+"x86_64"
+]
+},
+{
+"name": "WhatsApp",
+"area": "Everyday",
+"match": "whats ?app",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "web",
+"say": "Use its website in the browser. Link it with your phone like before."
+},
+{
+"name": "Zoom",
+"area": "Everyday",
+"match": "^zoom( workplace)?|us\\.zoom",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "us.zoom.Zoom",
+"arm": "Not made for ARM. Join meetings from the browser.",
+"arch": [
+"x86_64"
+]
+},
+{
+"name": "Microsoft Teams",
+"area": "Everyday",
+"match": "microsoft ?teams|msteams",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "web",
+"say": "Use its website in the browser. Calls and meetings work there."
+},
+{
+"name": "Slack",
+"area": "Everyday",
+"match": "^slack",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "com.slack.Slack",
+"arm": "Not made for ARM. Use its website in the browser.",
+"arch": [
+"x86_64"
+]
+},
+{
+"name": "Discord",
+"area": "Everyday",
+"match": "^discord",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "com.discordapp.Discord",
+"arm": "Not made for ARM. Use its website in the browser.",
+"arch": [
+"x86_64"
+]
+},
+{
+"name": "Telegram",
+"area": "Everyday",
+"match": "telegram",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "org.telegram.desktop",
+"arch": [
+"aarch64",
+"x86_64"
+]
+},
+{
+"name": "Signal",
+"area": "Everyday",
+"match": "^signal",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "org.signal.Signal",
+"arch": [
+"aarch64",
+"x86_64"
+]
+},
+{
+"name": "Messages and FaceTime",
+"area": "Everyday",
+"match": "^(messages|facetime)$",
+"on": [
+"Mac"
+],
+"how": "swap",
+"say": "Texts work through your paired iPhone. FaceTime calls can be joined in the browser from a link."
+},
+{
+"name": "Spotify",
+"area": "Everyday",
+"match": "spotify",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "com.spotify.Client",
+"arm": "Not made for ARM. Use its website in the browser.",
+"arch": [
+"x86_64"
+]
+},
+{
+"name": "Apple Music and iTunes",
+"area": "Everyday",
+"match": "^itunes$|apple ?music|^music$",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "swap",
+"say": "Songs you own play in Music. Copy the files over. The subscription works in the browser at music.apple.com.",
+"files": [
+"m4p"
+],
+"fileSay": "Older protected iTunes songs only play in Apple's own apps."
+},
+{
+"name": "Netflix, Hulu and other streaming",
+"area": "Everyday",
+"match": "netflix|hulu|disney|prime ?video|crunchyroll|apple ?tv|^tv$",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "web",
+"say": "Use its website in the browser. Picture quality may be lower than in the app."
+},
+{
+"name": "VLC",
+"area": "Everyday",
+"match": "^vlc|videolan",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "org.videolan.VLC",
+"arch": [
+"aarch64",
+"x86_64"
+]
+},
+{
+"name": "Kindle",
+"area": "Everyday",
+"match": "kindle",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "web",
+"say": "Use its website in the browser. Your books are at read.amazon.com."
+},
+{
+"name": "Audible",
+"area": "Everyday",
+"match": "audible",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "web",
+"say": "Use its website in the browser."
+},
+{
+"name": "iCloud",
+"area": "Everyday",
+"match": "^icloud",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "web",
+"say": "Use its website in the browser. Photos, notes and files are at icloud.com."
+},
+{
+"name": "Phone Link and Apple Devices",
+"area": "Everyday",
+"match": "your ?phone|phone ?link|apple ?devices",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "builtin",
+"say": "XORA's Phone and Phone Backup do this."
+},
+{
+"name": "ChatGPT, Claude and other assistants",
+"area": "Everyday",
+"match": "chat ?gpt|^claude|copilot|perplexity",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "web",
+"say": "Use its website in the browser."
+},
+{
+"name": "Mail and Calendar",
+"area": "Everyday",
+"match": "^(mail|calendar)$|windowscommunicationsapps|outlook ?for ?windows",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "swap",
+"say": "Mail is on XORA. Add the same account and your messages and calendar come back."
+},
+{
+"name": "Photos",
+"area": "Everyday",
+"match": "^photos$|windows\\.?photos|microsoft photos",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "swap",
+"say": "Photos is on XORA. On a Mac, export your originals first (File, then Export).",
+"files": [
+"photoslibrary"
+],
+"fileSay": "This is a Mac photo library. Export the originals on the Mac first."
+},
+{
+"name": "Notes",
+"area": "Everyday",
+"match": "^notes$|sticky ?notes",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "swap",
+"say": "Apple Notes are at icloud.com. Copy the ones you need into a document."
+},
+{
+"name": "Word, Excel and PowerPoint",
+"area": "Office and business",
+"match": "microsoft (365|office)|^office 20|^microsoft (word|excel|powerpoint)|com\\.microsoft\\.(word|excel|powerpoint)",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "swap",
+"say": "Office on XORA opens and saves these files. Macros, add-ins and some layouts can differ. Microsoft 365 also works in the browser.",
+"files": [
+"xlsm",
+"docm",
+"pptm",
+"xlsb"
+],
+"fileSay": "These have macros. They open in Office, but the macros may not run. Try your most important one."
+},
+{
+"name": "Outlook",
+"area": "Office and business",
+"match": "^microsoft outlook|^outlook$|com\\.microsoft\\.outlook",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "swap",
+"say": "Mail handles most accounts, and Outlook works in the browser. Work features like shared rules can differ.",
+"files": [
+"pst",
+"ost"
+],
+"fileSay": "This is an Outlook mailbox. If the mail is also online, just sign in again. If not, export it on the old computer."
+},
+{
+"name": "OneNote",
+"area": "Office and business",
+"match": "onenote",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "web",
+"say": "Use its website in the browser.",
+"files": [
+"one"
+],
+"fileSay": "Sync the notebook to your account, then open it in the browser."
+},
+{
+"name": "OneDrive",
+"area": "Office and business",
+"match": "onedrive",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "web",
+"say": "Use its website in the browser. There's no OneDrive app for XORA."
+},
+{
+"name": "Microsoft Access",
+"area": "Office and business",
+"match": "microsoft access",
+"on": [
+"Windows"
+],
+"how": "no",
+"say": "Nothing opens Access apps fully. Keep the old computer for this, or move the data into a spreadsheet.",
+"files": [
+"accdb",
+"mdb"
+]
+},
+{
+"name": "Microsoft Publisher",
+"area": "Office and business",
+"match": "microsoft publisher",
+"on": [
+"Windows"
+],
+"how": "no",
+"say": "Save each file as PDF or Word on the old computer first.",
+"files": [
+"pub"
+]
+},
+{
+"name": "Microsoft Visio",
+"area": "Office and business",
+"match": "visio",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "swap",
+"say": "The browser version covers simple drawings. LibreOffice Draw opens many Visio files.",
+"files": [
+"vsd",
+"vsdx"
+]
+},
+{
+"name": "Microsoft Project",
+"area": "Office and business",
+"match": "microsoft project",
+"on": [
+"Windows"
+],
+"how": "swap",
+"say": "The browser version covers part of it. Export to Excel for the rest.",
+"files": [
+"mpp"
+]
+},
+{
+"name": "Power BI",
+"area": "Office and business",
+"match": "power ?bi",
+"on": [
+"Windows"
+],
+"how": "swap",
+"say": "Reports open in the browser. Building them needs Windows.",
+"files": [
+"pbix"
+]
+},
+{
+"name": "Pages, Numbers and Keynote",
+"area": "Office and business",
+"match": "^(pages|numbers|keynote)$",
+"on": [
+"Mac"
+],
+"how": "web",
+"say": "Use its website in the browser. It's at icloud.com, or export to Word, Excel or PowerPoint on the Mac.",
+"files": [
+"pages",
+"numbers",
+"key"
+],
+"fileSay": "Export these to Word, Excel or PowerPoint on the Mac, or open them at icloud.com."
+},
+{
+"name": "LibreOffice",
+"area": "Office and business",
+"match": "libreoffice|openoffice",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "org.libreoffice.LibreOffice",
+"arch": [
+"aarch64",
+"x86_64"
+]
+},
+{
+"name": "WPS Office",
+"area": "Office and business",
+"match": "wps office",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "swap",
+"say": "Office on XORA opens the same files."
+},
+{
+"name": "Adobe Acrobat",
+"area": "Office and business",
+"match": "adobe (acrobat|reader)|acrobat reader",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "swap",
+"say": "Preview reads, marks up and fills in PDFs. Editing the text inside a PDF needs another app or Acrobat's website."
+},
+{
+"name": "QuickBooks Desktop",
+"area": "Office and business",
+"match": "quickbooks",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "no",
+"say": "No version for XORA. QuickBooks Online works in the browser, and Intuit can move a company file to it.",
+"files": [
+"qbw",
+"qbb",
+"qbm"
+]
+},
+{
+"name": "Quicken",
+"area": "Office and business",
+"match": "^quicken",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "untested",
+"say": "XORA hasn't tried it. Quicken's website shows your accounts if you turn on sync.",
+"files": [
+"qdf"
+]
+},
+{
+"name": "TurboTax and other tax apps",
+"area": "Office and business",
+"match": "turbotax|h&r block|taxact|taxslayer",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "swap",
+"say": "File in the browser. Save old returns as PDF on the old computer first.",
+"files": [
+"tax2023",
+"tax2024",
+"tax2025",
+"t23",
+"t24",
+"t25"
+],
+"fileSay": "Save these returns as PDF on the old computer."
+},
+{
+"name": "Sage 50",
+"area": "Office and business",
+"match": "sage 50|peachtree",
+"on": [
+"Windows"
+],
+"how": "untested",
+"say": "XORA hasn't tried it. Keep the old computer until you know."
+},
+{
+"name": "Zoho, Xero and FreshBooks",
+"area": "Office and business",
+"match": "zoho|xero|freshbooks",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "web",
+"say": "Use its website in the browser."
+},
+{
+"name": "Notion",
+"area": "Office and business",
+"match": "^notion",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "web",
+"say": "Use its website in the browser."
+},
+{
+"name": "Evernote",
+"area": "Office and business",
+"match": "evernote",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "web",
+"say": "Use its website in the browser."
+},
+{
+"name": "Obsidian",
+"area": "Office and business",
+"match": "^obsidian",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "md.obsidian.Obsidian",
+"arch": [
+"aarch64",
+"x86_64"
+]
+},
+{
+"name": "Trello, Asana and Monday",
+"area": "Office and business",
+"match": "trello|asana|monday\\.com",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "web",
+"say": "Use its website in the browser."
+},
+{
+"name": "Dropbox",
+"area": "Office and business",
+"match": "^dropbox",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "com.dropbox.Client",
+"arm": "Not made for ARM. Use its website in the browser.",
+"arch": [
+"x86_64"
+]
+},
+{
+"name": "Google Drive",
+"area": "Office and business",
+"match": "google drive",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "web",
+"say": "Use its website in the browser. There's no Google Drive app for XORA."
+},
+{
+"name": "TeamViewer",
+"area": "Office and business",
+"match": "teamviewer",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "web",
+"say": "Connect from its website in the browser."
+},
+{
+"name": "AnyDesk",
+"area": "Office and business",
+"match": "anydesk",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "com.anydesk.Anydesk",
+"arch": [
+"aarch64",
+"x86_64"
+]
+},
+{
+"name": "Remote Desktop",
+"area": "Office and business",
+"match": "remote ?desktop|^windows ?app$",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"say": "Remmina in the App Store connects to Windows computers.",
+"flatpak": "org.remmina.Remmina",
+"arch": [
+"aarch64",
+"x86_64"
+]
+},
+{
+"name": "Citrix Workspace",
+"area": "Office and business",
+"match": "citrix",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "untested",
+"say": "Citrix makes a version for this kind of system. XORA hasn't tried it. Ask your work first."
+},
+{
+"name": "Work VPN (Cisco, GlobalProtect, Fortinet)",
+"area": "Office and business",
+"match": "anyconnect|cisco secure|globalprotect|forticlient|pulse secure|ivanti",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "swap",
+"say": "XORA's own VPN connects to many of these. Some workplaces only allow their own app, so ask first."
+},
+{
+"name": "NordVPN, ExpressVPN and other VPNs",
+"area": "Office and business",
+"match": "nordvpn|expressvpn|surfshark|protonvpn|proton vpn|private internet access",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "swap",
+"say": "Add it in Settings, Network with the details from your VPN's website."
+},
+{
+"name": "Adobe Photoshop",
+"area": "Photo, video and design",
+"match": "photoshop(?! elements)",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "swap",
+"say": "The desktop app isn't reliable here yet. Photoshop also runs in the browser, and GIMP or Krita open many PSD files.",
+"files": [
+"psd",
+"psb"
+],
+"fileSay": "GIMP and Krita open many of these. Check layers and text first."
+},
+{
+"name": "Adobe Lightroom",
+"area": "Photo, video and design",
+"match": "lightroom",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "swap",
+"say": "Lightroom has a browser version. Darktable is the closest full app. Edits don't carry over, so export finished photos first.",
+"files": [
+"lrcat",
+"lrdata"
+],
+"fileSay": "Edits live in this catalog. Export finished photos from Lightroom first."
+},
+{
+"name": "Adobe Illustrator",
+"area": "Photo, video and design",
+"match": "adobe illustrator",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "swap",
+"say": "Inkscape opens many AI files. Complex ones can change.",
+"files": [
+"ai"
+],
+"fileSay": "Save a copy as SVG or PDF on the old computer, then use Inkscape."
+},
+{
+"name": "Adobe InDesign",
+"area": "Photo, video and design",
+"match": "indesign",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "no",
+"say": "Not today. People have started it with community fixes, but it isn't reliable. Keep the old computer for this.",
+"files": [
+"indd",
+"idml"
+],
+"fileSay": "Export these as PDF and IDML on the old computer. Scribus opens many IDML files."
+},
+{
+"name": "Adobe Premiere Pro",
+"area": "Photo, video and design",
+"match": "premiere",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "no",
+"say": "Not today. People have started it with community fixes, but it isn't reliable. Keep the old computer for this. Kdenlive edits the same footage, but not the same project.",
+"files": [
+"prproj"
+]
+},
+{
+"name": "Adobe After Effects",
+"area": "Photo, video and design",
+"match": "after effects",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "no",
+"say": "Not today. People have started it with community fixes, but it isn't reliable. Keep the old computer for this.",
+"files": [
+"aep"
+]
+},
+{
+"name": "Adobe Creative Cloud",
+"area": "Photo, video and design",
+"match": "creative cloud|adobe (audition|animate|bridge|media encoder|xd|dreamweaver)",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "no",
+"say": "Not today. People have started it with community fixes, but it isn't reliable. Keep the old computer for this."
+},
+{
+"name": "Affinity",
+"area": "Photo, video and design",
+"match": "affinity",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "untested",
+"say": "No version for XORA. People run it with community fixes. XORA hasn't tried it yet.",
+"files": [
+"afphoto",
+"afdesign",
+"afpub",
+"af"
+]
+},
+{
+"name": "Canva",
+"area": "Photo, video and design",
+"match": "^canva",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "web",
+"say": "Use its website in the browser."
+},
+{
+"name": "Figma",
+"area": "Photo, video and design",
+"match": "^figma",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "web",
+"say": "Use its website in the browser. It works the same there.",
+"files": [
+"fig"
+]
+},
+{
+"name": "Sketch",
+"area": "Photo, video and design",
+"match": "^sketch$",
+"on": [
+"Mac"
+],
+"how": "no",
+"say": "This is only made for the Mac. Figma can import many Sketch files.",
+"files": [
+"sketch"
+]
+},
+{
+"name": "Pixelmator",
+"area": "Photo, video and design",
+"match": "pixelmator",
+"on": [
+"Mac"
+],
+"how": "no",
+"say": "Apple only makes this for the Mac. Export to PSD or PNG first.",
+"files": [
+"pxd"
+]
+},
+{
+"name": "Final Cut Pro",
+"area": "Photo, video and design",
+"match": "final cut",
+"on": [
+"Mac"
+],
+"how": "no",
+"say": "Apple only makes this for the Mac. Export finished videos, and an XML copy of each project.",
+"files": [
+"fcpbundle"
+]
+},
+{
+"name": "iMovie",
+"area": "Photo, video and design",
+"match": "^imovie",
+"on": [
+"Mac"
+],
+"how": "swap",
+"say": "Kdenlive is the closest. Export finished movies on the Mac first.",
+"files": [
+"imovielibrary"
+],
+"fileSay": "Export the finished movies on the Mac first."
+},
+{
+"name": "DaVinci Resolve",
+"area": "Photo, video and design",
+"match": "davinci resolve",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "untested",
+"say": "Its maker has a version for this kind of system on Intel and AMD computers with a real graphics card. XORA hasn't tried it.",
+"files": [
+"drp"
+]
+},
+{
+"name": "CapCut",
+"area": "Photo, video and design",
+"match": "capcut",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "web",
+"say": "Use its website in the browser."
+},
+{
+"name": "Filmora, Vegas and PowerDirector",
+"area": "Photo, video and design",
+"match": "filmora|vegas pro|powerdirector|pinnacle studio",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "untested",
+"say": "XORA hasn't tried it. Kdenlive does the same kind of work.",
+"files": [
+"veg",
+"wfp",
+"pds"
+]
+},
+{
+"name": "Camtasia",
+"area": "Photo, video and design",
+"match": "camtasia",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "swap",
+"say": "OBS Studio records the screen and Kdenlive edits it. Export old projects as video first.",
+"files": [
+"tscproj",
+"camproj",
+"cmproj",
+"trec"
+]
+},
+{
+"name": "OBS Studio",
+"area": "Photo, video and design",
+"match": "obs studio|^obs$",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "com.obsproject.Studio",
+"arch": [
+"x86_64"
+],
+"arm": "Not made for ARM yet. Capture in the top bar records the screen."
+},
+{
+"name": "Streamlabs",
+"area": "Photo, video and design",
+"match": "streamlabs",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "swap",
+"say": "OBS Studio does the same job."
+},
+{
+"name": "HandBrake",
+"area": "Photo, video and design",
+"match": "handbrake",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "fr.handbrake.ghb",
+"arch": [
+"x86_64"
+]
+},
+{
+"name": "Blender",
+"area": "Photo, video and design",
+"match": "^blender",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "org.blender.Blender",
+"files": [
+"blend"
+],
+"arm": "Not in the App Store for ARM yet.",
+"arch": [
+"x86_64"
+]
+},
+{
+"name": "GIMP",
+"area": "Photo, video and design",
+"match": "^gimp",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "org.gimp.GIMP",
+"files": [
+"xcf"
+],
+"arch": [
+"aarch64",
+"x86_64"
+]
+},
+{
+"name": "Krita",
+"area": "Photo, video and design",
+"match": "^krita",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "org.kde.krita",
+"files": [
+"kra"
+],
+"arch": [
+"aarch64",
+"x86_64"
+]
+},
+{
+"name": "Inkscape",
+"area": "Photo, video and design",
+"match": "^inkscape",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "org.inkscape.Inkscape",
+"arch": [
+"aarch64",
+"x86_64"
+]
+},
+{
+"name": "Clip Studio Paint",
+"area": "Photo, video and design",
+"match": "clip studio",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "untested",
+"say": "XORA hasn't tried it. Krita is the closest drawing app.",
+"files": [
+"clip"
+]
+},
+{
+"name": "Procreate Dreams, Sketchbook and similar",
+"area": "Photo, video and design",
+"match": "sketchbook|artrage|corel painter|paint tool sai",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "swap",
+"say": "Krita does the same kind of work."
+},
+{
+"name": "CorelDRAW",
+"area": "Photo, video and design",
+"match": "coreldraw",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "no",
+"say": "No version for XORA. Inkscape opens some CDR files.",
+"files": [
+"cdr"
+]
+},
+{
+"name": "Capture One",
+"area": "Photo, video and design",
+"match": "capture one",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "swap",
+"say": "Darktable is the closest. Edits don't carry over, so export finished photos first.",
+"files": [
+"cocatalog"
+]
+},
+{
+"name": "Topaz, Luminar and DxO",
+"area": "Photo, video and design",
+"match": "topaz|luminar|dxo",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "untested",
+"say": "XORA hasn't tried it, and these need a strong graphics card."
+},
+{
+"name": "Paint.NET",
+"area": "Photo, video and design",
+"match": "paint\\.net|paintdotnet",
+"on": [
+"Windows"
+],
+"how": "swap",
+"say": "Pinta in the App Store is very close.",
+"files": [
+"pdn"
+],
+"fileSay": "Save these as PNG on the old computer."
+},
+{
+"name": "ShareX, Snagit and screenshot apps",
+"area": "Photo, video and design",
+"match": "sharex|snagit|lightshot|greenshot|cleanshot|snipping",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "builtin",
+"say": "Capture in the top bar takes screenshots and records the screen."
+},
+{
+"name": "Logic Pro",
+"area": "Music production",
+"match": "^logic( pro)?",
+"on": [
+"Mac"
+],
+"how": "no",
+"say": "Apple only makes this for the Mac. Export stems, tempo and MIDI first.",
+"files": [
+"logicx"
+],
+"fileSay": "Export stems and MIDI from Logic on the Mac first."
+},
+{
+"name": "GarageBand",
+"area": "Music production",
+"match": "garageband",
+"on": [
+"Mac"
+],
+"how": "no",
+"say": "Apple only makes this for the Mac. Export your songs first.",
+"files": [
+"band"
+],
+"fileSay": "Export these songs on the Mac first."
+},
+{
+"name": "FL Studio",
+"area": "Music production",
+"match": "^fl studio",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "untested",
+"say": "No version for XORA. Try it with Windows Apps before you rely on it. Plugins need checking one by one.",
+"files": [
+"flp"
+]
+},
+{
+"name": "Ableton Live",
+"area": "Music production",
+"match": "ableton",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "untested",
+"say": "No version for XORA. Try it with Windows Apps before you rely on it. Plugins need checking one by one.",
+"files": [
+"als"
+]
+},
+{
+"name": "Pro Tools",
+"area": "Music production",
+"match": "pro tools",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "no",
+"say": "No version for XORA, and it needs its own drivers. Export stems first.",
+"files": [
+"ptx",
+"ptf"
+]
+},
+{
+"name": "Cubase",
+"area": "Music production",
+"match": "cubase|nuendo",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "no",
+"say": "No version for XORA. Export stems and MIDI first.",
+"files": [
+"cpr"
+]
+},
+{
+"name": "Studio One",
+"area": "Music production",
+"match": "studio one|fender studio",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "untested",
+"say": "Its maker has offered a version for this kind of system. XORA hasn't tried it.",
+"files": [
+"song"
+]
+},
+{
+"name": "Reason",
+"area": "Music production",
+"match": "^reason \\d|^reason$",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "untested",
+"say": "XORA hasn't tried it.",
+"files": [
+"reason"
+]
+},
+{
+"name": "REAPER",
+"area": "Music production",
+"match": "^reaper",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "fm.reaper.Reaper",
+"files": [
+"rpp"
+],
+"arch": [
+"aarch64",
+"x86_64"
+]
+},
+{
+"name": "Bitwig Studio",
+"area": "Music production",
+"match": "bitwig",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "com.bitwig.BitwigStudio",
+"files": [
+"bwproject"
+],
+"arm": "Not made for ARM yet.",
+"arch": [
+"x86_64"
+]
+},
+{
+"name": "Audacity",
+"area": "Music production",
+"match": "audacity",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "org.audacityteam.Audacity",
+"files": [
+"aup",
+"aup3"
+],
+"arch": [
+"aarch64",
+"x86_64"
+]
+},
+{
+"name": "MuseScore",
+"area": "Music production",
+"match": "musescore",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "org.musescore.MuseScore",
+"files": [
+"mscz"
+],
+"arch": [
+"aarch64",
+"x86_64"
+]
+},
+{
+"name": "Finale and Sibelius",
+"area": "Music production",
+"match": "^finale|sibelius",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "swap",
+"say": "Export to MusicXML first, then open it in MuseScore.",
+"files": [
+"musx",
+"sib"
+]
+},
+{
+"name": "Serato, rekordbox and Traktor",
+"area": "Music production",
+"match": "serato|rekordbox|traktor",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "no",
+"say": "These need drivers made for Windows or Mac. Mixxx is the closest DJ app."
+},
+{
+"name": "VirtualDJ",
+"area": "Music production",
+"match": "virtual ?dj",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "untested",
+"say": "XORA hasn't tried it. Mixxx is the closest DJ app."
+},
+{
+"name": "Native Instruments, Waves and other plugins",
+"area": "Music production",
+"match": "native (instruments|access)|^kontakt|waves central|ilok|splice|arturia|izotope",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "untested",
+"say": "Plugins and their copy protection need checking one by one. Keep the old computer until yours work."
+},
+{
+"name": "AutoCAD",
+"area": "Engineering and making",
+"match": "autocad|autodesk (dwg|civil|map)|civil 3d",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "no",
+"say": "No version for XORA, and it isn't known to work with Windows Apps. Keep the old computer for this. AutoCAD's website handles simple drawings.",
+"files": [
+"dwg",
+"dxf"
+]
+},
+{
+"name": "Revit",
+"area": "Engineering and making",
+"match": "revit",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "no",
+"say": "No version for XORA, and it isn't known to work with Windows Apps. Keep the old computer for this.",
+"files": [
+"rvt",
+"rfa"
+]
+},
+{
+"name": "SolidWorks",
+"area": "Engineering and making",
+"match": "solidworks",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "no",
+"say": "No version for XORA, and it isn't known to work with Windows Apps. Keep the old computer for this. Save parts as STEP to open them in FreeCAD.",
+"files": [
+"sldprt",
+"sldasm",
+"slddrw"
+]
+},
+{
+"name": "Fusion",
+"area": "Engineering and making",
+"match": "fusion( 360)?$|autodesk fusion",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "no",
+"say": "No version for XORA, and it isn't known to work with Windows Apps. Keep the old computer for this. Save parts as STEP to open them in FreeCAD.",
+"files": [
+"f3d",
+"f3z"
+]
+},
+{
+"name": "Inventor and 3ds Max",
+"area": "Engineering and making",
+"match": "autodesk inventor|3ds max",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "no",
+"say": "No version for XORA, and it isn't known to work with Windows Apps. Keep the old computer for this.",
+"files": [
+"ipt",
+"iam",
+"max"
+]
+},
+{
+"name": "Maya",
+"area": "Engineering and making",
+"match": "autodesk maya|^maya",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "untested",
+"say": "Its maker supports some kinds of Linux, but not XORA. XORA hasn't tried it.",
+"files": [
+"ma",
+"mb"
+]
+},
+{
+"name": "SketchUp",
+"area": "Engineering and making",
+"match": "sketchup",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "swap",
+"say": "SketchUp has a browser version. The desktop one hasn't been tried.",
+"files": [
+"skp"
+]
+},
+{
+"name": "Rhino",
+"area": "Engineering and making",
+"match": "rhinoceros|^rhino",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "no",
+"say": "No version for XORA, and it isn't known to work with Windows Apps. Keep the old computer for this.",
+"files": [
+"3dm"
+]
+},
+{
+"name": "ArcGIS",
+"area": "Engineering and making",
+"match": "arcgis",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "no",
+"say": "No version for XORA. QGIS opens the same map data.",
+"files": [
+"aprx",
+"mxd"
+]
+},
+{
+"name": "Archicad, Vectorworks and Chief Architect",
+"area": "Engineering and making",
+"match": "archicad|vectorworks|chief architect",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "no",
+"say": "No version for XORA, and it isn't known to work with Windows Apps. Keep the old computer for this.",
+"files": [
+"pln",
+"vwx"
+]
+},
+{
+"name": "MATLAB",
+"area": "Engineering and making",
+"match": "^matlab",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "untested",
+"say": "Its maker has a version for this kind of system on Intel and AMD computers. XORA hasn't tried it.",
+"files": [
+"slx",
+"mlx"
+]
+},
+{
+"name": "LabVIEW and Multisim",
+"area": "Engineering and making",
+"match": "labview|multisim",
+"on": [
+"Windows"
+],
+"how": "no",
+"say": "These depend on their own drivers. Keep the old computer for this.",
+"files": [
+"vi"
+]
+},
+{
+"name": "KiCad",
+"area": "Engineering and making",
+"match": "kicad",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "org.kicad.KiCad",
+"files": [
+"kicad_pro"
+],
+"arch": [
+"aarch64",
+"x86_64"
+]
+},
+{
+"name": "FreeCAD",
+"area": "Engineering and making",
+"match": "freecad",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "org.freecad.FreeCAD",
+"files": [
+"fcstd"
+],
+"arch": [
+"aarch64",
+"x86_64"
+]
+},
+{
+"name": "Arduino IDE",
+"area": "Engineering and making",
+"match": "^arduino",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "cc.arduino.IDE2",
+"files": [
+"ino"
+],
+"arm": "Not in the App Store for ARM yet. Arduino's website has an editor.",
+"arch": [
+"x86_64"
+]
+},
+{
+"name": "Bambu Studio",
+"area": "Engineering and making",
+"match": "bambu studio",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "com.bambulab.BambuStudio",
+"arch": [
+"aarch64",
+"x86_64"
+]
+},
+{
+"name": "Cura",
+"area": "Engineering and making",
+"match": "cura$|ultimaker",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "com.ultimaker.cura",
+"arm": "Not made for ARM yet.",
+"arch": [
+"x86_64"
+]
+},
+{
+"name": "PrusaSlicer",
+"area": "Engineering and making",
+"match": "prusaslicer",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "com.prusa3d.PrusaSlicer",
+"arch": [
+"aarch64",
+"x86_64"
+]
+},
+{
+"name": "LightBurn",
+"area": "Engineering and making",
+"match": "lightburn",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "untested",
+"say": "XORA hasn't tried it with a laser cutter plugged in. Don't rely on it yet.",
+"files": [
+"lbrn",
+"lbrn2"
+]
+},
+{
+"name": "Mastercam, VCarve and Carbide",
+"area": "Engineering and making",
+"match": "mastercam|vcarve|aspire \\d|carbide (create|motion)|easel",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "untested",
+"say": "XORA hasn't tried it with a machine plugged in. Keep the old computer connected to the machine.",
+"files": [
+"mcam",
+"crv",
+"crv3d",
+"c2d"
+]
+},
+{
+"name": "Cricut Design Space",
+"area": "Engineering and making",
+"match": "cricut",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "no",
+"say": "No version for XORA, and its website doesn't run the cutter. An iPhone, iPad or Android phone can."
+},
+{
+"name": "Silhouette Studio",
+"area": "Engineering and making",
+"match": "silhouette studio",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "untested",
+"say": "XORA hasn't tried it with a cutter plugged in.",
+"files": [
+"studio3"
+]
+},
+{
+"name": "Embroidery (Embrilliance, Wilcom, PE-Design)",
+"area": "Engineering and making",
+"match": "embrilliance|wilcom|hatch embroidery|pe[- ]design|embird",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "untested",
+"say": "XORA hasn't tried it. Ink/Stitch, an add-on for Inkscape, makes the same kind of files.",
+"files": [
+"emb",
+"be"
+]
+},
+{
+"name": "Car diagnostics (ISTA, Techstream, HP Tuners)",
+"area": "Engineering and making",
+"match": "\\bista\\b|techstream|hp tuners|xentry|vcds|forscan",
+"on": [
+"Windows"
+],
+"how": "untested",
+"say": "These need a cable and its driver. Don't plug a car in with this until it's been tested. Keep the old computer."
+},
+{
+"name": "LockDown Browser and exam apps",
+"area": "Schools, health and other work",
+"match": "lockdown browser|examplify|examsoft|safe exam browser|proctorio",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "no",
+"say": "Exam apps block systems they don't know. Keep the old computer for tests, or ask your school."
+},
+{
+"name": "SPSS",
+"area": "Schools, health and other work",
+"match": "spss",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "untested",
+"say": "XORA hasn't tried it. JASP and PSPP open SPSS files.",
+"files": [
+"sav",
+"spv"
+]
+},
+{
+"name": "RStudio and R",
+"area": "Schools, health and other work",
+"match": "^rstudio|^r for windows",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "swap",
+"say": "R works in Developer Tools. XORA hasn't tried RStudio itself.",
+"files": [
+"rproj"
+]
+},
+{
+"name": "EndNote and Mendeley",
+"area": "Schools, health and other work",
+"match": "endnote|mendeley",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "swap",
+"say": "Zotero imports your library. Export it first.",
+"files": [
+"enl"
+]
+},
+{
+"name": "Zotero",
+"area": "Schools, health and other work",
+"match": "^zotero",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "org.zotero.Zotero",
+"arch": [
+"aarch64",
+"x86_64"
+]
+},
+{
+"name": "Anki",
+"area": "Schools, health and other work",
+"match": "^anki",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "net.ankiweb.Anki",
+"files": [
+"apkg",
+"colpkg"
+],
+"arch": [
+"aarch64",
+"x86_64"
+]
+},
+{
+"name": "SMART Notebook and Promethean",
+"area": "Schools, health and other work",
+"match": "smart notebook|activinspire",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "no",
+"say": "These need the board's own drivers. Keep the old computer for the board.",
+"files": [
+"notebook",
+"flipchart"
+]
+},
+{
+"name": "Dental and medical records (Dentrix, Eaglesoft, Epic)",
+"area": "Schools, health and other work",
+"match": "dentrix|eaglesoft|open dental|epic hyperspace|eclinicalworks|practice fusion",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "no",
+"say": "Your office runs this with its own support. Keep the work computer for it."
+},
+{
+"name": "Legal research and case apps (Clio, Westlaw, LexisNexis)",
+"area": "Schools, health and other work",
+"match": "^clio|westlaw|lexis",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "web",
+"say": "Use its website in the browser."
+},
+{
+"name": "Dragon and dictation",
+"area": "Schools, health and other work",
+"match": "dragon (naturally|professional|medical|home)",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "no",
+"say": "It depends on Windows. Keep the old computer for this."
+},
+{
+"name": "JAWS and NVDA",
+"area": "Schools, health and other work",
+"match": "^jaws|nvda|nonvisual desktop",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "swap",
+"say": "XORA has the Orca screen reader. It works differently, so try it before you switch."
+},
+{
+"name": "ProPresenter and EasyWorship",
+"area": "Schools, health and other work",
+"match": "propresenter|easyworship",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "no",
+"say": "Not known to work on XORA. Keep the old computer for services.",
+"files": [
+"pro6",
+"pro",
+"ews"
+]
+},
+{
+"name": "Family Tree Maker and RootsMagic",
+"area": "Schools, health and other work",
+"match": "family tree maker|rootsmagic|legacy family",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "swap",
+"say": "Export a GEDCOM file. Gramps in the App Store opens it.",
+"files": [
+"ftm",
+"rmtree",
+"ged"
+],
+"fileSay": "Gramps opens GEDCOM (.ged) files. Export the others to GEDCOM first."
+},
+{
+"name": "MetaTrader, NinjaTrader and trading apps",
+"area": "Schools, health and other work",
+"match": "metatrader|ninjatrader|thinkorswim|tradestation|sierra chart",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "untested",
+"say": "XORA hasn't tried it. Don't trade real money on it until you've tested it. Many brokers also work in the browser."
+},
+{
+"name": "TradingView",
+"area": "Schools, health and other work",
+"match": "tradingview",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "web",
+"say": "Use its website in the browser."
+},
+{
+"name": "Bible, language and learning apps (Logos, Rosetta Stone)",
+"area": "Schools, health and other work",
+"match": "^logos|rosetta stone|accordance",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "web",
+"say": "Use its website in the browser."
+},
+{
+"name": "Steam",
+"area": "Games",
+"match": "^steam$",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"say": "Steam is in the App Store, and many Windows games run through it. Look yours up on protondb.com.",
+"flatpak": "com.valvesoftware.Steam",
+"arm": "Not ready on ARM. Keep the old computer for games.",
+"arch": [
+"x86_64"
+]
+},
+{
+"name": "Epic Games and GOG",
+"area": "Games",
+"match": "epic games|gog galaxy",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"say": "Heroic in the App Store signs in to both. Games with strict anti-cheat won't start.",
+"flatpak": "com.heroicgameslauncher.hgl",
+"arm": "Not ready on ARM. Keep the old computer for games.",
+"arch": [
+"x86_64"
+],
+"only": [
+"x86_64"
+]
+},
+{
+"name": "Fortnite",
+"area": "Games",
+"match": "^fortnite",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "no",
+"say": "Its anti-cheat blocks computers like this. Keep Windows for this game."
+},
+{
+"name": "Valorant and League of Legends",
+"area": "Games",
+"match": "valorant|league of legends|riot (client|vanguard)",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "no",
+"say": "Its anti-cheat blocks computers like this. Keep Windows for this game."
+},
+{
+"name": "Call of Duty, Battlefield and Destiny",
+"area": "Games",
+"match": "call of duty|battlefield|destiny 2|rainbow six",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "no",
+"say": "Its anti-cheat blocks computers like this. Keep Windows for this game."
+},
+{
+"name": "Roblox",
+"area": "Games",
+"match": "roblox",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "untested",
+"say": "No version for XORA. XORA hasn't tried the ways around it."
+},
+{
+"name": "Minecraft",
+"area": "Games",
+"match": "minecraft(?!.*education)",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"say": "The Java version works. The Windows (Bedrock) version doesn't.",
+"flatpak": "com.mojang.Minecraft",
+"arm": "Not made for ARM by its maker.",
+"arch": [
+"x86_64"
+]
+},
+{
+"name": "Battle.net, EA and Ubisoft",
+"area": "Games",
+"match": "battle\\.net|ea (app|desktop)|ubisoft connect|origin$",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "untested",
+"say": "XORA hasn't tried these. Look your games up before you switch."
+},
+{
+"name": "Xbox",
+"area": "Games",
+"match": "gaming ?app|^xbox$",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "web",
+"say": "Cloud gaming works in the browser. Games installed from the Xbox app don't."
+},
+{
+"name": "The Sims",
+"area": "Games",
+"match": "the sims",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "untested",
+"say": "XORA hasn't tried it."
+},
+{
+"name": "Visual Studio Code",
+"area": "Coding",
+"match": "visual studio code|^code$",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "com.visualstudio.code",
+"arch": [
+"aarch64",
+"x86_64"
+]
+},
+{
+"name": "Visual Studio",
+"area": "Coding",
+"match": "^visual studio (community|professional|enterprise|20)",
+"on": [
+"Windows"
+],
+"how": "no",
+"say": "The full Visual Studio needs Windows. VS Code covers a lot of the same work.",
+"files": [
+"sln"
+],
+"fileSay": "Newer .NET projects build on XORA. Windows desktop ones need Windows."
+},
+{
+"name": "Xcode",
+"area": "Coding",
+"match": "^xcode",
+"on": [
+"Mac"
+],
+"how": "no",
+"say": "Apple only makes this for the Mac. iPhone apps still need a Mac to build and sign.",
+"files": [
+"xcodeproj"
+]
+},
+{
+"name": "Android Studio",
+"area": "Coding",
+"match": "android studio",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "com.google.AndroidStudio",
+"arm": "Not made for ARM yet.",
+"arch": [
+"x86_64"
+]
+},
+{
+"name": "JetBrains (IntelliJ, PyCharm)",
+"area": "Coding",
+"match": "intellij|pycharm|webstorm|rider \\d|clion|jetbrains",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"say": "Its maker has versions for this kind of system. The free ones are in the App Store.",
+"flatpak": "com.jetbrains.IntelliJ-IDEA-Community",
+"arch": [
+"aarch64",
+"x86_64"
+]
+},
+{
+"name": "Docker Desktop",
+"area": "Coding",
+"match": "docker",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "swap",
+"say": "Developer Tools includes Podman, which runs the same containers."
+},
+{
+"name": "Git and GitHub Desktop",
+"area": "Coding",
+"match": "^git( version|$)|github desktop",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "builtin",
+"say": "Git comes with XORA."
+},
+{
+"name": "Python and Node.js",
+"area": "Coding",
+"match": "^python \\d|^python$|^node\\.?js",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "builtin",
+"say": "Both come with Developer Tools. Type the name in Terminal to add them."
+},
+{
+"name": "PuTTY and WinSCP",
+"area": "Coding",
+"match": "^putty|winscp",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "builtin",
+"say": "Terminal and Files connect to other computers (SSH and SFTP)."
+},
+{
+"name": "FileZilla",
+"area": "Coding",
+"match": "filezilla",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "org.filezillaproject.Filezilla",
+"arch": [
+"aarch64",
+"x86_64"
+]
+},
+{
+"name": "VMware and VirtualBox",
+"area": "Coding",
+"match": "vmware (workstation|fusion|player)|virtualbox|parallels",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "swap",
+"say": "Boxes in the App Store runs virtual computers. Old ones may need converting.",
+"files": [
+"vmdk",
+"vdi",
+"vbox",
+"pvm"
+]
+},
+{
+"name": "Unity and Unreal",
+"area": "Coding",
+"match": "^unity( hub)?|unreal",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "untested",
+"say": "Their makers have versions for this kind of system. XORA hasn't tried them.",
+"files": [
+"uproject"
+]
+},
+{
+"name": "Terminal, iTerm and PowerShell",
+"area": "Coding",
+"match": "windows ?terminal|^iterm|^terminal$|^powershell",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "builtin",
+"say": "XORA has its own Terminal."
+},
+{
+"name": "7-Zip",
+"area": "Tools",
+"match": "^7-zip",
+"on": [
+"Windows"
+],
+"how": "tested",
+"say": "XORA has tested it. You don't need it though: Files opens these archives."
+},
+{
+"name": "Notepad++",
+"area": "Tools",
+"match": "^notepad\\+\\+",
+"on": [
+"Windows"
+],
+"how": "tested"
+},
+{
+"name": "WinRAR, WinZip and Keka",
+"area": "Tools",
+"match": "winrar|winzip|^keka|unarchiver|peazip",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "builtin",
+"say": "Files opens these archives."
+},
+{
+"name": "Antivirus (Norton, McAfee, Avast)",
+"area": "Tools",
+"match": "norton|mcafee|avast|avg |malwarebytes|bitdefender|kaspersky|\\beset\\b|trend micro|webroot",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "builtin",
+"say": "You don't need it on XORA. Remember to cancel the subscription."
+},
+{
+"name": "CCleaner, CleanMyMac and similar",
+"area": "Tools",
+"match": "ccleaner|cleanmymac|advanced systemcare|driver booster|iobit",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "builtin",
+"say": "You don't need it on XORA. Free Up Space is in Backups."
+},
+{
+"name": "1Password",
+"area": "Tools",
+"match": "1password",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "com.onepassword.OnePassword",
+"arch": [
+"aarch64",
+"x86_64"
+]
+},
+{
+"name": "Bitwarden",
+"area": "Tools",
+"match": "bitwarden",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "com.bitwarden.desktop",
+"arch": [
+"aarch64",
+"x86_64"
+]
+},
+{
+"name": "LastPass, Dashlane and Keeper",
+"area": "Tools",
+"match": "lastpass|dashlane|keeper (password|desktop)",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "web",
+"say": "Add it to the Browser as an extension."
+},
+{
+"name": "KeePass",
+"area": "Tools",
+"match": "keepass",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "org.keepassxc.KeePassXC",
+"files": [
+"kdbx"
+],
+"arch": [
+"aarch64",
+"x86_64"
+]
+},
+{
+"name": "qBittorrent",
+"area": "Tools",
+"match": "qbittorrent",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "native",
+"flatpak": "org.qbittorrent.qBittorrent",
+"arch": [
+"aarch64",
+"x86_64"
+]
+},
+{
+"name": "Backup apps (Acronis, Backblaze, Time Machine)",
+"area": "Tools",
+"match": "acronis|backblaze|macrium|time machine|easeus",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "swap",
+"say": "Backups on XORA does this with your own drive."
+},
+{
+"name": "Printer and scanner apps",
+"area": "Tools",
+"match": "hp (smart|print)|^hp$|canon (print|ij|mg|ts|mf)|epson|brother (utilities|iprint)|\\bscansnap\\b|windows ?scan",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "builtin",
+"say": "Printing and scanning are built in. You usually don't need the maker's app."
+},
+{
+"name": "Logitech, Razer and Corsair apps",
+"area": "Tools",
+"match": "logi(tech)? (options|g hub|tune)|logi options|razer|icue|steelseries|hyperx",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "swap",
+"say": "Mice and keyboards work without it. Custom lights and buttons may not."
+},
+{
+"name": "Elgato Stream Deck",
+"area": "Tools",
+"match": "stream deck",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "untested",
+"say": "Its maker has no version for XORA. Community apps exist, but XORA hasn't tried them."
+},
+{
+"name": "PC maker and graphics apps",
+"area": "Tools",
+"match": "nvidia (app|geforce experience|control)|amd software|radeon software|intel(\\(r\\)|®)? (graphics|driver|arc)|armoury|dell (support|command|update)|lenovo ?(vantage|companion)|my ?asus|omen|msi (center|afterburner)|hp support|realtek",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "builtin",
+"say": "You don't need it. XORA brings its own drivers."
+},
+{
+"name": "PowerToys, Raycast and Alfred",
+"area": "Tools",
+"match": "powertoys|raycast|^alfred",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "swap",
+"say": "Search (Super+Space), Snap Layouts and Clipboard History are built in."
+},
+{
+"name": "Rectangle and Magnet",
+"area": "Tools",
+"match": "^(rectangle|magnet|bettersnaptool)$",
+"on": [
+"Mac"
+],
+"how": "builtin",
+"say": "Snap Layouts are built in (Super+Z)."
+},
+{
+"name": "Wallpaper apps",
+"area": "Tools",
+"match": "wallpaper engine|lively|translucenttb|rainmeter",
+"on": [
+"Windows",
+"Mac"
+],
+"how": "swap",
+"say": "XORA has its own wallpapers and widgets. Those apps don't carry over."
+},
+{
+"name": "Mac extras (Siri, Shortcuts, Automator)",
+"area": "Tools",
+"match": "^(shortcuts|automator|siri|script editor|stickies|reminders|freeform|journal|home|find my|voice memos|podcasts|books|news|stocks|maps|weather|contacts|clock|calculator|dictionary|preview|textedit|chess|photo booth|font book|image capture|quicktime player|launchpad|mission control|system settings|system preferences|app store|disk utility|activity monitor|console|keychain access|passwords|tips|migration assistant|screenshot|digital color meter|grapher|bluetooth file exchange|audio midi setup|airport utility|boot camp assistant|colorsync utility|directory utility|voiceover utility|system information|print center|phone|games|magnifier|image playground|iphone mirroring|apps)$",
+"on": [
+"Mac"
+],
+"how": "builtin",
+"say": "XORA has its own version of the everyday ones. Shortcuts and automations don't carry over."
+}
+]
+}

@@ -1,0 +1,7 @@
+// On the XORA USB there's no password to ask for. "Check This Computer" may
+// open this computer's own drives (it opens them read-only).
+polkit.addRule(function (action, subject) {
+    if (subject.user === "liveuser" && subject.local && subject.active &&
+        (action.id === "org.freedesktop.udisks2.filesystem-mount-system" || action.id === "org.freedesktop.udisks2.encrypted-unlock-system"))
+        return polkit.Result.YES;
+});

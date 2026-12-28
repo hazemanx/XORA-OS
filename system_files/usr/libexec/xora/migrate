@@ -1,0 +1,708 @@
+#!/usr/bin/python3
+"""XORA Migration: what's on the old computer, and what will work here.
+
+  migrate drives               drives that may hold an old computer
+  migrate unlock DEV           open a BitLocker drive (recovery key on input)
+  migrate look SOURCE          make the report (a drive like /dev/sda3, or a folder)
+  migrate status               progress, and the report once it's there
+  migrate save [FOLDER]        write the report as a page anyone can open
+  migrate forget               delete the report
+  migrate identify FILE        what kind of program is this, and can it run here?
+  migrate machine              how XORA gets on with this computer's parts
+
+Only looks. Drives are opened read-only, nothing on them is ever run, and
+nothing leaves the computer. Quits when done. What XORA knows about other
+systems' apps is in /usr/share/xora/old-apps.json.
+"""
+import html, json, mmap, os, platform, plistlib, pty, re, select, stat, struct, subprocess, sys, time
+
+ARCH = platform.machine()
+CHIP = "an ARM" if ARCH == "aarch64" else "an Intel or AMD"
+LIST = os.environ.get("XORA_OLD_APPS", "/usr/share/xora/old-apps.json")
+RUN = os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "xora-migrate")
+REPORT, STATE = os.path.join(RUN, "report.json"), os.path.join(RUN, "state.json")
+
+
+def sh(*c, timeout=60, stdin=None):
+    try:
+        p = subprocess.run(c, capture_output=True, text=True, timeout=timeout, input=stdin, env=dict(os.environ, LC_ALL="C.UTF-8"))
+        return p.returncode, p.stdout, p.stderr
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return 1, "", str(e)
+
+
+def put(path, d):
+    os.makedirs(RUN, mode=0o700, exist_ok=True)
+    with open(path + ".new", "w") as f:
+        json.dump(d, f)
+    os.replace(path + ".new", path)
+
+
+def get(path):
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+# ---- what kind of file is this ----------------------------------------------
+
+CPU = {"x86_64": "Intel or AMD", "i386": "older 32-bit Intel or AMD", "arm64": "ARM", "arm": "older 32-bit ARM", "ppc": "PowerPC", "": ""}
+PE = {0x8664: "x86_64", 0x14C: "i386", 0xAA64: "arm64", 0x1C4: "arm"}
+ELF = {62: "x86_64", 3: "i386", 183: "arm64", 40: "arm"}
+MACH = {0x01000007: "x86_64", 7: "i386", 0x0100000C: "arm64", 12: "arm", 18: "ppc", 0x01000012: "ppc"}
+
+
+def identify(path):
+    """Reads a file's own label. Never starts it, never guesses from its name."""
+    r = {"system": "", "cpu": [], "kind": "unknown"}
+    with open(path, "rb") as f:
+        size = os.fstat(f.fileno()).st_size
+        b = f.read(4096)
+        if b[:6] == b"MZqFpD" or b[:7] == b"jartsr=":
+            r.update(system="any", kind="portable program", cpu=["x86_64", "arm64"])
+        elif b[:2] == b"MZ":
+            r.update(system="Windows", kind="old DOS program")
+            at = struct.unpack_from("<I", b, 0x3C)[0] if len(b) >= 0x40 else size
+            if at + 96 <= size:
+                f.seek(at)
+                h = f.read(96)
+                if h[:4] == b"PE\0\0" and len(h) == 96:
+                    machine, flags, magic, sub = *struct.unpack_from("<H16xH", h, 4), *struct.unpack_from("<H66xH", h, 24)
+                    r["cpu"] = [PE[machine]] if machine in PE else []
+                    r["kind"] = ("driver" if sub == 1 else "start-up program" if 10 <= sub <= 13 else "part of a program" if flags & 0x2000
+                                 else "program" if machine in PE and magic in (0x10B, 0x20B) else "damaged program")
+                elif h[:2] == b"NE":
+                    r["kind"] = "16-bit program"
+        elif b[:4] == b"\x7fELF" and len(b) > 20:
+            m = struct.unpack_from("<H" if b[5] == 1 else ">H", b, 18)[0]
+            r.update(system="Linux", cpu=[ELF[m]] if m in ELF else [], kind="AppImage" if b[8:10] == b"AI" else "program")
+        elif b[:4] in (b"\xcf\xfa\xed\xfe", b"\xce\xfa\xed\xfe"):
+            r.update(system="Mac", kind="program", cpu=[c for c in [MACH.get(struct.unpack_from("<I", b, 4)[0])] if c])
+        elif b[:4] in (b"\xfe\xed\xfa\xce", b"\xfe\xed\xfa\xcf"):
+            r.update(system="Mac", kind="program", cpu=["ppc"])
+        elif b[:4] in (b"\xca\xfe\xba\xbe", b"\xca\xfe\xba\xbf") and 0 < struct.unpack_from(">I", b, 4)[0] < 20:   # more: a Java class
+            step = 20 if b[3] == 0xBE else 32
+            cs = [MACH.get(struct.unpack_from(">I", b, 8 + i * step)[0]) for i in range(struct.unpack_from(">I", b, 4)[0])]
+            r.update(system="Mac", kind="program", cpu=sorted({c for c in cs if c}))
+        elif b[:8] == b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1":
+            # Old Office files share this container; an installer names its tables.
+            f.seek(0)
+            d = f.read(1 << 22)
+            if b"\x84\x10\x0c\x00\x00\x00\x00\x00\xc0\x00\x00\x00\x00\x00\x00\x46" in d:
+                r.update(system="Windows", kind="installer")
+            else:
+                r["kind"] = "document"
+        elif b[:4] == b"xar!":
+            r.update(system="Mac", kind="installer")
+        elif b[:2] == b"#!":
+            r["kind"] = "script"
+        elif b[:4] == b"PK\x03\x04":
+            names = b + (f.seek(max(0, size - (1 << 20))) and b"" or f.read())
+            if b"AppxManifest.xml" in names:
+                r.update(system="Windows", kind="Store package")
+            elif b"AndroidManifest.xml" in names:
+                r.update(system="Android", kind="app")
+            else:
+                r["kind"] = "archive"
+        elif size > 512:
+            f.seek(-512, 2)
+            if f.read(4) == b"koly":
+                r.update(system="Mac", kind="disk image")
+    return r
+
+
+def route(r):
+    """(verdict, plain words) for a file on this computer."""
+    s, k, cpu = r["system"], r["kind"], r["cpu"]
+    here = {"x86_64": ("x86_64", "i386"), "aarch64": ("arm64",)}.get(ARCH, ())
+    made = f"This {k} was made for {s}" + (f" on {' and '.join(CPU[c] for c in cpu)} computers" if cpu else "") + "."
+    if k in ("unknown", "archive", "document"):
+        return "unknown", {"unknown": "XORA can't tell what this is, so it won't try to start it.",
+                           "archive": "This is an archive, not an app. Open it to see what's inside.",
+                           "document": "This is a document, not an app."}[k]
+    if k == "script":
+        return "unknown", "This is a script: a list of commands. Read it before running it, and only if you trust where it came from."
+    if k == "damaged program":
+        return "no", "This says it's a Windows app, but the file is damaged or incomplete. Download it again."
+    if s == "any":
+        return "untested", "This is made to run on almost any computer. XORA hasn't tested it."
+    if s == "Windows":
+        if k in ("driver", "start-up program", "part of a program"):
+            return "no", f"This is a {k}, not an app you can open." if k != "driver" else "This is a Windows driver. XORA brings its own drivers, so you don't need it."
+        if k in ("old DOS program", "16-bit program"):
+            return "no", "This is from the days of DOS or Windows 3. Windows Apps can't open it."
+        if k == "Store package":
+            return "no", "This is a Microsoft Store package. Look for an .exe or .msi from the app's own website."
+        if cpu == ["arm64"] and ARCH != "aarch64" or cpu == ["arm"]:
+            return "no", made + " Get the Intel version (often called x64) instead."
+        if ARCH not in ("x86_64", "aarch64"):
+            return "no", made + " Windows apps don't run on this kind of computer."
+        extra = " XORA translates it for your ARM processor as it runs." if ARCH == "aarch64" and cpu and cpu != ["arm64"] else ""
+        return "untested", made + " It opens with Windows Apps." + extra
+    if s == "Linux":
+        if any(c in here for c in cpu):
+            return "untested", made + " It can run here directly."
+        return "no", made + f" This computer has {CHIP} processor. Look for a version made for it, or check the App Store."
+    if s == "Mac":
+        return "no", made + " Mac apps don't run on XORA. Your files from it can still move."
+    return "no", made + " It doesn't run on XORA."
+
+
+# ---- Windows' list of installed apps ------------------------------------------
+
+class Hive:
+    """Reads a Windows registry file. Read only, and careful with damaged ones."""
+
+    def __init__(self, path):
+        self.f = open(path, "rb")
+        self.m = mmap.mmap(self.f.fileno(), 0, access=mmap.ACCESS_READ)
+        if self.m[:4] != b"regf":
+            raise ValueError("not a registry file")
+        self.root = self.u32(0x24)
+
+    def u16(self, at): return struct.unpack_from("<H", self.m, at)[0]
+    def u32(self, at): return struct.unpack_from("<I", self.m, at)[0]
+    def cell(self, off): return 4096 + off + 4
+
+    def key(self, off):
+        c = self.cell(off)
+        if self.m[c:c + 2] != b"nk":
+            raise ValueError("bad key")
+        n = self.u16(c + 0x48)
+        raw = self.m[c + 0x4C:c + 0x4C + n]
+        return raw.decode("latin1") if self.u16(c + 2) & 0x20 else raw.decode("utf-16-le", "replace")
+
+    def children(self, off):
+        c = self.cell(off)
+        if self.u32(c + 0x14):
+            yield from self.walk(self.u32(c + 0x1C), 0)
+
+    def walk(self, off, deep):
+        c = self.cell(off)
+        kind, n = self.m[c:c + 2], self.u16(c + 2)
+        for i in range(n):
+            if kind in (b"lf", b"lh"):
+                yield self.u32(c + 4 + i * 8)
+            elif kind == b"li":
+                yield self.u32(c + 4 + i * 4)
+            elif kind == b"ri" and deep < 3:
+                yield from self.walk(self.u32(c + 4 + i * 4), deep + 1)
+
+    def find(self, path):
+        off = self.root
+        for part in path.split("\\"):
+            for k in self.children(off):
+                if self.key(k).lower() == part.lower():
+                    off = k
+                    break
+            else:
+                return None
+        return off
+
+    def values(self, off):
+        c, out = self.cell(off), {}
+        n, at = self.u32(c + 0x24), self.u32(c + 0x28)
+        for i in range(min(n, 4096)):
+            v = self.cell(self.u32(self.cell(at) + i * 4))
+            if self.m[v:v + 2] != b"vk":
+                continue
+            ln, size, data, typ = self.u16(v + 2), self.u32(v + 4), self.u32(v + 8), self.u32(v + 12)
+            name = self.m[v + 0x14:v + 0x14 + ln].decode("latin1" if self.u16(v + 16) & 1 else "utf-16-le", "replace").lower()
+            size, start = (size & 0x7FFFFFFF, v + 8) if size & 0x80000000 else (size, self.cell(data))
+            if typ in (1, 2) and size < 16344:
+                out[name] = self.m[start:start + size].decode("utf-16-le", "replace").split("\0")[0]
+            elif typ == 4:
+                out[name] = self.u32(start)
+        return out
+
+
+def installed(hive, base):
+    found = []
+    try:
+        h = Hive(hive)
+    except (OSError, ValueError, struct.error):
+        return None
+    for where in base:
+        try:
+            top = h.find(where)
+            for k in h.children(top) if top is not None else []:
+                try:
+                    v = h.values(k)
+                except (ValueError, struct.error):
+                    continue
+                name = str(v.get("displayname") or "").strip()
+                if name and v.get("systemcomponent") != 1 and not v.get("parentkeyname") and not v.get("releasetype"):
+                    found.append({"name": name, "version": str(v.get("displayversion") or ""), "maker": str(v.get("publisher") or "")})
+        except (ValueError, struct.error):
+            continue
+    return found
+
+
+UNINSTALL = "Microsoft\\Windows\\CurrentVersion\\Uninstall"
+# Pieces other apps bring along, drivers and updates: true, but not "apps".
+NOISE = re.compile(r"redistributable|\bruntime\b|\.net (framework|core|host|desktop|sdk)|update for |hotfix|security update|service pack|"
+                   r"\bdriver\b|chipset|vcredist|windows sdk|update helper|click-to-run|language pack|maintenance service|webview2|"
+                   r"office 16 |shared (components|add-in)|microsoft update health|vs_|directx|physx|vulkan|bonjour|apple (mobile|software|application)|"
+                   r"\(kb\d+\)|crash reporter|proof(ing)? ", re.I)
+STORE_NOISE = re.compile(r"^(microsoft\.(windows|net|vclibs|ui|services|web|heif|hevc|vp9|av1|webp|raw|mpeg2|desktopapp|bing|gethelp|getstarted|"
+                         r"people|wallet|mixed|oneconnect|print|sechealth|storepurchase|language|directx|winget|applicationcompat|windowsappruntime|"
+                         r"winappruntime|gaming|xbox[a-z]*(overlay|provider|callable|speech|tcui)|copilot|powerautomate|your|zune|549981)|"
+                         r"microsoftwindows|windows\.|nvidiacorp|realtek|appup|dolby|ms-resource|1527c|c5e2524a|e2a4f912|f46d4000)", re.I)
+
+
+def windows_apps(root):
+    cfg = "Windows/System32/config/SOFTWARE"
+    lists = installed(under(root, cfg), [UNINSTALL, "WOW6432Node\\" + UNINSTALL])
+    apps, readable = lists or [], lists is not None
+    for u in homes(root, "Users"):
+        apps += installed(under(u, "NTUSER.DAT"), ["Software\\" + UNINSTALL]) or []
+    try:
+        for d in os.listdir(under(root, "Program Files/WindowsApps")):
+            p = d.split("_")
+            if len(p) >= 4 and p[2] != "neutral" and not STORE_NOISE.match(p[0]):
+                apps.append({"name": re.sub(r"(?<=[a-z])(?=[A-Z])", " ", p[0].split(".")[-1]), "id": p[0], "version": p[1], "maker": ""})
+    except OSError:
+        pass
+    return apps, readable
+
+
+def mac_apps(root):
+    out = []
+    for top in ["Applications", "Applications/Utilities"] + [os.path.join(os.path.relpath(h, root), "Applications") for h in homes(root, "Users")]:
+        try:
+            names = os.listdir(os.path.join(root, top))
+        except OSError:
+            continue
+        for n in names:
+            if not n.endswith(".app"):
+                continue
+            a = {"name": n[:-4], "version": "", "maker": ""}
+            try:
+                with open(os.path.join(root, top, n, "Contents/Info.plist"), "rb") as f:
+                    p = plistlib.load(f)
+                a.update(version=str(p.get("CFBundleShortVersionString", "")), id=str(p.get("CFBundleIdentifier", "")))
+            except Exception:           # a damaged label shouldn't stop the report
+                pass
+            out.append(a)
+    return out
+
+
+def known():
+    d = get(LIST)
+    for a in d.get("apps", []):
+        a["re"] = re.compile(a["match"], re.I)
+    return d.get("apps", [])
+
+
+WORDS = {"works": "Works", "partly": "Partly works", "untested": "Not tested", "no": "Won't work"}
+
+
+def verdict(k):
+    """How one app from the list does on this computer: (group, what to do)."""
+    how, say = k["how"], k.get("say", "")
+    if how == "tested":
+        return "works", say or "XORA has tested this one. Add Windows Apps, then install it like on Windows."
+    if how == "native":
+        if ARCH in k.get("arch", []):
+            return "works", say or "There's a version made for XORA's kind of system. Get it from the App Store."
+        if k.get("arm"):
+            return "partly", k["arm"]
+        return "no", f"There's a version for this kind of system, but not for {CHIP} computer yet."
+    if how == "builtin":
+        return "works", say
+    return {"web": "partly", "swap": "partly", "untested": "untested", "no": "no"}[how], say
+
+
+def judge(apps, system):
+    seen, out, lst = {}, [], [k for k in known() if system in k["on"]]
+    for a in apps:
+        if system == "Windows" and NOISE.search(a["name"]):
+            continue
+        k = next((k for k in lst if k["re"].search(a["name"]) or a.get("id") and k["re"].search(a["id"])), None)
+        name = k["name"] if k else re.sub(r"\s*(\(x64[^)]*\)|\(64-bit\)|\(32-bit\)|version [\d.]+|[\d.]{5,})", "", a["name"]).strip()
+        if name.lower() in seen:
+            continue
+        seen[name.lower()] = 1
+        if k:
+            g, say = verdict(k)
+        elif system == "Mac":
+            g, say = "no", "This is a Mac app, and those don't run on XORA. Check if its maker has a website or a Linux version."
+        else:
+            g, say = "untested", "XORA hasn't tried this one. You can try it with Windows Apps, but keep the old computer until you know."
+        out.append({"name": name, "group": g, "say": say, "area": k["area"] if k else "", "known": bool(k)})
+    order = ["no", "partly", "untested", "works"]
+    return sorted(out, key=lambda x: (order.index(x["group"]), not x["known"], x["name"].lower()))
+
+
+# ---- files ----------------------------------------------------------------------
+
+KINDS = {
+    "Documents": "doc docx xls xlsx ppt pptx pdf txt rtf odt ods odp csv md pages numbers key epub one docm xlsm pptm",
+    "Photos": "jpg jpeg png heic heif gif tif tiff bmp webp raw cr2 cr3 nef arw dng orf rw2 raf svg",
+    "Music": "mp3 m4a flac wav aif aiff aac ogg opus wma m4p alac cda",
+    "Videos": "mp4 mov mkv avi wmv m4v webm mts m2ts mpg mpeg 3gp"}
+KIND = {e: k for k, v in KINDS.items() for e in v.split()}
+SKIP = {"appdata", "application data", "node_modules", "$recycle.bin", "library", ".trash", ".cache", "system volume information", "onedrivetemp"}
+OFFLINE, RECALL_OPEN, RECALL_DATA = 0x1000, 0x40000, 0x400000
+
+
+def under(root, path):
+    """Finds a path whatever its upper and lower case, as Windows would."""
+    at = root
+    for part in path.split("/"):
+        if os.path.lexists(os.path.join(at, part)):
+            at = os.path.join(at, part)
+            continue
+        try:
+            at = os.path.join(at, next((n for n in os.listdir(at) if n.lower() == part.lower()), part))
+        except OSError:
+            return os.path.join(root, path)
+    return at
+
+
+def homes(root, top):
+    d = under(root, top)
+    try:
+        names = sorted(os.listdir(d))
+    except OSError:
+        return []
+    return [os.path.join(d, n) for n in names if n.lower() not in ("public", "default", "default user", "all users", "shared", "guest", ".localized", "defaultapppool")
+            and os.path.isdir(os.path.join(d, n)) and not os.path.islink(os.path.join(d, n))]
+
+
+def cloud(path, st, link):
+    """A OneDrive file: 'away' if only its name is on the drive, 'here' if the
+    whole file is, '' for any other file."""
+    onedrive = False
+    if link:
+        try:
+            onedrive = "onedrive" in os.readlink(path).lower()
+        except OSError:
+            pass
+        if not onedrive:
+            return ""
+    for x in ("system.ntfs_attrib", "system.dos_attrib", "user.DOSATTRIB"):
+        try:
+            a = os.getxattr(path, x, follow_symlinks=False)
+        except OSError:
+            continue
+        if len(a) >= 4 and struct.unpack_from("<I", a)[0] & (OFFLINE | RECALL_OPEN | RECALL_DATA):
+            return "away"
+    return "here" if onedrive else ""
+
+
+def count(tops, tick, special):
+    r = {k: [0, 0] for k in [*KINDS, "Other files"]}
+    away, held, bad, projects, protected, stop = [0, 0], [0, 0], 0, {}, 0, time.time() + 1500
+    todo, seen, n = list(tops), set(), 0
+    while todo:
+        d = todo.pop()
+        try:
+            st = os.lstat(d)
+            if (st.st_dev, st.st_ino) in seen:
+                continue
+            seen.add((st.st_dev, st.st_ino))
+            it = list(os.scandir(d))
+        except OSError:
+            bad += 1
+            continue
+        for e in it:
+            try:
+                st = e.stat(follow_symlinks=False)
+                link = stat.S_ISLNK(st.st_mode)
+                ext = e.name.rsplit(".", 1)[-1].lower() if "." in e.name else ""
+                if stat.S_ISDIR(st.st_mode):
+                    if ext in special:                              # Mac projects are folders
+                        projects[ext] = projects.get(ext, 0) + 1
+                    if e.name.lower() not in SKIP and not e.name.endswith(".app"):
+                        todo.append(e.path)
+                    continue
+                c = cloud(e.path, st, link)
+                if link and not c or not (link or stat.S_ISREG(st.st_mode)) or e.name.lower().startswith(("desktop.ini", "thumbs.db", ".ds_store", "ntuser.")):
+                    continue
+                n += 1
+                if ext in special:
+                    projects[ext] = projects.get(ext, 0) + 1
+                protected += ext == "m4p"
+                size = 0 if link else st.st_size
+                box = away if c == "away" else held if link else r[KIND.get(ext, "Other files")]
+                box[0] += 1
+                box[1] += size
+            except OSError:
+                bad += 1
+        if time.time() > stop:
+            break
+        tick(n)
+    return {"kinds": [{"name": k, "count": v[0], "size": v[1]} for k, v in r.items() if v[0]], "away": away[0], "held": held[0],
+            "unread": bad, "projects": projects, "protected": protected, "short": bool(todo)}
+
+
+# ---- drives ----------------------------------------------------------------------
+
+def blocks():
+    rc, out, _ = sh("lsblk", "-J", "-b", "-o", "NAME,PATH,SIZE,FSTYPE,LABEL,MOUNTPOINTS,TYPE,MODEL,PARTTYPENAME,RM")
+    todo = [(d, d) for d in (json.loads(out)["blockdevices"] if rc == 0 else [])]
+    while todo:
+        d, disk = todo.pop(0)
+        yield d, disk
+        todo += [(c, disk) for c in d.get("children", [])]
+
+
+def drives():
+    out = []
+    for d, disk in blocks():
+        fs, size = (d.get("fstype") or ""), int(d.get("size") or 0)
+        at = [m for m in d.get("mountpoints") or [] if m]
+        if fs.lower() not in ("ntfs", "bitlocker", "apfs", "hfsplus", "exfat", "vfat") or size < 200 << 20 and fs != "BitLocker":
+            continue
+        if any(m in ("/", "/boot", "/boot/efi", "/sysroot") for m in at) or re.search("recovery|reserved|efi|dynamic data", (d.get("parttypename") or "") + (d.get("label") or ""), re.I):
+            continue
+        if fs == "BitLocker" and d.get("children"):
+            continue                                # already unlocked: its inside is listed
+        kind = {"ntfs": "Windows drive", "bitlocker": "Locked Windows drive", "apfs": "Mac drive", "hfsplus": "Mac drive"}.get(fs.lower(), "Drive")
+        out.append({"dev": d["path"], "name": d.get("label") or kind, "kind": kind, "size": size, "disk": (disk.get("model") or "").strip(),
+                    "locked": fs == "BitLocker", "mac": fs == "apfs"})
+    return out
+
+
+def opened(dev):
+    """(folder, did we open it). Read-only, always."""
+    for d, _ in blocks():
+        if d["path"] == dev:
+            at = [m for m in d.get("mountpoints") or [] if m]
+            if at:
+                return at[0], False
+    # The usual way first; the older Windows-drive reader copes with some more.
+    for how in ([], ["-t", "ntfs"]):
+        rc, out, err = sh("udisksctl", "mount", "-b", dev, "-o", "ro", *how, timeout=180)
+        m = re.search(r" at (.+?)\.?$", out.strip())
+        if rc == 0 and m:
+            break
+    if rc != 0 or not m:
+        print(err, file=sys.stderr)
+        raise RuntimeError("XORA couldn't open that drive. If it came from a Windows PC, start Windows once, choose Shut Down while holding Shift, and try again.")
+    return m.group(1), True
+
+
+def unlock(dev, key):
+    if not any(d["dev"] == dev and d["locked"] for d in drives()):
+        return {"ok": False, "message": "That drive isn't locked."}
+    digits = re.sub(r"\D", "", key)
+    if len(digits) == 48 and re.fullmatch(r"[\d\s-]+", key.strip()):
+        key = "-".join(digits[i:i + 6] for i in range(0, 48, 6))
+    # Typed to udisksctl like a person would: a key on a command line could be
+    # read by other programs, and its key-file option doesn't work for BitLocker.
+    pid, tty = pty.fork()
+    if pid == 0:
+        os.environ["LC_ALL"] = "C.UTF-8"
+        os.execvp("udisksctl", ["udisksctl", "unlock", "-b", dev, "--read-only"])
+    said, sent, end = "", False, time.time() + 180
+    while time.time() < end:
+        if not select.select([tty], [], [], 1)[0]:
+            continue
+        try:
+            b = os.read(tty, 4096)
+        except OSError:                             # it has finished
+            b = b""
+        if not b:
+            break
+        said += b.decode("utf-8", "replace")
+        if not sent and "assphrase:" in said:
+            os.write(tty, key.strip().encode() + b"\n")
+            sent = True
+    os.close(tty)
+    rc = os.waitstatus_to_exitcode(os.waitpid(pid, 0)[1])
+    m = re.search(r" as (/dev/\S+?)\.?$", said.strip())
+    if rc or not m:
+        print(said.split("assphrase:")[-1].strip(), file=sys.stderr)
+        return {"ok": False, "message": "That key didn't open the drive. Check the numbers and try again."}
+    return {"ok": True, "dev": m.group(1)}
+
+
+# ---- this computer ---------------------------------------------------------------
+
+def read(p):
+    try:
+        with open(p) as f:
+            return f.read().strip()
+    except OSError:
+        return ""
+
+
+def machine():
+    r = []
+    add = lambda name, good, say: r.append({"name": name, "good": good, "say": say})
+    mem = int(re.search(r"MemTotal:\s+(\d+)", read("/proc/meminfo")).group(1)) * 1024
+    gb = round(mem / 1e9)
+    add("Memory", mem > 3.4e9, f"{gb} GB. " + ("Plenty." if mem > 7e9 else "Enough for everyday things." if mem > 3.4e9 else "XORA needs at least 4 GB."))
+    gpu = sorted({os.path.basename(os.path.realpath(f"/sys/class/drm/{c}/device/driver")) for c in (os.listdir("/sys/class/drm") if os.path.isdir("/sys/class/drm") else [])
+                  if re.fullmatch(r"card\d+", c)} - {"driver"})
+    real = [g for g in gpu if g not in ("simple-framebuffer", "simpledrm", "bochs", "bochs-drm", "virtio-gpu", "virtio_gpu", "efi-framebuffer")]
+    add("Graphics", bool(real), "Working." if real else "Only the basics work, so XORA leaves out glass and big animations.")
+    nets = os.listdir("/sys/class/net")
+    wifi = [n for n in nets if os.path.isdir(f"/sys/class/net/{n}/wireless") or os.path.isdir(f"/sys/class/net/{n}/phy80211")]
+    wire = [n for n in nets if os.path.exists(f"/sys/class/net/{n}/device") and n not in wifi]
+    lost = 0
+    for d in os.listdir("/sys/bus/pci/devices") if os.path.isdir("/sys/bus/pci/devices") else []:
+        c = read(f"/sys/bus/pci/devices/{d}/class")
+        lost += c.startswith("0x0280") and not os.path.exists(f"/sys/bus/pci/devices/{d}/driver")
+    add("Wi-Fi", bool(wifi), "Found." if wifi else "This computer's Wi-Fi isn't supported yet. A cable or a USB Wi-Fi adapter would work." if lost else
+        "None found. Cable internet works." if wire else "None found.")
+    cards = re.findall(r"^\s*\d+ \[", read("/proc/asound/cards"), re.M)
+    add("Sound", bool(cards), "Found." if cards else "No sound device found.")
+    bt = os.path.isdir("/sys/class/bluetooth") and bool(os.listdir("/sys/class/bluetooth"))
+    add("Bluetooth", bt, "Found." if bt else "None found.")
+    if any(read(f"/sys/class/power_supply/{p}/type") == "Battery" and read(f"/sys/class/power_supply/{p}/scope") != "Device"
+           for p in (os.listdir("/sys/class/power_supply") if os.path.isdir("/sys/class/power_supply") else [])):
+        add("Battery", True, "Found.")
+    vendor, model = read("/sys/class/dmi/id/sys_vendor"), read("/sys/class/dmi/id/product_name")
+    return {"ok": True, "live": os.path.exists("/run/initramfs/live") or os.path.exists("/usr/share/applications/xora-install.desktop"),
+            "computer": " ".join(dict.fromkeys(f"{vendor} {model}".split())), "parts": r}
+
+
+# ---- the report --------------------------------------------------------------------
+
+def look(source):
+    try:
+        os.unlink(REPORT)
+    except OSError:
+        pass
+    note = lambda step, n=0, error="": put(STATE, {"pid": 0 if error or not step else os.getpid(), "step": step, "count": n, "error": error})
+    note("Opening the drive")
+    ours = False
+    try:
+        if source.startswith("/dev/"):
+            root, ours = opened(source)
+        else:
+            root = os.path.realpath(source)
+            if not os.path.isdir(root):
+                raise RuntimeError("That folder isn't there any more.")
+        note("Finding apps")
+        win = os.path.isdir(under(root, "Windows/System32"))
+        mac = not win and (os.path.isdir(os.path.join(root, "Applications")) or os.path.isdir(os.path.join(root, "System/Library/CoreServices")))
+        system, readable = "Windows" if win else "Mac" if mac else "", True
+        apps = []
+        if win:
+            apps, readable = windows_apps(root)
+        elif mac:
+            apps = mac_apps(root)
+        apps = judge(apps, system)
+        people = homes(root, "Users") if win or mac else []
+        special = {}
+        for k in known():
+            if system in k["on"] or not system:
+                for x in k.get("files", []):
+                    special.setdefault(x, k)
+        last = [0.0]
+
+        def tick(n):
+            if time.time() - last[0] > 0.7:
+                last[0] = time.time()
+                note("Counting files", n)
+        tick(0)
+        files = count(people or [root], tick, special)
+        # Work files point at the app someone needs, even if it's not installed here.
+        work = []
+        for x, n in sorted(files.pop("projects").items(), key=lambda t: -t[1]):
+            k = special[x]
+            w = next((w for w in work if w["app"] == k["name"]), None)
+            if w:
+                w["count"] += n
+            else:
+                g, say = verdict(k)
+                work.append({"app": k["name"], "count": n, "group": g, "say": k.get("fileSay") or say})
+        r = {"ok": True, "made": time.time(), "source": source, "system": system, "arch": ARCH, "people": [os.path.basename(p) for p in people],
+             "appsReadable": readable, "apps": apps, "work": work[:12], **files,
+             "sum": {g: sum(a["group"] == g for a in apps) for g in WORDS}}
+        put(REPORT, r)
+        note("")
+        return {"ok": True}
+    except RuntimeError as e:
+        note("", error=str(e))
+        return {"ok": False, "message": str(e)}
+    except Exception as e:
+        note("", error="Something went wrong while looking. Nothing on the drive was changed. Try again.")
+        raise e
+    finally:
+        if ours:
+            sh("udisksctl", "unmount", "-b", source, timeout=60)
+
+
+def status():
+    s, r = get(STATE), get(REPORT)
+    busy = bool(s.get("pid")) and os.path.exists(f"/proc/{s['pid']}")
+    return {"ok": True, "busy": busy, "step": s.get("step", "") if busy else "", "count": s.get("count", 0) if busy else 0,
+            "error": s.get("error", "") if not busy else "", "report": {} if busy else r}
+
+
+def size(n):
+    for u in ("bytes", "KB", "MB", "GB", "TB"):
+        if n < 1000 or u == "TB":
+            return f"{n:.0f} {u}" if u in ("bytes", "KB", "MB") else f"{n:.1f} {u}"
+        n /= 1000
+
+
+def save(folder):
+    r = get(REPORT)
+    if not r:
+        return {"ok": False, "message": "There's no report yet."}
+    e = html.escape
+    rows = lambda items: "".join(f"<tr><td>{e(a)}</td><td>{e(b)}</td><td>{e(c)}</td></tr>" for a, b, c in items)
+    page = f"""<!doctype html><meta charset="utf-8"><title>XORA report</title>
+<style>body{{font:16px/1.5 system-ui,sans-serif;max-width:52rem;margin:2rem auto;padding:0 1rem;color:#1b1a22}}td{{padding:.4rem .8rem .4rem 0;vertical-align:top;border-top:1px solid #ddd}}</style>
+<h1>What moves to XORA</h1><p>Made {time.strftime('%B %d, %Y', time.localtime(r['made'])).replace(' 0', ' ')} from {'a ' + r['system'] + ' computer' if r['system'] else 'a folder'},
+for {CHIP} computer with XORA. Nothing on the old drive was changed.</p>
+<h2>Files</h2><table>{rows([(k['name'], f"{k['count']:,}", size(k['size'])) for k in r['kinds']])}</table>
+<p>{f"{r['away']:,} OneDrive files are only online. Download them on the old computer first. " if r['away'] else ''}{f"{r['held']:,} files are managed by OneDrive. Copy them out on the old computer, or download them from OneDrive's website." if r['held'] else ''}</p>
+{'<h2>Your work files</h2><table>' + rows([(w['app'], f"{w['count']:,} files", w['say']) for w in r['work']]) + '</table>' if r['work'] else ''}
+<h2>Apps</h2><table>{rows([(a['name'], WORDS[a['group']], a['say']) for a in r['apps']])}</table>
+<p>"Works" means the app opens on XORA. Check your most important job in it before you let go of the old computer.</p>"""
+    folder = folder or sh("xdg-user-dir", "DOCUMENTS")[1].strip() or os.path.expanduser("~")
+    try:
+        os.makedirs(folder, exist_ok=True)
+        path, n = os.path.join(folder, "XORA report.html"), 2
+        while os.path.exists(path):
+            path, n = os.path.join(folder, f"XORA report {n}.html"), n + 1
+        with open(path, "x") as f:
+            f.write(page)
+    except OSError:
+        return {"ok": False, "message": "XORA couldn't save it there. Choose another place."}
+    return {"ok": True, "path": path, "message": f"Saved as {os.path.basename(path)}."}
+
+
+def main(a):
+    c, x = a[0] if a else "", a[1] if len(a) > 1 else ""
+    if c == "drives":
+        r = {"ok": True, "drives": drives()}
+    elif c == "unlock" and x:
+        r = unlock(x, sys.stdin.readline())
+    elif c == "look" and x:
+        r = look(x)
+    elif c == "status":
+        r = status()
+    elif c == "save":
+        r = save(x)
+    elif c == "forget":
+        for p in (REPORT, STATE):
+            if os.path.exists(p):
+                os.unlink(p)
+        r = {"ok": True}
+    elif c == "identify" and x:
+        try:
+            i = identify(x)
+            v, say = route(i)
+            r = {"ok": True, "name": os.path.basename(x), **i, "group": v, "say": say, "opens": v == "untested" and i["system"] == "Windows"}
+        except (OSError, struct.error):
+            r = {"ok": False, "message": "XORA couldn't read that file."}
+    elif c == "machine":
+        r = machine()
+    else:
+        print(__doc__)
+        return 2
+    print(json.dumps(r))
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

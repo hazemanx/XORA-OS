@@ -39,6 +39,15 @@ more_tests() {
     ok "it's installed" "fr.handbrake.ghb" "$(vm 'flatpak list --app --columns=application')"
     ok "removes it" "was removed" "$(u "${H}/get-apps remove handbrake" 2>&1)"
 
+    echo "== Migration ==" >> "${R}"
+    # A folder copied from a Mac, chosen the way the page does it.
+    vm "mkdir -p '/tmp/mac/Applications/Final Cut Pro.app/Contents' /tmp/mac/Applications/Figma.app/Contents /tmp/mac/Applications/Safari.app/Contents /tmp/mac/Users/ana/Music/Song.logicx /tmp/mac/Users/ana/Pictures; for i in 1 2 3; do echo x > /tmp/mac/Users/ana/Pictures/\$i.jpg; done"
+    hub migration 6; shot "69b-migration"
+    ok "looks at a Mac folder" '"ok": true' "$(u "${H}/migrate look /tmp/mac" 2>&1)"; sleep 6; shot "69c-migration-report"
+    ok "saves the report in Documents" "Saved as XORA report.html" "$(u "${H}/migrate save" 2>&1)"
+    ok "says what a file is without opening it" "can't tell what this is" "$(u "${H}/migrate identify \$HOME/Documents/notes.txt" 2>&1)"
+    vm "pkill -x xora-hub"
+
     echo "== Windows Apps ==" >> "${R}"
     ok "nothing of it is here until added" '"installed": false' "$(u "${H}/windows-apps status" 2>&1)"
     vm "cd /tmp && curl -fsSLO https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9/npp.8.9.9.Installer.x64.exe && mv npp*.exe \$HOME/Downloads/"
