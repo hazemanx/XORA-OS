@@ -2,8 +2,8 @@
 name: ARM first start
 on:
   push:
-    branches: [recipes, arm]
-    paths: ['.github/workflows/peek.yml', 'tests/arm-first.sh']
+    branches: [recipes]
+    paths: ['.github/workflows/arm-first.yml', 'tests/arm-first.sh']
 permissions: {contents: write, packages: read}
 jobs:
   first:
