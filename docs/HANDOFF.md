@@ -1,7 +1,7 @@
 # XORA OS: where we left off
 
 > Read this first in a new session, together with the full plan (Tech Wave
-> project doc `claude/xora-os-plan.md`). Last updated: 2026-12-22 (after run 64).
+> project doc `claude/xora-os-plan.md`). Last updated: 2026-12-27.
 
 ## Where the work lives
 - Repo: `hazemanx/xora-os`. All current work is on the branch **`screenshots`**
@@ -14,7 +14,28 @@
   `screenshots/` (budget.txt, health.txt, metrics.txt, shots, tour/).
 - Focus: PC build only (`xora-os-pc`). The Mac build comes after the PC one is solid.
 
-## State of the last run (run 64, 2026-12-22): all checks pass
+## Added 2026-12-27: ISO, Windows Apps, Nearby and more
+- **ISO** (`docs/ISO.md`): `.github/workflows/iso.yml` builds it, `iso-try.yml`
+  uses it like a person (USB start with Secure Boot, install, first start,
+  account, sign in, desktop). Only a full pass publishes `xora-os-pc:preview`,
+  which installed PCs update from. Branch `iso` runs just this. UEFI PCs only.
+- First full pass: ISO run 52102731094 (2026-12-27).
+- **First start** (`build_files/41-first-start.sh`): Fedora's Plasma Setup keeps
+  its texts and wallpaper path as UTF-16 inside the program and is patched by
+  Fedora (Default wallpaper, .jxl), so upstream's source misleads. The script
+  prints WARNING if a text isn't found after an update.
+- **Windows Apps** (`windows-apps`, tests/windows.sh): add-on, GE-Proton + umu,
+  one box per app, works on Intel and ARM (FEX inside on ARM). Files asks
+  "launch this file?" first; that's KDE's safety question. Needs 6 GB free.
+- **Nearby** (`nearby`, `xora-quickshare`): LocalSend + Quick Share, one list of
+  people. AirDrop not in. Never tried with a real phone.
+- **Free up phone space, Get Apps, Notification Center + weather (Open-Meteo,
+  free for non-commercial use only), Settings entries, File/Window menus for
+  Office and Mail.**
+- **ARM** publishes `xora-os-arm:preview` after a passing run, so it has an
+  update source. No ARM ISO yet (the installer scripts are arch-aware).
+
+## Earlier full run (run 64, 2026-12-22): all checks pass
 | Measure | Result | Ceiling |
 |---|---|---|
 | Idle memory | 1,264 MB | 1,325 MB |
@@ -29,7 +50,7 @@
 Tracked apart so design and testing don't blur the functionality number.
 | Score | Now | What it counts |
 |---|---|---|
-| Functionality | ~70% | What the OS can do, working on the test machine |
+| Functionality | PC ~88%, ARM ~80% (2026-12-27) | What the OS can do, working on the test machine |
 | Design | ~10% | XORA's own look (icons, font, water wallpapers, sounds, restyle); only colors/wallpaper/font picked so far |
 | Testing | ~35% | Automated test machine every push (strong); real hardware, real phones, battery, sleep, drivers: not started |
 

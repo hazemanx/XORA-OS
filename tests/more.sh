@@ -39,6 +39,15 @@ more_tests() {
     ok "it's installed" "fr.handbrake.ghb" "$(vm 'flatpak list --app --columns=application')"
     ok "removes it" "was removed" "$(u "${H}/get-apps remove handbrake" 2>&1)"
 
+    echo "== Migration ==" >> "${R}"
+    # A folder copied from a Mac, chosen the way the page does it.
+    vm "mkdir -p '/tmp/mac/Applications/Final Cut Pro.app/Contents' /tmp/mac/Applications/Figma.app/Contents /tmp/mac/Applications/Safari.app/Contents /tmp/mac/Users/ana/Music/Song.logicx /tmp/mac/Users/ana/Pictures; for i in 1 2 3; do echo x > /tmp/mac/Users/ana/Pictures/\$i.jpg; done"
+    hub migration 6; shot "69b-migration"
+    ok "looks at a Mac folder" '"ok": true' "$(u "${H}/migrate look /tmp/mac" 2>&1)"; sleep 6; shot "69c-migration-report"
+    ok "saves the report in Documents" "Saved as XORA report.html" "$(u "${H}/migrate save" 2>&1)"
+    ok "says what a file is without opening it" "can't tell what this is" "$(u "${H}/migrate identify \$HOME/Documents/notes.txt" 2>&1)"
+    vm "pkill -x xora-hub"
+
     echo "== Windows Apps ==" >> "${R}"
     ok "nothing of it is here until added" '"installed": false' "$(u "${H}/windows-apps status" 2>&1)"
     vm "cd /tmp && curl -fsSLO https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9/npp.8.9.9.Installer.x64.exe && mv npp*.exe \$HOME/Downloads/"
@@ -46,7 +55,8 @@ more_tests() {
     # As a person: double-click it in Files, then the button.
     point() { printf '%s\n' "$@" > /tmp/point.txt; python3 .github/scripts/vmctl.py /tmp/point.txt shots > /dev/null 2>&1 || true; }
     vm "pkill -x xora-hub; pkill konsole; systemd-run --user --quiet --collect dolphin --new-window --select \$HOME/Downloads/npp.8.9.9.Installer.x64.exe"; sleep 14; shot "70-windows-app-in-files"
-    point "dclick 582 170"; sleep 12; shot "70-windows-apps-offer"
+    point "dclick 582 170"; sleep 5; shot "70-windows-app-asks"   # Files asks before starting any app
+    point "click 720 491"; sleep 10; shot "70-windows-apps-offer"
     ok "double-clicking an .exe in Files offers Windows Apps" "windows" "$(vm 'pgrep -af "[x]ora-hub windows"')"
     vm "pkill dolphin"; sleep 2; point "click 619 290"; sleep 15; shot "71-windows-apps-adding"
     ok "the button adds it" '"busy": true' "$(u "${H}/windows-apps status" 2> /dev/null)"
@@ -59,7 +69,7 @@ more_tests() {
     vm "systemd-run --user --quiet --collect ${H}/windows-apps run notepad 0 \$HOME/Documents/notes.txt"; sleep 30; shot "73-notepadpp"
     ok "the installed app runs" "notepad++" "$(vm 'pgrep -af "[n]otepad\+\+.exe" | head -2')"
     vm "ps -eo rss,comm --sort=-rss | head -14; free -m" > shots/windows-memory.txt 2>&1
-    vm "pkill -f [n]otepad++.exe"; sleep 6; hub windows 6; shot "74-windows-apps"
+    vm "pkill -f '[n]otepad[+][+][.]exe'"; sleep 12; hub windows 6; shot "74-windows-apps"
     ok "nothing runs when no Windows app is open" "none" "$(vm 'pgrep -f "[w]ineserver|[u]mu-run" || echo none')"
     ok "removes cleanly" '"ok": true' "$(u "${H}/windows-apps removeall" 2>&1)"
     ok "leaves nothing behind" "none" "$(vm 'ls -d $HOME/.local/share/xora/windows $HOME/.local/share/applications/xora-win-* 2> /dev/null || echo none')"

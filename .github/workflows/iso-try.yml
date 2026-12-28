@@ -10,7 +10,7 @@ on:
       promote: {type: boolean, default: false}
   push:
     branches: [screenshots]
-    paths: ['tests/iso/**', '.github/workflows/iso-try.yml']
+    paths: ['tests/iso/**', 'tests/migrate/make-*', '.github/workflows/iso-try.yml']
 env:
   REPO: ghcr.io/hazemanx/xora-os-pc
 permissions:
@@ -27,7 +27,7 @@ jobs:
       - uses: ublue-os/remove-unwanted-software@695eb75bc387dbcd9685a8e72d23439d8686cba6
       - name: Install QEMU
         run: |
-          sudo apt-get update; sudo apt-get install -y qemu-system-x86 qemu-utils ovmf imagemagick
+          sudo apt-get update; sudo apt-get install -y qemu-system-x86 qemu-utils ovmf imagemagick ntfs-3g python3-hivex attr
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm; sleep 2; sudo chmod 666 /dev/kvm
           ls /usr/share/OVMF

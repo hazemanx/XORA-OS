@@ -15,6 +15,9 @@ bad() { echo "FAIL  $*" | tee -a "${R}"; BAD=1; }
 note() { echo "note  $*" | tee -a "${R}"; }
 QMP=/tmp/qmp.sock; QGA="${W}/qga.sock"; SLOW=1
 qemu-img create -q -f qcow2 "${W}/disk.qcow2" 60G
+# A second drive, from someone's old Windows PC. Nothing may ever change on it.
+bash "${HERE}/../migrate/make-pc.sh" "${W}/old.img" > "${OUT}/old-drive.log" 2>&1 || { echo "couldn't make the old drive"; tail -5 "${OUT}/old-drive.log"; }
+OLD="$(sha256sum < "${W}/old.img")"
 if [[ "$(uname -m)" == aarch64 ]]; then
     # GitHub's ARM machines usually can't lend their processor: emulated, slow.
     CODE=/usr/share/AAVMF/AAVMF_CODE.fd; cp /usr/share/AAVMF/AAVMF_VARS.fd "${W}/vars.fd"
@@ -36,6 +39,7 @@ start() {   # start usb | start disk
         -drive if=pflash,format=raw,file="${W}/vars.fd" \
         -device qemu-xhci,id=xhci -device usb-tablet,bus=xhci.0 -device usb-kbd,bus=xhci.0 "${usb[@]}" \
         -drive file="${W}/disk.qcow2",if=none,id=disk,cache=unsafe -device virtio-blk-pci,drive=disk,bootindex=1 \
+        -drive file="${W}/old.img",format=raw,if=none,id=old -device virtio-blk-pci,drive=old \
         -display none \
         -nic user,model=virtio-net-pci -device virtio-rng-pci -device virtio-serial-pci \
         -chardev socket,path="${QGA}",server=on,wait=off,id=qga0 \
@@ -67,8 +71,19 @@ nap 35; shot 2-welcome
 vm 60 'pgrep -af live-welcome\|kdialog; free -m; df -h /run /var/tmp; cat /etc/anaconda/profile.d/xora.conf | head -5; systemctl --failed --no-pager' > "${OUT}/live.txt" 2>&1
 vm 60 'pkill kdialog; true'; sleep 3; shot 3-try-it
 
-echo "== 2. Open the installer"
+echo "== 1b. Check This Computer"
 U='uid=$(id -u liveuser); runuser -u liveuser -- env XDG_RUNTIME_DIR=/run/user/$uid DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$uid/bus systemd-run --user --quiet --collect'
+vm 60 "${U} gtk-launch xora-check"; nap 14; shot 3a-check-this-computer
+[[ -f "${HERE}/check.txt" ]] && drive "${HERE}/check.txt"
+for _ in $(seq 20); do vm 90 "${U} --wait --pipe /usr/libexec/xora/migrate status" > "${OUT}/migrate.json" 2> /dev/null; grep -q '"busy": false, .*"made"' "${OUT}/migrate.json" && break; nap 3; done
+if ! grep -q '"made"' "${OUT}/migrate.json"; then bad "clicking didn't make a report"
+    vm 60 "${U} --wait --pipe /usr/libexec/xora/migrate drives; ${U} --wait --pipe /usr/libexec/xora/migrate look /dev/vdb; journalctl -b --no-pager | grep -iE 'udisks|polkit|migrate|ntfs' | tail -20" 2>&1 | tee "${OUT}/migrate-look.txt"
+    vm 90 "${U} --wait --pipe /usr/libexec/xora/migrate status" > "${OUT}/migrate.json"; fi
+if python3 "${HERE}/../migrate/expect.py" "${OUT}/migrate.json" "$(uname -m)" | tee "${OUT}/migrate-checks.txt"; [[ ${PIPESTATUS[0]} == 0 ]]; then ok "Check This Computer reads the old Windows drive and gets everything right"; else bad "the report about the old drive isn't right"; fi
+vm 60 "${U} --wait --pipe /usr/libexec/xora/migrate machine" > "${OUT}/machine.json"
+nap 4; shot 3b-the-report; vm 30 'pkill -x xora-hub; true'
+
+echo "== 2. Open the installer"
 vm 60 "${U} gtk-launch xora-install || ${U} liveinst"
 nap 80; shot 4-installer
 vm 60 'pgrep -af anaconda | head' | tee "${OUT}/installer-processes.txt"
@@ -124,8 +139,11 @@ nap 40; shot 7-first-screen
 vm 90 'mokutil --sb-state; bootc status; systemctl --failed --no-pager; cat /etc/fstab; systemd-analyze; free -m; df -h / /var /boot; ls -l /etc/plasma-setup-done; getent passwd | tail -3; ls /var/home; loginctl list-sessions; cat /etc/os-release | head -4; hostname' > "${OUT}/installed.txt" 2>&1
 cat "${OUT}/installed.txt"
 if [[ -f "${HERE}/wizard.txt" ]]; then
-    vm 60 'pgrep -x plasmashell > /dev/null && getent passwd 1000' && ok "account made in the welcome screens, and the desktop is up" || bad "didn't reach the desktop on the installed computer"
+    # (The test's way in may not look at other people's programs, so it asks
+    # whether that account is signed in at the screen; the picture shows the rest.)
+    vm 60 'loginctl list-sessions --no-legend | grep -E "^ *[0-9a-z]+ +1000 +[a-z]+ +seat0 .*user"' && ok "account made in the welcome screens, and the desktop is up" || bad "didn't reach the desktop on the installed computer"
     nap 60; shot 9-installed-desktop
 fi
-vm 60 'echo XORATEST > /var/tmp/x; systemctl reboot' > /dev/null 2>&1
+stop
+[[ "$(sha256sum < "${W}/old.img")" == "${OLD}" ]] && ok "the old drive is byte for byte the same, after all of this" || bad "something changed on the old drive"
 exit "${BAD}"

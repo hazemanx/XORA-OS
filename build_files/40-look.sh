@@ -6,9 +6,9 @@ set -ouex pipefail
 
 # Manrope (SIL Open Font License) from Google Fonts.
 mkdir -p /usr/share/fonts/manrope
-curl -fsSL --retry 3 -o "/usr/share/fonts/manrope/Manrope[wght].ttf" \
+curl -fsSL --retry 8 --retry-all-errors -o "/usr/share/fonts/manrope/Manrope[wght].ttf" \
     "https://github.com/google/fonts/raw/main/ofl/manrope/Manrope%5Bwght%5D.ttf"
-curl -fsSL --retry 3 -o /usr/share/fonts/manrope/OFL.txt \
+curl -fsSL --retry 8 --retry-all-errors -o /usr/share/fonts/manrope/OFL.txt \
     "https://github.com/google/fonts/raw/main/ofl/manrope/OFL.txt"
 fc-cache -f /usr/share/fonts/manrope
 

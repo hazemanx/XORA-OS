@@ -2,7 +2,7 @@
 // Backups, Phone, Nearby, Windows Apps and Get Apps. One small Qt program that quits with its window; the
 // work is done by the helpers in /usr/libexec/xora, which answer in JSON.
 //
-//   xora-hub update|backups|phone|nearby [FILE...]|windows|apps
+//   xora-hub update|backups|phone|nearby [FILE...]|windows|apps|migration|check
 
 #include <QClipboard>
 #include <QDate>
@@ -38,7 +38,8 @@ public:
         static const QStringList allowed{QStringLiteral("update"), QStringLiteral("backup"),
                                          QStringLiteral("phone"), QStringLiteral("phone-sync"),
                                          QStringLiteral("iphone-cable"), QStringLiteral("nearby"),
-                                         QStringLiteral("windows-apps"), QStringLiteral("get-apps")};
+                                         QStringLiteral("windows-apps"), QStringLiteral("get-apps"),
+                                         QStringLiteral("migrate")};
         if (!allowed.contains(helper)) return;
         auto *p = new QProcess(this);
         connect(p, &QProcess::finished, this, [this, p, tag] {
@@ -106,7 +107,9 @@ int main(int argc, char **argv)
         {QStringLiteral("phone"), QStringLiteral("xora-phone-backup")},
         {QStringLiteral("nearby"), QStringLiteral("xora-nearby")},
         {QStringLiteral("windows"), QStringLiteral("xora-windows-apps")},
-        {QStringLiteral("apps"), QStringLiteral("xora-get-apps")}};
+        {QStringLiteral("apps"), QStringLiteral("xora-get-apps")},
+        {QStringLiteral("migration"), QStringLiteral("xora-migration")},
+        {QStringLiteral("check"), QStringLiteral("xora-check")}};
     app.setDesktopFileName(launcher.value(page, QStringLiteral("xora-software-update")));
     Hub hub(page, app.arguments().mid(2));
     QQmlApplicationEngine engine;

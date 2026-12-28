@@ -26,7 +26,7 @@ note() { echo "$*" | tee -a "${REPORT}"; }
 TMP="$(mktemp -d)"
 
 fetch() { # url sha256 out
-    curl -sSfL --retry 3 -o "$3" "$1" && echo "$2  $3" | sha256sum -c --quiet -
+    curl -sSfL --retry 8 --retry-all-errors -o "$3" "$1" && echo "$2  $3" | sha256sum -c --quiet -
 }
 
 # --- imsg (iPhone texts and contacts) ---------------------------------------

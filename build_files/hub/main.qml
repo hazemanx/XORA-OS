@@ -1,4 +1,4 @@
-// XORA: Software Update, Backups, Phone, Nearby, Get Apps, Windows Apps. Plain look; the design phase restyles it.
+// XORA: Software Update, Backups, Phone, Nearby, Get Apps, Windows Apps, Migration. Plain look; the design phase restyles it.
 import QtQuick
 import QtQuick.Window
 import org.xora.ui
@@ -9,21 +9,24 @@ Window {
     minimumWidth: 680; minimumHeight: 460
     visible: true
     color: "#17161c"
-    title: pages.find((p) => p.id === page).name
-    property string page: pages.some((p) => p.id === hub.page) ? hub.page : "update"
+    title: usb ? "Check This Computer" : pages.find((p) => p.id === page).name
+    // On the XORA USB only one thing makes sense here.
+    readonly property bool usb: hub.page === "check"
+    property string page: usb ? "migration" : pages.some((p) => p.id === hub.page) ? hub.page : "update"
     readonly property var pages: [
         { id: "update", name: "Software Update", file: "UpdatePage.qml" },
         { id: "backups", name: "Backups", file: "BackupPage.qml" },
         { id: "phone", name: "Phone", file: "PhonePage.qml" },
         { id: "nearby", name: "Nearby", file: "NearbyPage.qml" },
         { id: "apps", name: "Get Apps", file: "AppsPage.qml" },
-        { id: "windows", name: "Windows Apps", file: "WindowsPage.qml" }]
+        { id: "windows", name: "Windows Apps", file: "WindowsPage.qml" },
+        { id: "migration", name: "Migration", file: "MigrationPage.qml" }]
 
     Shortcut { sequences: [StandardKey.Close]; onActivated: Qt.quit() }
 
     Rectangle {
         id: side
-        width: 190; height: parent.height; color: "#1f1e26"
+        width: win.usb ? 0 : 190; visible: !win.usb; height: parent.height; color: "#1f1e26"
         Column {
             x: 12; y: 18; width: parent.width - 24; spacing: 4
             Repeater {
