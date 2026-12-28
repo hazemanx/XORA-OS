@@ -1,0 +1,28 @@
+# The speed test on real machines: Apple's M1, and GitHub's ARM and PC ones.
+name: Speed test
+on:
+  workflow_dispatch:
+  push:
+    branches: [recipes]
+    paths: ['.github/workflows/speed.yml', 'build_files/speed/**']
+permissions: {contents: write}
+jobs:
+  run:
+    strategy: {fail-fast: false, matrix: {os: [macos-14, macos-15, ubuntu-24.04-arm, ubuntu-24.04]}}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: |
+          if [[ $(uname) == Darwin ]]; then sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize hw.model; else lscpu | grep -E 'Model name|^CPU\(s\)|Vendor|MHz'; fi
+          clang --version | head -1; clang -O2 -o speed build_files/speed/speed.c -lm -lpthread
+          for n in 1 2 3; do ./speed 3 > r$n.json; cat r$n.json; done
+      - if: always()
+        run: |
+          for n in 1 2 3 4 5 6; do
+            rm -rf /tmp/b; git clone -q --depth 1 --branch ci-logs "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" /tmp/b
+            mkdir -p /tmp/b/speed; for i in 1 2 3; do cp r$i.json /tmp/b/speed/${{ matrix.os }}-$i.json; done
+            { if [[ $(uname) == Darwin ]]; then sysctl -n machdep.cpu.brand_string hw.ncpu; else lscpu | grep -E 'Model name|^CPU\(s\)'; fi; } > /tmp/b/speed/${{ matrix.os }}.txt
+            git -C /tmp/b add -A; git -C /tmp/b -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "speed: ${{ matrix.os }}" || true
+            git -C /tmp/b push -q origin ci-logs && exit 0; sleep $((n * 4))
+          done
