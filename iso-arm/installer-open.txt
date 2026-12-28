@@ -1,0 +1,36 @@
+10:57:56,727 INF core.configuration.profile: Loading information about profiles from /etc/anaconda/profile.d.
+10:57:56,804 INF core.configuration.profile: Found the 'almalinux' profile at /etc/anaconda/profile.d/almalinux.conf.
+10:57:56,837 INF core.configuration.profile: Found the 'centos' profile at /etc/anaconda/profile.d/centos.conf.
+10:57:56,863 INF core.configuration.profile: Found the 'circle' profile at /etc/anaconda/profile.d/circle.conf.
+10:57:56,898 INF core.configuration.profile: Found the 'fedora-designsuite' profile at /etc/anaconda/profile.d/fedora-designsuite.conf.
+10:57:56,913 INF core.configuration.profile: Found the 'fedora-eln' profile at /etc/anaconda/profile.d/fedora-eln.conf.
+10:57:56,936 INF core.configuration.profile: Found the 'fedora-iot' profile at /etc/anaconda/profile.d/fedora-iot.conf.
+10:57:56,945 INF core.configuration.profile: Found the 'fedora-kde-mobile' profile at /etc/anaconda/profile.d/fedora-kde-mobile.conf.
+10:57:56,968 INF core.configuration.profile: Found the 'fedora-kde' profile at /etc/anaconda/profile.d/fedora-kde.conf.
+10:57:57,016 INF core.configuration.profile: Found the 'fedora-kinoite' profile at /etc/anaconda/profile.d/fedora-kinoite.conf.
+10:57:57,054 INF core.configuration.profile: Found the 'fedora-sericea' profile at /etc/anaconda/profile.d/fedora-sericea.conf.
+10:57:57,082 INF core.configuration.profile: Found the 'fedora-server' profile at /etc/anaconda/profile.d/fedora-server.conf.
+10:57:57,095 INF core.configuration.profile: Found the 'fedora-silverblue' profile at /etc/anaconda/profile.d/fedora-silverblue.conf.
+10:57:57,111 INF core.configuration.profile: Found the 'fedora-workstation' profile at /etc/anaconda/profile.d/fedora-workstation.conf.
+10:57:57,163 INF core.configuration.profile: Found the 'fedora' profile at /etc/anaconda/profile.d/fedora.conf.
+10:57:57,215 INF core.configuration.profile: Found the 'navix' profile at /etc/anaconda/profile.d/navix.conf.
+10:57:57,223 INF core.configuration.profile: Found the 'ovirt' profile at /etc/anaconda/profile.d/ovirt.conf.
+10:57:57,233 INF core.configuration.profile: Found the 'rhel' profile at /etc/anaconda/profile.d/rhel.conf.
+10:57:57,241 INF core.configuration.profile: Found the 'rhvh' profile at /etc/anaconda/profile.d/rhvh.conf.
+10:57:57,249 INF core.configuration.profile: Found the 'rocky' profile at /etc/anaconda/profile.d/rocky.conf.
+10:57:57,255 INF core.configuration.profile: Found the 'scientific-linux' profile at /etc/anaconda/profile.d/scientific-linux.conf.
+10:57:57,262 INF core.configuration.profile: Found the 'virtuozzo-linux' profile at /etc/anaconda/profile.d/virtuozzo-linux.conf.
+10:57:57,268 INF core.configuration.profile: Found the 'xora' profile at /etc/anaconda/profile.d/xora.conf.
+10:57:57,270 DBG core.configuration.profile: Detecting a profile for ID=fedora-remix, VARIANT_ID=xora.
+10:57:57,274 WRN core.configuration.anaconda: Unable to find any suitable configuration files for the detected os-release values. No profile configuration will be used.
+10:57:57,305 INF main: /sbin/anaconda 44.30-2.fc44
+10:57:57,309 INF core.util: Reporting the IPMI event: 7
+10:57:58,314 INF startup_utils: check_memory(): total:8028, needed:320
+10:57:58,319 DBG startup_utils: Don't set up proxy variables.
+10:57:58,321 INF screensaver: Inhibiting screensaver.
+10:57:58,978 INF main: anaconda called with cmdline = ['/sbin/anaconda', '--liveinst', '--graphical']
+10:57:58,992 INF main: Default encoding = utf-8 
+10:57:59,008 INF misc: Configuration loaded from: ['/etc/anaconda/anaconda.conf', '/etc/anaconda/conf.d/00-do-nothing.conf', '/etc/anaconda/conf.d/01-still-do-nothing.conf']
+10:57:59,018 INF misc: Writing the runtime configuration to: /run/anaconda/anaconda.conf
+10:57:59,347 INF core.dbus: Connecting to the Anaconda bus at unix:path=/tmp/dbus-tcD8PoFaDx,guid=0970b19c1dc79f00680bf3676b3240b7.
+

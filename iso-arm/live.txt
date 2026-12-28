@@ -1,0 +1,17 @@
+1913 /bin/bash /usr/libexec/xora/live-welcome
+1981 kdialog --title Welcome to XORA --icon /usr/share/xora/xora-mark.svg --yes-label Install XORA --no-label Check This Computer --cancel-label Try It First --yesnocancel <b>XORA is running from your USB drive.</b><br><br>Check which of your apps and files will work here, look around, or put XORA on this computer now. Nothing on this computer changes until you choose a disk and confirm.<br><br>Anything you do while trying it is gone after a restart.
+2158 /usr/bin/bash -c pgrep -af live-welcome\|kdialog; free -m; df -h /run /var/tmp; cat /etc/anaconda/profile.d/xora.conf | head -5; systemctl --failed --no-pager
+               total        used        free      shared  buff/cache   available
+Mem:            7900        2321        4367         609        1990        5579
+Swap:           7899           0        7899
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           1.6G  563M 1018M  36% /run
+tmpfs           3.9G     0  3.9G   0% /var/tmp
+# The installer's settings on the XORA USB stick.
+[Profile]
+profile_id = xora
+base_profile = fedora-kinoite
+
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
