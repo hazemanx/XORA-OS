@@ -134,9 +134,12 @@ echo "== 5. Unplug the USB and start the computer"
 start disk
 for i in 1 2 3 4 5 6 7 8; do sleep 5; shot "6-first-start-${i}"; done
 answer $((240 * SLOW)) && ok "the installed computer starts by itself (Secure Boot on)" || bad "the installed computer didn't answer"
+if (( SLOW > 1 )); then   # emulated: the setup screens need about ten minutes to appear
+    for _ in $(seq 60); do vm 60 'loginctl list-sessions --no-legend | grep seat0' && break; sleep 20; done; sleep 900
+fi
 nap 40; shot 7-first-screen
-[[ -f "${HERE}/wizard.txt" ]] && { if (( SLOW > 1 )); then awk '/^wait /{print "wait", $2*6; next} {print}' "${HERE}/wizard.txt" > "${W}/wizard.txt"; else cp "${HERE}/wizard.txt" "${W}/"; fi; drive "${W}/wizard.txt"; }
-vm 90 'mokutil --sb-state; bootc status; systemctl --failed --no-pager; cat /etc/fstab; systemd-analyze; free -m; df -h / /var /boot; ls -l /etc/plasma-setup-done; getent passwd | tail -3; ls /var/home; loginctl list-sessions; cat /etc/os-release | head -4; hostname' > "${OUT}/installed.txt" 2>&1
+[[ -f "${HERE}/wizard.txt" ]] && { if (( SLOW > 1 )); then awk '/^wait /{print "wait", $2*12; next} {print}' "${HERE}/wizard.txt" > "${W}/wizard.txt"; else cp "${HERE}/wizard.txt" "${W}/"; fi; drive "${W}/wizard.txt"; }
+vm 90 'mokutil --sb-state; systemctl get-default; ls -l /etc/systemd/system/default.target; bootc status; systemctl --failed --no-pager; cat /etc/fstab; systemd-analyze; free -m; df -h / /var /boot; ls -l /etc/plasma-setup-done; getent passwd | tail -3; ls /var/home; loginctl list-sessions; cat /etc/os-release | head -4; hostname' > "${OUT}/installed.txt" 2>&1
 cat "${OUT}/installed.txt"
 if [[ -f "${HERE}/wizard.txt" ]]; then
     # (The test's way in may not look at other people's programs, so it asks

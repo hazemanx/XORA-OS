@@ -14,4 +14,8 @@ bootloader --append "rootflags=compress=zstd:1 quiet rhgb"
 
 %post --log=/var/log/xora-install.log
 systemctl disable flatpak-add-fedora-repos.service || :
+# The installer can decide "text only" when it doesn't recognise the sign-in
+# screen (it did on ARM). XORA always starts to the desktop.
+systemctl get-default || :
+ln -sfn /usr/lib/systemd/system/graphical.target /etc/systemd/system/default.target
 %end
