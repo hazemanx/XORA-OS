@@ -2,22 +2,22 @@ SecureBoot enabled
   UNIT LOAD ACTIVE SUB DESCRIPTION
 
 0 loaded units listed.
-UUID=b44b54b2-ca77-4ded-8197-97ba54d7ddc3 /boot auto ro 0 0
+UUID=9f72fc0c-070f-4016-84f0-11c12401735a /boot auto ro 0 0
                total        used        free      shared  buff/cache   available
-Mem:            7886        1272        2042          74        4907        6614
+Mem:            7886        1264        2025          69        4927        6621
 Swap:           7885           0        7885
 Filesystem      Size  Used Avail Use% Mounted on
 composefs        32M   32M     0 100% /
 /dev/vda3        58G  7.5G   49G  14% /var
 /dev/vda2       2.0G  252M  1.6G  14% /boot
--rw-r--r--. 1 root root 48 Dec 28 17:53 /etc/plasma-setup-done
+-rw-r--r--. 1 root root 48 Dec 28 18:13 /etc/plasma-setup-done
 unbound:x:963:963:Unbound DNS resolver:/var/lib/unbound:/sbin/nologin
 usbmuxd:x:113:113:usbmuxd user:/:/usr/sbin/nologin
 vboxadd:x:962:1::/var/run/vboxadd:/usr/sbin/nologin
 testperson
 SESSION  UID USER       SEAT  LEADER CLASS   TTY  IDLE SINCE
-      4 1000 testperson seat0 3018   user    tty2 no   -
-      5 1000 testperson -     3030   manager -    no   -
+      4 1000 testperson seat0 3026   user    tty2 no   -
+      5 1000 testperson -     3038   manager -    no   -
 
 2 sessions listed.
 NAME="XORA OS"
