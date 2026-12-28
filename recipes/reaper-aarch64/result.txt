@@ -1,0 +1,34 @@
+note  installed in 24 s
+        Arch: aarch64
+     Version: 7.85
+   Installed: 3.2 MB
+ok    installs
+   song - REAPER v7.85 - EVALUATION LICENSE
+   Error opening devices
+   About REAPER v7.85/linux-aarch64 rev 19ce87 (Nov  5 2026)
+   REAPER New Version Notification
+popup About REAPER v7.85/linux-aarch64 rev 19ce87 (Nov  5 2026)
+popup About REAPER v7.85/linux-aarch64 rev 19ce87 (Nov  5 2026)
+popup About REAPER v7.85/linux-aarch64 rev 19ce87 (Nov  5 2026)
+   song - REAPER v7.85 - EVALUATION LICENSE
+   Error opening devices
+   About REAPER v7.85/linux-aarch64 rev 19ce87 (Nov  5 2026)
+   REAPER New Version Notification
+ok    opens a song
+note  loudest 0.000000
+FAIL  no sound
+187192 /app/extra/REAPER/reaper /home/runner/Music/song.rpp
+ 3204 bash tests/recipes/reaper-try.sh out
+FAIL  save
+
+Input File     : '/home/runner/Music/export.wav'
+Channels       : 2
+Sample Rate    : 44100
+Precision      : 24-bit
+Duration       : 00:00:20.00 = 882000 samples = 1500 CDDA sectors
+File Size      : 5.29M
+Bit Rate       : 2.12M
+Sample Encoding: 24-bit Signed Integer PCM
+
+ok    exports to WAV
+ok    opens the saved song again
