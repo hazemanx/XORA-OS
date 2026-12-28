@@ -383,3 +383,11 @@ real AirDrop study (OpenDrop) with a lawyer's check.
 - Signing (cosign) paused until a public release.
 - Commit only to `screenshots`; ask before main. Ask before building when T is
   just brainstorming.
+
+## Build reports and must-have apps (2026-12-28)
+- `tests/report/`: every full PC test, ARM build and passed ISO compares itself
+  with the last one that passed and names the parts that grew. Reports are on the
+  `ci-logs` branch under `builds/` (`pc.md`, `arm.md`, `pc-iso.md`, `arm-iso.md`)
+  and on the run's own page. It never fails a build; `budget.json` does that.
+- Migration's report starts with one plain line ("You're ready to move", "Don't
+  switch yet"). Only the apps someone taps as must-haves decide it.

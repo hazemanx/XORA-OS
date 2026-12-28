@@ -14,6 +14,13 @@ page() { pkill -x xora-hub; sleep 1; /usr/libexec/xora/xora-hub "$1" 2>> hub/err
 page migration Migration; shot 1-start
 page check "Check This Computer"; shot 2-usb
 /usr/libexec/xora/migrate look /w/pc; page migration Migration; shot 3-report
+/usr/libexec/xora/migrate need Discord on > /dev/null; /usr/libexec/xora/migrate need "QuickBooks Desktop" on > /dev/null; sleep 5; shot 3a-dont-switch
+/usr/libexec/xora/migrate need "QuickBooks Desktop" off > /dev/null; python3 - <<'PY'
+import glob, json
+for f in glob.glob("/tmp/r/xora-migrate/report.json"):
+    d = json.load(open(f)); d.update(away=0, held=0); json.dump(d, open(f, "w"))
+PY
+sleep 5; shot 3b-ready
 xdotool mousemove 500 900 click --repeat 25 --delay 60 5; sleep 2; shot 4-report-down
 for p in windows:Windows nearby:Nearby backups:Backups; do page "${p%:*}" "${p#*:}"; done
 pkill -x xora-hub; cat hub/errors.txt; ! grep -vE "propagateSizeHints|XDG|dbus|portal|^$" hub/errors.txt | grep -q "qrc:"

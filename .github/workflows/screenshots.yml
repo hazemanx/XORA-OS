@@ -558,6 +558,11 @@ jobs:
           sys.exit(1 if bad else 0)
           PY
           cat shots/budget.txt
+          python3 - "${MEM}" "${CPU}" "${BOOT}" "${SVC}" "${DISK}" "${WAKE}" > numbers.json <<'PY' || true
+          import json, sys
+          print(json.dumps(dict(zip(["idle_memory_used_mb", "idle_cpu_percent", "boot_seconds", "running_services", "disk_used_gb", "idle_wakeups_per_second"], sys.argv[1:7]))))
+          PY
+          vm 'bash -s' < tests/report/parts.sh > parts.tsv || true
 
           # Last, because it restarts into another version and back.
           [[ "${HEALTH}" == ok ]] && { update_tests || true; cat shots/care.txt; }
@@ -602,3 +607,12 @@ jobs:
           cat shots/health.txt shots/budget.txt
           echo "::error::Desktop not healthy, Save As failed, or over XORA's budget (see health.txt, send-test.txt, budget.json)."
           exit 1
+
+      # What changed since the last build that passed, and which part did it.
+      - name: Build report
+        if: always() && github.ref_name == 'screenshots'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ -s numbers.json ]] || { echo "no numbers this time"; exit 0; }
+          bash tests/report/publish.sh pc numbers.json parts.tsv "$([[ "${{ job.status }}" == success ]] && echo good || echo bad)"
