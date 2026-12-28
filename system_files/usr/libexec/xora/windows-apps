@@ -275,7 +275,8 @@ def open_file(path, extra):
         return out(ok=rc == 0)
     name = product_name(path) if not msi else ""
     base = os.path.splitext(os.path.basename(path))[0]
-    setup = msi or re.search(r"(?i)set-?up|install", base + " " + (name or "") + " " + version_text(path))
+    setup = msi or re.search(r"(?i)set-?up|install", base + " " + (name or "") + " " + version_text(path)) \
+        or installer_kind(path)
     if not setup:
         rc = wine("portable", [path, *extra], cwd=os.path.dirname(path))
         return out(ok=rc == 0, kind="portable")
@@ -382,6 +383,14 @@ def remove_all():
 
 
 # ---- reading Windows files ----------------------------------------------------
+
+def installer_kind(path):
+    """Installers that don't say so in their name (FL Studio) are known by the kit they were made with."""
+    with open(path, "rb") as f:
+        head = f.read(4 << 20)
+    return any(m in head for m in (b"Nullsoft.NSIS.exehead", b"NullsoftInst", b"Inno Setup Setup Data", b"JR.Inno.Setup",
+                                   b".wixburn", b"InstallShield"))
+
 
 def version_text(path):
     """The readable names a Windows program carries about itself."""

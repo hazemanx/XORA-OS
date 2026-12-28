@@ -26,7 +26,7 @@ if [[ $ENGINE == ge ]]; then
 import os;print(os.path.expanduser("~/.local/share/xora/windows/apps"))
 X
 )
-  drive() { ls -d "$P"/fl*/pfx/drive_c 2>/dev/null | head -1; }
+  drive() { find "$P" -name FL64.exe 2>/dev/null | head -1 | sed "s|/drive_c/.*|/drive_c|"; }
   go() { local b; b=$(basename "$(dirname "$(dirname "$(drive)")")"); python3 - "$b" "$@" <<'X'
 import runpy,sys
 m=runpy.run_path("/usr/libexec/xora/windows-apps",run_name="x"); sys.exit(m["wine"](sys.argv[1],sys.argv[2:]) or 0)
@@ -40,24 +40,36 @@ else
   drive() { echo ~/pfx/drive_c; }
   go() { wine "$@"; }
 fi
+python3 -c "import runpy;m=runpy.run_path('system_files/usr/libexec/xora/windows-apps',run_name='x');p='$HOME/Downloads/fl.exe';print('names:',m['version_text'](p),'| kit:',m['installer_kind'](p))"
 t=$SECONDS; ( inst /S ) & I=$!
 for i in $(seq 60); do sleep 15; kill -0 $I 2>/dev/null || break; (( i % 8 == 1 )) && { shot "1-install-$i"; wins; }; done
 kill -0 $I 2>/dev/null && { bad "the installer didn't finish in 15 minutes"; shot 1-install-stuck; }
 D="$(drive)"; EXE="$(find "$D" -name FL64.exe | head -1)"; say "installed in $((SECONDS-t)) s: $EXE"; du -sh "$D"
 [[ -n "$EXE" ]] && ok "installs" || { bad "FL64.exe isn't there"; tail -40 "$OUT"/install.txt; exit 1; }
-ls "$(dirname "$EXE")"; find "$D" -iname '*.flp' | head -40
-DEMO="$(find "$D" -iname '*.flp' -path '*emo*' -size +20k | head -1)"; say "demo: $DEMO"
-t=$SECONDS; ( go "$EXE" > "$OUT/run.txt" 2>&1; echo "left with $?" >> "$OUT/run.txt" ) &
-for i in $(seq 24); do sleep 10; (( i == 2 || i == 4 || i == 7 || i == 12 || i == 24 )) && { shot "2-open-$((i*10))s"; say "at $((i*10)) s"; wins; }; done
-xdotool search --name 'FL Studio' > /dev/null && ok "opens" || bad "no FL Studio window"
-xdotool key space; say "sound of an empty project: $(level 4)"; xdotool key space
-ps -eo rss,args --sort=-rss | grep -iE 'FL64|wineserver|ilbridge' | grep -v grep | head -5 | cut -c1-120
-xdotool key alt+F4; sleep 8; shot 3-closing; wins; pkill -f FL64.exe; sleep 5
-if [[ -n "$DEMO" ]]; then
-  ( go "$EXE" "$(echo "Z:$DEMO" | tr / '\\')" > "$OUT/demo.txt" 2>&1 ) & sleep 90; shot 4-demo; wins
-  xdotool key space; sleep 5; L=$(level 10); shot 5-playing; say "loudest: $L"
-  awk -v l="${L:-0}" 'BEGIN{exit !(l>0.02)}' && ok "plays a song" || bad "no sound"
-  pkill -f FL64.exe; sleep 5
-fi
+ls "$(dirname "$EXE")"; 
+DEMO="$(find "$D" -name 'nucleon - Harmless Galactic.flp' | head -1)"
+F="$D/windows/Fonts"; ls "$F" | head -40
+if [[ "${FONTS:-1}" == 1 ]]; then
+  cp -n "$(fc-match -f '%{file}' 'Liberation Sans:bold')" "$F/arialbd.ttf"; cp -n "$(fc-match -f '%{file}' 'Liberation Sans')" "$F/verdana.ttf"
+  cp -n "$(fc-match -f '%{file}' 'Noto Sans CJK JP')" "$F/msgothic.ttc"; fi
+start() { ( WINEDEBUG="$DBG" go "$EXE" "$@" > "$OUT/$N.txt" 2>&1; echo "left with $?" >> "$OUT/$N.txt" ) & }
+stop() { pkill -f FL64.exe; sleep 6; pkill -f msedgewebview2; sleep 2; }
+main() { xdotool search --name '^FL Studio' 2>/dev/null | head -1; }
+clear_popups() { for _ in 1 2 3 4 5; do P1="$(xdotool search --onlyvisible --name 'Problems loading|Welcome to FL|^Warning|^Information|^Confirm' 2>/dev/null | tail -1)"; [[ -z "$P1" ]] && return; say "popup: $(xdotool getwindowname "$P1")"; xdotool windowfocus "$P1" key --clearmodifiers Escape; sleep 2; done; }
+export DBG="err+all,warn+module"; N=first; start; sleep 75; shot 2-first; wins
+[[ -n "$(main)" ]] && ok "opens" || bad "no FL Studio window"
+xdotool mousemove 895 471 click 1; sleep 4; shot 2-first-b; clear_popups; stop
+grep -iE 'image-line|plugins' "$OUT/first.txt" | grep -iE 'not found|fail' | cut -c1-240 | sort -u | head -20
+export DBG=err+all; N=demo; start "$(echo "Z:$DEMO" | tr / '\\')"; sleep 75; shot 4-demo; wins; clear_popups; sleep 3; shot 4-demo-b
+xdotool windowfocus "$(main)" key space; sleep 6; L=$(level 12); shot 5-playing; say "loudest: $L"
+awk -v l="${L:-0}" 'BEGIN{exit !(l>0.02)}' && ok "plays a song" || bad "no sound"
+sox -t raw -r 44100 -e signed -b 16 -c 2 /tmp/a.raw "$OUT/heard.ogg"; sox "$OUT/heard.ogg" -n spectrogram -o "$OUT/heard.png" -x 700 2>/dev/null
+top -b -n1 | head -14 | tail -8
+xdotool key space; sleep 1; xdotool key --clearmodifiers ctrl+shift+s; sleep 6; shot 6-save; wins
+xdotool type --delay 60 'C:\xora-song.flp'; sleep 1; shot 6-save-b; xdotool key Return; sleep 6; shot 6-saved; clear_popups
+S="$(find "$D" -maxdepth 1 -name 'xora-song*' | head -1)"; ls -l "$S"; [[ "$(head -c4 "$S" 2>/dev/null)" == FLhd ]] && ok "saves a project" || bad "save"
+stop
+cp "$DEMO" "$D/song.flp"; t=$SECONDS; N=render; ( WINEDEBUG=err+all timeout 300 bash -c "$(declare -f go); go \"\$@\"" x "$EXE" /R /Ewav 'C:\song.flp' > "$OUT/render.txt" 2>&1 ) & R=$!
+sleep 40; shot 7-render; wait $R; say "export took $((SECONDS-t)) s"; X="$(find "$D" -maxdepth 1 -name 'song*.wav' | head -1)"; soxi "$X"; [[ -s "$X" ]] && ok "exports a WAV" || bad "export"; stop
 grep -hE 'err:' "$OUT"/*.txt | sed 's/^[0-9a-f]*://' | sort | uniq -c | sort -rn | head -30
 exit $BAD
