@@ -279,7 +279,7 @@ def forget_file_types(box):
 
 # ---- running things -----------------------------------------------------------
 
-def wine(box, args, cwd=None, update=False, settle=5):
+def wine(box, args, cwd=None, update=False, settle=5, done=None, name=""):
     path = os.path.join(BOXES, box)
     os.makedirs(path, exist_ok=True)
     env = dict(os.environ, WINEPREFIX=path, GAMEID="umu-xora", PROTONPATH=PROTON, STORE="none",
@@ -301,6 +301,16 @@ def wine(box, args, cwd=None, update=False, settle=5):
     p = subprocess.Popen(cmd, env=env, cwd=cwd, stdout=log, stderr=log)
     # Quitting XORA's helper closes the app too, not leaving it behind.
     signal.signal(signal.SIGTERM, lambda *_: p.terminate())
+    seen = gone = 0
+    while done and p.poll() is None:            # an installer: say so when it's finished, even if
+        time.sleep(2)                           # it left something open (often the app itself)
+        if in_box(path, re.escape(name.lower())):
+            seen, gone = 1, 0
+        elif seen:
+            gone += 1
+        if gone == 3:
+            done()
+            done = None
     rc = p.wait()
     if own and args[:1] != ["wineboot"]:
         close_box(own, path, here, settle)
@@ -320,24 +330,28 @@ def close_box(own, path, here, settle):
             subprocess.run([server, "-w"], env=env, timeout=settle, stderr=subprocess.DEVNULL)
             return
         except subprocess.TimeoutExpired:
-            if not still_open(path):
+            if not in_box(path, r"\.exe", LEFTOVERS):
                 subprocess.run([server, "-k"], env=env, stderr=subprocess.DEVNULL)
                 return
 
 
-def still_open(path):
-    """Is a real program of this box still going (some start another one and quit)?"""
-    want = b"WINEPREFIX=" + os.fsencode(path)
+LEFTOVERS = r"\\windows\\|edgeupdate|msedgewebview2|crashpad"
+
+
+def in_box(path, want, but=None):
+    """Is a program of this box running whose name fits?"""
+    box = b"WINEPREFIX=" + os.fsencode(path)
     for pid in filter(str.isdigit, os.listdir("/proc")):
         try:
             with open(f"/proc/{pid}/environ", "rb") as f:
-                if want not in f.read().split(b"\0"):
+                if not any(e.rstrip(b"/") in (box, box + b"/pfx") for e in f.read().split(b"\0")):
                     continue
             with open(f"/proc/{pid}/cmdline", "rb") as f:
-                cmd = f.read().split(b"\0")[0].decode("utf-8", "replace").lower()
+                cmd = f.read().split(b"\0")
         except OSError:
             continue
-        if ".exe" in cmd and not re.search(r"\\windows\\|edgeupdate|msedgewebview2|crashpad", cmd):
+        first = cmd[0].decode("utf-8", "replace").lower()
+        if re.match(r"[a-z]:\\", first) and re.search(want, first) and not (but and re.search(but, first)):
             return True
     return False
 
@@ -449,10 +463,19 @@ def open_file(path, extra):
             msg = str(e) if isinstance(e, RuntimeError) else "Something went wrong while getting it ready. Try again."
             notify(f"{r['name']} wasn't installed", msg)
             return out(ok=False, message=msg)
-    rc = wine(box, args, cwd=os.path.dirname(path), settle=30)   # installers may finish parts on their own
-    icons = make_launchers(box, name)
+    icons = []
+
+    def finished():
+        icons[:] = make_launchers(box, name)
+        if icons:
+            notify(f"{icons[0]['name']} is installed", "Find it with your other apps.")
+
+    # Installers may finish parts on their own, so they get longer to settle.
+    rc = wine(box, args, cwd=os.path.dirname(path), settle=30, done=finished,
+              name="msiexec.exe" if msi else os.path.basename(path))
+    if not icons:
+        finished()
     if icons:
-        notify(f"{icons[0]['name']} is installed", "Find it with your other apps.")
         return out(ok=True, kind="installed", id=box, apps=[i["name"] for i in icons])
     if fresh:                                   # cancelled, or it put nothing there
         shutil.rmtree(os.path.join(BOXES, box), ignore_errors=True)

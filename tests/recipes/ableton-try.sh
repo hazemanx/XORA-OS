@@ -19,11 +19,21 @@ if sys.argv[2]!="usual": r["engine"]=sys.argv[2]
 b["recipes"].append(r); json.dump(b,open("/tmp/recipes.json","w"))
 X
 export XORA_RECIPES=/tmp/recipes.json; $W install | tail -1
-t=$SECONDS; timeout 1200 $W open "$S" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- & J=$!; for i in $(seq 78); do sleep 15; kill -0 $J 2>/dev/null || break; (( i % 12 == 4 )) && { shot "1-install-$i"; wins; }; done; wait $J; say "installer done in $((SECONDS-t)) s"
+t=$SECONDS; timeout 1500 $W open "$S" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- & J=$!
+for i in $(seq 145); do sleep 10; kill -0 $J 2>/dev/null || break; ls ~/.local/share/applications/xora-win-ableton* > /dev/null 2>&1 && break; done; say "icon after $((SECONDS-t)) s"
+sleep 20; shot 1-installed; ps -eo pid,etimes,args | grep -iE '\.exe|[a-z]:\\' | grep -v grep | cut -c1-170
+if kill -0 $J 2>/dev/null; then say "something the installer started is still open"; kill $J; sleep 10; fi
 $W status | cut -c1-500; B="$(ls "$HERE/apps" | grep -i ableton | head -1)"; find "$HERE/apps/$B/drive_c" -iname 'Ableton Live*.exe' | head; du -sh "$HERE/apps/$B"
 [[ -e "$HERE/apps/$B/app.json" ]] && ok "installs" || { bad install; tail -40 "$HERE/apps/$B/last-run.log"; exit 1; }
-t=$SECONDS; $W run "$B" 0 > /dev/null 2>&1 & for i in 20 40 60 90 120; do while (( SECONDS - t < i )); do sleep 1; done; shot "2-open-$i"; say "at $i s"; wins; done
+pactl load-module module-null-sink sink_name=out > /dev/null; pactl set-default-sink out
+find "$HERE/apps/$B/drive_c" -iname '*.als' | head -20
+A="$(find "$HERE/apps/$B/drive_c" -iname '*.als' -ipath '*demo*' | head -1)"; echo "set: $A"
+t=$SECONDS; $W run "$B" 0 ${A:+"$A"} > /dev/null 2>&1 & sleep 45; shot 2-open; wins
+xdotool mousemove 661 687 click 1; sleep 15; shot 3-in; wins
+xdotool key space; sleep 5; timeout 12 parec -d out.monitor --format=s16le --rate=44100 --channels=2 > /tmp/a.raw; shot 4-play
+sox -t raw -r 44100 -e signed -b 16 -c 2 /tmp/a.raw /tmp/a.wav; V=$(sox /tmp/a.wav -n stat 2>&1 | awk '/Maximum amplitude/{print $3}'); say "loudest $V"; awk -v l="${V:-0}" 'BEGIN{exit !(l>0.02)}' && ok "plays" || bad "no sound"
 xdotool search --onlyvisible --name 'Ableton|Live|Untitled' > /dev/null && ok "opens" || bad "no window"
 ps -eo rss,args --sort=-rss | grep -i 'live' | grep -v grep | head -3 | cut -c1-120
+xdotool key space; sleep 1; xdotool key --clearmodifiers alt+F4; sleep 6; shot 5-close; xdotool key Escape; sleep 30; ps -eo pid,etimes,args | grep -iE '\.exe|wineserver' | grep -v grep | cut -c1-150
 tail -5 "$HERE/apps/$B/last-run.log"; find "$HERE/apps/$B/drive_c" -name Log.txt -path '*Preferences*' -exec tail -25 {} \;
 exit $BAD
