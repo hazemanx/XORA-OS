@@ -1,0 +1,26 @@
+# Builds XORA's own window by itself and takes pictures of its pages: minutes
+# instead of a whole system build.
+name: XORA window
+on:
+  workflow_dispatch:
+  push:
+    branches: [screenshots, migration]
+    paths: ['.github/workflows/hub.yml', 'build_files/hub/**', 'tests/hub.sh']
+permissions: {contents: write}
+jobs:
+  look:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: |
+          sudo apt-get update; sudo apt-get install -y ntfs-3g python3-hivex attr
+          mkdir -p hub; bash tests/migrate/make-pc.sh "$PWD/hub-old.img" > /dev/null; mkdir -p old; sudo mount -t ntfs3 -o ro hub-old.img old || sudo ntfs-3g -o ro hub-old.img old
+          mkdir pc; sudo cp -r old/. pc/; sudo umount old; sudo chmod -R a+rwX pc
+          docker run --rm -v "$PWD:/w" -w /w quay.io/fedora/fedora:44 bash tests/hub.sh; R=$?; sudo chown -R "$(id -u)" hub
+          for n in 1 2 3 4 5; do
+            rm -rf /tmp/b; git clone -q --depth 1 --branch ci-logs "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" /tmp/b
+            rm -rf /tmp/b/hub; cp -r hub /tmp/b/hub
+            git -C /tmp/b add -A; git -C /tmp/b -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "hub: run ${GITHUB_RUN_NUMBER}" || true
+            git -C /tmp/b push -q origin ci-logs && break; sleep $((n * 5))
+          done; exit $R

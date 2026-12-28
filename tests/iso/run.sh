@@ -73,8 +73,8 @@ vm 60 'pkill kdialog; true'; sleep 3; shot 3-try-it
 
 echo "== 1b. Check This Computer"
 U='uid=$(id -u liveuser); runuser -u liveuser -- env XDG_RUNTIME_DIR=/run/user/$uid DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$uid/bus systemd-run --user --quiet --collect'
-vm 60 "${U} gtk-launch xora-check"; nap 14; shot 3a-check-this-computer
-[[ -f "${HERE}/check.txt" ]] && drive "${HERE}/check.txt"
+if (( SLOW > 1 )); then sed -E "s/^wait .*/wait 60/" "${HERE}/check.txt" > "${W}/check.txt"; else cp "${HERE}/check.txt" "${W}/"; fi
+drive "${W}/check.txt"
 for _ in $(seq 20); do vm 90 "${U} --wait --pipe /usr/libexec/xora/migrate status" > "${OUT}/migrate.json" 2> /dev/null; grep -q '"busy": false, .*"made"' "${OUT}/migrate.json" && break; nap 3; done
 if ! grep -q '"made"' "${OUT}/migrate.json"; then bad "clicking didn't make a report"
     vm 60 "${U} --wait --pipe /usr/libexec/xora/migrate drives; ${U} --wait --pipe /usr/libexec/xora/migrate look /dev/vdb; journalctl -b --no-pager | grep -iE 'udisks|polkit|migrate|ntfs' | tail -20" 2>&1 | tee "${OUT}/migrate-look.txt"
@@ -135,7 +135,7 @@ start disk
 for i in 1 2 3 4 5 6 7 8; do sleep 5; shot "6-first-start-${i}"; done
 answer $((240 * SLOW)) && ok "the installed computer starts by itself (Secure Boot on)" || bad "the installed computer didn't answer"
 nap 40; shot 7-first-screen
-[[ -f "${HERE}/wizard.txt" ]] && drive "${HERE}/wizard.txt"
+[[ -f "${HERE}/wizard.txt" ]] && { if (( SLOW > 1 )); then awk '/^wait /{print "wait", $2*6; next} {print}' "${HERE}/wizard.txt" > "${W}/wizard.txt"; else cp "${HERE}/wizard.txt" "${W}/"; fi; drive "${W}/wizard.txt"; }
 vm 90 'mokutil --sb-state; bootc status; systemctl --failed --no-pager; cat /etc/fstab; systemd-analyze; free -m; df -h / /var /boot; ls -l /etc/plasma-setup-done; getent passwd | tail -3; ls /var/home; loginctl list-sessions; cat /etc/os-release | head -4; hostname' > "${OUT}/installed.txt" 2>&1
 cat "${OUT}/installed.txt"
 if [[ -f "${HERE}/wizard.txt" ]]; then
