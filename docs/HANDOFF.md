@@ -1,7 +1,7 @@
 # XORA OS: where we left off
 
 > Read this first in a new session, together with the full plan (Tech Wave
-> project doc `claude/xora-os-plan.md`). Last updated: 2026-12-27.
+> project doc `claude/xora-os-plan.md`). Last updated: 2026-12-28.
 
 ## Where the work lives
 - Repo: `hazemanx/xora-os`. All current work is on the branch **`screenshots`**
@@ -13,6 +13,26 @@
   measures the budget, and publishes everything to the `ci-logs` branch under
   `screenshots/` (budget.txt, health.txt, metrics.txt, shots, tour/).
 - Focus: PC build only (`xora-os-pc`). The Mac build comes after the PC one is solid.
+
+## Added 2026-12-28: Migration, stage 1 (plan: Tech Wave doc xora-bridge-plan)
+- `system_files/usr/libexec/xora/migrate`: drives, BitLocker unlock, report,
+  `identify FILE`, this computer's parts. Read-only, runs nothing it finds, no
+  background part. Page: `build_files/hub/MigrationPage.qml` (also "check" mode
+  without the sidebar, used on the USB).
+- `system_files/usr/share/xora/old-apps.json`: what XORA says about 187 Windows
+  and Mac apps. `tests/migrate/arches.py` refreshes which Flathub apps exist for
+  Intel and ARM. "untested" when unsure; "tested" only after a real try.
+- USB: "Check This Computer" in the welcome window and the dock
+  (`installer/files`), with a polkit rule so it can open the PC's own drive.
+- NTFS: the kernel's ntfs3 is asked for first, because Fedora's usual ntfs-3g
+  can't read OneDrive files. udisksctl's --key-file doesn't work for BitLocker,
+  so the key is typed to it.
+- Tests: `tests/migrate/run.sh` (Migration check, 2 machines), `tests/hub.sh`
+  (XORA window: pictures in about 4 minutes, ci-logs `hub/`), and the ISO test
+  clicks through it beside a pretend old Windows drive and compares the drive's
+  fingerprint before and after.
+- ARM ISO: `.github/workflows/iso-arm.yml` on branch `iso-arm`, built from
+  `xora-os-arm:preview`. No Secure Boot check, emulated and slow.
 
 ## Added 2026-12-27: ISO, Windows Apps, Nearby and more
 - **ISO** (`docs/ISO.md`): `.github/workflows/iso.yml` builds it, `iso-try.yml`
@@ -33,7 +53,7 @@
   free for non-commercial use only), Settings entries, File/Window menus for
   Office and Mail.**
 - **ARM** publishes `xora-os-arm:preview` after a passing run, so it has an
-  update source. No ARM ISO yet (the installer scripts are arch-aware).
+  update source.
 
 ## Earlier full run (run 64, 2026-12-22): all checks pass
 | Measure | Result | Ceiling |
