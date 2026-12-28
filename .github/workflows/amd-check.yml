@@ -1,0 +1,27 @@
+# What AMD support is inside the PC and ARM systems. Only looks.
+name: AMD check
+on:
+  workflow_dispatch:
+  push:
+    branches: [recipes]
+    paths: ['.github/workflows/amd-check.yml']
+permissions: {contents: read, packages: read}
+jobs:
+  look:
+    strategy: {fail-fast: false, matrix: {include: [{os: ubuntu-24.04, img: xora-os-pc}, {os: ubuntu-24.04-arm, img: xora-os-arm}]}}
+    name: ${{ matrix.img }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - run: |
+          sudo podman run --rm ghcr.io/hazemanx/${{ matrix.img }}:preview bash -c '
+          say() { echo "XX $*"; }; K=$(ls /usr/lib/modules | head -1); say "arch $(uname -m) kernel $K"
+          C=/usr/lib/modules/$K/config
+          for o in DRM_AMDGPU DRM_AMD_DC DRM_AMD_DC_FP HSA_AMD DRM_AMDGPU_SI X86_AMD_PSTATE X86_AMD_PSTATE_DEFAULT_MODE AMD_PMC AMD_PMF AMD_IOMMU DRM_MSM DRM_PANTHOR DRM_NOUVEAU DRM_NOVA; do say "config $(grep -E "^(# )?CONFIG_$o[= ]" $C || echo "$o absent")"; done
+          say "amdgpu module: $(find /usr/lib/modules/$K -name "amdgpu.ko*" -printf "%f %s bytes")"
+          say "amdgpu firmware: $(ls /usr/lib/firmware/amdgpu 2>/dev/null | wc -l) files, $(du -sh /usr/lib/firmware/amdgpu 2>/dev/null | cut -f1)"
+          say "vulkan drivers: $(ls /usr/share/vulkan/icd.d | xargs)"
+          say "dri: $(ls /usr/lib64/dri 2>/dev/null | grep -E "radeonsi|msm|panthor|panfrost|video" | xargs)"
+          say "gallium knows: $(for s in radeonsi freedreno panfrost nouveau; do grep -aql $s /usr/lib64/libgallium-*.so && echo $s; done | xargs)"
+          say "packages: $(rpm -qa --qf "%{name}-%{version} %{size}\n" | grep -E "^(mesa|amd-|linux-firmware|power-profiles|tuned|ryzen|libva|rocm|amd)" | sort | xargs)"
+          say "video codecs in mesa: $(strings -a /usr/lib64/dri/radeonsi_drv_video.so /usr/lib64/libgallium-*.so 2>/dev/null | grep -ciE "h264|hevc")"'
