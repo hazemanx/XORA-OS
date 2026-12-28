@@ -301,16 +301,19 @@ def wine(box, args, cwd=None, update=False, settle=5, done=None, name=""):
     p = subprocess.Popen(cmd, env=env, cwd=cwd, stdout=log, stderr=log)
     # Quitting XORA's helper closes the app too, not leaving it behind.
     signal.signal(signal.SIGTERM, lambda *_: p.terminate())
-    seen = gone = 0
-    while done and p.poll() is None:            # an installer: say so when it's finished, even if
+    seen = gone = idle = 0
+    while name and p.poll() is None:            # an installer: say so when it's finished, even if
         time.sleep(2)                           # it left something open (often the app itself)
-        if in_box(path, re.escape(name.lower())):
+        if in_box(path, re.escape(name.lower()), r"\\umu\.exe"):
             seen, gone = 1, 0
         elif seen:
             gone += 1
         if gone == 3:
             done()
-            done = None
+        idle = 0 if gone < 3 or in_box(path, r"\.exe", LEFTOVERS) else idle + 1
+        if idle == 15:                          # only helpers are left: close them
+            p.terminate()
+            name = ""
     rc = p.wait()
     if own and args[:1] != ["wineboot"]:
         close_box(own, path, here, settle)
@@ -335,7 +338,7 @@ def close_box(own, path, here, settle):
                 return
 
 
-LEFTOVERS = r"\\windows\\|edgeupdate|msedgewebview2|crashpad"
+LEFTOVERS = r"\\windows\\|edgeupdate|msedgewebview2|crashpad|audiocpl"
 
 
 def in_box(path, want, but=None):
