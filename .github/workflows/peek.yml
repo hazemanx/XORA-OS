@@ -1,18 +1,25 @@
-# Looks inside the ARM and PC systems and compares how they start.
-name: Peek
+# The first start of an installed ARM XORA, on its own.
+name: ARM first start
 on:
   push:
-    branches: [recipes]
-    paths: ['.github/workflows/peek.yml']
+    branches: [recipes, arm]
+    paths: ['.github/workflows/peek.yml', 'tests/arm-first.sh']
+permissions: {contents: write, packages: read}
 jobs:
-  peek:
-    strategy: {matrix: {include: [{os: ubuntu-24.04-arm, img: xora-os-arm}, {os: ubuntu-24.04, img: xora-os-pc}]}}
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+  first:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 75
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - run: |
-          sudo podman run --rm ghcr.io/hazemanx/${{ matrix.img }}:preview sh -c '
-          head -3 /etc/os-release; ls -l /etc/systemd/system/default.target /usr/lib/systemd/system/default.target /etc/systemd/system/display-manager.service
-          for u in plasma-setup plasmalogin sddm getty@tty1; do echo "$u: $(systemctl is-enabled $u.service 2>&1)"; done
-          cat /usr/lib/systemd/system/plasma-setup*.service; cat /usr/lib/systemd/system/plasmalogin.service; ls -R /usr/lib/systemd/system/plasma*.d /etc/systemd/system/graphical.target.wants /usr/lib/systemd/system/graphical.target.wants /etc/systemd/system/multi-user.target.wants 2>/dev/null
-          cat /usr/lib/systemd/system-preset/*.preset | grep -iE "plasma|sddm|login"; ls -l /etc/plasma-setup-done; ls /usr/lib/bootc/kargs.d /usr/lib/bootc/install; cat /usr/lib/bootc/kargs.d/* ; rpm -qa | grep -iE "plasma-setup|plasma-login|^kwin|gpu-firm" | sort'
+          sudo apt-get update -q && sudo apt-get install -yq qemu-system-arm qemu-efi-aarch64 qemu-utils socat imagemagick
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet
+          bash tests/arm-first.sh out > run.txt 2>&1; tail -150 run.txt; cp run.txt out/result.txt
+      - if: always()
+        run: |
+          for n in 1 2 3 4 5; do
+            rm -rf /tmp/b; git clone -q --depth 1 --branch ci-logs "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" /tmp/b
+            rm -rf /tmp/b/arm-first; cp -r out /tmp/b/arm-first
+            git -C /tmp/b add -A; git -C /tmp/b -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "arm first start" || true
+            git -C /tmp/b push -q origin ci-logs && exit 0; sleep $((n * 5))
+          done
