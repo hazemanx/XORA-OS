@@ -1,10 +1,2 @@
-2480 /usr/bin/python3 /sbin/anaconda --liveinst --graphical
-2488 /usr/bin/bash /usr/libexec/anaconda/cockpit-coproc-wrapper.sh 127.0.0.1
-2548 dbus-daemon --print-address --syslog --config-file=/usr/share/anaconda/dbus/anaconda-bus.conf
-2557 python3 -m pyanaconda.modules.boss
-2625 python3 -m pyanaconda.modules.services
-2626 python3 -m pyanaconda.modules.network
-2627 python3 -m pyanaconda.modules.security
-2631 python3 -m pyanaconda.modules.users
-2632 python3 -m pyanaconda.modules.storage
-2635 python3 -m pyanaconda.modules.localization
+2656 /usr/bin/bash /usr/libexec/anaconda/cockpit-coproc-wrapper.sh 127.0.0.1
+3613 /usr/bin/bash -c pgrep -af anaconda | head

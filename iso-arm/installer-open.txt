@@ -1,36 +1,41 @@
-10:57:56,727 INF core.configuration.profile: Loading information about profiles from /etc/anaconda/profile.d.
-10:57:56,804 INF core.configuration.profile: Found the 'almalinux' profile at /etc/anaconda/profile.d/almalinux.conf.
-10:57:56,837 INF core.configuration.profile: Found the 'centos' profile at /etc/anaconda/profile.d/centos.conf.
-10:57:56,863 INF core.configuration.profile: Found the 'circle' profile at /etc/anaconda/profile.d/circle.conf.
-10:57:56,898 INF core.configuration.profile: Found the 'fedora-designsuite' profile at /etc/anaconda/profile.d/fedora-designsuite.conf.
-10:57:56,913 INF core.configuration.profile: Found the 'fedora-eln' profile at /etc/anaconda/profile.d/fedora-eln.conf.
-10:57:56,936 INF core.configuration.profile: Found the 'fedora-iot' profile at /etc/anaconda/profile.d/fedora-iot.conf.
-10:57:56,945 INF core.configuration.profile: Found the 'fedora-kde-mobile' profile at /etc/anaconda/profile.d/fedora-kde-mobile.conf.
-10:57:56,968 INF core.configuration.profile: Found the 'fedora-kde' profile at /etc/anaconda/profile.d/fedora-kde.conf.
-10:57:57,016 INF core.configuration.profile: Found the 'fedora-kinoite' profile at /etc/anaconda/profile.d/fedora-kinoite.conf.
-10:57:57,054 INF core.configuration.profile: Found the 'fedora-sericea' profile at /etc/anaconda/profile.d/fedora-sericea.conf.
-10:57:57,082 INF core.configuration.profile: Found the 'fedora-server' profile at /etc/anaconda/profile.d/fedora-server.conf.
-10:57:57,095 INF core.configuration.profile: Found the 'fedora-silverblue' profile at /etc/anaconda/profile.d/fedora-silverblue.conf.
-10:57:57,111 INF core.configuration.profile: Found the 'fedora-workstation' profile at /etc/anaconda/profile.d/fedora-workstation.conf.
-10:57:57,163 INF core.configuration.profile: Found the 'fedora' profile at /etc/anaconda/profile.d/fedora.conf.
-10:57:57,215 INF core.configuration.profile: Found the 'navix' profile at /etc/anaconda/profile.d/navix.conf.
-10:57:57,223 INF core.configuration.profile: Found the 'ovirt' profile at /etc/anaconda/profile.d/ovirt.conf.
-10:57:57,233 INF core.configuration.profile: Found the 'rhel' profile at /etc/anaconda/profile.d/rhel.conf.
-10:57:57,241 INF core.configuration.profile: Found the 'rhvh' profile at /etc/anaconda/profile.d/rhvh.conf.
-10:57:57,249 INF core.configuration.profile: Found the 'rocky' profile at /etc/anaconda/profile.d/rocky.conf.
-10:57:57,255 INF core.configuration.profile: Found the 'scientific-linux' profile at /etc/anaconda/profile.d/scientific-linux.conf.
-10:57:57,262 INF core.configuration.profile: Found the 'virtuozzo-linux' profile at /etc/anaconda/profile.d/virtuozzo-linux.conf.
-10:57:57,268 INF core.configuration.profile: Found the 'xora' profile at /etc/anaconda/profile.d/xora.conf.
-10:57:57,270 DBG core.configuration.profile: Detecting a profile for ID=fedora-remix, VARIANT_ID=xora.
-10:57:57,274 WRN core.configuration.anaconda: Unable to find any suitable configuration files for the detected os-release values. No profile configuration will be used.
-10:57:57,305 INF main: /sbin/anaconda 44.30-2.fc44
-10:57:57,309 INF core.util: Reporting the IPMI event: 7
-10:57:58,314 INF startup_utils: check_memory(): total:8028, needed:320
-10:57:58,319 DBG startup_utils: Don't set up proxy variables.
-10:57:58,321 INF screensaver: Inhibiting screensaver.
-10:57:58,978 INF main: anaconda called with cmdline = ['/sbin/anaconda', '--liveinst', '--graphical']
-10:57:58,992 INF main: Default encoding = utf-8 
-10:57:59,008 INF misc: Configuration loaded from: ['/etc/anaconda/anaconda.conf', '/etc/anaconda/conf.d/00-do-nothing.conf', '/etc/anaconda/conf.d/01-still-do-nothing.conf']
-10:57:59,018 INF misc: Writing the runtime configuration to: /run/anaconda/anaconda.conf
-10:57:59,347 INF core.dbus: Connecting to the Anaconda bus at unix:path=/tmp/dbus-tcD8PoFaDx,guid=0970b19c1dc79f00680bf3676b3240b7.
+18:14:24,809 DBG localization: setting locale to: en_US.UTF-8
+18:14:26,157 INF core.threads: Running Thread: AnaWaitForConnectingNMThread (281473314517344)
+18:14:26,166 DBG anaconda: changing display mode from GUI to GUI
+18:14:26,179 INF anaconda: Display mode is set to 'interactive graphical mode'.
+18:14:27,038 INF startup_utils: check_memory(): total:8028, needed:320
+18:14:27,067 INF startup_utils: check_memory(): total:8028, graphical:410
+18:14:27,862 INF network: got 0 NTP servers from DHCP
+18:14:28,362 INF core.threads: Thread Done: AnaWaitForConnectingNMThread (281473314517344)
+18:14:30,368 DBG core.storage: LABEL=OEMDRV matches [] for devicetree=None and disks_only=True
+18:14:30,383 INF core.threads: Running Thread: AnaStorageThread (281473314517344)
+18:14:30,682 INF core.threads: Running Thread: AnaTimeInitThread (281473085993312)
+18:14:32,112 DBG payload.manager: Restarting payload thread
+18:14:32,121 INF core.threads: Running Thread: AnaPayloadRestartThread (281473076490592)
+18:14:32,125 INF startup_utils: Geolocation is enabled.
+18:14:32,152 INF core.threads: Running Thread: AnaPayloadThread (281473068036448)
+18:14:32,171 INF core.threads: Thread Done: AnaPayloadRestartThread (281473076490592)
+18:14:32,596 DBG startup_utils: Skip the time synchronization.
+18:14:36,941 INF startup_utils: Geoloc: using timezone determined by geolocation
+18:14:37,295 DBG localization: setting locale to: en_CA.UTF-8
+18:14:37,876 DBG ui.webui: Waiting for all threads to finish...
+18:14:37,883 DBG core.threads: Waiting for thread AnaStorageThread to exit
+18:15:00,800 INF core.threads: Thread Done: AnaStorageThread (281473314517344)
+18:15:00,811 DBG core.threads: Waiting for thread AnaTimeInitThread to exit
+18:15:01,568 INF core.threads: Thread Done: AnaPayloadThread (281473068036448)
+18:15:03,115 INF core.threads: Thread Done: AnaTimeInitThread (281473085993312)
+18:15:03,125 DBG core.threads: Waiting for thread AnaPayloadThread to exit
+18:15:03,135 DBG ui.webui: web-ui: starting cockpit web view
+18:15:03,156 DBG ui.webui: web-ui: watching webui-desktop pid on live environment
+18:15:03,233 WRN misc: /usr/lib64/python3.14/site-packages/gi/overrides/GLib.py:959: PyGIDeprecationWarning: Calling child_watch_add without priority as first argument is deprecated
+  warnings.warn(
+
+18:15:03,347 WRN misc: /usr/lib64/python3.14/site-packages/gi/events.py:803: DeprecationWarning: 'asyncio.AbstractEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  AbstractEventLoopPolicy = getattr(asyncio, "AbstractEventLoopPolicy", object)
+
+18:18:41,727 WRN misc: /usr/lib64/python3.14/site-packages/gi/overrides/GLib.py:586: Warning: ../glib/gmain.c:6142: waitid(pid:2647, pidfd=18) failed: No child processes (10). See documentation of g_child_watch_source_new() for possible causes.
+  super().run()
+
+18:18:41,782 WRN ui.webui: web-ui: the webui-desktop script ended abruptly!
+18:18:41,788 DBG ui.webui: web-ui: closing main loop
+18:18:41,813 DBG ui.webui: web-ui: cockpit web view has finished running
 

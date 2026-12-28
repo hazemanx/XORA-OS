@@ -1,9 +1,11 @@
-ok    starts from USB (answered about 82 s after power-on)
+ok    starts from USB (answered about 189 s after power-on)
 ok    desktop opens by itself, no password
+FAIL  clicking didn't make a report
 ok    Check This Computer reads the old Windows drive and gets everything right
 ok    the installer opens
-note  install took 3216 s, memory peak 3981 MB
-ok    XORA is on the disk and gets updates from its own source
-ok    the installed computer starts by itself (Secure Boot on)
+note  install took 7209 s, memory peak 3936 MB
+FAIL  the install didn't finish by itself
+FAIL  no XORA install found on the disk
+FAIL  the installed computer didn't answer
 FAIL  didn't reach the desktop on the installed computer
 ok    the old drive is byte for byte the same, after all of this
