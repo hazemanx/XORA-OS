@@ -38,8 +38,20 @@ bash tests/migrate/make-pc.sh "${T}/pc.img"; B="$(sha256sum < "${T}/pc.img")"
 L="$(sudo losetup -f --show "${T}/pc.img")"; sudo udevadm settle; sleep 2
 ok "finds the drive" '"kind": "Windows drive"' "$(m drives)"
 m look "${L}" | tee "${OUT}/look.txt"; m status > "${OUT}/status.json"; python3 tests/migrate/expect.py "${OUT}/status.json" "${A}" || BAD=1
+echo "== What they can't live without"
+t() { m need "$1" "$2" | python3 -c 'import json,sys; d=json.load(sys.stdin); h=d["report"]["headline"] if d["ok"] else d; print(h.get("state"), "|", h.get("title"), "|", h.get("say") or h.get("message"))'; }
+ok "asks first" '"state": "ask"' "$(m status)"
+ok "7-Zip alone, but a file is only in OneDrive" "wait | Almost" "$(t 7-Zip on)"
+ok "an app that is different here" "wait | Almost" "$(t WhatsApp on)"
+ok "an app XORA never tried" "Bob's Inventory, and XORA hasn't tested it" "$(t "Bob's Inventory" on)"
+ok "one app that won't work beats everything" "no | Don't switch yet | You said you need QuickBooks Desktop" "$(t "QuickBooks Desktop" on)"
+ok "an app that isn't there" "isn't in the report" "$(t Nothing on)"
+t "Bob's Inventory" off > /dev/null
+ok "taking it back works" "wait | Almost" "$(t "QuickBooks Desktop" off)"
+m need "QuickBooks Desktop" on > /dev/null
 ok "closes the drive again" "none" "$(findmnt "${L}" || echo none)"
 ok "saves the report" "XORA report.html" "$(m save "${T}/saved")"; cp "${T}/saved/XORA report.html" "${OUT}/report.html"
+ok "the saved report says it too" "<h2>Don&#x27;t switch yet</h2>" "$(cat "${OUT}/report.html")"
 sudo losetup -d "${L}"; sync
 ok "the drive is byte for byte the same" "${B}" "$(sha256sum < "${T}/pc.img")"
 
@@ -63,6 +75,7 @@ echo hi > "${T}/mac/Users/ana/notes.txt"; echo hi > "${T}/mac/Users/ana/Library/
 "${M}" look "${T}/mac" > /dev/null 2>&1 || m look "${T}/mac" > /dev/null; J="$(m status)"
 ok "knows it's a Mac" '"system": "Mac"' "${J}"
 ok "says Final Cut needs a Mac" '{"name": "Final Cut Pro", "group": "no"' "${J}"
+ok "a Mac with an app that works" "ready | You're ready to move" "$("${M}" need Safari on > /dev/null 2>&1 || m need Safari on > /dev/null; m status | python3 -c 'import json,sys; h=json.load(sys.stdin)["report"]["headline"]; print(h["state"], "|", h["title"])')"
 ok "finds a Logic project" '{"app": "Logic Pro", "count": 1' "${J}"
 echo "== This computer"; "${M}" machine | tee "${OUT}/machine.json"
 sudo rm -rf "${T}"; exit "${BAD}"

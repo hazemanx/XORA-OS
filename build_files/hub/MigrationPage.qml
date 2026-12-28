@@ -17,6 +17,11 @@ Column {
     property string locked: ""
     property string note: ""
     property string show: ""
+    property bool allApps: false
+    readonly property var need: r.need || []
+    readonly property var head: r.headline || ({})
+    readonly property bool decided: !!head.title && head.state !== "ask"
+    readonly property var pickable: (r.apps || []).slice().sort((a, b) => (need.indexOf(b.name) >= 0) - (need.indexOf(a.name) >= 0) || b.known - a.known || a.name.localeCompare(b.name))
     readonly property bool working: started || s.busy === true
     readonly property bool done: !working && r.ok === true
     readonly property var groups: [
@@ -38,6 +43,7 @@ Column {
             else if (tag === "m-pc" && d.ok) page.pc = d
             else if (tag === "m-unlock") { if (d.ok) { page.locked = ""; page.look(d.dev) } else page.note = d.message || "That key didn't open the drive." }
             else if (tag === "m-file") page.file = d
+            else if (tag === "m-need") { if (d.ok) page.s = d }
             else if (tag === "m-save") page.note = d.message || ""
         }
     }
@@ -85,6 +91,27 @@ Column {
         visible: page.working
         Title { width: parent.width; text: (page.s.step || "Starting") + "…" }
         Body { width: parent.width; text: page.s.count ? Number(page.s.count).toLocaleString(Qt.locale(), "f", 0) + " files so far. Nothing is being changed." : "Nothing is being changed." }
+    }
+
+    // The answer first. Only the apps they need decide it.
+    Panel {
+        visible: page.done && page.decided
+        Title { width: parent.width; font.pixelSize: 24; text: page.head.title || ""
+            color: ({ ready: "#8fe3b0", change: "#ffd88a", wait: "#ffd88a", no: "#ffb4a8" })[page.head.state] || "#ffffff" }
+        Body { width: parent.width; opacity: 1; text: page.head.say || "" }
+        Repeater { model: page.r.counts || []
+            Body { required property string modelData; width: parent.width; text: modelData } }
+    }
+    Panel {
+        visible: page.done && page.pickable.length > 0
+        Title { width: parent.width; text: page.decided ? "What you can't live without" : page.head.title || "" }
+        Body { width: parent.width; text: page.decided ? "Tap to add or remove." : page.head.say || "" }
+        Flow { width: parent.width; spacing: 8
+            Repeater { model: page.allApps ? page.pickable : page.pickable.slice(0, 12)
+                Chip { required property var modelData; text: modelData.name; on: page.need.indexOf(modelData.name) >= 0
+                    onClicked: hub.run("m-need", "migrate", ["need", modelData.name, on ? "off" : "on"]) } }
+        }
+        XButton { visible: page.pickable.length > 12; text: page.allApps ? "Show Fewer" : "Show All " + page.pickable.length; onClicked: page.allApps = !page.allApps }
     }
 
     // The report

@@ -105,9 +105,19 @@ jobs:
     timeout-minutes: 5
     permissions:
       actions: write
+      contents: write
+      packages: read
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Build report
+        continue-on-error: true
+        run: |
+          ISO="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts" --jq '.artifacts[] | select(.name | endswith(".iso")) | .size_in_bytes / 1000000 | floor' | head -1)"
+          DL="$(skopeo inspect "docker://ghcr.io/hazemanx/xora-os-pc:preview" | jq '[.LayersData[].Size] | add / 1000000 | floor')"
+          echo "{\"iso_mb\": \"${ISO:-0}\", \"download_mb\": \"${DL:-0}\"}" | tee numbers.json; : > parts.tsv
+          bash tests/report/publish.sh pc-iso numbers.json parts.tsv good
       - run: |
           A="repos/${GITHUB_REPOSITORY}/actions"
           for n in XORA-OS-PC.iso XORA-OS-PC.iso.sha256; do
