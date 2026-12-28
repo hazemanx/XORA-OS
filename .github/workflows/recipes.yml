@@ -17,9 +17,9 @@ jobs:
       matrix:
         include:
           - {app: fl, os: ubuntu-24.04}
-          - {app: reaper, os: ubuntu-24.04}
-          - {app: reaper, os: ubuntu-24.04-arm}
-    name: ${{ matrix.app }} ${{ matrix.os }}
+          - {app: ableton, os: ubuntu-24.04, engine: usual}
+          - {app: ableton, os: ubuntu-24.04, engine: wine-11.23}
+    name: ${{ matrix.app }} ${{ matrix.os }} ${{ matrix.engine }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     steps:
@@ -34,11 +34,11 @@ jobs:
           Xvfb :9 -screen 0 1600x900x24 +extension GLX > /dev/null 2>&1 & sleep 2; DISPLAY=:9 openbox > /dev/null 2>&1 & sleep 1
           export DISPLAY=:9 XDG_RUNTIME_DIR=/run/user/$(id -u); xdg-user-dirs-update; mkdir -p out; systemctl --user stop pipewire.socket pipewire-pulse.socket pipewire pipewire-pulse wireplumber 2>/dev/null || true
           eval "$(dbus-launch --sh-syntax)"; for p in pipewire wireplumber pipewire-pulse; do $p > /tmp/$p.log 2>&1 & sleep 1; done; pactl info | head -8
-          if [[ "${{ matrix.app }}" == fl ]]; then   # inside XORA itself
+          if [[ "${{ matrix.app }}" != reaper ]]; then   # inside XORA itself
             df -h / | tail -1; sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
             I=ghcr.io/hazemanx/xora-os-pc:preview; sudo podman pull -q $I
             chmod -R a+rwX out "$XDG_RUNTIME_DIR/pulse"; mkdir -p ~/box
-            RUN="sudo podman run --rm --privileged --net host --pid host --user $(id -u):$(id -g) -e HOME=$HOME -e USER=runner -e DISPLAY=:9 -e XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR -e PULSE_SERVER=unix:$XDG_RUNTIME_DIR/pulse/native -e XORA=1 -v $HOME:/var$HOME -v /tmp:/tmp -v $XDG_RUNTIME_DIR:$XDG_RUNTIME_DIR -v $PWD/system_files/usr/libexec/xora/windows-apps:/usr/libexec/xora/windows-apps:ro -v $PWD/system_files/usr/share/xora/windows-recipes.json:/usr/share/xora/windows-recipes.json:ro -w /var$PWD"
+            RUN="sudo podman run --rm --privileged --net host --pid host --user $(id -u):$(id -g) -e HOME=$HOME -e USER=runner -e DISPLAY=:9 -e XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR -e PULSE_SERVER=unix:$XDG_RUNTIME_DIR/pulse/native -e XORA=1 -e ENGINE=${{ matrix.engine }} -v $HOME:/var$HOME -v /tmp:/tmp -v $XDG_RUNTIME_DIR:$XDG_RUNTIME_DIR -v $PWD/system_files/usr/libexec/xora/windows-apps:/usr/libexec/xora/windows-apps:ro -v $PWD/system_files/usr/share/xora/windows-recipes.json:/usr/share/xora/windows-recipes.json:ro -w /var$PWD"
             printf 'FROM %s\nRUN dnf -y install xdotool ImageMagick sox pulseaudio-utils\nRUN useradd -M -u %s -d /home/runner runner\n' $I $(id -u) | sudo podman build -q -t localhost/t -
             I=localhost/t
           else RUN=; I=; fi
@@ -49,7 +49,7 @@ jobs:
           mkdir -p out; find out -size +3M -delete
           for n in 1 2 3 4 5 6; do
             rm -rf /tmp/b; git clone -q --depth 1 --branch ci-logs "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" /tmp/b
-            D="/tmp/b/recipes/${{ matrix.app }}-$(uname -m)"; rm -rf /tmp/b/recipes/fl-ge /tmp/b/recipes/fl-wine "$D"; mkdir -p /tmp/b/recipes; cp -r out "$D"
+            D="/tmp/b/recipes/${{ matrix.app }}${{ matrix.engine }}-$(uname -m)"; rm -rf /tmp/b/recipes/fl-ge /tmp/b/recipes/fl-wine "$D"; mkdir -p /tmp/b/recipes; cp -r out "$D"
             git -C /tmp/b add -A; git -C /tmp/b -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "recipes: run ${GITHUB_RUN_NUMBER}" || true
             git -C /tmp/b push -q origin ci-logs && exit 0; sleep $((n * 5))
           done

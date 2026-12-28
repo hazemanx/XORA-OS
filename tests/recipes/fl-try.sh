@@ -39,7 +39,7 @@ cp /tmp/play.wav "$OUT/heard.wav"; sox "$OUT/heard.wav" "$OUT/heard.ogg"; rm "$O
 pactl list sink-inputs | grep -E 'application.name|Latency|Sample Spec'
 xdotool key space; sleep 1; xdotool key --clearmodifiers ctrl+shift+s; sleep 5; xdotool key --clearmodifiers ctrl+a; xdotool type --delay 60 'Z:'"$(echo ~/Music/xora-song.flp | tr / '\\')"; sleep 1; shot 5-save; xdotool key Return; sleep 8; shot 5-saved; popups
 ls -l ~/Music; [[ "$(head -c4 ~/Music/xora-song.flp 2>/dev/null)" == FLhd ]] && ok "saves into the real Music folder" || bad "save"
-K="$(xdg-mime query filetype ~/Music/xora-song.flp)"; [[ "$K" == application/x-xora-fl-studio-flp && "$(xdg-mime query default "$K")" == xora-win-fl-studio-0.desktop ]] && ok "a double-click on a song opens FL Studio" || bad "song files: $K"
+K="$(XDG_CURRENT_DESKTOP=KDE KDE_SESSION_VERSION=6 xdg-mime query filetype ~/Music/xora-song.flp)"; [[ "$K" == application/x-xora-fl-studio-flp && "$(xdg-mime query default "$K")" == xora-win-fl-studio-0.desktop ]] && ok "a double-click on a song opens FL Studio" || bad "song files: $K"
 stop
 R="$I/Data/System/Render tests/BooBass.flp"; [[ -f "$R" ]] || R="$(find "$I/Data/System/Render tests" -iname 'boobass*.flp' | head -1)"; cp "$R" ~/Music/bass.flp
 t=$SECONDS; ( timeout 240 $W run fl-studio 0 /R /Ewav ~/Music/bass.flp > /dev/null 2>&1 ) & J=$!; sleep 30; shot 6-export; wait $J
