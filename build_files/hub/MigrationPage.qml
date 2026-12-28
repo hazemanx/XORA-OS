@@ -21,7 +21,7 @@ Column {
     readonly property var need: r.need || []
     readonly property var head: r.headline || ({})
     readonly property bool decided: !!head.title && head.state !== "ask"
-    readonly property var pickable: (r.apps || []).slice().sort((a, b) => (need.indexOf(b.name) >= 0) - (need.indexOf(a.name) >= 0) || b.known - a.known || a.name.localeCompare(b.name))
+    readonly property var pickable: (r.apps || []).slice().sort((a, b) => b.known - a.known || a.name.localeCompare(b.name))
     readonly property bool working: started || s.busy === true
     readonly property bool done: !working && r.ok === true
     readonly property var groups: [
@@ -107,7 +107,7 @@ Column {
         Title { width: parent.width; text: page.decided ? "What you can't live without" : page.head.title || "" }
         Body { width: parent.width; text: page.decided ? "Tap to add or remove." : page.head.say || "" }
         Flow { width: parent.width; spacing: 8
-            Repeater { model: page.allApps ? page.pickable : page.pickable.slice(0, 12)
+            Repeater { model: page.pickable.filter((a, i) => page.allApps || i < 12 || page.need.indexOf(a.name) >= 0)
                 Chip { required property var modelData; text: modelData.name; on: page.need.indexOf(modelData.name) >= 0
                     onClicked: hub.run("m-need", "migrate", ["need", modelData.name, on ? "off" : "on"]) } }
         }

@@ -75,7 +75,7 @@ echo hi > "${T}/mac/Users/ana/notes.txt"; echo hi > "${T}/mac/Users/ana/Library/
 "${M}" look "${T}/mac" > /dev/null 2>&1 || m look "${T}/mac" > /dev/null; J="$(m status)"
 ok "knows it's a Mac" '"system": "Mac"' "${J}"
 ok "says Final Cut needs a Mac" '{"name": "Final Cut Pro", "group": "no"' "${J}"
-ok "a Mac with an app that works" "ready | You're ready to move" "$("${M}" need Safari on > /dev/null 2>&1 || m need Safari on > /dev/null; m status | python3 -c 'import json,sys; h=json.load(sys.stdin)["report"]["headline"]; print(h["state"], "|", h["title"])')"
+ok "a Mac with an app that works" "ready | You're ready to move" "$(m need Safari on > /dev/null; m status | python3 -c 'import json,sys; h=json.load(sys.stdin)["report"]["headline"]; print(h["state"], "|", h["title"])')"
 ok "finds a Logic project" '{"app": "Logic Pro", "count": 1' "${J}"
 echo "== This computer"; "${M}" machine | tee "${OUT}/machine.json"
 sudo rm -rf "${T}"; exit "${BAD}"
