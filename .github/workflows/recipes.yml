@@ -26,18 +26,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Tools
         run: |
-          for n in 1 2 3; do sudo timeout 120 apt-get -o Acquire::http::Timeout=20 update && sudo timeout 400 apt-get -o Acquire::http::Timeout=20 -o Acquire::Retries=3 install -y --no-install-recommends xvfb openbox xdotool imagemagick x11-utils xdg-user-dirs xdg-utils unzip libnotify-bin bubblewrap flatpak dbus-x11 mesa-vulkan-drivers libgl1-mesa-dri libvulkan1 libegl1 libfreetype6 libxcomposite1 libxcursor1 libxi6 libxrandr2 libxinerama1 libgnutls30t64 pulseaudio pulseaudio-utils sox libsox-fmt-base fonts-liberation fonts-noto-cjk shared-mime-info && exit 0; sleep 10; done; exit 1
+          for n in 1 2 3; do sudo timeout 120 apt-get -o Acquire::http::Timeout=20 update && sudo timeout 400 apt-get -o Acquire::http::Timeout=20 -o Acquire::Retries=3 install -y --no-install-recommends xvfb openbox xdotool imagemagick x11-utils xdg-user-dirs xdg-utils unzip libnotify-bin bubblewrap flatpak dbus-x11 mesa-vulkan-drivers libgl1-mesa-dri libvulkan1 libegl1 libfreetype6 libxcomposite1 libxcursor1 libxi6 libxrandr2 libxinerama1 libgnutls30t64 pipewire pipewire-pulse pipewire-bin wireplumber pulseaudio-utils sox libsox-fmt-base fonts-liberation fonts-noto-cjk shared-mime-info && exit 0; sleep 10; done; exit 1
       - name: ${{ matrix.app }}
         run: |
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
           command -v magick || sudo ln -s "$(command -v convert)" /usr/local/bin/magick
           Xvfb :9 -screen 0 1600x900x24 +extension GLX > /dev/null 2>&1 & sleep 2; DISPLAY=:9 openbox > /dev/null 2>&1 & sleep 1
-          export DISPLAY=:9 XDG_RUNTIME_DIR=/run/user/$(id -u); xdg-user-dirs-update; mkdir -p out; pulseaudio --start --exit-idle-time=-1
+          export DISPLAY=:9 XDG_RUNTIME_DIR=/run/user/$(id -u); xdg-user-dirs-update; mkdir -p out; systemctl --user stop pipewire.socket pipewire-pulse.socket pipewire pipewire-pulse wireplumber 2>/dev/null || true
+          eval "$(dbus-launch --sh-syntax)"; for p in pipewire wireplumber pipewire-pulse; do $p > /tmp/$p.log 2>&1 & sleep 1; done; pactl info | head -8
           if [[ "${{ matrix.app }}" == fl ]]; then   # inside XORA itself
             df -h / | tail -1; sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
             I=ghcr.io/hazemanx/xora-os-pc:preview; podman pull -q $I
             chmod -R a+rwX out "$XDG_RUNTIME_DIR/pulse"; mkdir -p ~/box
-            RUN="podman run --rm --privileged --net host --pid host --userns keep-id -e HOME=$HOME -e USER -e DISPLAY -e XDG_RUNTIME_DIR -e PULSE_SERVER=unix:$XDG_RUNTIME_DIR/pulse/native -e XORA=1 -v $HOME:$HOME -v /tmp:/tmp -v $XDG_RUNTIME_DIR:$XDG_RUNTIME_DIR -v $PWD/system_files/usr/libexec/xora/windows-apps:/usr/libexec/xora/windows-apps:ro -v $PWD/system_files/usr/share/xora/windows-recipes.json:/usr/share/xora/windows-recipes.json:ro -w $PWD"
+            RUN="podman run --rm --privileged --net host --pid host --userns keep-id -e HOME=$HOME -e USER -e DISPLAY -e XDG_RUNTIME_DIR -e PULSE_SERVER=unix:$XDG_RUNTIME_DIR/pulse/native -e XORA=1 -v $HOME:/var$HOME -v /tmp:/tmp -v $XDG_RUNTIME_DIR:$XDG_RUNTIME_DIR -v $PWD/system_files/usr/libexec/xora/windows-apps:/usr/libexec/xora/windows-apps:ro -v $PWD/system_files/usr/share/xora/windows-recipes.json:/usr/share/xora/windows-recipes.json:ro -w /var$PWD"
             T="$(for c in xdotool import sox soxi parec pactl; do $RUN $I sh -c "command -v $c >/dev/null || echo $c"; done | xargs)"; echo "not in XORA, test tools only: $T"
             printf 'FROM %s\nRUN dnf -y install xdotool ImageMagick sox pulseaudio-utils\n' $I | podman build -q -t t -
             I=t
