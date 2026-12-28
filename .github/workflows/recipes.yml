@@ -1,4 +1,4 @@
-# Tries real creative apps with Windows Apps. Publishes only pictures and notes.
+# Tries real creative apps the way a person would. Publishes only pictures and notes.
 name: Recipes check
 on:
   workflow_dispatch:
@@ -11,30 +11,36 @@ concurrency:
   group: recipes
   cancel-in-progress: true
 jobs:
-  fl:
+  app:
     strategy:
       fail-fast: false
       matrix:
-        on: [ubuntu]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 60
+        include:
+          - {app: fl, os: ubuntu-24.04}
+          - {app: reaper, os: ubuntu-24.04}
+          - {app: reaper, os: ubuntu-24.04-arm}
+    name: ${{ matrix.app }} ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - name: FL Studio
+      - name: Tools
         run: |
-          sudo apt-get update; sudo apt-get install -y xvfb openbox xdotool imagemagick x11-utils xdg-user-dirs unzip libnotify-bin bubblewrap mesa-vulkan-drivers libgl1-mesa-dri libvulkan1 libfreetype6 libxcomposite1 libxcursor1 libxi6 libxrandr2 libxinerama1 libgnutls30t64 pulseaudio pulseaudio-utils sox libsox-fmt-all p7zip-full libegl1 fonts-liberation fonts-noto-cjk shared-mime-info xdg-utils
+          for n in 1 2 3; do sudo timeout 120 apt-get -o Acquire::http::Timeout=20 update && sudo timeout 400 apt-get -o Acquire::http::Timeout=20 -o Acquire::Retries=3 install -y --no-install-recommends xvfb openbox xdotool imagemagick x11-utils xdg-user-dirs xdg-utils unzip libnotify-bin bubblewrap flatpak dbus-x11 mesa-vulkan-drivers libgl1-mesa-dri libvulkan1 libegl1 libfreetype6 libxcomposite1 libxcursor1 libxi6 libxrandr2 libxinerama1 libgnutls30t64 pulseaudio pulseaudio-utils sox libsox-fmt-base fonts-liberation fonts-noto-cjk shared-mime-info && exit 0; sleep 10; done; exit 1
+      - name: ${{ matrix.app }}
+        run: |
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
           command -v magick || sudo ln -s "$(command -v convert)" /usr/local/bin/magick
           Xvfb :9 -screen 0 1600x900x24 +extension GLX > /dev/null 2>&1 & sleep 2; DISPLAY=:9 openbox > /dev/null 2>&1 & sleep 1
           export DISPLAY=:9 XDG_RUNTIME_DIR=/run/user/$(id -u); xdg-user-dirs-update; mkdir -p out; pulseaudio --start --exit-idle-time=-1
-          bash tests/recipes/fl-try.sh out 2>&1 | tee out-result.txt; R=${PIPESTATUS[0]}; mv out-result.txt out/result.txt; exit "$R"
+          timeout 2100 bash tests/recipes/${{ matrix.app }}-try.sh out 2>&1 | tee out-result.txt; R=${PIPESTATUS[0]}; mv out-result.txt out/result.txt; exit "$R"
       - name: Keep the pictures where they can be read
         if: always()
         run: |
-          find out -size +3M -delete
+          mkdir -p out; find out -size +3M -delete
           for n in 1 2 3 4 5 6; do
             rm -rf /tmp/b; git clone -q --depth 1 --branch ci-logs "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" /tmp/b
-            D="/tmp/b/recipes/fl-${{ matrix.on }}"; rm -rf "$D"; mkdir -p /tmp/b/recipes; cp -r out "$D"
+            D="/tmp/b/recipes/${{ matrix.app }}-$(uname -m)"; rm -rf /tmp/b/recipes/fl-ge /tmp/b/recipes/fl-wine "$D"; mkdir -p /tmp/b/recipes; cp -r out "$D"
             git -C /tmp/b add -A; git -C /tmp/b -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "recipes: run ${GITHUB_RUN_NUMBER}" || true
             git -C /tmp/b push -q origin ci-logs && exit 0; sleep $((n * 5))
           done
