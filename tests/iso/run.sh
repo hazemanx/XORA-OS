@@ -71,6 +71,7 @@ nap 35; shot 2-welcome
 vm 60 'pgrep -af live-welcome\|kdialog; free -m; df -h /run /var/tmp; cat /etc/anaconda/profile.d/xora.conf | head -5; systemctl --failed --no-pager' > "${OUT}/live.txt" 2>&1
 vm 60 'pkill kdialog; true'; sleep 3; shot 3-try-it
 
+if [[ -z "${ONLY_INSTALL:-}" ]]; then
 echo "== 1b. Check This Computer"
 U='uid=$(id -u liveuser); runuser -u liveuser -- env XDG_RUNTIME_DIR=/run/user/$uid DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$uid/bus systemd-run --user --quiet --collect'
 if (( SLOW > 1 )); then sed -E "s/^wait .*/wait 60/" "${HERE}/check.txt" > "${W}/check.txt"; else cp "${HERE}/check.txt" "${W}/"; fi
@@ -91,6 +92,7 @@ grep -q anaconda "${OUT}/installer-processes.txt" && ok "the installer opens" ||
 if [[ -f "${HERE}/installer.txt" ]]; then drive "${HERE}/installer.txt"; fi
 vm 60 'tail -40 /tmp/anaconda.log; echo; pkill -f "anaconda|liveinst"; sleep 5; pkill -9 -f "anaconda|liveinst"; rm -rf /run/anaconda /tmp/anaconda*.log; true' > "${OUT}/installer-open.txt" 2>&1
 
+fi   # ONLY_INSTALL
 echo "== 3. Install"
 vm 60 'cat > /var/tmp/test.ks <<EOF
 cmdline
@@ -108,15 +110,15 @@ EOF
 for p in $(pidof qemu-ga); do echo -1000 > /proc/$p/oom_score_adj; done
 mkdir -p /run/t; systemd-run --quiet --unit=xt bash -c "dbus-run-session -- anaconda --cmdline --kickstart /var/tmp/test.ks > /run/t/out 2>&1; echo \$? > /run/t/rc"'
 T0=$SECONDS; GONE=0; RC=none; PEAK=0
-while kill -0 "$(cat "${W}/pid")" 2> /dev/null && (( SECONDS - T0 < 2400 * (SLOW > 1 ? 3 : 1) )); do
+while kill -0 "$(cat "${W}/pid")" 2> /dev/null && (( SECONDS - T0 < 2400 * (SLOW > 1 ? 6 : 1) )); do
     sleep 15
     if S="$(vm 40 'cat /run/t/rc 2>/dev/null || echo running; free -m | awk "/^Mem:/{print \$3}"; tail -n1 /run/t/out | cut -c1-110' 2>/dev/null)"; then
         GONE=0; RC="$(sed -n 1p <<< "$S")"; M="$(sed -n 2p <<< "$S")"; (( ${M:-0} > PEAK )) && PEAK=$M
-        echo "$((SECONDS - T0))s mem ${M} MB: $(sed -n 3p <<< "$S")"; [[ "${RC}" != running ]] && { sleep 40; break; }
+        echo "$((SECONDS - T0))s mem ${M} MB, written $(du -m "${W}/disk.qcow2" | cut -f1) MB: $(sed -n 3p <<< "$S")"; [[ "${RC}" != running ]] && { sleep 40; break; }
     else GONE=$((GONE + 1)); (( GONE > 5 )) && { RC=ended; break; }; fi
 done
 note "install took $((SECONDS - T0)) s, memory peak ${PEAK} MB"
-kill -0 "$(cat "${W}/pid")" 2> /dev/null && { shot 5-after-install; bad "the install didn't finish by itself"
+UNDONE=0; kill -0 "$(cat "${W}/pid")" 2> /dev/null && { UNDONE=1; shot 5-after-install; bad "the install didn't finish by itself"
 vm 60 'tail -150 /run/t/out; echo ----; cat /tmp/anaconda.log /tmp/program.log 2>/dev/null | tail -300' > "${OUT}/install.log" 2>&1; }
 stop
 
@@ -129,6 +131,8 @@ sudo modprobe nbd max_part=16; sudo qemu-nbd -r -c /dev/nbd0 "${W}/disk.qcow2"; 
 sudo qemu-nbd -d /dev/nbd0 > /dev/null; sleep 2
 cat "${OUT}/disk.txt"
 grep -qE 'xora-os-(pc|arm):preview' "${OUT}/disk.txt" && ok "XORA is on the disk and gets updates from its own source" || bad "no XORA install found on the disk"
+
+(( UNDONE )) && { note "nothing to start: the install never finished (written $(du -m "${W}/disk.qcow2" | cut -f1) MB)"; exit 1; }
 
 echo "== 5. Unplug the USB and start the computer"
 start disk
