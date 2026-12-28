@@ -1,4 +1,4 @@
-note  installed in 35 s
+note  installed in 29 s
         Arch: x86_64
      Version: 7.85
    Installed: 3.0 MB
@@ -8,7 +8,7 @@ shared=network;ipc;
 sockets=x11;pulseaudio;
 devices=all;
 filesystems=xdg-run/pipewire-0;home;
-lrwxrwxrwx 1 runner runner 19 Dec 28 12:44 /run/user/1001/pulse -> ../../flatpak/pulse
+lrwxrwxrwx 1 runner runner 19 Dec 28 12:54 /run/user/1001/pulse -> ../../flatpak/pulse
 unix:/run/flatpak/pulse/native
 # Add a specific named PulseAudio pcm and ctl (typically useful for testing)
 
@@ -61,11 +61,27 @@ libasound_module_pcm_vdownmix.so
    REAPER New Version Notification
    song - REAPER v7.85 - EVALUATION LICENSE
 ok    opens a song
+out:monitor_FL
+out:monitor_FR
+REAPER:out1
+REAPER:out2
+out:playback_FL
+out:playback_FR
+REAPER:in1
+REAPER:in2
+out:playback_FL
+  |<- REAPER:out1
+out:playback_FR
+  |<- REAPER:out2
+REAPER:out1
+  |-> out:playback_FL
+REAPER:out2
+  |-> out:playback_FR
 out
-note  loudest 0.000000
-FAIL  no sound
-187380 /app/extra/REAPER/reaper /home/runner/Music/song.rpp
- 3628 bash tests/recipes/reaper-try.sh out
+note  loudest 0.515961
+ok    plays
+187644 /app/extra/REAPER/reaper /home/runner/Music/song.rpp
+ 3680 bash tests/recipes/reaper-try.sh out
 ok    saves
 
 Input File     : '/home/runner/Music/export.wav'
