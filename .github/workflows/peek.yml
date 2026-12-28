@@ -1,0 +1,18 @@
+# Looks inside the ARM and PC systems and compares how they start.
+name: Peek
+on:
+  push:
+    branches: [recipes]
+    paths: ['.github/workflows/peek.yml']
+jobs:
+  peek:
+    strategy: {matrix: {include: [{os: ubuntu-24.04-arm, img: xora-os-arm}, {os: ubuntu-24.04, img: xora-os-pc}]}}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - run: |
+          sudo podman run --rm ghcr.io/hazemanx/${{ matrix.img }}:preview sh -c '
+          head -3 /etc/os-release; ls -l /etc/systemd/system/default.target /usr/lib/systemd/system/default.target /etc/systemd/system/display-manager.service
+          for u in plasma-setup plasmalogin sddm getty@tty1; do echo "$u: $(systemctl is-enabled $u.service 2>&1)"; done
+          cat /usr/lib/systemd/system/plasma-setup*.service; cat /usr/lib/systemd/system/plasmalogin.service; ls -R /usr/lib/systemd/system/plasma*.d /etc/systemd/system/graphical.target.wants /usr/lib/systemd/system/graphical.target.wants /etc/systemd/system/multi-user.target.wants 2>/dev/null
+          cat /usr/lib/systemd/system-preset/*.preset | grep -iE "plasma|sddm|login"; ls -l /etc/plasma-setup-done; ls /usr/lib/bootc/kargs.d /usr/lib/bootc/install; cat /usr/lib/bootc/kargs.d/* ; rpm -qa | grep -iE "plasma-setup|plasma-login|^kwin|gpu-firm" | sort'
