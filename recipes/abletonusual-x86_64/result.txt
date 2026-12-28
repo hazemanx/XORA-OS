@@ -1,61 +1,121 @@
 page gives: 
 using https://cdn-downloads.ableton.com/channels/12.4.5/ableton_live_trial_12.4.5_64.zip
--rw-r--r-- 1 runner runner 4450991194 Dec 28 13:49 /tmp/l.zip
+-rw-r--r-- 1 runner runner 4450991194 Dec 28 14:19 /tmp/l.zip
 ['Ableton Live 12 Trial Installer.exe', 'Ableton Live 12 Trial Installer-1.bin', 'Ableton Live 12 Trial Installer-2.bin', 'Ableton Live 12 Trial Installer-3.bin', 'Ableton Live 12 Trial Installer-4.bin']
 names: Ableton Live 12 Trial | kit: True
 {"ok": true, "message": "Windows Apps is ready. Double-click any .exe or .msi to open it."}
+14:44:35 icon after 1451 s
+   6022    1470 timeout 1500 /usr/libexec/xora/windows-apps open /home/runner/Downloads/Ableton Live 12 Trial Installer.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-
+   6024    1470 /usr/bin/python3 /usr/libexec/xora/windows-apps open /home/runner/Downloads/Ableton Live 12 Trial Installer.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /
+   6178    1464 /usr/bin/python3 /home/runner/.local/share/xora/windows/engine/umu/umu-run /home/runner/Downloads/Ableton Live 12 Trial Installer.exe /VERYSILENT /SUPPRES
+   6183    1464 /var/home/runner/.local/share/xora/windows/engine/umu/steamrt4/pressure-vessel/libexec/steam-runtime-tools-0/srt-bwrap --args 25 /usr/lib/pressure-vessel/
+   6223    1464 /usr/lib/pressure-vessel/from-host/libexec/steam-runtime-tools-0/pv-adverb --prefix=/usr/lib/pressure-vessel/from-host --generate-locales --fd 11 --regene
+   6246    1464 python3 /var/home/runner/.local/share/xora/windows/engine/GE-Proton11-19-x86_64/proton waitforexitandrun /home/runner/Downloads/Ableton Live 12 Trial Inst
+   6249    1463 c:\windows\system32\umu.exe /home/runner/Downloads/Ableton Live 12 Trial Installer.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-
+   6255    1463 C:\windows\system32\services.exe
+   6258    1463 C:\windows\system32\winedevice.exe
+   6269    1463 C:\windows\system32\plugplay.exe
+   6275    1463 C:\windows\system32\svchost.exe -k LocalServiceNetworkRestricted
+   6282    1463 C:\windows\system32\winedevice.exe
+   6300    1463 C:\windows\system32\lsass.exe
+   6306    1463 C:\windows\system32\explorer.exe /desktop
+   6321    1463 C:\windows\system32\rpcss.exe
+   6330    1463 C:\windows\system32\tabtip.exe
+   6607    1376 C:\Program Files\Ableton\USB Audio Driver\x64\AbletonAudioCpl.exe -hide
+   6648    1364 C:\windows\system32\svchost.exe -k netsvcs
+14:44:55 something the installer started is still open
 {"ok": true, "kind": "installed", "id": "ableton-live-12-trial", "apps": ["Ableton Live 12 Trial"]}
-14:10:36 installer done in 1200 s
-{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 2401136640, "apps": [{"name": "Ableton Live 12 Trial", "programs": [{"name": "Ableton Live 12 Trial", "exe": "C:\\ProgramData\\Ableton\\Live 12 Trial\\Program\\Ableton Live 12 Trial.exe", "args": ""}], "installed": 1798467036, "id": "ableton-live-12-trial", "size": 7652429824}]}
+{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 2401136640, "apps": [{"name": "Ableton Live 12 Trial", "programs": [{"name": "Ableton Live 12 Trial", "exe": "C:\\ProgramData\\Ableton\\Live 12 Trial\\Program\\Ableton Live 12 Trial.exe", "args": ""}], "installed": 1798469095, "id": "ableton-live-12-trial", "size": 7652425728}]}
 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Program/Ableton Live 12 Trial.exe
 7.2G	/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial
 ok    installs
-14:10:56 at 20 s
-   Untitled - Ableton Live 12 Trial | WINDOW=25165827 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
-   Ableton Live 12 Trial | WINDOW=25165833 X=544 Y=207 WIDTH=512 HEIGHT=513 SCREEN=0 
-14:11:16 at 40 s
-   Untitled - Ableton Live 12 Trial | WINDOW=25165827 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
-   Ableton Live 12 Trial | WINDOW=25165833 X=544 Y=207 WIDTH=512 HEIGHT=513 SCREEN=0 
-14:11:36 at 60 s
-   Untitled - Ableton Live 12 Trial | WINDOW=25165827 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
-   Ableton Live 12 Trial | WINDOW=25165833 X=544 Y=207 WIDTH=512 HEIGHT=513 SCREEN=0 
-14:12:06 at 90 s
-   Untitled - Ableton Live 12 Trial | WINDOW=25165827 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
-   Ableton Live 12 Trial | WINDOW=25165833 X=544 Y=207 WIDTH=512 HEIGHT=513 SCREEN=0 
-14:12:36 at 120 s
-   Untitled - Ableton Live 12 Trial | WINDOW=25165827 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
-   Ableton Live 12 Trial | WINDOW=25165833 X=544 Y=207 WIDTH=512 HEIGHT=513 SCREEN=0 
+/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Builtin/Templates/DefaultLiveSet.als
+/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Core Library/Defaults/Creating Tracks/MIDI Track/Default MIDI Track.als
+/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Core Library/Defaults/Creating Tracks/Audio Track/Default Audio Track.als
+/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Core Library/Lessons/Sets/APC20 Demo.als
+/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Core Library/Lessons/Sets/Playing Software Instruments.als
+/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Core Library/Lessons/Sets/Live 11 Intro Empty.als
+/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Core Library/Lessons/Sets/Live 11 Lite Empty.als
+/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Core Library/Lessons/Sets/Driver Error Compensation.als
+/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Core Library/Lessons/Sets/Creating Manual Mappings.als
+/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Core Library/Lessons/Sets/Live 11 Suite Empty.als
+/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Core Library/Lessons/Sets/Live 11 Standard Empty.als
+/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Core Library/Lessons/Sets/Recording Audio.als
+/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Core Library/Lessons/Sets/APC40 Demo.als
+/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Core Library/Lessons/Sets/Drums Lesson.als
+/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Core Library/Lessons/Demo Songs/Chuck Sutton - Patience (Live 12 Standard Demo).als
+/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Core Library/Lessons/Demo Songs/Chuck Sutton - Patience (Live 12 Lite Demo).als
+/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Core Library/Lessons/Demo Songs/Chuck Sutton - Patience (Live 12 Suite Demo).als
+/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Core Library/Lessons/Demo Songs/Chuck Sutton - Patience (Live 12 Push Demo).als
+/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Core Library/Lessons/Demo Songs/Chuck Sutton - Patience (Live 12 Intro Demo).als
+/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Core Library/Ableton Folder Info/Sample Reference.als
+set: /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Core Library/Lessons/Sets/APC20 Demo.als
+   APC20 Demo - Ableton Live 12 Trial | WINDOW=25165827 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
+   Ableton Live 12 Trial | WINDOW=25165832 X=544 Y=207 WIDTH=512 HEIGHT=513 SCREEN=0 
+   APC20 Demo - Ableton Live 12 Trial | WINDOW=25165827 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
+14:46:23 loudest 0.000000
+FAIL  no sound
 ok    opens
-1117288 C:\ProgramData\Ableton\Live 12 Trial\Program\Ableton Live 12 Trial.exe
-724436 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --type=renderer --noerr
-527684 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --type=gpu-process --no
+1638832 C:\ProgramData\Ableton\Live 12 Trial\Program\Ableton Live 12 Trial.exe Z:\home\runner\.local\share\xora\windows\
+735656 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --type=renderer --noerr
+519092 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --type=gpu-process --no
+   7277     114 /usr/bin/python3 /home/runner/.local/share/xora/windows/engine/umu/umu-run /home/runner/.local/share/xora/windows/apps/ableton-live-12
+   7281     114 /var/home/runner/.local/share/xora/windows/engine/umu/steamrt4/pressure-vessel/libexec/steam-runtime-tools-0/srt-bwrap --args 25 /usr/
+   7320     113 /usr/lib/pressure-vessel/from-host/libexec/steam-runtime-tools-0/pv-adverb --prefix=/usr/lib/pressure-vessel/from-host --generate-loca
+   7343     113 python3 /var/home/runner/.local/share/xora/windows/engine/GE-Proton11-19-x86_64/proton waitforexitandrun /home/runner/.local/share/xor
+   7346     113 c:\windows\system32\umu.exe /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/pfx/drive_c/ProgramData/Ableton/Live 12 
+   7348     113 /var/home/runner/.local/share/xora/windows/engine/GE-Proton11-19-x86_64/files/lib/wine/../../bin/wineserver
+   7352     113 C:\windows\system32\services.exe
+   7355     113 C:\windows\system32\winedevice.exe
+   7365     113 C:\windows\system32\svchost.exe -k LocalServiceNetworkRestricted
+   7370     113 C:\windows\system32\svchost.exe -k netsvcs
+   7376     113 C:\windows\system32\plugplay.exe
+   7385     113 C:\windows\system32\winedevice.exe
+   7404     113 C:\windows\system32\rpcss.exe
+   7417     113 C:\windows\system32\lsass.exe
+   7422     112 C:\windows\system32\explorer.exe /desktop
+   7437     112 C:\windows\system32\tabtip.exe
+   7443     112 C:\ProgramData\Ableton\Live 12 Trial\Program\Ableton Live 12 Trial.exe Z:\home\runner\.local\share\xora\windows\apps\ableton-live-12-t
+   7547     101 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --embedded-browser-webview=1 --webview-exe-n
+   7551     101 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --type=crashpad-handler --user-data-dir=C:\u
+   7593     101 C:\ProgramData\Ableton\Live 12 Trial\Resources\Extensions\AddOns\Ableton AddOns.exe --cid=06f4fdb
+   7595     100 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --type=gpu-process --noerrdialogs --user-dat
+   7598     100 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --type=utility --utility-sub-type=network.mo
+   7600     100 C:\windows\system32\conhost.exe --server 0x30
+   7614     100 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --type=utility --utility-sub-type=storage.mo
+   7631     100 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --type=renderer --noerrdialogs --user-data-d
+   7633     100 C:\ProgramData\Ableton\Live 12 Trial\Resources\Extensions\WebConnector\Ableton Web Connector.exe C:\ProgramData\Ableton\Live 12 Trial\
+   7650     100 C:\windows\system32\conhost.exe --server 0x30
+   7664     100 C:\ProgramData\Ableton\Live 12 Trial\Resources\Extensions\Index\Ableton Index.exe C:\users\steamuser\AppData\Local\Temp\com.ableton.in
+   7676      99 C:\windows\system32\conhost.exe --server 0x30
+   7969      40 C:\windows\system32\svchost.exe -k netsvcs
 MESA: error: Opening /dev/dri/card0 failed: Permission denied
 ALSA lib seq_hw.c:540:(snd_seq_hw_open) open /dev/snd/seq failed: No such file or directory
 MESA: error: Opening /dev/dri/card0 failed: Permission denied
 MESA: error: Opening /dev/dri/card0 failed: Permission denied
 MESA: error: Opening /dev/dri/card0 failed: Permission denied
-2026-12-28T14:10:48.419699: info: Performance: Startup hook 'OpenSecondWindowOnStartup': Running time: 0 ms
-2026-12-28T14:10:48.488039: info: WebConnectStarter: Starting up
-2026-12-28T14:10:48.505026: info: ExternalSubProcess: Going to start: "C:\ProgramData\Ableton\Live 12 Trial\Resources\Extensions\WebConnector\Ableton Web Connector.exe"
-2026-12-28T14:10:48.581192: info: ExternalSubProcess: Started with pid: 1016
-2026-12-28T14:10:48.581485: info: Performance: Startup hook 'StartWebConnector': Running time: 95 ms
-2026-12-28T14:10:48.643961: info: Performance: Startup hook 'StartRemoteUpdateInfoFetch': Running time: 6 ms
-2026-12-28T14:10:48.644328: info: Splice: Use plugin at: "C:\users\steamuser\AppData\Local\Ableton\Splice\1\SpliceAbletonLive.vst3"
-2026-12-28T14:10:48.681387: info: VST3: plugin processor successfully loaded: Splice 'SpliceAbletonLive' v1.2.1 (cid: {ABCDEF01-9182-FAEB-5370-6C6358793761})
-2026-12-28T14:10:48.683261: info: VST3: plugin supports the IInfoListener interface
-2026-12-28T14:10:48.686482: info: Vst3: couldn't initialize controller with processor state of SpliceAbletonLive: not implemented
-2026-12-28T14:10:48.686510: info: VST3: parameter count is 2081
-2026-12-28T14:10:48.689861: info: VST3: Plugin SpliceAbletonLive exposes no program change parameters
-2026-12-28T14:10:48.690350: info: VST3: Created: SpliceAbletonLive
-2026-12-28T14:10:48.796270: info: Performance: Startup hook 'WriteUsageData': Running time: 0 ms
-2026-12-28T14:10:48.853190: info: Indexer: start process
-2026-12-28T14:10:48.919713: info: Performance: Startup hook 'StartIndex': Running time: 81 ms
-2026-12-28T14:10:49.055311: info: Live: Set process priority 2 for pid 1192
-2026-12-28T14:10:49.107258: error: Key Software\Microsoft\Windows\CurrentVersion\Themes\Personalize not found
-2026-12-28T14:10:49.275754: info: Link: Disabled
-2026-12-28T14:10:51.770169: info: Promotions: []
-2026-12-28T14:10:51.770229: warning: RemoteUpdateBanner: response is not a non-empty array, JSON: []
-2026-12-28T14:10:51.770236: info: RemoteUpdateBanner: no usable notification returned
-2026-12-28T14:10:56.712719: info: WebConnector: auto-update available: 12.4.6
-2026-12-28T14:12:09.336681: info: MemoryUsage: V: 1.3 GB, R: 1.1 GB, P: 0 Bytes
-2026-12-28T14:12:09.570814: info: MemoryUsage: V: 1.1 GB, R: 1.1 GB, P: 0 Bytes
+2026-12-28T14:46:41.974805: info: Audio time allocations: EventBuffering: Capacity/Used/Failures: 18724/39/0
+2026-12-28T14:46:41.974902: info: Audio time allocations: Parameter Compensate Delay: Capacity/Used/Failures: 524288/0/0
+2026-12-28T14:46:42.693955: info: MemoryUsage: V: 2.3 GB, R: 2.3 GB, P: 2 Bytes
+2026-12-28T14:46:42.959753: info: AMidiIO: Midi Remote Scripts: 
+  MidiRemoteScript 1 [Control Surface="None" Input="None" Output="None"]
+  MidiRemoteScript 2 [Control Surface="None" Input="None" Output="None"]
+  MidiRemoteScript 3 [Control Surface="None" Input="None" Output="None"]
+  MidiRemoteScript 4 [Control Surface="None" Input="None" Output="None"]
+  MidiRemoteScript 5 [Control Surface="None" Input="None" Output="None"]
+  MidiRemoteScript 6 [Control Surface="None" Input="None" Output="None"]
+  MidiRemoteScript 7 [Control Surface="None" Input="None" Output="None"]
+2026-12-28T14:46:42.959775: info: AMidiIO: Takeover Mode: None
+2026-12-28T14:46:42.959827: info: AMidiIO: Midi Devices: 
+  MidiInDevice [Name="Computer Keyboard", Track=true, Sync=false, Remote=false, MPE=false, MIDI Clock Sync Delay=0, Sync Type="MIDI Clock", MTC Frame Rate="All", MTC Start Offset=0]
+  MidiOutDevice [Name="Wine Software Synth", Track=false, Sync=false, Remote=false, MIDI Clock Sync Delay=0, MIDI Clock Type="Song", MIDI Hardware Resync Message="Stop and Start"]
+2026-12-28T14:46:43.408333: info: Default App: End ExchangeDocument
+2026-12-28T14:46:43.408438: info: MemoryUsage: V: 2.3 GB, R: 2.4 GB, P: 33 Bytes
+2026-12-28T14:46:44.629240: info: Live App: First time content: launching demo song done.
+2026-12-28T14:46:44.629282: info: Performance: Startup hook 'ShowFirstTimeContent': Running time: 7430 ms
+2026-12-28T14:46:44.940463: info: Live App: Check lesson init
+2026-12-28T14:46:44.957423: info: Performance: Startup hook 'ShowHelpModuleAppStartupHook': Running time: 17 ms
+2026-12-28T14:46:45.027526: info: Performance: Startup hook 'InitializeContentLibrary': Running time: 0 ms
+2026-12-28T14:46:45.133374: info: Performance: Startup hook 'StartLibraryRescan': Running time: 0 ms
+2026-12-28T14:46:45.177233: info: Performance: Startup hook 'FetchDownloadablePackListFromWeb': Running time: 0 ms
+2026-12-28T14:46:45.521999: info: Link: Disabled
