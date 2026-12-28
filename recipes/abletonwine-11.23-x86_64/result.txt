@@ -1,0 +1,20 @@
+page gives: 
+using https://cdn-downloads.ableton.com/channels/12.4.5/ableton_live_trial_12.4.5_64.zip
+-rw-r--r-- 1 runner runner 4450991194 Dec 28 13:19 /tmp/l.zip
+['Ableton Live 12 Trial Installer.exe', 'Ableton Live 12 Trial Installer-1.bin', 'Ableton Live 12 Trial Installer-2.bin', 'Ableton Live 12 Trial Installer-3.bin', 'Ableton Live 12 Trial Installer-4.bin']
+names: Ableton Live 12 Trial | kit: True
+{"ok": true, "message": "Windows Apps is ready. Double-click any .exe or .msi to open it."}
+   Setup - Ableton Live 12 Trial | WINDOW=16777223 X=502 Y=247 WIDTH=596 HEIGHT=432 SCREEN=0 
+   Setup - Ableton Live 12 Trial | WINDOW=16777223 X=502 Y=247 WIDTH=596 HEIGHT=432 SCREEN=0 
+   Setup - Ableton Live 12 Trial | WINDOW=16777223 X=502 Y=247 WIDTH=596 HEIGHT=432 SCREEN=0 
+   Setup - Ableton Live 12 Trial | WINDOW=16777223 X=502 Y=247 WIDTH=596 HEIGHT=432 SCREEN=0 
+   Setup - Ableton Live 12 Trial | WINDOW=16777223 X=502 Y=247 WIDTH=596 HEIGHT=432 SCREEN=0 
+   Setup - Ableton Live 12 Trial | WINDOW=16777223 X=502 Y=247 WIDTH=596 HEIGHT=432 SCREEN=0 
+   Setup - Ableton Live 12 Trial | WINDOW=16777223 X=502 Y=247 WIDTH=596 HEIGHT=432 SCREEN=0 
+{"ok": false, "kind": "installer", "code": -15, "message": "Nothing was installed."}
+13:41:20 installer done in 1200 s
+{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 3264516096, "apps": []}
+find: '/home/runner/.local/share/xora/windows/apps//drive_c': No such file or directory
+297M	/home/runner/.local/share/xora/windows/apps/
+FAIL  install
+tail: cannot open '/home/runner/.local/share/xora/windows/apps//last-run.log' for reading: No such file or directory
