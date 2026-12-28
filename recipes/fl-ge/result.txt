@@ -1,5 +1,5 @@
 from https://install.image-line.com/flstudio/flstudio_win64_26.2.3.5893.exe
--rw-r--r-- 1 runner runner 1124088176 Dec 28 11:12 /home/runner/Downloads/fl.exe
+-rw-r--r-- 1 runner runner 1124088176 Dec 28 11:27 /home/runner/Downloads/fl.exe
 eb52a634e17ada9d982f5b0f202494e1b12702b811a186ab50e1e43761d062fa  /home/runner/Downloads/fl.exe
 /home/runner/Downloads/fl.exe: PE32 executable (GUI) Intel 80386, for MS Windows, Nullsoft Installer self-extracting archive, 5 sections
 
@@ -38,9 +38,66 @@ ProductVersion
 FileDescription
 ProductVersion
 {"ok": true, "message": "Windows Apps is ready. Double-click any .exe or .msi to open it."}
-{"ok": false, "kind": "portable"}
-find: ‘’: No such file or directory
-11:17:54 installed in 255 s: 
-du: invalid zero-length file name
-FAIL  FL64.exe isn't there
-tail: cannot open 'out/install.txt' for reading: No such file or directory
+names: FL Studio $FileVersion | kit: True
+{"ok": true, "kind": "installed", "id": "fl-studio", "apps": ["FL Cloud Plugins", "FL Studio 2026"]}
+11:31:51 installed in 211 s: /home/runner/.local/share/xora/windows/apps/fl-studio/drive_c/Program Files/Image-Line/FL Studio 2026/FL64.exe
+3.3G	/home/runner/.local/share/xora/windows/apps/fl-studio/drive_c
+ok    installs
+Artwork
+AudioRestore.dll
+ChromaAppInfo.xml
+Data
+FL64 (scaled).exe
+FL64.exe
+FLEngine_x64.dll
+FLMManaged.dll
+Help
+Plugins
+Shared
+System
+WebView2Loader.dll
+WhatsNew.rtf
+iZAudioRestore.dll
+speaker_x64.dll
+uninstall.exe
+arial.ttf
+arialbd.ttf
+cour.ttf
+courbd.ttf
+georgia.ttf
+lucon.ttf
+malgun.ttf
+marlett.ttf
+micross.ttf
+msgothic.ttc
+msyh.ttf
+msyhbd.ttf
+nirmala.ttf
+simsun.ttc
+symbol.ttf
+tahoma.ttf
+tahomabd.ttf
+times.ttf
+webdings.ttf
+wingding.ttf
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+   25165825 Verification error | WINDOW=25165825 X=649 Y=442 WIDTH=303 HEIGHT=82 SCREEN=0 
+FAIL  no FL Studio window
+   25165825 Verification error | WINDOW=25165825 X=649 Y=442 WIDTH=303 HEIGHT=82 SCREEN=0 
+11:34:55 loudest: 0.000000
+FAIL  no sound
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+      1 root      20   0   22928  14460   9940 S   0.0   0.1   0:02.48 systemd
+      2 root      20   0       0      0      0 S   0.0   0.0   0:00.00 kthreadd
+      3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_wo+
+      4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      5 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      6 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      7 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+ls: cannot access '': No such file or directory
+FAIL  save
+11:40:18 export took 300 s
+soxi FAIL formats: can't open input file `': No such file or directory
+FAIL  export
