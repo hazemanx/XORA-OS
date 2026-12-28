@@ -8,7 +8,7 @@ shared=network;ipc;
 sockets=x11;pulseaudio;
 devices=all;
 filesystems=xdg-run/pipewire-0;home;
-lrwxrwxrwx 1 runner runner 19 Dec 28 12:26 /run/user/1001/pulse -> ../../flatpak/pulse
+lrwxrwxrwx 1 runner runner 19 Dec 28 12:34 /run/user/1001/pulse -> ../../flatpak/pulse
 unix:/run/flatpak/pulse/native
 # Add a specific named PulseAudio pcm and ctl (typically useful for testing)
 
@@ -57,15 +57,14 @@ libasound_module_pcm_vdownmix.so
 /home/runner/.var/app/fm.reaper.Reaper/config/REAPER/reaper-mouse.ini
 /home/runner/.var/app/fm.reaper.Reaper/config/REAPER/reaper.ini
    song - REAPER v7.85 - EVALUATION LICENSE
-   Error opening devices
    About REAPER v7.85/linux-x86_64 rev 19ce87 (Nov  5 2026)
    REAPER New Version Notification
    song - REAPER v7.85 - EVALUATION LICENSE
 ok    opens a song
 note  loudest 0.000000
 FAIL  no sound
-184092 /app/extra/REAPER/reaper /home/runner/Music/song.rpp
- 3568 bash tests/recipes/reaper-try.sh out
+185876 /app/extra/REAPER/reaper /home/runner/Music/song.rpp
+ 3624 bash tests/recipes/reaper-try.sh out
 ok    saves
 
 Input File     : '/home/runner/Music/export.wav'
