@@ -1,0 +1,25 @@
+# Is GitHub's M1 a fair picture of an M1? Many short runs, best and spread.
+name: M1 check
+on:
+  push:
+    branches: [recipes]
+    paths: ['.github/workflows/speed-m1.yml']
+permissions: {contents: read}
+jobs:
+  m1:
+    strategy: {fail-fast: false, matrix: {os: [macos-15, macos-latest, macos-15, ubuntu-24.04-arm], n: [1, 2]}}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: |
+          [[ $(uname) == Darwin ]] && sysctl -n machdep.cpu.brand_string hw.ncpu; clang --version | head -1; uptime
+          clang -O2 -o speed build_files/speed/speed.c -lm -lpthread
+          cat > clk.c <<'C'
+          #include <stdio.h>
+          #include <time.h>
+          int main(){for(int k=0;k<6;k++){struct timespec a,b;clock_gettime(CLOCK_MONOTONIC,&a);unsigned long x=1;long n=400000000;for(long i=0;i<n;i+=8){__asm__ volatile("add %0,%0,#1\nadd %0,%0,#1\nadd %0,%0,#1\nadd %0,%0,#1\nadd %0,%0,#1\nadd %0,%0,#1\nadd %0,%0,#1\nadd %0,%0,#1":"+r"(x));}clock_gettime(CLOCK_MONOTONIC,&b);printf("GHz %.2f\n",n/((b.tv_sec-a.tv_sec)*1e9+(b.tv_nsec-a.tv_nsec)));}}
+          C
+          clang -O2 clk.c -o clk && ./clk
+          for i in $(seq 12); do ./speed 0.9 | python3 -c 'import json,sys;d=json.load(sys.stdin);print("ONE"," ".join("%s=%.1f"%(t["id"],t["one"]) for t in d["tests"]))'; done
+          ./clk | tail -2
