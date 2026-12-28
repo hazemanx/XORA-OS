@@ -1,0 +1,459 @@
++ OUT=out
++ mkdir -p out test
++ IMG=ghcr.io/hazemanx/xora-os-arm:preview
++ sudo podman pull -q ghcr.io/hazemanx/xora-os-arm:preview
+ee7acb93b42fb90451a797fc323124938478f9c7c7cfc526e6dc6172c293cb2f
++ ssh-keygen -q -t ed25519 -N '' -f test/key
++ truncate -s 24G disk.raw
++ sudo podman run --rm --privileged --pid=host --security-opt label=type:unconfined_t -v /dev:/dev -v /var/lib/containers:/var/lib/containers -v /home/runner/work/XORA-OS/XORA-OS:/out ghcr.io/hazemanx/xora-os-arm:preview bootc install to-disk --via-loopback --filesystem btrfs --wipe --generic-image --root-ssh-authorized-keys /out/test/key.pub --karg systemd.wants=sshd.service --karg console=tty0 --karg console=ttyAMA0 /out/disk.raw
+++ id -u
++ sudo chown 1001 disk.raw
++ cp /usr/share/AAVMF/AAVMF_VARS.fd vars.fd
++ qemu-system-aarch64 -machine virt -accel tcg,thread=multi -cpu max,pauth-impdef=on -smp 4 -m 8192 -drive if=pflash,format=raw,readonly=on,file=/usr/share/AAVMF/AAVMF_CODE.fd -drive if=pflash,format=raw,file=vars.fd -drive file=disk.raw,format=raw,if=virtio,cache=unsafe -device virtio-gpu-pci,xres=1440,yres=900 -device qemu-xhci -device usb-tablet -device usb-kbd -nic user,model=virtio-net-pci,hostfwd=tcp::2222-:22 -monitor unix:/tmp/mon.sock,server,nowait -display none -serial file:out/serial.log -daemonize
+++ seq 60
++ for _ in $(seq 60)
++ vm true
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=30 root@localhost true
++ sleep 10
++ for _ in $(seq 60)
++ vm true
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=30 root@localhost true
++ sleep 10
++ for _ in $(seq 60)
++ vm true
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=30 root@localhost true
++ sleep 10
++ for _ in $(seq 60)
++ vm true
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=30 root@localhost true
++ sleep 10
++ for _ in $(seq 60)
++ vm true
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=30 root@localhost true
++ sleep 10
++ for _ in $(seq 60)
++ vm true
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=30 root@localhost true
++ sleep 10
++ for _ in $(seq 60)
++ vm true
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=30 root@localhost true
++ sleep 10
++ for _ in $(seq 60)
++ vm true
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=30 root@localhost true
++ break
++ set +x
+== 0 min
+ 16:38:44 up 4 min,  2 users,  load average: 6.07, 3.17, 1.37
+JOB UNIT                         TYPE  STATE
+437 xora-first-boot-apps.service start running
+
+1 jobs listed.
+plasma-setup inactive success 0 0
+plasmalogin active success 0 0
+getty@tty1 inactive success 0 0
+1 970 plasma-setup seat0 1942 user          tty1 no -
+2 970 plasma-setup -     1985 manager-early -    no -
+4   0 root         -     2063 manager-early -    no -
+5   0 root         -     2203 user          -    no -
+   1775      57 00:00:02 root     /usr/lib/systemd/systemd-logind
+   1905      46 00:00:01 root     /usr/bin/plasmalogin
+   1942      44 00:00:01 root     /usr/libexec/plasmalogin-helper --socket /tmp/plasmalogin-auth-283da38a-2f24-478e-a9c2-947ce587037c --id 1 --start /
+   1985      40 00:00:08 plasma-+ /usr/lib/systemd/systemd --user
+   1991      38 00:00:00 plasma-+ (sd-pam)
+   2030      32 00:00:02 plasma-+ /usr/bin/startplasma-wayland
+   2034      32 00:00:00 plasma-+ /usr/bin/dbus-broker-launch --scope user
+   2046      31 00:00:00 plasma-+ dbus-broker --log 11 --controller 10 --machine-id 04352b2f35b54e2d9dfb4f51d4a6f438 --max-bytes 100000000000000 --max
+   2175      18 00:00:00 plasma-+ /usr/bin/plasma_waitforname org.kde.KSplash
+   2189      17 00:00:00 plasma-+ /usr/bin/kwin_wayland_wrapper --xwayland
+   2190      17 00:00:01 plasma-+ /usr/libexec/uresourced --user
+   2193      16 00:00:09 plasma-+ /usr/bin/kwin_wayland --wayland-fd 7 --socket wayland-1 --xwayland-fd 8 --xwayland-fd 9 --xwayland-display :0 --xway
+   2199      15 00:00:01 plasma-+ /usr/bin/ksmserver
+   2200      15 00:00:01 plasma-+ /usr/bin/ksplashqml
+   2202      15 00:00:01 plasma-+ /usr/bin/kded6
+   2207      13 00:00:00 plasma-+ /usr/bin/pipewire
+   2209      13 00:00:03 plasma-+ /usr/bin/wireplumber
+   2216      11 00:00:02 plasma-+ /usr/bin/plasmashell --no-respawn
+== 1 min
+ 16:40:27 up 6 min,  2 users,  load average: 10.90, 5.16, 2.23
+JOB UNIT                         TYPE  STATE
+437 xora-first-boot-apps.service start running
+
+1 jobs listed.
+plasma-setup inactive success 0 0
+plasmalogin active success 0 0
+getty@tty1 inactive success 0 0
+1 970 plasma-setup seat0 1942 user          tty1 no -
+2 970 plasma-setup -     1985 manager-early -    no -
+6   0 root         -     2424 user          -    no -
+7   0 root         -     2489 manager-early -    no -
+   1775     175 00:00:03 root     /usr/lib/systemd/systemd-logind
+   1905     164 00:00:01 root     /usr/bin/plasmalogin
+   1942     161 00:00:01 root     /usr/libexec/plasmalogin-helper --socket /tmp/plasmalogin-auth-283da38a-2f24-478e-a9c2-947ce587037c --id 1 --start /
+   1985     157 00:00:12 plasma-+ /usr/lib/systemd/systemd --user
+   1991     156 00:00:00 plasma-+ (sd-pam)
+   2030     150 00:00:02 plasma-+ /usr/bin/startplasma-wayland
+   2034     150 00:00:00 plasma-+ /usr/bin/dbus-broker-launch --scope user
+   2046     149 00:00:02 plasma-+ dbus-broker --log 11 --controller 10 --machine-id 04352b2f35b54e2d9dfb4f51d4a6f438 --max-bytes 100000000000000 --max
+   2189     135 00:00:00 plasma-+ /usr/bin/kwin_wayland_wrapper --xwayland
+   2190     135 00:00:01 plasma-+ /usr/libexec/uresourced --user
+   2193     134 00:00:53 plasma-+ /usr/bin/kwin_wayland --wayland-fd 7 --socket wayland-1 --xwayland-fd 8 --xwayland-fd 9 --xwayland-display :0 --xway
+   2199     133 00:00:01 plasma-+ /usr/bin/ksmserver
+   2207     131 00:00:01 plasma-+ /usr/bin/pipewire
+   2209     131 00:00:04 plasma-+ /usr/bin/wireplumber
+   2374      88 00:00:40 plasma-+ /usr/bin/plasmashell --no-respawn
+   2376      88 00:00:12 plasma-+ /usr/bin/kded6
+   2381      83 00:00:03 plasma-+ /usr/libexec/kactivitymanagerd
+   2384      81 00:00:01 plasma-+ /usr/bin/gmenudbusmenuproxy
+   2385      81 00:00:04 plasma-+ /usr/bin/kaccess
+   2386      81 00:00:04 plasma-+ /usr/libexec/kf6/polkit-kde-authentication-agent-1
+   2388      81 00:00:01 plasma-+ /usr/bin/xembedsniproxy
+   2389      80 00:00:00 plasma-+ /usr/bin/ssh-agent -D
+   2391      80 00:00:02 plasma-+ /usr/bin/Xwayland :0 -auth /run/user/970/xauth_RRwRss -listenfd 8 -listenfd 9 -displayfd 103 -wm 105 -initfd 11 -roo
+   2405      74 00:00:00 plasma-+ /usr/libexec/at-spi-bus-launcher
+   2412      74 00:00:00 plasma-+ /usr/bin/dbus-broker-launch --config-file=/usr/share/defaults/at-spi2/accessibility.conf --scope user
+   2414      73 00:00:00 plasma-+ dbus-broker --log 10 --controller 9 --machine-id 04352b2f35b54e2d9dfb4f51d4a6f438 --max-bytes 100000000000000 --max-
+   2416      73 00:00:01 plasma-+ /usr/bin/pipewire-pulse
+   2475      66 00:00:00 plasma-+ /usr/libexec/dconf-service
+   2485      65 00:00:00 plasma-+ /usr/libexec/at-spi2-registryd --use-gnome-session
+   2520      56 00:00:00 plasma-+ /usr/bin/xsettingsd
+   2522      55 00:00:00 plasma-+ /usr/libexec/bluetooth/obexd
+   2596      41 00:00:00 plasma-+ /usr/bin/plasma_waitforname org.kde.KSplash
+   2616      38 00:00:01 plasma-+ /usr/libexec/kf6/kioworker /usr/lib64/qt6/plugins/kf6/kio/desktop.so desktop  local:/run/user/970/plasmashellpdVZtj.
+   2629      35 00:00:06 plasma-+ /usr/bin/kdeconnectd
+   2631      35 00:00:07 plasma-+ /usr/libexec/plasma-setup
+   2636      34 00:00:01 plasma-+ /usr/bin/kunifiedpush-distributor
+   2640      33 00:00:01 plasma-+ /usr/libexec/xdg-desktop-portal
+   2668      30 00:00:00 plasma-+ /usr/libexec/geoclue-2.0/demos/agent
+   2677      28 00:00:02 plasma-+ /usr/libexec/org_kde_powerdevil
+   2678      28 00:00:00 plasma-+ /usr/libexec/xdg-permission-store
+   2689      25 00:00:00 plasma-+ /usr/libexec/xdg-document-portal
+   2709      22 00:00:04 plasma-+ /usr/libexec/xdg-desktop-portal-kde
+   2738      12 00:00:01 plasma-+ /usr/libexec/xdg-desktop-portal-gtk
+   2772       1 00:00:00 plasma-+ /usr/libexec/kf6/baloo_file
+== 2 min
+ 16:40:58 up 7 min,  2 users,  load average: 11.77, 5.94, 2.59
+JOB UNIT                         TYPE  STATE
+437 xora-first-boot-apps.service start running
+
+1 jobs listed.
+plasma-setup inactive success 0 0
+plasmalogin active success 0 0
+getty@tty1 inactive success 0 0
+1 970 plasma-setup seat0 1942 user          tty1 no -
+2 970 plasma-setup -     1985 manager-early -    no -
+7   0 root         -     2489 manager-early -    no -
+8   0 root         -     2783 user          -    no -
+   1775     191 00:00:04 root     /usr/lib/systemd/systemd-logind
+   1905     181 00:00:01 root     /usr/bin/plasmalogin
+   1942     178 00:00:01 root     /usr/libexec/plasmalogin-helper --socket /tmp/plasmalogin-auth-283da38a-2f24-478e-a9c2-947ce587037c --id 1 --start /
+   1985     174 00:00:13 plasma-+ /usr/lib/systemd/systemd --user
+   1991     173 00:00:00 plasma-+ (sd-pam)
+   2030     166 00:00:02 plasma-+ /usr/bin/startplasma-wayland
+   2034     166 00:00:00 plasma-+ /usr/bin/dbus-broker-launch --scope user
+   2046     165 00:00:02 plasma-+ dbus-broker --log 11 --controller 10 --machine-id 04352b2f35b54e2d9dfb4f51d4a6f438 --max-bytes 100000000000000 --max
+   2189     151 00:00:00 plasma-+ /usr/bin/kwin_wayland_wrapper --xwayland
+   2190     151 00:00:01 plasma-+ /usr/libexec/uresourced --user
+   2193     151 00:01:06 plasma-+ /usr/bin/kwin_wayland --wayland-fd 7 --socket wayland-1 --xwayland-fd 8 --xwayland-fd 9 --xwayland-display :0 --xway
+   2199     150 00:00:01 plasma-+ /usr/bin/ksmserver
+   2207     147 00:00:01 plasma-+ /usr/bin/pipewire
+   2209     147 00:00:04 plasma-+ /usr/bin/wireplumber
+   2374     105 00:00:40 plasma-+ /usr/bin/plasmashell --no-respawn
+   2376     104 00:00:13 plasma-+ /usr/bin/kded6
+   2381     100 00:00:03 plasma-+ /usr/libexec/kactivitymanagerd
+   2384      98 00:00:01 plasma-+ /usr/bin/gmenudbusmenuproxy
+   2385      97 00:00:04 plasma-+ /usr/bin/kaccess
+   2386      97 00:00:04 plasma-+ /usr/libexec/kf6/polkit-kde-authentication-agent-1
+   2388      97 00:00:01 plasma-+ /usr/bin/xembedsniproxy
+   2389      97 00:00:00 plasma-+ /usr/bin/ssh-agent -D
+   2391      96 00:00:02 plasma-+ /usr/bin/Xwayland :0 -auth /run/user/970/xauth_RRwRss -listenfd 8 -listenfd 9 -displayfd 103 -wm 105 -initfd 11 -roo
+   2405      91 00:00:00 plasma-+ /usr/libexec/at-spi-bus-launcher
+   2412      90 00:00:00 plasma-+ /usr/bin/dbus-broker-launch --config-file=/usr/share/defaults/at-spi2/accessibility.conf --scope user
+   2414      90 00:00:00 plasma-+ dbus-broker --log 10 --controller 9 --machine-id 04352b2f35b54e2d9dfb4f51d4a6f438 --max-bytes 100000000000000 --max-
+   2416      89 00:00:01 plasma-+ /usr/bin/pipewire-pulse
+   2475      83 00:00:00 plasma-+ /usr/libexec/dconf-service
+   2485      81 00:00:00 plasma-+ /usr/libexec/at-spi2-registryd --use-gnome-session
+   2520      72 00:00:00 plasma-+ /usr/bin/xsettingsd
+   2522      71 00:00:00 plasma-+ /usr/libexec/bluetooth/obexd
+   2596      58 00:00:00 plasma-+ /usr/bin/plasma_waitforname org.kde.KSplash
+   2616      54 00:00:01 plasma-+ /usr/libexec/kf6/kioworker /usr/lib64/qt6/plugins/kf6/kio/desktop.so desktop  local:/run/user/970/plasmashellpdVZtj.
+   2629      52 00:00:06 plasma-+ /usr/bin/kdeconnectd
+   2631      52 00:00:07 plasma-+ /usr/libexec/plasma-setup
+   2636      51 00:00:01 plasma-+ /usr/bin/kunifiedpush-distributor
+   2668      47 00:00:00 plasma-+ /usr/libexec/geoclue-2.0/demos/agent
+   2678      44 00:00:00 plasma-+ /usr/libexec/xdg-permission-store
+   2689      42 00:00:00 plasma-+ /usr/libexec/xdg-document-portal
+   2709      38 00:00:04 plasma-+ /usr/libexec/xdg-desktop-portal-kde
+   2738      28 00:00:01 plasma-+ /usr/libexec/xdg-desktop-portal-gtk
+   2772      18 00:00:01 plasma-+ /usr/libexec/kf6/baloo_file
+   2780      13 00:00:00 plasma-+ /usr/bin/plasma_waitforname org.freedesktop.Notifications
+== 4 min
+ 16:43:22 up 9 min,  2 users,  load average: 12.31, 8.42, 4.01
+JOB UNIT                         TYPE  STATE
+437 xora-first-boot-apps.service start running
+
+1 jobs listed.
+plasma-setup inactive success 0 0
+plasmalogin active success 0 0
+getty@tty1 inactive success 0 0
+ 1 970 plasma-setup seat0 1942 user          tty1 no -
+10   0 root         -     3096 manager-early -    no -
+ 2 970 plasma-setup -     1985 manager-early -    no -
+ 9   0 root         -     3083 user          -    no -
+   1775     344 00:00:05 root     /usr/lib/systemd/systemd-logind
+   1905     333 00:00:01 root     /usr/bin/plasmalogin
+   1942     330 00:00:01 root     /usr/libexec/plasmalogin-helper --socket /tmp/plasmalogin-auth-283da38a-2f24-478e-a9c2-947ce587037c --id 1 --start /
+   1985     326 00:00:14 plasma-+ /usr/lib/systemd/systemd --user
+   1991     325 00:00:00 plasma-+ (sd-pam)
+   2030     319 00:00:02 plasma-+ /usr/bin/startplasma-wayland
+   2034     319 00:00:01 plasma-+ /usr/bin/dbus-broker-launch --scope user
+   2046     318 00:00:03 plasma-+ dbus-broker --log 11 --controller 10 --machine-id 04352b2f35b54e2d9dfb4f51d4a6f438 --max-bytes 100000000000000 --max
+   2189     304 00:00:00 plasma-+ /usr/bin/kwin_wayland_wrapper --xwayland
+   2190     304 00:00:01 plasma-+ /usr/libexec/uresourced --user
+   2193     303 00:04:29 plasma-+ /usr/bin/kwin_wayland --wayland-fd 7 --socket wayland-1 --xwayland-fd 8 --xwayland-fd 9 --xwayland-display :0 --xway
+   2199     302 00:00:01 plasma-+ /usr/bin/ksmserver
+   2207     300 00:00:01 plasma-+ /usr/bin/pipewire
+   2209     300 00:00:04 plasma-+ /usr/bin/wireplumber
+   2374     257 00:02:16 plasma-+ /usr/bin/plasmashell --no-respawn
+   2376     257 00:00:13 plasma-+ /usr/bin/kded6
+   2381     252 00:00:03 plasma-+ /usr/libexec/kactivitymanagerd
+   2384     250 00:00:01 plasma-+ /usr/bin/gmenudbusmenuproxy
+   2385     250 00:00:04 plasma-+ /usr/bin/kaccess
+   2386     250 00:00:04 plasma-+ /usr/libexec/kf6/polkit-kde-authentication-agent-1
+   2388     250 00:00:01 plasma-+ /usr/bin/xembedsniproxy
+   2389     249 00:00:00 plasma-+ /usr/bin/ssh-agent -D
+   2391     249 00:00:02 plasma-+ /usr/bin/Xwayland :0 -auth /run/user/970/xauth_RRwRss -listenfd 8 -listenfd 9 -displayfd 103 -wm 105 -initfd 11 -roo
+   2405     243 00:00:00 plasma-+ /usr/libexec/at-spi-bus-launcher
+   2412     243 00:00:00 plasma-+ /usr/bin/dbus-broker-launch --config-file=/usr/share/defaults/at-spi2/accessibility.conf --scope user
+   2414     242 00:00:00 plasma-+ dbus-broker --log 10 --controller 9 --machine-id 04352b2f35b54e2d9dfb4f51d4a6f438 --max-bytes 100000000000000 --max-
+   2416     242 00:00:01 plasma-+ /usr/bin/pipewire-pulse
+   2475     235 00:00:00 plasma-+ /usr/libexec/dconf-service
+   2485     234 00:00:00 plasma-+ /usr/libexec/at-spi2-registryd --use-gnome-session
+   2520     225 00:00:00 plasma-+ /usr/bin/xsettingsd
+   2522     224 00:00:00 plasma-+ /usr/libexec/bluetooth/obexd
+   2616     207 00:00:01 plasma-+ /usr/libexec/kf6/kioworker /usr/lib64/qt6/plugins/kf6/kio/desktop.so desktop  local:/run/user/970/plasmashellpdVZtj.
+   2629     204 00:00:06 plasma-+ /usr/bin/kdeconnectd
+   2631     204 00:00:35 plasma-+ /usr/libexec/plasma-setup
+   2636     203 00:00:01 plasma-+ /usr/bin/kunifiedpush-distributor
+   2668     199 00:00:00 plasma-+ /usr/libexec/geoclue-2.0/demos/agent
+   2678     197 00:00:00 plasma-+ /usr/libexec/xdg-permission-store
+   2689     194 00:00:00 plasma-+ /usr/libexec/xdg-document-portal
+   2709     191 00:00:04 plasma-+ /usr/libexec/xdg-desktop-portal-kde
+   2772     170 00:00:01 plasma-+ /usr/libexec/kf6/baloo_file
+   2860     139 00:00:03 plasma-+ /usr/libexec/xdg-desktop-portal
+   2882     135 00:00:03 plasma-+ /usr/libexec/xdg-desktop-portal-gtk
+   3215      14 00:00:01 plasma-+ /usr/libexec/org_kde_powerdevil
+== 6 min
+ 16:45:45 up 11 min,  2 users,  load average: 13.48, 10.32, 5.36
+JOB UNIT                         TYPE  STATE
+437 xora-first-boot-apps.service start running
+
+1 jobs listed.
+plasma-setup inactive success 0 0
+plasmalogin active success 0 0
+getty@tty1 inactive success 0 0
+ 1 970 plasma-setup seat0 1942 user          tty1 no -
+11   0 root         -     3298 user          -    no -
+ 2 970 plasma-setup -     1985 manager-early -    no -
+   1775     491 00:00:06 root     /usr/lib/systemd/systemd-logind
+   1905     480 00:00:01 root     /usr/bin/plasmalogin
+   1942     478 00:00:01 root     /usr/libexec/plasmalogin-helper --socket /tmp/plasmalogin-auth-283da38a-2f24-478e-a9c2-947ce587037c --id 1 --start /
+   1985     474 00:00:15 plasma-+ /usr/lib/systemd/systemd --user
+   1991     473 00:00:00 plasma-+ (sd-pam)
+   2030     466 00:00:02 plasma-+ /usr/bin/startplasma-wayland
+   2034     466 00:00:01 plasma-+ /usr/bin/dbus-broker-launch --scope user
+   2046     465 00:00:04 plasma-+ dbus-broker --log 11 --controller 10 --machine-id 04352b2f35b54e2d9dfb4f51d4a6f438 --max-bytes 100000000000000 --max
+   2189     451 00:00:00 plasma-+ /usr/bin/kwin_wayland_wrapper --xwayland
+   2190     451 00:00:01 plasma-+ /usr/libexec/uresourced --user
+   2193     450 00:06:46 plasma-+ /usr/bin/kwin_wayland --wayland-fd 7 --socket wayland-1 --xwayland-fd 8 --xwayland-fd 9 --xwayland-display :0 --xway
+   2199     450 00:00:01 plasma-+ /usr/bin/ksmserver
+   2207     447 00:00:01 plasma-+ /usr/bin/pipewire
+   2209     447 00:00:04 plasma-+ /usr/bin/wireplumber
+   2374     405 00:04:08 plasma-+ /usr/bin/plasmashell --no-respawn
+   2376     404 00:00:14 plasma-+ /usr/bin/kded6
+   2381     400 00:00:03 plasma-+ /usr/libexec/kactivitymanagerd
+   2384     397 00:00:01 plasma-+ /usr/bin/gmenudbusmenuproxy
+   2385     397 00:00:04 plasma-+ /usr/bin/kaccess
+   2386     397 00:00:04 plasma-+ /usr/libexec/kf6/polkit-kde-authentication-agent-1
+   2388     397 00:00:01 plasma-+ /usr/bin/xembedsniproxy
+   2389     397 00:00:00 plasma-+ /usr/bin/ssh-agent -D
+   2391     396 00:00:02 plasma-+ /usr/bin/Xwayland :0 -auth /run/user/970/xauth_RRwRss -listenfd 8 -listenfd 9 -displayfd 103 -wm 105 -initfd 11 -roo
+   2405     391 00:00:00 plasma-+ /usr/libexec/at-spi-bus-launcher
+   2412     390 00:00:00 plasma-+ /usr/bin/dbus-broker-launch --config-file=/usr/share/defaults/at-spi2/accessibility.conf --scope user
+   2414     390 00:00:00 plasma-+ dbus-broker --log 10 --controller 9 --machine-id 04352b2f35b54e2d9dfb4f51d4a6f438 --max-bytes 100000000000000 --max-
+   2416     389 00:00:01 plasma-+ /usr/bin/pipewire-pulse
+   2475     383 00:00:00 plasma-+ /usr/libexec/dconf-service
+   2485     381 00:00:00 plasma-+ /usr/libexec/at-spi2-registryd --use-gnome-session
+   2520     372 00:00:00 plasma-+ /usr/bin/xsettingsd
+   2522     371 00:00:00 plasma-+ /usr/libexec/bluetooth/obexd
+   2629     352 00:00:06 plasma-+ /usr/bin/kdeconnectd
+   2631     351 00:01:23 plasma-+ /usr/libexec/plasma-setup
+   2636     351 00:00:01 plasma-+ /usr/bin/kunifiedpush-distributor
+   2668     347 00:00:00 plasma-+ /usr/libexec/geoclue-2.0/demos/agent
+   2678     344 00:00:00 plasma-+ /usr/libexec/xdg-permission-store
+   2689     342 00:00:00 plasma-+ /usr/libexec/xdg-document-portal
+   2709     338 00:00:04 plasma-+ /usr/libexec/xdg-desktop-portal-kde
+   2772     317 00:00:01 plasma-+ /usr/libexec/kf6/baloo_file
+   2860     287 00:00:03 plasma-+ /usr/libexec/xdg-desktop-portal
+   2882     282 00:00:03 plasma-+ /usr/libexec/xdg-desktop-portal-gtk
+   3392      22 00:00:01 plasma-+ /usr/libexec/org_kde_powerdevil
+== 9 min
+ 16:48:07 up 14 min,  2 users,  load average: 9.06, 10.06, 6.00
+JOB UNIT                         TYPE  STATE
+437 xora-first-boot-apps.service start running
+
+1 jobs listed.
+plasma-setup inactive success 0 0
+plasmalogin active success 0 0
+getty@tty1 inactive success 0 0
+ 1 970 plasma-setup seat0 1942 user          tty1 no -
+13   0 root         -     3514 user          -    no -
+14   0 root         -     3519 manager-early -    no -
+ 2 970 plasma-setup -     1985 manager-early -    no -
+   1775     621 00:00:07 root     /usr/lib/systemd/systemd-logind
+   1905     611 00:00:01 root     /usr/bin/plasmalogin
+   1942     608 00:00:01 root     /usr/libexec/plasmalogin-helper --socket /tmp/plasmalogin-auth-283da38a-2f24-478e-a9c2-947ce587037c --id 1 --start /
+   1985     604 00:00:16 plasma-+ /usr/lib/systemd/systemd --user
+   1991     603 00:00:00 plasma-+ (sd-pam)
+   2030     597 00:00:02 plasma-+ /usr/bin/startplasma-wayland
+   2034     596 00:00:01 plasma-+ /usr/bin/dbus-broker-launch --scope user
+   2046     595 00:00:04 plasma-+ dbus-broker --log 11 --controller 10 --machine-id 04352b2f35b54e2d9dfb4f51d4a6f438 --max-bytes 100000000000000 --max
+   2189     582 00:00:00 plasma-+ /usr/bin/kwin_wayland_wrapper --xwayland
+   2190     581 00:00:01 plasma-+ /usr/libexec/uresourced --user
+   2193     581 00:08:31 plasma-+ /usr/bin/kwin_wayland --wayland-fd 7 --socket wayland-1 --xwayland-fd 8 --xwayland-fd 9 --xwayland-display :0 --xway
+   2199     580 00:00:01 plasma-+ /usr/bin/ksmserver
+   2207     578 00:00:01 plasma-+ /usr/bin/pipewire
+   2209     577 00:00:04 plasma-+ /usr/bin/wireplumber
+   2374     535 00:04:54 plasma-+ /usr/bin/plasmashell --no-respawn
+   2376     535 00:00:14 plasma-+ /usr/bin/kded6
+   2381     530 00:00:03 plasma-+ /usr/libexec/kactivitymanagerd
+   2384     528 00:00:01 plasma-+ /usr/bin/gmenudbusmenuproxy
+   2385     528 00:00:04 plasma-+ /usr/bin/kaccess
+   2386     527 00:00:04 plasma-+ /usr/libexec/kf6/polkit-kde-authentication-agent-1
+   2388     527 00:00:01 plasma-+ /usr/bin/xembedsniproxy
+   2389     527 00:00:00 plasma-+ /usr/bin/ssh-agent -D
+   2391     526 00:00:02 plasma-+ /usr/bin/Xwayland :0 -auth /run/user/970/xauth_RRwRss -listenfd 8 -listenfd 9 -displayfd 103 -wm 105 -initfd 11 -roo
+   2405     521 00:00:00 plasma-+ /usr/libexec/at-spi-bus-launcher
+   2412     520 00:00:00 plasma-+ /usr/bin/dbus-broker-launch --config-file=/usr/share/defaults/at-spi2/accessibility.conf --scope user
+   2414     520 00:00:00 plasma-+ dbus-broker --log 10 --controller 9 --machine-id 04352b2f35b54e2d9dfb4f51d4a6f438 --max-bytes 100000000000000 --max-
+   2416     519 00:00:01 plasma-+ /usr/bin/pipewire-pulse
+   2475     513 00:00:00 plasma-+ /usr/libexec/dconf-service
+   2485     511 00:00:00 plasma-+ /usr/libexec/at-spi2-registryd --use-gnome-session
+   2520     502 00:00:00 plasma-+ /usr/bin/xsettingsd
+   2522     501 00:00:00 plasma-+ /usr/libexec/bluetooth/obexd
+   2629     482 00:00:06 plasma-+ /usr/bin/kdeconnectd
+   2631     482 00:03:53 plasma-+ /usr/libexec/plasma-setup
+   2636     481 00:00:01 plasma-+ /usr/bin/kunifiedpush-distributor
+   2668     477 00:00:00 plasma-+ /usr/libexec/geoclue-2.0/demos/agent
+   2678     474 00:00:00 plasma-+ /usr/libexec/xdg-permission-store
+   2689     472 00:00:01 plasma-+ /usr/libexec/xdg-document-portal
+   2709     468 00:00:04 plasma-+ /usr/libexec/xdg-desktop-portal-kde
+   2772     448 00:00:01 plasma-+ /usr/libexec/kf6/baloo_file
+   2860     417 00:00:03 plasma-+ /usr/libexec/xdg-desktop-portal
+   2882     413 00:00:03 plasma-+ /usr/libexec/xdg-desktop-portal-gtk
+   3462     106 00:00:04 plasma-+ /usr/libexec/org_kde_powerdevil
+== 12 min
+ 16:50:54 up 17 min,  2 users,  load average: 6.13, 8.43, 6.06
+No jobs running.
+plasma-setup inactive success 0 0
+plasmalogin active success 0 0
+getty@tty1 inactive success 0 0
+ 1 970 plasma-setup seat0 1942 user          tty1 no -
+15   0 root         -     3644 user          -    no -
+16   0 root         -     3661 manager-early -    no -
+ 2 970 plasma-setup -     1985 manager-early -    no -
+   1775     785 00:00:07 root     /usr/lib/systemd/systemd-logind
+   1905     774 00:00:01 root     /usr/bin/plasmalogin
+   1942     772 00:00:01 root     /usr/libexec/plasmalogin-helper --socket /tmp/plasmalogin-auth-283da38a-2f24-478e-a9c2-947ce587037c --id 1 --start /
+   1985     768 00:00:16 plasma-+ /usr/lib/systemd/systemd --user
+   1991     767 00:00:00 plasma-+ (sd-pam)
+   2030     760 00:00:02 plasma-+ /usr/bin/startplasma-wayland
+   2034     760 00:00:01 plasma-+ /usr/bin/dbus-broker-launch --scope user
+   2046     759 00:00:04 plasma-+ dbus-broker --log 11 --controller 10 --machine-id 04352b2f35b54e2d9dfb4f51d4a6f438 --max-bytes 100000000000000 --max
+   2189     745 00:00:00 plasma-+ /usr/bin/kwin_wayland_wrapper --xwayland
+   2190     745 00:00:01 plasma-+ /usr/libexec/uresourced --user
+   2193     744 00:10:19 plasma-+ /usr/bin/kwin_wayland --wayland-fd 7 --socket wayland-1 --xwayland-fd 8 --xwayland-fd 9 --xwayland-display :0 --xway
+   2199     744 00:00:01 plasma-+ /usr/bin/ksmserver
+   2207     741 00:00:01 plasma-+ /usr/bin/pipewire
+   2209     741 00:00:05 plasma-+ /usr/bin/wireplumber
+   2374     699 00:04:56 plasma-+ /usr/bin/plasmashell --no-respawn
+   2376     698 00:00:19 plasma-+ /usr/bin/kded6
+   2381     694 00:00:03 plasma-+ /usr/libexec/kactivitymanagerd
+   2384     691 00:00:01 plasma-+ /usr/bin/gmenudbusmenuproxy
+   2385     691 00:00:05 plasma-+ /usr/bin/kaccess
+   2386     691 00:00:05 plasma-+ /usr/libexec/kf6/polkit-kde-authentication-agent-1
+   2388     691 00:00:01 plasma-+ /usr/bin/xembedsniproxy
+   2389     691 00:00:00 plasma-+ /usr/bin/ssh-agent -D
+   2391     690 00:00:02 plasma-+ /usr/bin/Xwayland :0 -auth /run/user/970/xauth_RRwRss -listenfd 8 -listenfd 9 -displayfd 103 -wm 105 -initfd 11 -roo
+   2405     685 00:00:00 plasma-+ /usr/libexec/at-spi-bus-launcher
+   2412     684 00:00:00 plasma-+ /usr/bin/dbus-broker-launch --config-file=/usr/share/defaults/at-spi2/accessibility.conf --scope user
+   2414     684 00:00:00 plasma-+ dbus-broker --log 10 --controller 9 --machine-id 04352b2f35b54e2d9dfb4f51d4a6f438 --max-bytes 100000000000000 --max-
+   2416     683 00:00:01 plasma-+ /usr/bin/pipewire-pulse
+   2475     677 00:00:00 plasma-+ /usr/libexec/dconf-service
+   2485     675 00:00:00 plasma-+ /usr/libexec/at-spi2-registryd --use-gnome-session
+   2520     666 00:00:00 plasma-+ /usr/bin/xsettingsd
+   2522     665 00:00:00 plasma-+ /usr/libexec/bluetooth/obexd
+   2629     646 00:00:07 plasma-+ /usr/bin/kdeconnectd
+   2631     645 00:07:59 plasma-+ /usr/libexec/plasma-setup
+   2636     645 00:00:01 plasma-+ /usr/bin/kunifiedpush-distributor
+   2668     641 00:00:00 plasma-+ /usr/libexec/geoclue-2.0/demos/agent
+   2678     638 00:00:00 plasma-+ /usr/libexec/xdg-permission-store
+   2689     636 00:00:01 plasma-+ /usr/libexec/xdg-document-portal
+   2709     632 00:00:05 plasma-+ /usr/libexec/xdg-desktop-portal-kde
+   2772     611 00:00:01 plasma-+ /usr/libexec/kf6/baloo_file
+   2860     581 00:00:03 plasma-+ /usr/libexec/xdg-desktop-portal
+   2882     576 00:00:03 plasma-+ /usr/libexec/xdg-desktop-portal-gtk
+   3462     270 00:00:05 plasma-+ /usr/libexec/org_kde_powerdevil
+== 16 min
+ 16:55:18 up 21 min,  2 users,  load average: 6.45, 6.38, 5.68
+No jobs running.
+plasma-setup inactive success 0 0
+plasmalogin active success 0 0
+getty@tty1 inactive success 0 0
+ 1 970 plasma-setup seat0 1942 user          tty1 no -
+17   0 root         -     3773 user          -    no -
+18   0 root         -     3780 manager-early -    no -
+ 2 970 plasma-setup -     1985 manager-early -    no -
+   1775    1056 00:00:08 root     /usr/lib/systemd/systemd-logind
+   1905    1045 00:00:01 root     /usr/bin/plasmalogin
+   1942    1043 00:00:01 root     /usr/libexec/plasmalogin-helper --socket /tmp/plasmalogin-auth-283da38a-2f24-478e-a9c2-947ce587037c --id 1 --start /
+   1985    1039 00:00:16 plasma-+ /usr/lib/systemd/systemd --user
+   1991    1037 00:00:00 plasma-+ (sd-pam)
+   2030    1031 00:00:02 plasma-+ /usr/bin/startplasma-wayland
+   2034    1031 00:00:01 plasma-+ /usr/bin/dbus-broker-launch --scope user
+   2046    1030 00:00:04 plasma-+ dbus-broker --log 11 --controller 10 --machine-id 04352b2f35b54e2d9dfb4f51d4a6f438 --max-bytes 100000000000000 --max
+   2189    1016 00:00:00 plasma-+ /usr/bin/kwin_wayland_wrapper --xwayland
+   2190    1016 00:00:01 plasma-+ /usr/libexec/uresourced --user
+   2193    1015 00:19:37 plasma-+ /usr/bin/kwin_wayland --wayland-fd 7 --socket wayland-1 --xwayland-fd 8 --xwayland-fd 9 --xwayland-display :0 --xway
+   2199    1014 00:00:01 plasma-+ /usr/bin/ksmserver
+   2207    1012 00:00:01 plasma-+ /usr/bin/pipewire
+   2209    1012 00:00:05 plasma-+ /usr/bin/wireplumber
+   2374     970 00:04:56 plasma-+ /usr/bin/plasmashell --no-respawn
+   2376     969 00:00:19 plasma-+ /usr/bin/kded6
+   2381     964 00:00:03 plasma-+ /usr/libexec/kactivitymanagerd
+   2384     962 00:00:01 plasma-+ /usr/bin/gmenudbusmenuproxy
+   2385     962 00:00:05 plasma-+ /usr/bin/kaccess
+   2386     962 00:00:05 plasma-+ /usr/libexec/kf6/polkit-kde-authentication-agent-1
+   2388     962 00:00:01 plasma-+ /usr/bin/xembedsniproxy
+   2389     962 00:00:00 plasma-+ /usr/bin/ssh-agent -D
+   2391     961 00:00:02 plasma-+ /usr/bin/Xwayland :0 -auth /run/user/970/xauth_RRwRss -listenfd 8 -listenfd 9 -displayfd 103 -wm 105 -initfd 11 -roo
+   2405     956 00:00:00 plasma-+ /usr/libexec/at-spi-bus-launcher
+   2412     955 00:00:00 plasma-+ /usr/bin/dbus-broker-launch --config-file=/usr/share/defaults/at-spi2/accessibility.conf --scope user
+   2414     955 00:00:00 plasma-+ dbus-broker --log 10 --controller 9 --machine-id 04352b2f35b54e2d9dfb4f51d4a6f438 --max-bytes 100000000000000 --max-
+   2416     954 00:00:01 plasma-+ /usr/bin/pipewire-pulse
+   2475     947 00:00:00 plasma-+ /usr/libexec/dconf-service
+   2485     946 00:00:01 plasma-+ /usr/libexec/at-spi2-registryd --use-gnome-session
+   2520     937 00:00:00 plasma-+ /usr/bin/xsettingsd
+   2522     936 00:00:00 plasma-+ /usr/libexec/bluetooth/obexd
+   2629     917 00:00:07 plasma-+ /usr/bin/kdeconnectd
+   2631     916 00:09:00 plasma-+ /usr/libexec/plasma-setup
+   2636     915 00:00:01 plasma-+ /usr/bin/kunifiedpush-distributor
+   2668     912 00:00:00 plasma-+ /usr/libexec/geoclue-2.0/demos/agent
+   2678     909 00:00:00 plasma-+ /usr/libexec/xdg-permission-store
+   2689     906 00:00:01 plasma-+ /usr/libexec/xdg-document-portal
+   2709     903 00:00:05 plasma-+ /usr/libexec/xdg-desktop-portal-kde
+   2772     882 00:00:01 plasma-+ /usr/libexec/kf6/baloo_file
+   2860     851 00:00:03 plasma-+ /usr/libexec/xdg-desktop-portal
+   2882     847 00:00:03 plasma-+ /usr/libexec/xdg-desktop-portal-gtk
+   3462     541 00:00:06 plasma-+ /usr/libexec/org_kde_powerdevil
