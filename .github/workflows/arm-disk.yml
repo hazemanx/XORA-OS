@@ -8,7 +8,7 @@ on:
 permissions: {contents: write, actions: read}
 jobs:
   again:
-    strategy: {fail-fast: false, matrix: {way: [shipped, tmpfiles]}}
+    strategy: {fail-fast: false, matrix: {way: [fresh, repair]}}
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 200
     steps:
@@ -26,13 +26,11 @@ jobs:
             for f in passwd shadow group gshadow subuid subgid; do sudo test -f "$E/$f" || continue; sudo sed -E '/^testperson:/d; s/([:,])testperson(,|$)/\1\2/; s/,$//' "$E/$f" > /tmp/f; sudo sh -c "cat /tmp/f > '$E/$f'"; done
             sudo grep -c testperson "$E/passwd" "$E/shadow" "$E/group" || true
             sudo rm -f "$E/plasma-setup-done"; sudo mkdir -p "$E/tmpfiles.d"
-            sudo rm -f "$E/.pwd.lock"
-            if [[ "${{ matrix.way }}" == shipped ]]; then   # as if the image had the file
-              sudo install -m 600 /dev/null "$E/.pwd.lock"; sudo setfattr -n security.selinux -v 'system_u:object_r:passwd_file_t:s0' "$E/.pwd.lock"
-            else
-              sudo cp system_files/usr/lib/tmpfiles.d/xora-accounts.conf "$E/tmpfiles.d/"
-              sudo setfattr -n security.selinux -v 'system_u:object_r:etc_t:s0' "$E/tmpfiles.d" "$E/tmpfiles.d/xora-accounts.conf"
-            fi
+            sudo sh -c "cd '$E'; for f in .pwd.lock passwd- shadow- group- gshadow-; do ls -la \$f; getfattr -n security.selinux --only-values \$f; echo; done" || true
+            # fresh: as right after installing. repair: as the failed setup left it.
+            if [[ "${{ matrix.way }}" == fresh ]]; then sudo rm -f "$E/.pwd.lock" "$E/passwd-" "$E/shadow-" "$E/group-" "$E/gshadow-"; fi
+            sudo cp system_files/usr/lib/tmpfiles.d/xora-accounts.conf "$E/tmpfiles.d/"
+            sudo setfattr -n security.selinux -v 'system_u:object_r:etc_t:s0' "$E/tmpfiles.d" "$E/tmpfiles.d/xora-accounts.conf"
             sudo grep -E '^(plasma-setup|testperson|wheel)' "$E/passwd" "$E/group"
           done
           sudo sh -c 'ls -la m/root/ostree/deploy/default/deploy/*/etc/.pwd.lock' || true; sudo rm -r m/home/testperson; sudo umount m; sudo qemu-nbd -d /dev/nbd0; sleep 2; sudo chown "$(id -u)" kept/*
