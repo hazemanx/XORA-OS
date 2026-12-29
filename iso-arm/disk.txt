@@ -4,15 +4,15 @@ nbd0       60G
 ├─nbd0p2    2G ext4   
 └─nbd0p3 57.4G btrfs  anaconda
 == /dev/nbd0p1
-/tmp/tmp.F23k0qzc8N/m/EFI/fedora/grubaa64.efi
-/tmp/tmp.F23k0qzc8N/m/EFI/fedora/shim.efi
-/tmp/tmp.F23k0qzc8N/m/EFI/fedora/shimaa64.efi
-/tmp/tmp.F23k0qzc8N/m/EFI/fedora/mmaa64.efi
-/tmp/tmp.F23k0qzc8N/m/EFI/BOOT/fbaa64.efi
-8.3M	/tmp/tmp.F23k0qzc8N/m
+/tmp/tmp.LdpvUbCPEg/m/EFI/fedora/grubaa64.efi
+/tmp/tmp.LdpvUbCPEg/m/EFI/fedora/shim.efi
+/tmp/tmp.LdpvUbCPEg/m/EFI/fedora/shimaa64.efi
+/tmp/tmp.LdpvUbCPEg/m/EFI/fedora/mmaa64.efi
+/tmp/tmp.LdpvUbCPEg/m/EFI/BOOT/fbaa64.efi
+8.3M	/tmp/tmp.LdpvUbCPEg/m
 == /dev/nbd0p2
-109M	/tmp/tmp.F23k0qzc8N/m
+153M	/tmp/tmp.LdpvUbCPEg/m
 == /dev/nbd0p3
 [origin]
 container-image-reference=ostree-unverified-registry:ghcr.io/hazemanx/xora-os-arm:preview
-5.8G	/tmp/tmp.F23k0qzc8N/m
+6.0G	/tmp/tmp.LdpvUbCPEg/m
