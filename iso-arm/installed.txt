@@ -1,17 +1,46 @@
-Traceback (most recent call last):
-  File "/home/runner/work/XORA-OS/XORA-OS/tests/iso/qga.py", line 131, in <module>
-    sys.exit(main(sys.argv))
-             ^^^^^^^^^^^^^^
-  File "/home/runner/work/XORA-OS/XORA-OS/tests/iso/qga.py", line 123, in main
-    return run(argv[2], int(argv[3]), argv[4])
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/XORA-OS/XORA-OS/tests/iso/qga.py", line 76, in run
-    agent = Agent(path)
-            ^^^^^^^^^^^
-  File "/home/runner/work/XORA-OS/XORA-OS/tests/iso/qga.py", line 37, in __init__
-    reply = self.recv()
-            ^^^^^^^^^^^
-  File "/home/runner/work/XORA-OS/XORA-OS/tests/iso/qga.py", line 46, in recv
-    chunk = self.sock.recv(65536)
-            ^^^^^^^^^^^^^^^^^^^^^
-TimeoutError: timed out
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+
+#
+# /etc/fstab
+# Created by anaconda on Mon Dec 28 23:27:11 2026
+#
+# Accessible filesystems, by reference, are maintained under '/dev/disk/'.
+# See man pages fstab(5), findfs(8), mount(8) and/or blkid(8) for more info.
+#
+# After editing this file, run 'systemctl daemon-reload' to update systemd
+# units generated from this file.
+#
+# Updated by bootc-fstab-edit.service
+UUID=dc571e58-eb86-43d8-8884-1cb77a30204b / btrfs subvol=root,ro 0 0
+UUID=02c546c1-d9bb-4c8a-ba32-f13658f89c0a /boot ext4 defaults 1 2
+UUID=51F1-988E /boot/efi vfat umask=0077,shortname=winnt 0 2
+UUID=dc571e58-eb86-43d8-8884-1cb77a30204b /home btrfs subvol=home 0 0
+               total        used        free      shared  buff/cache   available
+Mem:            7900        1609        2254          76        4300        6290
+Swap:           7899           0        7899
+Filesystem      Size  Used Avail Use% Mounted on
+composefs        28M   28M     0 100% /
+/dev/vda3        58G  7.9G   49G  14% /var
+/dev/vda2       2.0G  110M  1.7G   6% /boot
+-rw-r--r--. 1 root root 48 Dec 28 18:58 /etc/plasma-setup-done
+systemd-oom:x:966:966:systemd Userspace OOM Killer:/:/usr/sbin/nologin
+unbound:x:965:965:Unbound DNS resolver:/var/lib/unbound:/sbin/nologin
+usbmuxd:x:113:113:usbmuxd user:/:/usr/sbin/nologin
+testperson
+SESSION UID USER        SEAT  LEADER CLASS         TTY  IDLE SINCE
+      3 969 plasmalogin -     2816   manager-early -    no   -
+     c1 969 plasmalogin seat0 2807   greeter       tty1 no   -
+
+2 sessions listed.
+NAME="XORA OS"
+VERSION="44.20261222.0 (KDE)"
+RELEASE_TYPE=stable
+ID="fedora-remix"
+This system doesn't support Secure Boot
+Failed to get default target: Access denied
+ls: cannot access '/etc/systemd/system/default.target': Permission denied
+/usr/bin/bash: line 1: bootc: command not found
+Failed to get timestamp properties: Access denied
+/usr/bin/bash: line 1: hostname: command not found
