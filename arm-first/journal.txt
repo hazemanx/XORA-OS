@@ -1,135 +1,135 @@
 graphical.target
 ls: cannot access '/etc/systemd/system/default.target': No such file or directory
-Dec 28 16:37:59 xora systemd[1]: Starting plasma-setup.service - Plasma Setup - Out-of-Box / First-Run setup wizard...
-Dec 28 16:38:00 xora plasma-setup-bootutil[1871]: Plasma Setup Boot Utility started.
-Dec 28 16:38:00 xora plasma-setup-bootutil[1871]: Removed empty autologin group from SDDM configuration.
-Dec 28 16:38:00 xora plasma-setup-bootutil[1871]: Display Manager autologin configuration written successfully.
-Dec 28 16:38:01 xora systemd[1]: plasma-setup.service: Deactivated successfully.
-Dec 28 16:38:01 xora systemd[1]: Finished plasma-setup.service - Plasma Setup - Out-of-Box / First-Run setup wizard.
-Dec 28 16:38:01 xora systemd[1]: Starting plasmalogin.service - Plasma Login Manager...
-Dec 28 16:38:01 xora systemd[1]: Started plasmalogin.service - Plasma Login Manager.
-Dec 28 16:38:05 xora plasmalogin-helper[1942]: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Dec 29 06:01:01 xora systemd[1]: Starting plasma-setup.service - Plasma Setup - Out-of-Box / First-Run setup wizard...
+Dec 29 06:01:02 xora plasma-setup-bootutil[1883]: Plasma Setup Boot Utility started.
+Dec 29 06:01:02 xora plasma-setup-bootutil[1883]: Removed empty autologin group from SDDM configuration.
+Dec 29 06:01:02 xora plasma-setup-bootutil[1883]: Display Manager autologin configuration written successfully.
+Dec 29 06:01:02 xora systemd[1]: plasma-setup.service: Deactivated successfully.
+Dec 29 06:01:02 xora systemd[1]: Finished plasma-setup.service - Plasma Setup - Out-of-Box / First-Run setup wizard.
+Dec 29 06:01:02 xora systemd[1]: Starting plasmalogin.service - Plasma Login Manager...
+Dec 29 06:01:03 xora systemd[1]: Started plasmalogin.service - Plasma Login Manager.
+Dec 29 06:01:07 xora plasmalogin-helper[1947]: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
                                                Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
                                                If this causes problems, reconfigure your locale. See the locale(1) manual
                                                for more information.
-Dec 28 16:45:39 xora systemd[1985]: plasma-powerdevil.service: Consumed 3.026s CPU time over 46.172s wall clock time, 12.6M memory peak.
-Dec 28 16:45:39 xora systemd[1985]: plasma-powerdevil.service: Scheduled restart job, restart counter is at 8.
-Dec 28 16:45:40 xora systemd[1985]: Starting plasma-powerdevil.service - Powerdevil...
-Dec 28 16:46:06 xora audit[3298]: AUDIT1106 pid=3298 uid=0 auid=0 ses=11 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_close grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
-Dec 28 16:46:25 xora systemd[1985]: plasma-powerdevil.service: start operation timed out. Terminating.
-Dec 28 16:46:25 xora systemd[1985]: plasma-powerdevil.service: Failed with result 'timeout'.
-Dec 28 16:46:25 xora systemd[1985]: Failed to start plasma-powerdevil.service - Powerdevil.
-Dec 28 16:46:25 xora systemd[1985]: plasma-powerdevil.service: Consumed 3.713s CPU time over 46.126s wall clock time, 27.4M memory peak.
-Dec 28 16:46:26 xora systemd[1985]: plasma-powerdevil.service: Scheduled restart job, restart counter is at 9.
-Dec 28 16:46:26 xora systemd[1985]: Starting plasma-powerdevil.service - Powerdevil...
-Dec 28 16:47:08 xora systemd[1985]: Started plasma-powerdevil.service - Powerdevil.
-Dec 28 16:47:36 xora audit[3514]: AUDIT2300 pid=3514 uid=0 auid=0 ses=13 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
-Dec 28 16:47:40 xora audit[3519]: AUDIT2300 pid=3519 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
-Dec 28 16:47:41 xora audit[3519]: AUDIT1105 pid=3519 uid=0 auid=0 ses=14 subj=system_u:system_r:init_t:s0 msg='op=PAM:session_open grantors=pam_selinux,pam_selinux,pam_loginuid,pam_keyinit,pam_namespace,pam_systemd_home,pam_umask,pam_keyinit,pam_limits,pam_systemd,pam_unix acct="root" exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
-Dec 28 16:47:58 xora audit[3514]: AUDIT1105 pid=3514 uid=0 auid=0 ses=13 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
-Dec 28 16:48:01 xora dbus-broker-launch[3550]: Service file '/usr/share//dbus-1/services/org.kde.plasma.Notifications.service' is not named after the D-Bus name 'org.freedesktop.Notifications'.
-Dec 28 16:48:14 xora audit[3514]: AUDIT1106 pid=3514 uid=0 auid=0 ses=13 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_close grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
-Dec 28 16:50:35 xora audit[3644]: AUDIT2300 pid=3644 uid=0 auid=0 ses=15 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
-Dec 28 16:50:38 xora audit[3661]: AUDIT2300 pid=3661 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
-Dec 28 16:50:39 xora audit[3661]: AUDIT1105 pid=3661 uid=0 auid=0 ses=16 subj=system_u:system_r:init_t:s0 msg='op=PAM:session_open grantors=pam_selinux,pam_selinux,pam_loginuid,pam_keyinit,pam_namespace,pam_systemd_home,pam_umask,pam_keyinit,pam_limits,pam_systemd,pam_unix acct="root" exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
-Dec 28 16:50:50 xora audit[3644]: AUDIT1105 pid=3644 uid=0 auid=0 ses=15 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
-Dec 28 16:50:51 xora dbus-broker-launch[3697]: Service file '/usr/share//dbus-1/services/org.kde.plasma.Notifications.service' is not named after the D-Bus name 'org.freedesktop.Notifications'.
-Dec 28 16:50:57 xora audit[3644]: AUDIT1106 pid=3644 uid=0 auid=0 ses=15 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_close grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
-Dec 28 16:52:29 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:52:32 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:52:34 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:52:36 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:52:38 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:52:41 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:52:43 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:52:45 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:52:47 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:52:49 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:52:51 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:52:53 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:52:56 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:52:58 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:53:00 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:53:02 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:53:04 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:53:07 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:53:09 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:53:11 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:53:13 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:53:15 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:53:17 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:53:19 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:53:22 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:53:24 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:53:26 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:53:28 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:53:30 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:53:33 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:53:35 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:53:37 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:53:39 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:53:41 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:53:43 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:53:45 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:53:48 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:53:50 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:53:52 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:53:54 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:53:56 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:53:59 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:54:01 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:54:03 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:54:05 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:54:08 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:54:09 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:54:11 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:54:14 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:54:16 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:54:18 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:54:20 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:54:22 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:54:25 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:54:27 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:54:29 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:54:31 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:54:34 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:54:36 xora audit[3773]: AUDIT2300 pid=3773 uid=0 auid=0 ses=17 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
-Dec 28 16:54:36 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:54:39 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:54:41 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:54:42 xora audit[3780]: AUDIT2300 pid=3780 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
-Dec 28 16:54:43 xora audit[3780]: AUDIT1105 pid=3780 uid=0 auid=0 ses=18 subj=system_u:system_r:init_t:s0 msg='op=PAM:session_open grantors=pam_selinux,pam_selinux,pam_loginuid,pam_keyinit,pam_namespace,pam_systemd_home,pam_umask,pam_keyinit,pam_limits,pam_systemd,pam_unix acct="root" exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
-Dec 28 16:54:44 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:54:46 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:54:48 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:54:51 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:54:54 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:54:56 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:54:58 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:55:01 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:55:03 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:55:05 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:55:08 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:55:09 xora audit[3773]: AUDIT1105 pid=3773 uid=0 auid=0 ses=17 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
-Dec 28 16:55:11 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:55:13 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:55:13 xora dbus-broker-launch[3804]: Service file '/usr/share//dbus-1/services/org.kde.plasma.Notifications.service' is not named after the D-Bus name 'org.freedesktop.Notifications'.
-Dec 28 16:55:16 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:55:18 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:55:21 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:55:24 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:55:26 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:55:28 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:55:30 xora audit[3773]: AUDIT1106 pid=3773 uid=0 auid=0 ses=17 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_close grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
-Dec 28 16:55:31 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:55:32 xora audit[3857]: AUDIT2300 pid=3857 uid=0 auid=0 ses=19 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
-Dec 28 16:55:34 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:55:34 xora audit[3857]: AUDIT1105 pid=3857 uid=0 auid=0 ses=19 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
-Dec 28 16:55:36 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:55:38 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:55:41 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:55:43 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:55:46 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:55:48 xora kwin_wayland[2193]: The main thread was hanging temporarily!
-Dec 28 16:55:50 xora kwin_wayland[2193]: The main thread was hanging temporarily!
+Dec 29 06:13:37 xora audit[3374]: AUDIT1105 pid=3374 uid=0 auid=0 ses=18 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 06:13:42 xora dbus-broker-launch[3411]: Service file '/usr/share//dbus-1/services/org.kde.plasma.Notifications.service' is not named after the D-Bus name 'org.freedesktop.Notifications'.
+Dec 29 06:13:49 xora audit[3374]: AUDIT1106 pid=3374 uid=0 auid=0 ses=18 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_close grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 06:17:46 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:17:49 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:17:51 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:17:53 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:17:55 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:17:57 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:18:00 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:18:03 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:18:05 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:18:07 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:18:09 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:18:12 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:18:14 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:18:16 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:18:18 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:18:21 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:18:23 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:18:25 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:18:27 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:18:30 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:18:32 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:18:34 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:18:36 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:18:39 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:18:41 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:18:43 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:18:45 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:18:47 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:18:49 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:18:52 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:18:54 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:18:57 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:18:59 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:19:01 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:19:03 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:19:05 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:19:08 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:19:10 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:19:12 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:19:14 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:19:16 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:19:19 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:19:21 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:19:24 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:19:26 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:19:28 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:19:30 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:19:33 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:19:35 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:19:37 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:19:39 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:19:42 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:19:44 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:19:46 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:19:48 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:19:51 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:19:53 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:19:55 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:19:58 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:20:00 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:20:02 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:20:04 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:20:07 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:20:09 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:20:11 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:20:13 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:20:16 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:20:18 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:20:20 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:20:22 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:20:25 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:20:28 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:20:30 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:20:32 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:20:34 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:20:37 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:20:39 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:20:41 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:20:43 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:20:46 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:20:48 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:20:50 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:20:52 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:20:55 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:20:57 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:20:59 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:21:01 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:21:04 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:21:06 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:21:08 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:21:10 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:21:13 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:21:15 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:21:17 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:21:19 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:21:22 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:21:24 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:21:26 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:21:29 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:21:31 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:21:33 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:21:35 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:21:38 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:21:40 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:21:42 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:21:44 xora kwin_wayland[2234]: The main thread was hanging temporarily!
+Dec 29 06:24:02 xora audit[3509]: AUDIT2300 pid=3509 uid=0 auid=0 ses=20 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 06:24:04 xora audit[3516]: AUDIT2300 pid=3516 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
+Dec 29 06:24:04 xora audit[3516]: AUDIT1105 pid=3516 uid=0 auid=0 ses=21 subj=system_u:system_r:init_t:s0 msg='op=PAM:session_open grantors=pam_selinux,pam_selinux,pam_loginuid,pam_keyinit,pam_namespace,pam_systemd_home,pam_umask,pam_keyinit,pam_limits,pam_systemd,pam_unix acct="root" exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
+Dec 29 06:24:11 xora audit[3509]: AUDIT1105 pid=3509 uid=0 auid=0 ses=20 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 06:24:12 xora dbus-broker-launch[3538]: Service file '/usr/share//dbus-1/services/org.kde.plasma.Notifications.service' is not named after the D-Bus name 'org.freedesktop.Notifications'.
+Dec 29 06:24:14 xora audit[3509]: AUDIT1106 pid=3509 uid=0 auid=0 ses=20 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_close grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 06:24:16 xora audit[3577]: AUDIT2300 pid=3577 uid=0 auid=0 ses=22 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 06:24:16 xora audit[3577]: AUDIT1105 pid=3577 uid=0 auid=0 ses=22 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 06:24:19 xora audit[3577]: AUDIT1106 pid=3577 uid=0 auid=0 ses=22 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_close grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 06:24:20 xora audit[3614]: AUDIT2300 pid=3614 uid=0 auid=0 ses=23 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 06:24:21 xora audit[3614]: AUDIT1105 pid=3614 uid=0 auid=0 ses=23 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
 No coredumps found.

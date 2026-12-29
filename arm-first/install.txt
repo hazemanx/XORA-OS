@@ -1,5 +1,5 @@
 Installing image: docker://ghcr.io/hazemanx/xora-os-arm:preview
-Digest: sha256:4a30bdb95564b94026be31806678987c650b324bc72eb8a0f40007274a66be06
+Digest: sha256:96708e57bd8ae7b50519eff6abbd44a0ff76006a175b23ebcc95da6fe7f17aad
 Wiping /dev/loop0
 Wiping device /dev/loop0
 Block setup: direct
@@ -16,14 +16,14 @@ I/O size (minimum/optimal): 512 bytes / 512 bytes
 
 >>> Script header accepted.
 >>> Script header accepted.
->>> Created a new GPT disklabel (GUID: B3AD02D8-85C3-46FD-B599-EA6DEC3CD825).
+>>> Created a new GPT disklabel (GUID: 6111B1E6-DB55-4467-B523-D3741C52CA40).
 /dev/loop0p1: Created a new partition 1 of type 'EFI System' and of size 512 MiB.
 /dev/loop0p2: Created a new partition 2 of type 'Linux root (ARM-64)' and of size 23.5 GiB.
 /dev/loop0p3: Done.
 
 New situation:
 Disklabel type: gpt
-Disk identifier: B3AD02D8-85C3-46FD-B599-EA6DEC3CD825
+Disk identifier: 6111B1E6-DB55-4467-B523-D3741C52CA40
 
 Device         Start      End  Sectors  Size Type
 /dev/loop0p1    2048  1050623  1048576  512M EFI System
@@ -33,11 +33,11 @@ The partition table has been altered.
 Calling ioctl() to re-read partition table.
 Syncing disks.
 Creating root filesystem (btrfs) on device /dev/loop0p2 (size=25.2 GB)
-> mkfs.btrfs -U 07840e9a-5166-41bd-9481-5aafab18d656 -L root /dev/loop0p2
+> mkfs.btrfs -U 42b8e681-5119-482e-a787-395ec0644e37 -L root /dev/loop0p2
 Creating ESP filesystem
 > mkfs.fat /dev/loop0p1 -n EFI-SYSTEM
 Initializing ostree layout
-layers already present: 0; layers needed: 128 (2.5 GB)
+layers already present: 0; layers needed: 128 (2.7 GB)
 Deploying container image...done (32 seconds)
 Injected: etc/tmpfiles.d/bootc-root-ssh.conf
 Bootloader: grub
@@ -52,7 +52,7 @@ Installed: bootuuid.cfg
 Installed: "EFI/fedora/grub.cfg"
 Installed: "EFI/fedora/bootuuid.cfg"
 Trimming root
-.: 17.4 GiB (18644553728 bytes) trimmed
+.: 16.9 GiB (18142928896 bytes) trimmed
 Finalizing filesystem root
 Unmounting filesystems
 Installation complete!
