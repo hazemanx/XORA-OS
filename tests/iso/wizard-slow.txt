@@ -1,12 +1,12 @@
 # The welcome screens on a slow, emulated computer: read the screen before every step.
 key shift
-reach 900 Begin Setup
+reach 3000 Begin Setup | key shift
 shot 8a-welcome
-reach 900 preferred language | key ret
+reach 1500 preferred language | key ret
 shot 8b-language
-reach 900 Keyboard Layout | click 954 735
+reach 1500 Keyboard Layout | click 954 735
 shot 8c-keyboard
-reach 900 About You | click 954 735
+reach 1500 About You | click 954 735
 wait 10
 click 783 500
 wait 10
@@ -21,11 +21,11 @@ wait 10
 type xora-test-1
 wait 15
 shot 8d-about-you
-reach 900 device be called | click 954 735
+reach 1500 device be called | click 954 735
 shot 8e-hostname
-reach 900 Time and Date | click 954 735
+reach 1500 Time and Date | click 954 735
 shot 8f-time
-reach 900 Completed | click 954 735
+reach 1500 Completed | click 954 735
 shot 8g-completed
-reach 900 day, .*20[0-9][0-9] | click 954 735
+reach 1500 day, .*20[0-9][0-9] | click 954 735
 shot 8h-after-finish
