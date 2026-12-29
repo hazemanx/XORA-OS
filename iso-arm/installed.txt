@@ -4,7 +4,7 @@
 
 #
 # /etc/fstab
-# Created by anaconda on Tue Dec 29 03:04:19 2026
+# Created by anaconda on Tue Dec 29 13:25:54 2026
 #
 # Accessible filesystems, by reference, are maintained under '/dev/disk/'.
 # See man pages fstab(5), findfs(8), mount(8) and/or blkid(8) for more info.
@@ -13,23 +13,25 @@
 # units generated from this file.
 #
 # Updated by bootc-fstab-edit.service
-UUID=24cb7a55-d5c3-46b5-a3fb-7ea5d36ed493 / btrfs subvol=root,ro 0 0
-UUID=ce6c1e07-f617-461c-abf8-482941f426cb /boot ext4 defaults 1 2
-UUID=5AC1-57C9 /boot/efi vfat umask=0077,shortname=winnt 0 2
-UUID=24cb7a55-d5c3-46b5-a3fb-7ea5d36ed493 /home btrfs subvol=home 0 0
+UUID=57859ea4-9e43-44b3-a4cc-38ab7f776d12 / btrfs subvol=root,ro 0 0
+UUID=0eba20c4-569e-4d93-b6cd-4e1a5ac2466d /boot ext4 defaults 1 2
+UUID=66B3-FBDC /boot/efi vfat umask=0077,shortname=winnt 0 2
+UUID=57859ea4-9e43-44b3-a4cc-38ab7f776d12 /home btrfs subvol=home 0 0
                total        used        free      shared  buff/cache   available
-Mem:            7900        1867        2214          74        4081        6033
+Mem:            7900        1592        2426          72        4141        6308
 Swap:           7899           0        7899
 Filesystem      Size  Used Avail Use% Mounted on
 composefs        28M   28M     0 100% /
 /dev/vda3        58G  8.1G   48G  15% /var
 /dev/vda2       2.0G  153M  1.7G   9% /boot
+-rw-r--r--. 1 root root 48 Dec 29 08:45 /etc/plasma-setup-done
 systemd-oom:x:966:966:systemd Userspace OOM Killer:/:/usr/sbin/nologin
 unbound:x:965:965:Unbound DNS resolver:/var/lib/unbound:/sbin/nologin
 usbmuxd:x:113:113:usbmuxd user:/:/usr/sbin/nologin
-SESSION UID USER         SEAT  LEADER CLASS         TTY  IDLE SINCE
-      1 970 plasma-setup seat0 1922   user          tty1 no   -
-      2 970 plasma-setup -     1962   manager-early -    no   -
+testperson
+SESSION UID USER        SEAT  LEADER CLASS         TTY  IDLE SINCE
+      3 969 plasmalogin -     2947   manager-early -    no   -
+     c1 969 plasmalogin seat0 2939   greeter       tty1 no   -
 
 2 sessions listed.
 NAME="XORA OS"
@@ -41,5 +43,4 @@ Failed to get default target: Access denied
 ls: cannot access '/etc/systemd/system/default.target': Permission denied
 /usr/bin/bash: line 1: bootc: command not found
 Failed to get timestamp properties: Access denied
-ls: cannot access '/etc/plasma-setup-done': No such file or directory
 /usr/bin/bash: line 1: hostname: command not found
