@@ -5,6 +5,7 @@
   migrate unlock DEV           open a BitLocker drive (recovery key on input)
   migrate look SOURCE          make the report (a drive like /dev/sda3, or a folder)
   migrate status               progress, and the report once it's there
+  migrate need APP on|off      mark an app they can't live without
   migrate save [FOLDER]        write the report as a page anyone can open
   migrate forget               delete the report
   migrate identify FILE        what kind of program is this, and can it run here?
@@ -333,7 +334,8 @@ def judge(apps, system):
             g, say = "no", "This is a Mac app, and those don't run on XORA. Check if its maker has a website or a Linux version."
         else:
             g, say = "untested", "XORA hasn't tried this one. You can try it with Windows Apps, but keep the old computer until you know."
-        out.append({"name": name, "group": g, "say": say, "area": k["area"] if k else "", "known": bool(k)})
+        out.append({"name": name, "group": g, "say": say, "area": k["area"] if k else "", "known": bool(k),
+                    "tested": bool(k) and k["how"] == "tested" and g == "works"})
     order = ["no", "partly", "untested", "works"]
     return sorted(out, key=lambda x: (order.index(x["group"]), not x["known"], x["name"].lower()))
 
@@ -633,8 +635,66 @@ def look(source):
             sh("udisksctl", "unmount", "-b", source, timeout=60)
 
 
+def names(l):
+    return l[0] if len(l) == 1 else ", ".join(l[:-1]) + " and " + l[-1] if l else ""
+
+
+def headline(r):
+    """The one line that matters. Only the apps they said they need decide it:
+    a good total can't hide the one app that pays their rent."""
+    need = [a for a in r["apps"] if a["name"] in r.get("need", [])]
+    by = {g: [a["name"] for a in need if a["group"] == g] for g in WORDS}
+    files = r["away"] + r["held"]
+    if by["no"]:
+        n = names(by["no"])
+        return {"state": "no", "title": "Don't switch yet", "say": f"You said you need {n}, and {'it doesn' if len(by['no']) == 1 else 'they don'}'t work on XORA. "
+                "Keep this computer for that work. See below for what to do instead."}
+    if by["untested"]:
+        n = names(by["untested"])
+        return {"state": "wait", "title": "Almost. One thing first.", "say": f"You said you need {n}, and XORA hasn't tested {'it' if len(by['untested']) == 1 else 'them'}. "
+                "Try it on XORA before you let go of the old computer."}
+    if need and files:
+        return {"state": "wait", "title": "Almost. One thing first.", "say": f"Your apps are fine, but {files:,} {'file is' if files == 1 else 'files are'} in OneDrive and not really on this drive. "
+                "Get those first."}
+    if by["partly"]:
+        return {"state": "change", "title": "You can move, with a change", "say": f"{names(by['partly'])} will be different on XORA. See how below, and try your most important job first."}
+    if need:
+        new = [a["name"] for a in need if not a["tested"]]
+        if not new:
+            say = "Everything you said you need works here, and XORA has tested it."
+        else:
+            say = f"Everything you said you need has a version for XORA. We haven't tested {names(new)} ourselves, so do your most important job there once before you let go of the old computer."
+        return {"state": "ready", "title": "You're ready to move", "say": say}
+    return {"state": "ask", "title": "What can't you live without?", "say": "Tap the apps you need every day. They decide if you're ready."} if r["apps"] else {}
+
+
+def counts(r):
+    n, out = r["sum"], []
+    f = sum(k["count"] for k in r["kinds"])
+    out.append(f"{f:,} {'file' if f == 1 else 'files'} ready to move")
+    if r["apps"]:
+        out.append(f"{n['works']} {'app works' if n['works'] == 1 else 'apps work'}, {n['partly']} {'has' if n['partly'] == 1 else 'have'} another way")
+        if n["untested"] or n["no"]:
+            out.append(f"{n['untested']} not tested, {n['no']} won't work")
+    look_at = [w for w in r["work"] if w["group"] != "works"]
+    if look_at:
+        out.append(f"Work files from {len(look_at)} {'app needs' if len(look_at) == 1 else 'apps need'} a look")
+    return out + ["Nothing on the old drive was changed"]
+
+
+def need(name, on):
+    r = get(REPORT)
+    if not any(a["name"] == name for a in r.get("apps", [])):
+        return {"ok": False, "message": "That app isn't in the report."}
+    r["need"] = [n for n in r.get("need", []) if n != name] + ([name] if on else [])
+    put(REPORT, r)
+    return status()
+
+
 def status():
     s, r = get(STATE), get(REPORT)
+    if r:
+        r.update(headline=headline(r), counts=counts(r))
     busy = bool(s.get("pid")) and os.path.exists(f"/proc/{s['pid']}")
     return {"ok": True, "busy": busy, "step": s.get("step", "") if busy else "", "count": s.get("count", 0) if busy else 0,
             "error": s.get("error", "") if not busy else "", "report": {} if busy else r}
@@ -653,10 +713,14 @@ def save(folder):
         return {"ok": False, "message": "There's no report yet."}
     e = html.escape
     rows = lambda items: "".join(f"<tr><td>{e(a)}</td><td>{e(b)}</td><td>{e(c)}</td></tr>" for a, b, c in items)
+    h, top = headline(r), "<ul>" + "".join(f"<li>{e(c)}</li>" for c in counts(r)) + "</ul>"
+    if h and h["state"] != "ask":
+        top = f"<h2>{e(h['title'])}</h2><p>{e(h['say'])}</p><p>You said you need: {e(names(r['need']))}</p>" + top
     page = f"""<!doctype html><meta charset="utf-8"><title>XORA report</title>
 <style>body{{font:16px/1.5 system-ui,sans-serif;max-width:52rem;margin:2rem auto;padding:0 1rem;color:#1b1a22}}td{{padding:.4rem .8rem .4rem 0;vertical-align:top;border-top:1px solid #ddd}}</style>
 <h1>What moves to XORA</h1><p>Made {time.strftime('%B %d, %Y', time.localtime(r['made'])).replace(' 0', ' ')} from {'a ' + r['system'] + ' computer' if r['system'] else 'a folder'},
-for {CHIP} computer with XORA. Nothing on the old drive was changed.</p>
+for {CHIP} computer with XORA.</p>
+{top}
 <h2>Files</h2><table>{rows([(k['name'], f"{k['count']:,}", size(k['size'])) for k in r['kinds']])}</table>
 <p>{f"{r['away']:,} OneDrive files are only online. Download them on the old computer first. " if r['away'] else ''}{f"{r['held']:,} files are managed by OneDrive. Copy them out on the old computer, or download them from OneDrive's website." if r['held'] else ''}</p>
 {'<h2>Your work files</h2><table>' + rows([(w['app'], f"{w['count']:,} files", w['say']) for w in r['work']]) + '</table>' if r['work'] else ''}
@@ -685,6 +749,8 @@ def main(a):
         r = look(x)
     elif c == "status":
         r = status()
+    elif c == "need" and x:
+        r = need(x, a[2:] == ["on"])
     elif c == "save":
         r = save(x)
     elif c == "forget":

@@ -39,7 +39,7 @@ public:
                                          QStringLiteral("phone"), QStringLiteral("phone-sync"),
                                          QStringLiteral("iphone-cable"), QStringLiteral("nearby"),
                                          QStringLiteral("windows-apps"), QStringLiteral("get-apps"),
-                                         QStringLiteral("migrate")};
+                                         QStringLiteral("migrate"), QStringLiteral("speed")};
         if (!allowed.contains(helper)) return;
         auto *p = new QProcess(this);
         connect(p, &QProcess::finished, this, [this, p, tag] {

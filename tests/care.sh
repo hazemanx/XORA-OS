@@ -14,7 +14,7 @@ H=/usr/libexec/xora
 
 care_tests() {
     echo "== Nothing installs by itself ==" >> "${R}"
-    ok "every compiled piece is in the system" "all there" "$(vm 'm=; for f in /usr/bin/ancs-client /usr/bin/uxplay /usr/lib/xora/bin/imsg /usr/lib/xora/scrcpy/scrcpy /usr/libexec/xora/xora-hub /usr/libexec/xora/xora-quicklook /usr/libexec/xora/xora-quickshare /usr/bin/restic; do [ -x $f ] || m="$m $f"; done; if [ -z "$m" ] && ancs-client --version > /dev/null 2>&1; then echo all there; else echo "missing:$m"; fi')"
+    ok "every compiled piece is in the system" "all there" "$(vm 'm=; for f in /usr/bin/ancs-client /usr/bin/uxplay /usr/lib/xora/bin/imsg /usr/lib/xora/scrcpy/scrcpy /usr/libexec/xora/xora-hub /usr/libexec/xora/xora-quicklook /usr/libexec/xora/xora-quickshare /usr/lib/xora/speed /usr/bin/restic; do [ -x $f ] || m="$m $f"; done; if [ -z "$m" ] && ancs-client --version > /dev/null 2>&1; then echo all there; else echo "missing:$m"; fi')"
     for t in rpm-ostreed-automatic.timer flatpak-system-update.timer bootc-fetch-apply-updates.timer; do
         ok "${t} is off" "masked" "$(vm "systemctl is-enabled ${t} 2>&1")"
     done

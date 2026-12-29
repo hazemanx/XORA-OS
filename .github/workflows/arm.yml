@@ -11,7 +11,7 @@ concurrency:
   group: arm-${{ github.ref }}
   cancel-in-progress: true
 permissions:
-  contents: read
+  contents: write
   packages: write
 jobs:
   arm:
@@ -72,3 +72,15 @@ jobs:
           for n in 1 2 3; do sudo podman push -q "$R:preview" && break; sleep 20; done
           # A computer asks without signing in, so check exactly that.
           sudo podman logout ghcr.io; skopeo inspect --no-tags "docker://$R:preview" | jq '{Name,Digest,Created,Labels:.Labels["os.xora.whatsnew"]}'
+      # What changed since the last build that passed, and which part did it.
+      - name: Build report
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo podman run --rm -v "$PWD/tests/report/parts.sh:/p.sh:ro" localhost/xora-os-radxa bash /p.sh > parts.tsv || exit 0
+          SYS="$(sed -n 's/^system total: \([0-9]*\) MB.*/\1/p' shots/result.txt | tail -1)"; DL=0
+          [[ "${{ job.status }}" == success ]] && DL="$(skopeo inspect docker://ghcr.io/hazemanx/xora-os-arm:preview | jq '[.LayersData[].Size] | add / 1000000 | floor')"
+          echo "{\"system_mb\": \"${SYS:-0}\", \"download_mb\": \"${DL:-0}\"}" | tee numbers.json
+          bash tests/report/publish.sh arm numbers.json parts.tsv "$([[ "${{ job.status }}" == success ]] && echo good || echo bad)"
