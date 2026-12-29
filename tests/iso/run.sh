@@ -56,6 +56,7 @@ vm() { python3 "${HERE}/qga.py" exec "${QGA}" "$1" "$2"; }
 answer() { local t=$SECONDS; until python3 "${HERE}/qga.py" ping "${QGA}"; do (( SECONDS - t > $1 )) && return 1; sleep 3; done; UP=$((SECONDS - t)); }
 drive() { python3 "${HERE}/../../.github/scripts/vmctl.py" "$1" "${OUT}"; for f in "${OUT}"/*.ppm; do [[ -e "$f" ]] && convert "$f" "${f%.ppm}.png" && rm -f "$f"; done; }
 
+if [[ -z "${RESUME_DISK:-}" ]]; then   # (or go on with a disk an earlier test installed)
 echo "== 1. Start from the USB drive"
 start usb
 for i in 1 2 3 4 5 6; do sleep 5; shot "1-usb-start-${i}"; done
@@ -133,6 +134,8 @@ cat "${OUT}/disk.txt"
 grep -qE 'xora-os-(pc|arm):preview' "${OUT}/disk.txt" && ok "XORA is on the disk and gets updates from its own source" || bad "no XORA install found on the disk"
 
 (( UNDONE )) && { note "nothing to start: the install never finished (written $(du -m "${W}/disk.qcow2" | cut -f1) MB)"; exit 1; }
+
+else mv "${RESUME_DISK}/disk.qcow2" "${RESUME_DISK}/vars.fd" "${W}/"; note "using an installed disk from an earlier run"; fi
 
 echo "== 5. Unplug the USB and start the computer"
 start disk
