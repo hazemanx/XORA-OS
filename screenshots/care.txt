@@ -39,7 +39,7 @@ PASS  they're on the drive
 == Archive ==
 PASS  moved off this computer
 PASS  it's on the drive
-INFO  room on this computer: 15972 MB before, 16926 MB after
+INFO  room on this computer: 15954 MB before, 16907 MB after
 PASS  the space really is free
 == Locked backups ==
 PASS  open before
@@ -64,7 +64,7 @@ PASS  the archive is still there and comes back
 PASS  every file is identical
 PASS  a photo deleted from the phone is still on the drive
 PASS  delete an archive
-INFO  most memory a backup used: 101 MB (ceiling 250)
+INFO  most memory a backup used: 100 MB (ceiling 250)
 PASS  backups stay light on memory
 PASS  no index kept on this computer
 PASS  says the drive is gone
@@ -96,6 +96,10 @@ PASS  the installed app runs
 PASS  nothing runs when no Windows app is open
 PASS  removes cleanly
 PASS  leaves nothing behind
+FAIL  Speed Test scores this computer (wanted: "name": "One core"; got: {"ok": true, "busy": false, "step": "", "error": "", "computer": {"name": "QEMU Standard PC (Q35 + ICH9, 2009)", "chip": "AMD EPYC 9V74 80-Core Processor", "cores": 4, "memory_gb": 4}, "battery": false, "song": false, "waiting": false, "goals": [], "jobs": [], "when": 0, "bar": "Apple M1: worked out from rented M1 Macs running at 2.4 to 2.9 GHz, for the 3.2 GHz a real one reaches, 2026-12-28"})
+FAIL  Speed Test times start-up (wanted: "name": "Start-up"; got: {"ok": true, "busy": false, "step": "", "error": "", "computer": {"name": "QEMU Standard PC (Q35 + ICH9, 2009)", "chip": "AMD EPYC 9V74 80-Core Processor", "cores": 4, "memory_gb": 4}, "battery": false, "song": false, "waiting": false, "goals": [], "jobs": [], "when": 0, "bar": "Apple M1: worked out from rented M1 Macs running at 2.4 to 2.9 GHz, for the 3.2 GHz a real one reaches, 2026-12-28"})
+FAIL  Speed Test times opening Files (wanted: "name": "Opening Files"; got: {"ok": true, "busy": false, "step": "", "error": "", "computer": {"name": "QEMU Standard PC (Q35 + ICH9, 2009)", "chip": "AMD EPYC 9V74 80-Core Processor", "cores": 4, "memory_gb": 4}, "battery": false, "song": false, "waiting": false, "goals": [], "jobs": [], "when": 0, "bar": "Apple M1: worked out from rented M1 Macs running at 2.4 to 2.9 GHz, for the 3.2 GHz a real one reaches, 2026-12-28"})
+PASS  Speed Test leaves nothing running
 == A real update, and going back ==
 INFO  the published image is public (real computers can update)
 PASS  finds the new version
