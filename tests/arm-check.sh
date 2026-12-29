@@ -21,6 +21,8 @@ miss="$(ldd /usr/lib/xora/scrcpy/scrcpy /usr/libexec/xora/xora-hub | grep "not f
 for t in rpm-ostreed-automatic.timer flatpak-system-update.timer bootc-fetch-apply-updates.timer; do
     [[ "$(systemctl is-enabled $t 2>&1)" == masked ]] && echo "yes  $t off" || { echo "NO   $t could install by itself"; bad=1; }
 done
+want /etc/.pwd.lock "Password lock file"
+want /usr/lib/tmpfiles.d/xora-accounts.conf "Password file labels (without them nobody can sign in)"
 want /usr/bin/firefox Browser
 want /usr/bin/ffmpeg ffmpeg
 want /usr/share/kwin/scripts/xora-snap "Snap picker"
