@@ -96,7 +96,7 @@ def launches():
     """Click to window, for a few light apps. The window manager says when."""
     js = os.path.join(os.path.dirname(STATE), "xora-speed.js")
     with open(js, "w") as f:
-        f.write('workspace.windowAdded.connect((w) => { if (w.normalWindow) print("XORASPEED " + w.resourceClass); });')
+        f.write('workspace.windowAdded.connect((w) => { if (w.normalWindow) console.warn("XORASPEED " + w.resourceClass); });')
     bus = ["busctl", "--user", "call", "org.kde.KWin", "/Scripting", "org.kde.kwin.Scripting"]
     sh(*bus, "unloadScript", "s", "xora-speed")
     if not sh(*bus, "loadScript", "ss", js, "xora-speed"):

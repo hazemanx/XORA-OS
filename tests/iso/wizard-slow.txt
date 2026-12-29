@@ -1,0 +1,31 @@
+# The welcome screens on a slow, emulated computer: look before every step.
+key shift
+wait 20
+steady 300
+shot 8a-welcome
+press 300 key ret
+shot 8b-language
+press 300 click 954 735
+shot 8c-keyboard
+press 300 click 954 735
+click 783 500
+wait 15
+type Test Person
+wait 25
+click 783 572
+wait 15
+type xora-test-1
+wait 25
+click 783 608
+wait 15
+type xora-test-1
+wait 25
+shot 8d-about-you
+press 300 click 954 735
+shot 8e-hostname
+press 300 click 954 735
+shot 8f-time
+press 300 click 954 735
+shot 8g-completed
+press 300 click 954 735
+shot 8h-after-finish

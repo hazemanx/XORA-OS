@@ -11,6 +11,9 @@ Tour lines (coordinates are screen pixels on the 1440x900 test screen):
   hold K / release K  keep a key down (e.g. hold meta_l ... release meta_l)
   type TEXT           type the rest of the line; \n presses Enter, \t Tab
   wait S              pause S seconds
+  steady S            wait until the screen stops changing (S seconds at most)
+  press S click X Y   do it, then wait until a new page is up; try again, at most
+  press S key K       three times, S seconds each. For slow, emulated computers.
   shot NAME           save a picture as NAME.ppm
   # ...               comment
 """
@@ -66,6 +69,41 @@ def type_text(text):
         keys(combo, True); time.sleep(0.02); keys(list(reversed(combo)), False); time.sleep(0.03)
 
 shots_dir = sys.argv[2]
+
+def look():
+    qmp("screendump", filename=f"{shots_dir}/.look"); time.sleep(0.5)
+    with open(f"{shots_dir}/.look", "rb") as p:
+        return p.read()[15:]
+
+def moved(a, b):
+    """Pixels that differ. A blinking cursor is 20, a new setup page 12,000 or more."""
+    if len(a) != len(b):
+        return 1 << 30
+    return sum(1 for i in range(0, len(a) - 2, 3) if a[i:i+3] != b[i:i+3] and abs(a[i] - b[i]) + abs(a[i+1] - b[i+1]) + abs(a[i+2] - b[i+2]) > 40)
+
+def steady(limit):
+    end, a = time.time() + limit, look()
+    while time.time() < end:
+        time.sleep(8); b = look()
+        if moved(a, b) < 300:
+            return b
+        a = b
+    print("  still changing", flush=True); return a
+
+def press(limit, what):
+    before = steady(limit)
+    for n in range(3):
+        if what[0] == "click":
+            pos(what[1], what[2]); time.sleep(3); btn(True); time.sleep(0.3); btn(False)
+        else:
+            keys(what[1:], True); time.sleep(0.3); keys(what[1:], False)
+        end = time.time() + limit
+        while time.time() < end:
+            time.sleep(5)
+            if moved(before, look()) > 8000:
+                steady(limit); print(f"  new page (try {n + 1})", flush=True); return
+    print("  NO new page", flush=True)
+
 for line in open(sys.argv[1]):
     p = line.split()
     if not p or p[0].startswith("#"):
@@ -93,6 +131,10 @@ for line in open(sys.argv[1]):
         type_text(line.rstrip("\n").split(" ", 1)[1] if " " in line.strip() else "")
     elif c == "wait":
         time.sleep(float(a[0]))
+    elif c == "steady":
+        steady(float(a[0]))
+    elif c == "press":
+        press(float(a[0]), a[1:])
     elif c == "shot":
         qmp("screendump", filename=f"{shots_dir}/{a[0]}.ppm")
         time.sleep(0.3)

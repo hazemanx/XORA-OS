@@ -8,14 +8,19 @@ sudo podman run --rm --privileged --pid=host --security-opt label=type:unconfine
 sudo chown "$(id -u)" disk.raw; cp /usr/share/AAVMF/AAVMF_VARS.fd vars.fd
 qemu-system-aarch64 -machine virt -accel tcg,thread=multi -cpu max,pauth-impdef=on -smp 4 -m 8192 -drive if=pflash,format=raw,readonly=on,file=/usr/share/AAVMF/AAVMF_CODE.fd -drive if=pflash,format=raw,file=vars.fd \
   -drive file=disk.raw,format=raw,if=virtio,cache=unsafe -device virtio-gpu-pci,xres=1440,yres=900 -device qemu-xhci -device usb-tablet -device usb-kbd \
-  -nic user,model=virtio-net-pci,hostfwd=tcp::2222-:22 -monitor unix:/tmp/mon.sock,server,nowait -display none -serial "file:$OUT/serial.log" -daemonize || exit 1
+  -nic user,model=virtio-net-pci,hostfwd=tcp::2222-:22 -monitor unix:/tmp/mon.sock,server,nowait -qmp unix:/tmp/qmp.sock,server,nowait -display none -serial "file:$OUT/serial.log" -daemonize || exit 1
 shot() { echo "screendump /tmp/s.ppm" | socat -t 5 - UNIX-CONNECT:/tmp/mon.sock > /dev/null; sleep 3; convert /tmp/s.ppm "$OUT/$1.png"; }
 vm() { ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=30 root@localhost "$@"; }
 for _ in $(seq 60); do vm true && break; sleep 10; done
 set +x
-for m in 0 1 2 4 6 9 12 16; do
-  while (( SECONDS < ${T0:=$SECONDS} + m * 60 )); do sleep 2; done
-  shot "$m-min"; echo "== $m min"; vm 'uptime; systemctl list-jobs --no-pager | head; for u in plasma-setup plasmalogin getty@tty1; do echo "$u $(systemctl is-active $u) $(systemctl show -p Result,NRestarts,ExecMainStatus --value $u | xargs)"; done; loginctl --no-legend; ps -eo pid,etimes,time,user,args | grep -E "plasma|kwin|login" | grep -v grep | cut -c1-150'
-done
-vm 'systemctl get-default; ls -l /etc/systemd/system/default.target; journalctl -b --no-pager -u plasma-setup -u plasmalogin -u user@.service | tail -60; journalctl -b --no-pager | grep -iE "plasma|kwin|drm|timed out|coredump|segfault|selinux|avc" | tail -120; coredumpctl --no-pager list | tail' > "$OUT/journal.txt" 2>&1
+state() { uptime; vm 'uptime; systemctl list-jobs --no-pager | head -5; loginctl --no-legend; ps -eo pid,etimes,time,user,args | grep -E "plasma|kwin|login" | grep -v grep | cut -c1-150'; }
+drive() { python3 .github/scripts/vmctl.py "$1" "$OUT"; rm -f "$OUT/.look"; for f in "$OUT"/*.ppm; do [[ -e "$f" ]] && convert "$f" "${f%.ppm}.png" && rm -f "$f"; done; }
+signed() { vm 'loginctl list-sessions --no-legend | grep -E "^ *[0-9a-z]+ +1000 +[a-z]+ +seat0 .*user"' > /dev/null; }
+for _ in $(seq 60); do vm 'pgrep -f plasma-setup > /dev/null && loginctl --no-legend | grep -q seat0' && break; sleep 10; done; sleep 240; state
+drive tests/iso/wizard-slow.txt; state; echo "account: $(vm "getent passwd 1000")"
+for i in 1 2 3 4; do signed && break; drive tests/iso/sign-in-slow.txt; cp "$OUT/8i-sign-in.png" "$OUT/8i-sign-in-$i.png"; done
+if signed; then echo "ok    signed in"; else echo "FAIL  not signed in"; fi
+for m in 1 2 3 4; do sleep 150; shot "9-desktop-$m"; done; state
+vm 'free -m; ps -eo user,args | grep -c "^[^ ]* */usr/bin/plasmashell"'
+vm 'systemctl get-default; ls -l /etc/systemd/system/default.target; journalctl -b --no-pager -u plasma-setup -u plasmalogin -u user@.service | tail -60; journalctl -b --no-pager | grep -iE "plasma|kwin|timed out|coredump|segfault|selinux|avc" | tail -120; coredumpctl --no-pager list | tail' > "$OUT/journal.txt" 2>&1
 vm 'poweroff'; exit 0
