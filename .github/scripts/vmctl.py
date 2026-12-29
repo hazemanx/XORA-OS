@@ -17,7 +17,7 @@ Tour lines (coordinates are screen pixels on the 1440x900 test screen):
   shot NAME           save a picture as NAME.ppm
   # ...               comment
 """
-import json, socket, sys, time
+import json, os, socket, sys, time
 
 W, H = 1440, 900
 sock = socket.socket(socket.AF_UNIX)
@@ -68,7 +68,7 @@ def type_text(text):
         else: continue
         keys(combo, True); time.sleep(0.02); keys(list(reversed(combo)), False); time.sleep(0.03)
 
-shots_dir = sys.argv[2]
+shots_dir = os.path.abspath(sys.argv[2])
 
 def look():
     qmp("screendump", filename=f"{shots_dir}/.look"); time.sleep(0.5)

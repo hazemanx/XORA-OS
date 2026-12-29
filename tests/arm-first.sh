@@ -1,5 +1,5 @@
 #!/bin/bash
-# The first start of an installed ARM XORA (the setup screens), on its own: no
+# The first start of an installed ARM XORA (the setup screens), on its own: no Then sets up an account and signs in.
 # installer, so it takes minutes instead of hours. Emulated.   arm-first.sh OUT
 set -x; OUT="$1"; mkdir -p "$OUT" test; IMG=ghcr.io/hazemanx/xora-os-arm:preview
 sudo podman pull -q "$IMG"; ssh-keygen -q -t ed25519 -N "" -f test/key; truncate -s 24G disk.raw
