@@ -143,6 +143,12 @@ if (( SLOW > 1 )); then   # emulated: the setup screens need about ten minutes t
 fi
 nap 40; shot 7-first-screen
 [[ -f "${HERE}/wizard.txt" ]] && { if (( SLOW > 1 )); then awk '/^wait /{print "wait", $2*12; next} {print}' "${HERE}/wizard.txt" > "${W}/wizard.txt"; else cp "${HERE}/wizard.txt" "${W}/"; fi; drive "${W}/wizard.txt"; }
+SIGNED() { vm 60 'loginctl list-sessions --no-legend | grep -E "^ *[0-9a-z]+ +1000 +[a-z]+ +seat0 .*user"' > /dev/null; }
+if (( SLOW > 1 )) && [[ -f "${HERE}/wizard.txt" ]]; then   # emulated: the sign-in screen can come long after the last page
+    for i in 1 2 3 4 5 6; do SIGNED && break
+        printf '%s\n' "key shift" "wait 45" "shot 8h-sign-in-${i}a" "key ctrl a" "type xora-test-1" "wait 15" "shot 8h-sign-in-${i}b" "key ret" "wait 240" > "${W}/sign.txt"; drive "${W}/sign.txt"; done
+    SIGNED && nap 60
+fi
 vm 90 'mokutil --sb-state; systemctl get-default; ls -l /etc/systemd/system/default.target; bootc status; systemctl --failed --no-pager; cat /etc/fstab; systemd-analyze; free -m; df -h / /var /boot; ls -l /etc/plasma-setup-done; getent passwd | tail -3; ls /var/home; loginctl list-sessions; cat /etc/os-release | head -4; hostname' > "${OUT}/installed.txt" 2>&1
 cat "${OUT}/installed.txt"
 if [[ -f "${HERE}/wizard.txt" ]]; then
