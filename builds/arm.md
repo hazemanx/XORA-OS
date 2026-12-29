@@ -1,12 +1,12 @@
-# ARM build 32: passed
+# ARM build 33: passed
 
-2026-12-29 07:33 UTC, version `4fb5fb2`, compared with build 31 (`27d3247`), the last one that passed.
+2026-12-29 21:40 UTC, version `a5d0615`, compared with build 32 (`4fb5fb2`), the last one that passed.
 
 Nothing unusual.
 
 | | Now | Last good | Change | Usual (middle of the last 5) |
 |---|---|---|---|---|
-| Installed size | 4,650 MB | 4,686 MB | -36 MB | 4,686 MB |
+| Installed size | 4,700 MB | 4,650 MB | +50 MB | 4,672 MB |
 
 Power use isn't measured: that needs a real computer. Changes without an arrow are normal wobble of the test computer.
 
