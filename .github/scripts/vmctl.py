@@ -122,7 +122,7 @@ for line in open(sys.argv[1]):
     elif c == "wait":
         time.sleep(float(a[0]))
     elif c == "reach":
-        words, _, act = line.split(None, 2)[2].partition("|")
+        words, _, act = line.split(None, 2)[2].partition(" | ")
         reach(float(a[0]), words.strip(), act.split())
     elif c == "shot":
         qmp("screendump", filename=f"{shots_dir}/{a[0]}.ppm")

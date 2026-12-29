@@ -3,7 +3,7 @@ name: ARM first start
 on:
   push:
     branches: [recipes]
-    paths: ['.github/workflows/arm-first.yml', 'tests/arm-first.sh', 'tests/iso/*-slow.txt']
+    paths: ['.github/workflows/arm-first.yml', 'tests/arm-first.sh', 'tests/iso/*-slow.txt', '.github/scripts/vmctl.py']
 permissions: {contents: write, packages: read}
 jobs:
   first:

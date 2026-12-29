@@ -20,7 +20,7 @@ for _ in $(seq 60); do vm 'pgrep -f plasma-setup > /dev/null && loginctl --no-le
 drive tests/iso/wizard-slow.txt || { shot 8z-stuck; echo "FAIL  stuck in the setup screens"; }; state; echo "account: $(vm "getent passwd 1000")"
 for i in 1 2 3 4; do signed && break; drive tests/iso/sign-in-slow.txt; cp "$OUT/8i-sign-in.png" "$OUT/8i-sign-in-$i.png"; done
 if signed; then echo "ok    signed in"; else echo "FAIL  not signed in"; fi
-for m in 1 2 3 4; do sleep 150; shot "9-desktop-$m"; done; state
+drive tests/iso/desktop-slow.txt && echo "ok    the desktop is up" || { shot 9z-stuck; echo "FAIL  no desktop to see"; }; state
 vm 'free -m; ps -eo user,args | grep -c "^[^ ]* */usr/bin/plasmashell"'
 vm 'systemctl get-default; ls -l /etc/systemd/system/default.target; journalctl -b --no-pager -u plasma-setup -u plasmalogin -u user@.service | tail -60; journalctl -b --no-pager | grep -iE "plasma|kwin|timed out|coredump|segfault|selinux|avc" | tail -120; coredumpctl --no-pager list | tail' > "$OUT/journal.txt" 2>&1
 vm 'poweroff'; exit 0

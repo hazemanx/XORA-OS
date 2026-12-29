@@ -27,5 +27,5 @@ reach 900 Time and Date | click 954 735
 shot 8f-time
 reach 900 Completed | click 954 735
 shot 8g-completed
-reach 900 day, [a-z]+ [0-9]+ | click 954 735
+reach 900 day, .*20[0-9][0-9] | click 954 735
 shot 8h-after-finish
