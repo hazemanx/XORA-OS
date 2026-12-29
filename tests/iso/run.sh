@@ -138,12 +138,19 @@ echo "== 5. Unplug the USB and start the computer"
 start disk
 for i in 1 2 3 4 5 6 7 8; do sleep 5; shot "6-first-start-${i}"; done
 answer $((240 * SLOW)) && ok "the installed computer starts by itself (Secure Boot on)" || bad "the installed computer didn't answer"
+# Shut down properly, so the disk's own log is complete.
+shutdown_() { qmp '{"execute":"system_powerdown"}' || true; for _ in $(seq 36); do kill -0 "$(cat "${W}/pid" 2>/dev/null)" 2>/dev/null || return 0; sleep 5; done; stop; }
 SIGNED() { vm 60 'loginctl list-sessions --no-legend | grep -E "^ *[0-9a-z]+ +1000 +[a-z]+ +seat0 .*user"' > /dev/null; }
 if (( SLOW > 1 )); then   # emulated: read the screen before every step
     for _ in $(seq 60); do vm 60 'loginctl list-sessions --no-legend | grep seat0' && break; sleep 20; done
     drive "${HERE}/wizard-slow.txt"
-    for _ in 1 2 3 4; do SIGNED && break; drive "${HERE}/sign-in-slow.txt"; done
-    drive "${HERE}/desktop-slow.txt"
+    signin() { local i; for i in 1 2 3; do SIGNED && return 0; drive "${HERE}/sign-in-slow.txt"; for f in 8i-sign-in 8j-after-enter; do cp "${OUT}/$f.png" "${OUT}/$f-$1$i.png"; done; done; SIGNED; }
+    if ! signin a; then   # is it only the first time?
+        note "couldn't sign in; starting the computer again"
+        shutdown_; start disk; answer $((240 * SLOW)); printf 'reach 3000 day, .*20[0-9][0-9] | key shift\n' > "${W}/again.txt"; drive "${W}/again.txt"
+        signin b && note "signed in after starting again"
+    fi
+    SIGNED && drive "${HERE}/desktop-slow.txt"
 else
     nap 40; shot 7-first-screen; drive "${HERE}/wizard.txt"
 fi
@@ -155,6 +162,15 @@ if [[ -f "${HERE}/wizard.txt" ]]; then
     vm 60 'loginctl list-sessions --no-legend | grep -E "^ *[0-9a-z]+ +1000 +[a-z]+ +seat0 .*user"' && ok "account made in the welcome screens, and the desktop is up" || bad "didn't reach the desktop on the installed computer"
     (( SLOW > 1 )) || nap 60; shot 9-installed-desktop
 fi
-stop
+shutdown_
+if (( BAD )); then   # what the computer itself says about it
+    sudo qemu-nbd -r -c /dev/nbd0 "${W}/disk.qcow2"; sleep 3; mkdir -p "${W}/m"
+    for p in /dev/nbd0p*; do sudo mount -o ro,rescue=nologreplay "$p" "${W}/m" 2> /dev/null || sudo mount -o ro "$p" "${W}/m" 2> /dev/null || continue
+        while read -r j; do echo "== $p ${j#"${W}/m"}"; sudo journalctl -D "$j" --no-pager -o short 2>&1 | grep -aiE 'plasmalogin|pam|user@1000|testperson|startplasma|avc|denied|remount|home|login|coredump|setup' | tail -500; done < <(sudo find "${W}/m" -type d -path '*/log/journal') >> "${OUT}/sign-in-log.txt" 2>&1
+        sudo find "${W}/m" -path '*/log/audit/audit.log' -exec tail -n 300 {} + >> "${OUT}/audit.txt" 2> /dev/null
+        sudo umount "${W}/m"; done
+    sudo qemu-nbd -d /dev/nbd0 > /dev/null; sleep 2
+    [[ -n "${KEEP_DISK:-}" ]] && { mkdir -p "${KEEP_DISK}"; mv "${W}/disk.qcow2" "${W}/vars.fd" "${KEEP_DISK}/"; }
+fi
 [[ "$(sha256sum < "${W}/old.img")" == "${OLD}" ]] && ok "the old drive is byte for byte the same, after all of this" || bad "something changed on the old drive"
 exit "${BAD}"
