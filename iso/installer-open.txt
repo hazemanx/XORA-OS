@@ -1,41 +1,41 @@
-06:03:44,638 INF main: Found a kickstart file: /usr/share/anaconda/interactive-defaults.ks
-06:03:44,651 INF startup_utils: Parsing kickstart: /usr/share/anaconda/interactive-defaults.ks
-06:03:44,754 WRN kickstart: Command bootc will be parsed in DBus module.
-06:03:44,755 WRN kickstart: Command bootloader will be parsed in DBus module.
-06:03:44,780 DBG payload.rpmostreepayload: The flatpak source is not available.
-06:03:44,789 DBG anaconda: setting display mode to GUI
-06:03:44,794 DBG localization: setting locale to: en_US.UTF-8
-06:03:44,803 INF core.threads: Running Thread: AnaWaitForConnectingNMThread (140322084484800)
-06:03:44,803 DBG anaconda: changing display mode from GUI to GUI
-06:03:44,804 INF anaconda: Display mode is set to 'interactive graphical mode'.
-06:03:44,814 INF startup_utils: check_memory(): total:8014, needed:320
-06:03:44,814 INF startup_utils: check_memory(): total:8014, graphical:410
-06:03:44,819 INF network: got 0 NTP servers from DHCP
-06:03:44,824 INF core.threads: Thread Done: AnaWaitForConnectingNMThread (140322084484800)
-06:03:44,858 DBG core.storage: LABEL=OEMDRV matches [] for devicetree=None and disks_only=True
-06:03:44,859 INF core.threads: Running Thread: AnaStorageThread (140322084484800)
-06:03:44,866 INF core.threads: Running Thread: AnaTimeInitThread (140322061379264)
-06:03:44,890 DBG payload.manager: Restarting payload thread
-06:03:44,891 INF core.threads: Running Thread: AnaPayloadRestartThread (140322052986560)
-06:03:44,891 INF startup_utils: Geolocation is enabled.
-06:03:44,893 INF core.threads: Running Thread: AnaPayloadThread (140322044593856)
-06:03:44,894 INF core.threads: Thread Done: AnaPayloadRestartThread (140322052986560)
-06:03:44,899 DBG startup_utils: Skip the time synchronization.
-06:03:45,320 INF startup_utils: Geoloc: using timezone determined by geolocation
-06:03:45,322 INF startup_utils: Geoloc: skipping locale because of use_geolocation configuration
-06:03:45,322 DBG ui.webui: Waiting for all threads to finish...
-06:03:45,323 DBG core.threads: Waiting for thread AnaStorageThread to exit
-06:03:45,380 INF core.threads: Thread Done: AnaStorageThread (140322084484800)
-06:03:45,381 DBG core.threads: Waiting for thread AnaTimeInitThread to exit
-06:03:45,391 INF core.threads: Thread Done: AnaPayloadThread (140322044593856)
-06:03:55,410 INF core.threads: Thread Done: AnaTimeInitThread (140322061379264)
-06:03:55,410 DBG core.threads: Waiting for thread AnaPayloadThread to exit
-06:03:55,410 DBG ui.webui: web-ui: starting cockpit web view
-06:03:55,411 DBG ui.webui: web-ui: watching webui-desktop pid on live environment
-06:03:55,412 WRN misc: /usr/lib64/python3.14/site-packages/gi/overrides/GLib.py:959: PyGIDeprecationWarning: Calling child_watch_add without priority as first argument is deprecated
+20:28:07,255 INF main: Found a kickstart file: /usr/share/anaconda/interactive-defaults.ks
+20:28:07,268 INF startup_utils: Parsing kickstart: /usr/share/anaconda/interactive-defaults.ks
+20:28:07,396 WRN kickstart: Command bootc will be parsed in DBus module.
+20:28:07,397 WRN kickstart: Command bootloader will be parsed in DBus module.
+20:28:07,423 DBG payload.rpmostreepayload: The flatpak source is not available.
+20:28:07,433 DBG anaconda: setting display mode to GUI
+20:28:07,439 DBG localization: setting locale to: en_US.UTF-8
+20:28:07,449 INF core.threads: Running Thread: AnaWaitForConnectingNMThread (140216492119744)
+20:28:07,449 DBG anaconda: changing display mode from GUI to GUI
+20:28:07,449 INF anaconda: Display mode is set to 'interactive graphical mode'.
+20:28:07,464 INF startup_utils: check_memory(): total:8014, needed:320
+20:28:07,464 INF startup_utils: check_memory(): total:8014, graphical:410
+20:28:07,470 INF network: got 0 NTP servers from DHCP
+20:28:07,475 INF core.threads: Thread Done: AnaWaitForConnectingNMThread (140216492119744)
+20:28:07,534 DBG core.storage: LABEL=OEMDRV matches [] for devicetree=None and disks_only=True
+20:28:07,535 INF core.threads: Running Thread: AnaStorageThread (140216492119744)
+20:28:07,543 INF core.threads: Running Thread: AnaTimeInitThread (140216466732736)
+20:28:07,565 DBG payload.manager: Restarting payload thread
+20:28:07,565 INF core.threads: Running Thread: AnaPayloadRestartThread (140216119588544)
+20:28:07,565 INF startup_utils: Geolocation is enabled.
+20:28:07,565 INF core.threads: Running Thread: AnaPayloadThread (140216111195840)
+20:28:07,566 INF core.threads: Thread Done: AnaPayloadRestartThread (140216119588544)
+20:28:07,573 DBG startup_utils: Skip the time synchronization.
+20:28:07,998 INF startup_utils: Geoloc: using timezone determined by geolocation
+20:28:08,000 INF startup_utils: Geoloc: skipping locale because of use_geolocation configuration
+20:28:08,000 DBG ui.webui: Waiting for all threads to finish...
+20:28:08,000 DBG core.threads: Waiting for thread AnaStorageThread to exit
+20:28:08,269 INF core.threads: Thread Done: AnaStorageThread (140216492119744)
+20:28:08,270 DBG core.threads: Waiting for thread AnaTimeInitThread to exit
+20:28:08,296 INF core.threads: Thread Done: AnaPayloadThread (140216111195840)
+20:28:18,346 INF core.threads: Thread Done: AnaTimeInitThread (140216466732736)
+20:28:18,346 DBG core.threads: Waiting for thread AnaPayloadThread to exit
+20:28:18,346 DBG ui.webui: web-ui: starting cockpit web view
+20:28:18,349 DBG ui.webui: web-ui: watching webui-desktop pid on live environment
+20:28:18,352 WRN misc: /usr/lib64/python3.14/site-packages/gi/overrides/GLib.py:959: PyGIDeprecationWarning: Calling child_watch_add without priority as first argument is deprecated
   warnings.warn(
 
-06:03:55,413 WRN misc: /usr/lib64/python3.14/site-packages/gi/events.py:803: DeprecationWarning: 'asyncio.AbstractEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+20:28:18,355 WRN misc: /usr/lib64/python3.14/site-packages/gi/events.py:803: DeprecationWarning: 'asyncio.AbstractEventLoopPolicy' is deprecated and slated for removal in Python 3.16
   AbstractEventLoopPolicy = getattr(asyncio, "AbstractEventLoopPolicy", object)
 
 
