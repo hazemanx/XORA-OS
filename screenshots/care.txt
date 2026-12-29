@@ -39,7 +39,7 @@ PASS  they're on the drive
 == Archive ==
 PASS  moved off this computer
 PASS  it's on the drive
-INFO  room on this computer: 15961 MB before, 16915 MB after
+INFO  room on this computer: 15953 MB before, 16906 MB after
 PASS  the space really is free
 == Locked backups ==
 PASS  open before
@@ -98,7 +98,7 @@ PASS  removes cleanly
 PASS  leaves nothing behind
 PASS  Speed Test scores this computer
 PASS  Speed Test times start-up
-FAIL  Speed Test times opening Files (wanted: "name": "Opening Files"; got: {"ok": true, "busy": false, "step": "", "error": "", "computer": {"name": "QEMU Standard PC (Q35 + ICH9, 2009)", "chip": "AMD EPYC 7763 64-Core Processor", "cores": 4, "memory_gb": 4}, "battery": false, "song": false, "waiting": false, "goals": [{"name": "One core", "value": "743", "good": false, "goal": "1,000, like an M1"}, {"name": "All cores", "value": "2,032", "good": null, "goal": "1,000 is )
+PASS  Speed Test times opening Files
 PASS  Speed Test leaves nothing running
 == A real update, and going back ==
 INFO  the published image is public (real computers can update)
