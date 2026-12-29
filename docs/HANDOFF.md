@@ -391,3 +391,14 @@ real AirDrop study (OpenDrop) with a lawyer's check.
   and on the run's own page. It never fails a build; `budget.json` does that.
 - Migration's report starts with one plain line ("You're ready to move", "Don't
   switch yet"). Only the apps someone taps as must-haves decide it.
+
+## Speed Test (2026-12-28)
+- `build_files/speed/speed.c` is the engine: the same C, `clang -O2`, on every
+  machine. Built in the `nearby` stage, installed as `/usr/lib/xora/speed`.
+  `/usr/libexec/xora/speed` runs it and measures start-up, app opening, memory,
+  battery, sleep and an FL Studio export. Nothing runs unless someone asks.
+- 1,000 = one M1 core at 3.2 GHz (`speed-machines.json`). GitHub's rented M1s run
+  slower (2.4 to 2.9 GHz), so the bar is worked out per GHz by `speed-m1.yml`.
+  It's an estimate: replace it once a real MacBook has run `speed.c`.
+- FL Studio export on the rented PC: 429 s and 422 s for the same song.
+- Not tried yet: a real battery, real sleep, real heat, any real computer.

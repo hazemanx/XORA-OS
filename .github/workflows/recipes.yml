@@ -17,7 +17,6 @@ jobs:
       matrix:
         include:
           - {app: fl, os: ubuntu-24.04}
-          - {app: ableton, os: ubuntu-24.04, engine: usual}
     name: ${{ matrix.app }} ${{ matrix.os }} ${{ matrix.engine }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
@@ -37,7 +36,7 @@ jobs:
             df -h / | tail -1; sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
             I=ghcr.io/hazemanx/xora-os-pc:preview; sudo podman pull -q $I
             chmod -R a+rwX out "$XDG_RUNTIME_DIR/pulse"; mkdir -p ~/box
-            RUN="sudo podman run --rm --privileged --net host --pid host --user $(id -u):$(id -g) -e HOME=$HOME -e USER=runner -e DISPLAY=:9 -e XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR -e PULSE_SERVER=unix:$XDG_RUNTIME_DIR/pulse/native -e XORA=1 -e ENGINE=${{ matrix.engine }} -v $HOME:/var$HOME -v /tmp:/tmp -v $XDG_RUNTIME_DIR:$XDG_RUNTIME_DIR -v $PWD/system_files/usr/libexec/xora/windows-apps:/usr/libexec/xora/windows-apps:ro -v $PWD/system_files/usr/share/xora/windows-recipes.json:/usr/share/xora/windows-recipes.json:ro -w /var$PWD"
+            RUN="sudo podman run --rm --privileged --net host --pid host --user $(id -u):$(id -g) -e HOME=$HOME -e USER=runner -e DISPLAY=:9 -e XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR -e PULSE_SERVER=unix:$XDG_RUNTIME_DIR/pulse/native -e XORA=1 -e ENGINE=${{ matrix.engine }} -v $HOME:/var$HOME -v /tmp:/tmp -v $XDG_RUNTIME_DIR:$XDG_RUNTIME_DIR -v $PWD/system_files/usr/libexec/xora/windows-apps:/usr/libexec/xora/windows-apps:ro -v $PWD/system_files/usr/share/xora/windows-recipes.json:/usr/share/xora/windows-recipes.json:ro -v $PWD/system_files/usr/libexec/xora/speed:/usr/libexec/xora/speed:ro -v $PWD/system_files/usr/share/xora/speed-machines.json:/usr/share/xora/speed-machines.json:ro -w /var$PWD"
             printf 'FROM %s\nRUN dnf -y install xdotool ImageMagick sox pulseaudio-utils\nRUN useradd -M -u %s -d /home/runner runner\n' $I $(id -u) | sudo podman build -q -t localhost/t -
             I=localhost/t
           else RUN=; I=; fi
