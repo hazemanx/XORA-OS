@@ -1,138 +1,135 @@
 graphical.target
 ls: cannot access '/etc/systemd/system/default.target': No such file or directory
-Dec 29 09:11:48 xora systemd[1]: Starting plasma-setup.service - Plasma Setup - Out-of-Box / First-Run setup wizard...
-Dec 29 09:11:48 xora plasma-setup-bootutil[1878]: Plasma Setup Boot Utility started.
-Dec 29 09:11:48 xora plasma-setup-bootutil[1878]: Removed empty autologin group from SDDM configuration.
-Dec 29 09:11:48 xora plasma-setup-bootutil[1878]: Display Manager autologin configuration written successfully.
-Dec 29 09:11:48 xora systemd[1]: plasma-setup.service: Deactivated successfully.
-Dec 29 09:11:48 xora systemd[1]: Finished plasma-setup.service - Plasma Setup - Out-of-Box / First-Run setup wizard.
-Dec 29 09:11:48 xora systemd[1]: Starting plasmalogin.service - Plasma Login Manager...
-Dec 29 09:11:49 xora systemd[1]: Started plasmalogin.service - Plasma Login Manager.
-Dec 29 09:11:51 xora plasmalogin-helper[1955]: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Dec 29 09:57:15 xora systemd[1]: Starting plasma-setup.service - Plasma Setup - Out-of-Box / First-Run setup wizard...
+Dec 29 09:57:15 xora plasma-setup-bootutil[1871]: Plasma Setup Boot Utility started.
+Dec 29 09:57:16 xora plasma-setup-bootutil[1871]: Removed empty autologin group from SDDM configuration.
+Dec 29 09:57:16 xora plasma-setup-bootutil[1871]: Display Manager autologin configuration written successfully.
+Dec 29 09:57:16 xora systemd[1]: plasma-setup.service: Deactivated successfully.
+Dec 29 09:57:16 xora systemd[1]: Finished plasma-setup.service - Plasma Setup - Out-of-Box / First-Run setup wizard.
+Dec 29 09:57:16 xora systemd[1]: Starting plasmalogin.service - Plasma Login Manager...
+Dec 29 09:57:17 xora systemd[1]: Started plasmalogin.service - Plasma Login Manager.
+Dec 29 09:57:20 xora plasmalogin-helper[1937]: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
                                                Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
                                                If this causes problems, reconfigure your locale. See the locale(1) manual
                                                for more information.
-Dec 29 09:18:01 xora plasmalogin-helper[3028]: pam_unix(plasmalogin-greeter:session): session opened for user plasmalogin(uid=969) by (uid=0)
-Dec 29 09:34:09 xora plasmalogin-helper[3445]: pam_kwallet5(plasmalogin:auth): pam_kwallet5: pam_sm_authenticate
-Dec 29 09:34:09 xora plasmalogin-helper[3445]: pam_kwallet5(plasmalogin:setcred): pam_kwallet5: pam_sm_setcred
-Dec 29 09:34:48 xora kwin_wayland_wrapper[3658]: The XKEYBOARD keymap compiler (xkbcomp) reports:
-Dec 29 09:34:48 xora kwin_wayland_wrapper[3658]: > Warning:          Multiple symbols for level 1/group 1 on key <FK23>
-Dec 29 09:34:48 xora kwin_wayland_wrapper[3658]: >                   Using F23, ignoring XF86TouchpadOff
-Dec 29 09:34:48 xora kwin_wayland_wrapper[3658]: > Warning:          Symbol map for key <FK23> redefined
-Dec 29 09:34:48 xora kwin_wayland_wrapper[3658]: >                   Using last definition for conflicting fields
-Dec 29 09:34:48 xora kwin_wayland_wrapper[3658]: > Warning:          Symbol map for key <FK24> redefined
-Dec 29 09:34:48 xora kwin_wayland_wrapper[3658]: >                   Using last definition for conflicting fields
-Dec 29 09:34:49 xora kwin_wayland_wrapper[3658]: Errors from xkbcomp are not fatal to the X server
-Dec 29 09:34:49 xora kwin_wayland_wrapper[3668]: The XKEYBOARD keymap compiler (xkbcomp) reports:
-Dec 29 09:34:49 xora kwin_wayland_wrapper[3668]: > Warning:          Unsupported maximum keycode 709, clipping.
-Dec 29 09:34:49 xora kwin_wayland_wrapper[3668]: >                   X11 cannot support keycodes above 255.
-Dec 29 09:34:49 xora kwin_wayland_wrapper[3668]: > Warning:          Virtual modifier Hyper multiply defined
-Dec 29 09:34:49 xora kwin_wayland_wrapper[3668]: >                   Using 0, ignoring 0
-Dec 29 09:34:49 xora kwin_wayland_wrapper[3668]: > Warning:          Virtual modifier ScrollLock multiply defined
-Dec 29 09:34:49 xora kwin_wayland_wrapper[3668]: >                   Using 0, ignoring 0
-Dec 29 09:34:49 xora kwin_wayland_wrapper[3668]: Errors from xkbcomp are not fatal to the X server
-Dec 29 09:34:53 xora systemd[3451]: Started plasma-kactivitymanagerd.service - KActivityManager Activity manager Service.
-Dec 29 09:34:54 xora NetworkManager[1690]: <info>  [1798536894.8877] agent-manager: agent[e6197b5eb7596caf,:1.148/org.kde.plasma.networkmanagement/1000]: agent registered
-Dec 29 09:34:55 xora plasmashell[3577]: Member visible of the object PlasmaQuick::Dialog overrides a member of the base object. Consider renaming it or adding final or override specifier
-Dec 29 09:34:55 xora systemd[3451]: Started plasma-polkit-agent.service - KDE PolicyKit Authentication Agent.
-Dec 29 09:35:04 xora plasmashell[3577]: Activity added twice "d3b2f776-db12-4907-a1e2-cafc654cac7c"
-Dec 29 09:35:05 xora systemd[3451]: Started plasma-powerdevil.service - Powerdevil.
-Dec 29 09:35:05 xora systemd[3451]: Reached target plasma-workspace.target - KDE Plasma Workspace.
-Dec 29 09:35:05 xora systemd[3451]: Reached target plasma-workspace-wayland.target.
-Dec 29 09:35:05 xora systemd[3451]: Starting app-org.kde.plasma\x2dfallback\x2dsession\x2drestore@autostart.service - Plasma Session Restore...
-Dec 29 09:35:05 xora systemd[3451]: Starting plasma-restoresession.service - KDE Session Restoration...
-Dec 29 09:35:05 xora systemd[3451]: Starting plasma-startupsound.service - KDE Startup Sound...
-Dec 29 09:35:07 xora systemd[3451]: Finished plasma-restoresession.service - KDE Session Restoration.
-Dec 29 09:35:07 xora systemd[3451]: Started app-org.kde.plasma\x2dfallback\x2dsession\x2drestore@autostart.service - Plasma Session Restore.
-Dec 29 09:35:07 xora kwin_wayland[3550]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NoReply", "Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.")
-Dec 29 09:35:09 xora systemd[3451]: Starting plasma-xdg-desktop-portal-kde.service - Xdg Desktop Portal For KDE...
-Dec 29 09:35:09 xora systemd[3451]: Finished plasma-startupsound.service - KDE Startup Sound.
-Dec 29 09:35:09 xora systemd[3451]: app-org.kde.plasma\x2dfallback\x2dsession\x2drestore@autostart.service: Consumed 1.222s CPU time over 4.379s wall clock time, 14.7M memory peak.
-Dec 29 09:35:09 xora systemd[3451]: plasma-ksplash.service: start operation timed out. Terminating.
-Dec 29 09:35:10 xora systemd[3451]: plasma-ksplash.service: Main process exited, code=killed, status=15/TERM
-Dec 29 09:35:10 xora systemd[3451]: plasma-ksplash.service: Failed with result 'timeout'.
-Dec 29 09:35:10 xora systemd[3451]: Failed to start plasma-ksplash.service - Splash screen shown during boot.
-Dec 29 09:35:10 xora systemd[3451]: plasma-ksplash.service: Consumed 10.796s CPU time over 40.445s wall clock time, 168.5M memory peak.
-Dec 29 09:35:12 xora systemd[3451]: Started plasma-xdg-desktop-portal-kde.service - Xdg Desktop Portal For KDE.
-Dec 29 09:35:13 xora plasmashell[3577]: Failed to register with host portal QDBusError("org.freedesktop.DBus.Error.NoReply", "Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.")
-Dec 29 09:35:15 xora kwin_wayland[3550]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/3550/root")
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:18 xora plasmashell[3577]: QSqlQuery::value: not positioned on a valid record
-Dec 29 09:35:32 xora plasmashell[3577]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
-Dec 29 09:35:44 xora plasmashell[3577]: No object for name "@DEFAULT_SOURCE@"
-Dec 29 09:36:28 xora plasma_waitforname[3999]: WaitForName: Service was not registered within timeout
-Dec 29 09:37:08 xora audit[4038]: AUDIT2300 pid=4038 uid=0 auid=0 ses=14 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
-Dec 29 09:37:08 xora audit[4044]: AUDIT2300 pid=4044 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
-Dec 29 09:37:09 xora audit[4044]: AUDIT1105 pid=4044 uid=0 auid=0 ses=15 subj=system_u:system_r:init_t:s0 msg='op=PAM:session_open grantors=pam_selinux,pam_selinux,pam_loginuid,pam_keyinit,pam_namespace,pam_systemd_home,pam_umask,pam_keyinit,pam_limits,pam_systemd,pam_unix acct="root" exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
-Dec 29 09:37:12 xora audit[4038]: AUDIT1105 pid=4038 uid=0 auid=0 ses=14 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
-Dec 29 09:37:12 xora dbus-broker-launch[4070]: Service file '/usr/share//dbus-1/services/org.kde.plasma.Notifications.service' is not named after the D-Bus name 'org.freedesktop.Notifications'.
-Dec 29 09:37:13 xora audit[4038]: AUDIT1106 pid=4038 uid=0 auid=0 ses=14 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_close grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
-Dec 29 09:37:13 xora audit[4103]: AUDIT2300 pid=4103 uid=0 auid=0 ses=16 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
-Dec 29 09:37:14 xora audit[4103]: AUDIT1105 pid=4103 uid=0 auid=0 ses=16 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
-Dec 29 09:37:15 xora audit[4103]: AUDIT1106 pid=4103 uid=0 auid=0 ses=16 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_close grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
-Dec 29 09:39:46 xora kscreenlocker_greet[4159]: file:///usr/share/plasma/shells/org.kde.plasma.desktop/contents/lockscreen/LockScreenUi.qml:294:9: QML Connections: Detected function "onPamTimeoutChanged" in Connections element. This is probably intended to be a signal handler but no signal of the target matches the name.
-Dec 29 09:39:49 xora kwin_wayland[3550]: Input method is trying to show itself but without a context. Aborting.
-Dec 29 09:40:10 xora kwin_wayland[3550]: The main thread was hanging temporarily!
-Dec 29 09:40:13 xora kwin_wayland[3550]: The main thread was hanging temporarily!
-Dec 29 09:40:15 xora kwin_wayland[3550]: The main thread was hanging temporarily!
-Dec 29 09:40:17 xora kwin_wayland[3550]: The main thread was hanging temporarily!
-Dec 29 09:40:20 xora kwin_wayland[3550]: The main thread was hanging temporarily!
-Dec 29 09:40:22 xora kwin_wayland[3550]: The main thread was hanging temporarily!
-Dec 29 09:40:25 xora kwin_wayland[3550]: The main thread was hanging temporarily!
-Dec 29 09:40:27 xora kwin_wayland[3550]: The main thread was hanging temporarily!
-Dec 29 09:40:29 xora kwin_wayland[3550]: The main thread was hanging temporarily!
-Dec 29 09:40:32 xora kwin_wayland[3550]: The main thread was hanging temporarily!
-Dec 29 09:40:34 xora kwin_wayland[3550]: The main thread was hanging temporarily!
-Dec 29 09:40:36 xora kwin_wayland[3550]: The main thread was hanging temporarily!
-Dec 29 09:40:39 xora kwin_wayland[3550]: The main thread was hanging temporarily!
-Dec 29 09:40:41 xora kwin_wayland[3550]: The main thread was hanging temporarily!
-Dec 29 09:47:27 xora audit[4211]: AUDIT2300 pid=4211 uid=0 auid=0 ses=17 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
-Dec 29 09:47:28 xora audit[4217]: AUDIT2300 pid=4217 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
-Dec 29 09:47:29 xora audit[4217]: AUDIT1105 pid=4217 uid=0 auid=0 ses=18 subj=system_u:system_r:init_t:s0 msg='op=PAM:session_open grantors=pam_selinux,pam_selinux,pam_loginuid,pam_keyinit,pam_namespace,pam_systemd_home,pam_umask,pam_keyinit,pam_limits,pam_systemd,pam_unix acct="root" exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
-Dec 29 09:47:32 xora audit[4211]: AUDIT1105 pid=4211 uid=0 auid=0 ses=17 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
-Dec 29 09:47:32 xora dbus-broker-launch[4248]: Service file '/usr/share//dbus-1/services/org.kde.plasma.Notifications.service' is not named after the D-Bus name 'org.freedesktop.Notifications'.
-Dec 29 09:47:33 xora audit[4211]: AUDIT1106 pid=4211 uid=0 auid=0 ses=17 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_close grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
-Dec 29 09:47:34 xora audit[4287]: AUDIT2300 pid=4287 uid=0 auid=0 ses=19 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
-Dec 29 09:47:34 xora audit[4287]: AUDIT1105 pid=4287 uid=0 auid=0 ses=19 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
-Dec 29 09:47:35 xora audit[4287]: AUDIT1106 pid=4287 uid=0 auid=0 ses=19 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_close grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
-Dec 29 09:47:36 xora audit[4325]: AUDIT2300 pid=4325 uid=0 auid=0 ses=20 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
-Dec 29 09:47:36 xora audit[4325]: AUDIT1105 pid=4325 uid=0 auid=0 ses=20 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 10:11:56 xora systemd[1984]: Started plasma-xdg-desktop-portal-kde.service - Xdg Desktop Portal For KDE.
+Dec 29 10:11:56 xora systemd[1984]: app-org.kde.plasma\x2dfallback\x2dsession\x2drestore@autostart.service: Consumed 2.592s CPU time over 16.357s wall clock time, 15M memory peak.
+Dec 29 10:12:07 xora plasmashell[2392]: requesting unexisting screen region 4294967295
+Dec 29 10:12:07 xora plasmashell[2392]: requesting unexisting screen geometry 4294967295
+Dec 29 10:12:07 xora plasmashell[2392]: requesting unexisting screen region 4294967295
+Dec 29 10:12:07 xora plasmashell[2392]: requesting unexisting screen geometry 4294967295
+Dec 29 10:12:08 xora plasmashell[2392]: requesting unexisting screen region 4294967295
+Dec 29 10:12:08 xora plasmashell[2392]: requesting unexisting screen geometry 4294967295
+Dec 29 10:12:08 xora plasmashell[2392]: requesting unexisting screen region 4294967295
+Dec 29 10:12:08 xora plasmashell[2392]: requesting unexisting screen geometry 4294967295
+Dec 29 10:12:10 xora plasmashell[2392]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 10:12:31 xora systemd[1984]: plasma-powerdevil.service: start operation timed out. Terminating.
+Dec 29 10:12:31 xora systemd[1984]: plasma-powerdevil.service: Failed with result 'timeout'.
+Dec 29 10:12:31 xora systemd[1984]: Failed to start plasma-powerdevil.service - Powerdevil.
+Dec 29 10:12:31 xora systemd[1984]: plasma-powerdevil.service: Consumed 4.313s CPU time over 51.270s wall clock time, 27.6M memory peak.
+Dec 29 10:12:31 xora systemd[1984]: plasma-powerdevil.service: Scheduled restart job, restart counter is at 18.
+Dec 29 10:12:31 xora systemd[1984]: Starting plasma-powerdevil.service - Powerdevil...
+Dec 29 10:12:33 xora kwin_wayland[2154]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/2154/root")
+Dec 29 10:12:37 xora plasma-setup[3237]: Removing autologin configuration for plasma-setup user.
+Dec 29 10:12:40 xora plasma-setup[3237]: QDBusConnection: name 'org.freedesktop.portal.Desktop' had owner '' but we thought it was ':1.53'
+Dec 29 10:12:40 xora plasma-setup[3237]: Main_QMLTYPE_0(0xaaaaf0a799d0) is not an XDG toplevel, cannot export
+Dec 29 10:12:40 xora systemd[1]: Created slice system-dbus\x2d:1.3\x2dorg.kde.plasmasetup.slice - Slice /system/dbus-:1.3-org.kde.plasmasetup.
+Dec 29 10:12:40 xora systemd[1]: Started dbus-:1.3-org.kde.plasmasetup@0.service.
+Dec 29 10:12:40 xora audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=dbus-:1.3-org.kde.plasmasetup@0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 29 10:12:43 xora plasma-setup[3237]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 29 10:12:44 xora plasma-setup[3237]: Autologin configuration removed successfully.
+Dec 29 10:12:44 xora kwin_wayland[2154]: The main thread was hanging temporarily!
+Dec 29 10:12:48 xora plasma_waitforname[3267]: WaitForName: Service was not registered within timeout
+Dec 29 10:12:54 xora plasma-setup[3237]: KPackage in "/usr/share/plasma/packages/org.kde.paneltoolbox/" "Plasma/Generic" does not match requested format "KDE/PlasmaSetup"
+Dec 29 10:12:55 xora systemd[1]: dbus-:1.3-org.kde.plasmasetup@0.service: Deactivated successfully.
+Dec 29 10:12:55 xora audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=dbus-:1.3-org.kde.plasmasetup@0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 29 10:12:55 xora systemd[1]: dbus-:1.3-org.kde.plasmasetup@0.service: Consumed 1.079s CPU time over 14.491s wall clock time, 11.5M memory peak.
+Dec 29 10:12:59 xora plasma-setup[3237]: System language detected as: "C"
+Dec 29 10:12:59 xora plasma-setup[3237]: Current language "C" is not available. Defaulting to en_US.
+Dec 29 10:13:10 xora plasma_waitforname[3350]: WaitForName: Service was not registered within timeout
+Dec 29 10:13:10 xora kwin_wayland[2154]: The main thread was hanging temporarily!
+Dec 29 10:13:16 xora systemd[1984]: plasma-powerdevil.service: start operation timed out. Terminating.
+Dec 29 10:13:17 xora systemd[1984]: plasma-powerdevil.service: Failed with result 'timeout'.
+Dec 29 10:13:17 xora systemd[1984]: Failed to start plasma-powerdevil.service - Powerdevil.
+Dec 29 10:13:17 xora systemd[1984]: plasma-powerdevil.service: Consumed 5.152s CPU time over 45.850s wall clock time, 27.7M memory peak.
+Dec 29 10:13:17 xora systemd[1984]: plasma-powerdevil.service: Scheduled restart job, restart counter is at 19.
+Dec 29 10:13:17 xora systemd[1984]: Starting plasma-powerdevil.service - Powerdevil...
+Dec 29 10:13:18 xora audit[3553]: AUDIT2300 pid=3553 uid=0 auid=0 ses=7 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 10:13:22 xora plasma-setup[3237]: Setting username to ""
+Dec 29 10:13:22 xora plasma-setup[3237]: Setting full name to ""
+Dec 29 10:13:26 xora plasma-setup[3237]: Setting username to ""
+Dec 29 10:13:26 xora plasma-setup[3237]: Setting full name to ""
+Dec 29 10:13:27 xora audit[3564]: AUDIT2300 pid=3564 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
+Dec 29 10:13:27 xora audit[3564]: AUDIT1105 pid=3564 uid=0 auid=0 ses=8 subj=system_u:system_r:init_t:s0 msg='op=PAM:session_open grantors=pam_selinux,pam_selinux,pam_loginuid,pam_keyinit,pam_namespace,pam_systemd_home,pam_umask,pam_keyinit,pam_limits,pam_systemd,pam_unix acct="root" exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
+Dec 29 10:13:35 xora kwin_wayland[2154]: The main thread was hanging temporarily!
+Dec 29 10:13:39 xora plasma-setup[3237]: OverlayZStacking must be attached to a Popup
+Dec 29 10:13:48 xora plasma-setup[3237]: OverlayZStacking must be attached to a Popup
+Dec 29 10:13:48 xora audit[3553]: AUDIT1105 pid=3553 uid=0 auid=0 ses=7 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 10:13:49 xora dbus-broker-launch[3619]: Service file '/usr/share//dbus-1/services/org.kde.plasma.Notifications.service' is not named after the D-Bus name 'org.freedesktop.Notifications'.
+Dec 29 10:13:58 xora audit[3553]: AUDIT1106 pid=3553 uid=0 auid=0 ses=7 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_close grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 10:14:00 xora audit[3670]: AUDIT2300 pid=3670 uid=0 auid=0 ses=9 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 10:14:01 xora audit[3670]: AUDIT1105 pid=3670 uid=0 auid=0 ses=9 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 10:14:02 xora systemd[1984]: plasma-powerdevil.service: start operation timed out. Terminating.
+Dec 29 10:14:02 xora systemd[1984]: plasma-powerdevil.service: Failed with result 'timeout'.
+Dec 29 10:14:03 xora systemd[1984]: Failed to start plasma-powerdevil.service - Powerdevil.
+Dec 29 10:14:03 xora systemd[1984]: plasma-powerdevil.service: Consumed 4.838s CPU time over 45.674s wall clock time, 29.3M memory peak.
+Dec 29 10:14:03 xora systemd[1984]: plasma-powerdevil.service: Scheduled restart job, restart counter is at 20.
+Dec 29 10:14:03 xora systemd[1984]: Starting plasma-powerdevil.service - Powerdevil...
+Dec 29 10:14:10 xora audit[3670]: AUDIT1106 pid=3670 uid=0 auid=0 ses=9 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_close grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 10:14:12 xora audit[3725]: AUDIT2300 pid=3725 uid=0 auid=0 ses=10 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 10:14:13 xora plasma-setup[3237]: OpenType support missing for "Manrope", script 14
+Dec 29 10:14:13 xora audit[3725]: AUDIT1105 pid=3725 uid=0 auid=0 ses=10 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 10:14:14 xora plasma-setup[3237]: OpenType support missing for "Manrope", script 11
+Dec 29 10:14:17 xora plasma-setup[3237]: OpenType support missing for "Manrope", script 19
+Dec 29 10:14:17 xora plasma-setup[3237]: OpenType support missing for "Manrope", script 13
+Dec 29 10:14:18 xora plasma-setup[3237]: OpenType support missing for "Manrope", script 16
+Dec 29 10:14:19 xora audit[3725]: AUDIT1106 pid=3725 uid=0 auid=0 ses=10 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_close grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 10:14:36 xora kwin_wayland[2154]: The main thread was hanging temporarily!
+Dec 29 10:14:37 xora plasmashell[2392]: requesting unexisting screen region 4294967295
+Dec 29 10:14:37 xora plasmashell[2392]: requesting unexisting screen geometry 4294967295
+Dec 29 10:14:37 xora plasmashell[2392]: requesting unexisting screen region 4294967295
+Dec 29 10:14:37 xora plasmashell[2392]: requesting unexisting screen geometry 4294967295
+Dec 29 10:14:37 xora plasma-setup[3237]: file:///usr/share/plasma/packages/org.kde.plasmasetup.language/contents/ui/main.qml:120: ReferenceError: scrollToCurrentLanguage is not defined (exception occurred during delayed function evaluation)
+Dec 29 10:14:37 xora plasma-setup[3237]: Successfully set system default language.
+Dec 29 10:14:38 xora plasmashell[2392]: requesting unexisting screen region 4294967295
+Dec 29 10:14:38 xora plasmashell[2392]: requesting unexisting screen geometry 4294967295
+Dec 29 10:14:44 xora systemd[1984]: Started plasma-powerdevil.service - Powerdevil.
+Dec 29 10:15:00 xora plasma-setup[3237]: OpenType support missing for "Manrope", script 14
+Dec 29 10:15:03 xora plasma-setup[3237]: OpenType support missing for "Manrope", script 11
+Dec 29 10:15:12 xora kwin_wayland[2154]: Input method is trying to show itself but without a context. Aborting.
+Dec 29 10:16:12 xora audit[3831]: AUDIT2300 pid=3831 uid=0 auid=0 ses=11 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 10:16:15 xora audit[3838]: AUDIT2300 pid=3838 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
+Dec 29 10:16:16 xora audit[3838]: AUDIT1105 pid=3838 uid=0 auid=0 ses=12 subj=system_u:system_r:init_t:s0 msg='op=PAM:session_open grantors=pam_selinux,pam_selinux,pam_loginuid,pam_keyinit,pam_namespace,pam_systemd_home,pam_umask,pam_keyinit,pam_limits,pam_systemd,pam_unix acct="root" exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
+Dec 29 10:16:28 xora audit[3831]: AUDIT1105 pid=3831 uid=0 auid=0 ses=11 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 10:16:29 xora dbus-broker-launch[3860]: Service file '/usr/share//dbus-1/services/org.kde.plasma.Notifications.service' is not named after the D-Bus name 'org.freedesktop.Notifications'.
+Dec 29 10:16:33 xora audit[3831]: AUDIT1106 pid=3831 uid=0 auid=0 ses=11 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_close grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 10:18:26 xora audit[3912]: AUDIT2300 pid=3912 uid=0 auid=0 ses=13 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 10:18:29 xora audit[3918]: AUDIT2300 pid=3918 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
+Dec 29 10:18:29 xora audit[3918]: AUDIT1105 pid=3918 uid=0 auid=0 ses=14 subj=system_u:system_r:init_t:s0 msg='op=PAM:session_open grantors=pam_selinux,pam_selinux,pam_loginuid,pam_keyinit,pam_namespace,pam_systemd_home,pam_umask,pam_keyinit,pam_limits,pam_systemd,pam_unix acct="root" exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
+Dec 29 10:18:40 xora audit[3912]: AUDIT1105 pid=3912 uid=0 auid=0 ses=13 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 10:18:42 xora dbus-broker-launch[3939]: Service file '/usr/share//dbus-1/services/org.kde.plasma.Notifications.service' is not named after the D-Bus name 'org.freedesktop.Notifications'.
+Dec 29 10:18:46 xora audit[3912]: AUDIT1106 pid=3912 uid=0 auid=0 ses=13 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_close grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 10:20:39 xora audit[3989]: AUDIT2300 pid=3989 uid=0 auid=0 ses=15 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 10:20:43 xora audit[3994]: AUDIT2300 pid=3994 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
+Dec 29 10:20:44 xora audit[3994]: AUDIT1105 pid=3994 uid=0 auid=0 ses=16 subj=system_u:system_r:init_t:s0 msg='op=PAM:session_open grantors=pam_selinux,pam_selinux,pam_loginuid,pam_keyinit,pam_namespace,pam_systemd_home,pam_umask,pam_keyinit,pam_limits,pam_systemd,pam_unix acct="root" exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
+Dec 29 10:20:56 xora audit[3989]: AUDIT1105 pid=3989 uid=0 auid=0 ses=15 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 10:20:57 xora dbus-broker-launch[4015]: Service file '/usr/share//dbus-1/services/org.kde.plasma.Notifications.service' is not named after the D-Bus name 'org.freedesktop.Notifications'.
+Dec 29 10:21:01 xora audit[3989]: AUDIT1106 pid=3989 uid=0 auid=0 ses=15 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_close grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 10:22:54 xora audit[4064]: AUDIT2300 pid=4064 uid=0 auid=0 ses=17 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 10:22:57 xora audit[4069]: AUDIT2300 pid=4069 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
+Dec 29 10:22:58 xora audit[4069]: AUDIT1105 pid=4069 uid=0 auid=0 ses=18 subj=system_u:system_r:init_t:s0 msg='op=PAM:session_open grantors=pam_selinux,pam_selinux,pam_loginuid,pam_keyinit,pam_namespace,pam_systemd_home,pam_umask,pam_keyinit,pam_limits,pam_systemd,pam_unix acct="root" exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
+Dec 29 10:23:10 xora audit[4064]: AUDIT1105 pid=4064 uid=0 auid=0 ses=17 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 10:23:12 xora dbus-broker-launch[4095]: Service file '/usr/share//dbus-1/services/org.kde.plasma.Notifications.service' is not named after the D-Bus name 'org.freedesktop.Notifications'.
+Dec 29 10:23:16 xora audit[4064]: AUDIT1106 pid=4064 uid=0 auid=0 ses=17 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_close grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 10:48:24 xora audit[4209]: AUDIT2300 pid=4209 uid=0 auid=0 ses=19 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 10:48:28 xora audit[4216]: AUDIT2300 pid=4216 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
+Dec 29 10:48:29 xora audit[4216]: AUDIT1105 pid=4216 uid=0 auid=0 ses=20 subj=system_u:system_r:init_t:s0 msg='op=PAM:session_open grantors=pam_selinux,pam_selinux,pam_loginuid,pam_keyinit,pam_namespace,pam_systemd_home,pam_umask,pam_keyinit,pam_limits,pam_systemd,pam_unix acct="root" exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
+Dec 29 10:48:49 xora audit[4209]: AUDIT1105 pid=4209 uid=0 auid=0 ses=19 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 10:48:51 xora dbus-broker-launch[4291]: Service file '/usr/share//dbus-1/services/org.kde.plasma.Notifications.service' is not named after the D-Bus name 'org.freedesktop.Notifications'.
+Dec 29 10:48:58 xora audit[4209]: AUDIT1106 pid=4209 uid=0 auid=0 ses=19 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_close grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 10:49:00 xora audit[4344]: AUDIT2300 pid=4344 uid=0 auid=0 ses=21 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 10:49:01 xora audit[4344]: AUDIT1105 pid=4344 uid=0 auid=0 ses=21 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 10:49:07 xora audit[4344]: AUDIT1106 pid=4344 uid=0 auid=0 ses=21 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_close grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 10:49:09 xora audit[4383]: AUDIT2300 pid=4383 uid=0 auid=0 ses=22 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=pam_selinux default-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 selected-context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
+Dec 29 10:49:09 xora audit[4383]: AUDIT1105 pid=4383 uid=0 auid=0 ses=22 subj=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_namespace,pam_keyinit,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_umask,pam_lastlog2 acct="root" exe="/usr/libexec/openssh/sshd-session" hostname=10.0.2.2 addr=10.0.2.2 terminal=ssh res=success'
 No coredumps found.
