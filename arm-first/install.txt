@@ -16,14 +16,14 @@ I/O size (minimum/optimal): 512 bytes / 512 bytes
 
 >>> Script header accepted.
 >>> Script header accepted.
->>> Created a new GPT disklabel (GUID: 6111B1E6-DB55-4467-B523-D3741C52CA40).
+>>> Created a new GPT disklabel (GUID: 8A1F9F68-C487-4F11-909B-3B2D329A7AB1).
 /dev/loop0p1: Created a new partition 1 of type 'EFI System' and of size 512 MiB.
 /dev/loop0p2: Created a new partition 2 of type 'Linux root (ARM-64)' and of size 23.5 GiB.
 /dev/loop0p3: Done.
 
 New situation:
 Disklabel type: gpt
-Disk identifier: 6111B1E6-DB55-4467-B523-D3741C52CA40
+Disk identifier: 8A1F9F68-C487-4F11-909B-3B2D329A7AB1
 
 Device         Start      End  Sectors  Size Type
 /dev/loop0p1    2048  1050623  1048576  512M EFI System
@@ -33,7 +33,7 @@ The partition table has been altered.
 Calling ioctl() to re-read partition table.
 Syncing disks.
 Creating root filesystem (btrfs) on device /dev/loop0p2 (size=25.2 GB)
-> mkfs.btrfs -U 42b8e681-5119-482e-a787-395ec0644e37 -L root /dev/loop0p2
+> mkfs.btrfs -U f9ddcde0-8f2b-4c2b-9e58-69063760167f -L root /dev/loop0p2
 Creating ESP filesystem
 > mkfs.fat /dev/loop0p1 -n EFI-SYSTEM
 Initializing ostree layout
@@ -52,7 +52,7 @@ Installed: bootuuid.cfg
 Installed: "EFI/fedora/grub.cfg"
 Installed: "EFI/fedora/bootuuid.cfg"
 Trimming root
-.: 16.9 GiB (18142928896 bytes) trimmed
+.: 17.1 GiB (18389663744 bytes) trimmed
 Finalizing filesystem root
 Unmounting filesystems
 Installation complete!
