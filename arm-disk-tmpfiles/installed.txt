@@ -1,0 +1,46 @@
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+
+#
+# /etc/fstab
+# Created by anaconda on Tue Dec 29 18:11:56 2026
+#
+# Accessible filesystems, by reference, are maintained under '/dev/disk/'.
+# See man pages fstab(5), findfs(8), mount(8) and/or blkid(8) for more info.
+#
+# After editing this file, run 'systemctl daemon-reload' to update systemd
+# units generated from this file.
+#
+# Updated by bootc-fstab-edit.service
+UUID=ef253c3c-b666-41b2-aceb-f99be099fee9 / btrfs subvol=root,ro 0 0
+UUID=2f4109a7-37b5-4e8c-a349-ddd10a32c1a0 /boot ext4 defaults 1 2
+UUID=972C-497C /boot/efi vfat umask=0077,shortname=winnt 0 2
+UUID=ef253c3c-b666-41b2-aceb-f99be099fee9 /home btrfs subvol=home 0 0
+               total        used        free      shared  buff/cache   available
+Mem:            7900        1479        5675          63         966        6420
+Swap:           7899           0        7899
+Filesystem      Size  Used Avail Use% Mounted on
+composefs        28M   28M     0 100% /
+/dev/vda3        58G  8.1G   48G  15% /var
+/dev/vda2       2.0G  153M  1.7G   9% /boot
+-rw-r--r--. 1 root root 48 Dec 29 16:54 /etc/plasma-setup-done
+systemd-oom:x:966:966:systemd Userspace OOM Killer:/:/usr/sbin/nologin
+unbound:x:965:965:Unbound DNS resolver:/var/lib/unbound:/sbin/nologin
+usbmuxd:x:113:113:usbmuxd user:/:/usr/sbin/nologin
+testperson
+SESSION UID USER        SEAT  LEADER CLASS         TTY  IDLE SINCE
+      1 969 plasmalogin -     945    manager-early -    no   -
+     c1 969 plasmalogin seat0 917    greeter       tty1 no   -
+
+2 sessions listed.
+NAME="XORA OS"
+VERSION="44.20261222.0 (KDE)"
+RELEASE_TYPE=stable
+ID="fedora-remix"
+This system doesn't support Secure Boot
+Failed to get default target: Access denied
+ls: cannot access '/etc/systemd/system/default.target': Permission denied
+/usr/bin/bash: line 1: bootc: command not found
+Failed to get timestamp properties: Access denied
+/usr/bin/bash: line 1: hostname: command not found
