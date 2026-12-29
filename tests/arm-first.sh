@@ -1,6 +1,6 @@
 #!/bin/bash
 # The first start of an installed ARM XORA (the setup screens), on its own: no
-# installer, so it takes minutes instead of hours. Emulated.   arm-first.sh OUT
+# installer, then an account and signing in. It takes minutes instead of hours. Emulated.   arm-first.sh OUT
 set -x; OUT="$1"; mkdir -p "$OUT" test; IMG=ghcr.io/hazemanx/xora-os-arm:preview
 sudo podman pull -q "$IMG"; ssh-keygen -q -t ed25519 -N "" -f test/key; truncate -s 24G disk.raw
 sudo podman run --rm --privileged --pid=host --security-opt label=type:unconfined_t -v /dev:/dev -v /var/lib/containers:/var/lib/containers -v "$PWD:/out" "$IMG" \
@@ -14,13 +14,13 @@ vm() { ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsF
 for _ in $(seq 60); do vm true && break; sleep 10; done
 set +x
 state() { uptime; vm 'uptime; systemctl list-jobs --no-pager | head -5; loginctl --no-legend; ps -eo pid,etimes,time,user,args | grep -E "plasma|kwin|login" | grep -v grep | cut -c1-150'; }
-drive() { python3 .github/scripts/vmctl.py "$1" "$OUT"; rm -f "$OUT/.look"; for f in "$OUT"/*.ppm; do [[ -e "$f" ]] && convert "$f" "${f%.ppm}.png" && rm -f "$f"; done; }
+drive() { local r=0; python3 .github/scripts/vmctl.py "$1" "$OUT" || r=1; rm -f "$OUT/.look"; for f in "$OUT"/*.ppm; do [[ -e "$f" ]] && convert "$f" "${f%.ppm}.png" && rm -f "$f"; done; return $r; }
 signed() { vm 'loginctl list-sessions --no-legend | grep -E "^ *[0-9a-z]+ +1000 +[a-z]+ +seat0 .*user"' > /dev/null; }
-for _ in $(seq 60); do vm 'pgrep -f plasma-setup > /dev/null && loginctl --no-legend | grep -q seat0' && break; sleep 10; done; sleep 240; state
-drive tests/iso/wizard-slow.txt; state; echo "account: $(vm "getent passwd 1000")"
+for _ in $(seq 60); do vm 'pgrep -f plasma-setup > /dev/null && loginctl --no-legend | grep -q seat0' && break; sleep 10; done; state
+drive tests/iso/wizard-slow.txt || { shot 8z-stuck; echo "FAIL  stuck in the setup screens"; }; state; echo "account: $(vm "getent passwd 1000")"
 for i in 1 2 3 4; do signed && break; drive tests/iso/sign-in-slow.txt; cp "$OUT/8i-sign-in.png" "$OUT/8i-sign-in-$i.png"; done
 if signed; then echo "ok    signed in"; else echo "FAIL  not signed in"; fi
-for m in 1 2 3 4; do sleep 150; shot "9-desktop-$m"; done; state
+drive tests/iso/desktop-slow.txt && echo "ok    the desktop is up" || { shot 9z-stuck; echo "FAIL  no desktop to see"; }; state
 vm 'free -m; ps -eo user,args | grep -c "^[^ ]* */usr/bin/plasmashell"'
 vm 'systemctl get-default; ls -l /etc/systemd/system/default.target; journalctl -b --no-pager -u plasma-setup -u plasmalogin -u user@.service | tail -60; journalctl -b --no-pager | grep -iE "plasma|kwin|timed out|coredump|segfault|selinux|avc" | tail -120; coredumpctl --no-pager list | tail' > "$OUT/journal.txt" 2>&1
 vm 'poweroff'; exit 0
