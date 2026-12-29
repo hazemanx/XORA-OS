@@ -39,7 +39,7 @@ Column {
             Item { required property var modelData; width: parent.width; height: Math.max(l.height, r.height) + 6
                 Column { id: l; width: parent.width - r.width - 12
                     Body { width: parent.width; opacity: 1; font.weight: Font.DemiBold; text: modelData.name }
-                    Body { width: parent.width; text: "Goal: " + modelData.goal } }
+                    Body { width: parent.width; text: (modelData.good === null ? "" : "Goal: ") + modelData.goal } }
                 Title { id: r; anchors.right: parent.right; font.pixelSize: 16; text: modelData.value
                     color: modelData.good === null || modelData.good === undefined ? "#e8e6f0" : modelData.good ? "#8fe3b0" : "#ffd88a" } } }
     }
@@ -53,9 +53,10 @@ Column {
     Panel {
         visible: !page.working
         Title { width: parent.width; font.pixelSize: 14; text: "Longer tests" }
-        Body { width: parent.width; text: "Heat keeps every core busy for 10 minutes to see how much speed is left." + (page.s.battery ? " Battery needs the charger unplugged." : "") }
+        Body { width: parent.width; text: "Heat keeps every core busy for 10 minutes to see how much speed is left." + (page.s.song ? " Export a Song has FL Studio do real work, for several minutes." : "") + (page.s.battery ? " Battery needs the charger unplugged." : "") }
         Flow { width: parent.width; spacing: 10
             XButton { text: "Heat"; onClicked: page.go(["heat", "10"]) }
+            XButton { visible: page.s.song === true; text: "Export a Song"; onClicked: page.go(["song"]) }
             XButton { visible: page.s.battery === true; text: "Battery"; onClicked: page.go(["battery"]) }
             XButton { visible: page.s.battery === true; text: page.s.waiting ? "I'm Back" : "Overnight"; onClicked: page.go(["night"]) }
         }

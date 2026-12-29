@@ -11,10 +11,14 @@ Tour lines (coordinates are screen pixels on the 1440x900 test screen):
   hold K / release K  keep a key down (e.g. hold meta_l ... release meta_l)
   type TEXT           type the rest of the line; \n presses Enter, \t Tab
   wait S              pause S seconds
+  reach S WORDS [| click X Y] [| key K]
+                      wait until WORDS can be read on the screen, S seconds at
+                      most, doing the click or key until they are. For slow,
+                      emulated computers. Stops the whole tour if they never come.
   shot NAME           save a picture as NAME.ppm
   # ...               comment
 """
-import json, socket, sys, time
+import json, os, re, socket, subprocess, sys, time
 
 W, H = 1440, 900
 sock = socket.socket(socket.AF_UNIX)
@@ -65,7 +69,31 @@ def type_text(text):
         else: continue
         keys(combo, True); time.sleep(0.02); keys(list(reversed(combo)), False); time.sleep(0.03)
 
-shots_dir = sys.argv[2]
+shots_dir = os.path.abspath(sys.argv[2])
+
+def read():
+    """The words on the screen, read from a picture of it."""
+    f = f"{shots_dir}/.look"
+    qmp("screendump", filename=f); time.sleep(0.5)
+    png = subprocess.run(["convert", "ppm:" + f, "-colorspace", "Gray", "-negate", "-resize", "200%", "-level", "0%,70%", "png:-"], capture_output=True).stdout
+    return " ".join(subprocess.run(["tesseract", "-", "-", "--psm", "11"], input=png, capture_output=True).stdout.decode(errors="replace").split())
+
+def reach(limit, words, act):
+    start, last = time.time(), 0
+    while True:
+        seen = read()
+        if re.search(words, seen, re.I):
+            print(f"  there after {time.time() - start:.0f} s", flush=True); return
+        if time.time() - start > limit:
+            print(f"  STUCK. On the screen: {seen[:300]}", flush=True); sys.exit(1)
+        if act and time.time() - last > 240:
+            last = time.time()
+            if act[0] == "click":
+                pos(act[1], act[2]); time.sleep(2); btn(True); time.sleep(0.3); btn(False)
+            else:
+                keys(act[1:], True); time.sleep(0.3); keys(act[1:], False)
+        time.sleep(8)
+
 for line in open(sys.argv[1]):
     p = line.split()
     if not p or p[0].startswith("#"):
@@ -93,6 +121,9 @@ for line in open(sys.argv[1]):
         type_text(line.rstrip("\n").split(" ", 1)[1] if " " in line.strip() else "")
     elif c == "wait":
         time.sleep(float(a[0]))
+    elif c == "reach":
+        words, _, act = line.split(None, 2)[2].partition(" | ")
+        reach(float(a[0]), words.strip(), act.split())
     elif c == "shot":
         qmp("screendump", filename=f"{shots_dir}/{a[0]}.ppm")
         time.sleep(0.3)

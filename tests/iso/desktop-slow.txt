@@ -1,0 +1,6 @@
+# Signed in: wake the screen until the top bar's clock can be read.
+reach 1500 (Mon|Tue|Wed|Thu|Fri|Sat|Sun) [A-Z][a-z][a-z] [0-9]+ | key shift
+wait 60
+key shift
+wait 20
+shot 9-desktop

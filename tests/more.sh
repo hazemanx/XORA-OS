@@ -74,7 +74,7 @@ more_tests() {
     ok "removes cleanly" '"ok": true' "$(u "${H}/windows-apps removeall" 2>&1)"
     ok "leaves nothing behind" "none" "$(vm 'ls -d $HOME/.local/share/xora/windows $HOME/.local/share/applications/xora-win-* 2> /dev/null || echo none')"
     # Speed Test: the numbers, and click-to-window times from the window manager.
-    vm "pkill -x xora-hub"; sleep 3; u "XORA_SPEED_SECONDS=1 ${H}/speed run" >> shots/care-log.txt 2>&1
+    vm "pkill -x xora-hub"; sleep 3; u "env XORA_SPEED_SECONDS=1 ${H}/speed run" >> shots/care-log.txt 2>&1
     S="$(u "${H}/speed status" 2> /dev/null)"; echo "${S}" > shots/speed.json
     ok "Speed Test scores this computer" '"name": "One core"' "${S}"
     ok "Speed Test times start-up" '"name": "Start-up"' "${S}"

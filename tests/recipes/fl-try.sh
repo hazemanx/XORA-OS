@@ -45,6 +45,8 @@ R="$I/Data/System/Render tests/BooBass.flp"; [[ -f "$R" ]] || R="$(find "$I/Data
 t=$SECONDS; ( timeout 240 $W run fl-studio 0 /R /Ewav ~/Music/bass.flp > /dev/null 2>&1 ) & J=$!; sleep 30; shot 6-export; wait $J
 say "export took $((SECONDS-t)) s"; ls -l ~/Music; soxi ~/Music/bass.wav; E=$(sox ~/Music/bass.wav -n stat 2>&1 | awk '/Maximum amplitude/{print $3}'); say "loudest in the export: $E"
 loud "$E" && ok "exports a song to WAV" || bad "export"
+for i in 1 2; do timeout 600 python3 /usr/libexec/xora/speed song; python3 /usr/libexec/xora/speed status | grep -oE '[^{]*exporting a song[^}]*'; done > /tmp/song.txt 2>&1; cat /tmp/song.txt
+grep -q 'seconds' /tmp/song.txt && [[ ! -e ~/.local/share/xora/speed/song ]] && ok "Speed Test times a real song export" || bad "Speed Test song"
 $W run fl-studio 0 > /dev/null 2>&1 & J=$!; sleep 60; xdotool mousemove 895 471 click 1; sleep 3; popups; xdotool windowfocus "$(main)"; sleep 1; xdotool key --clearmodifiers alt+F4; sleep 5; shot 7-closing; for _ in $(seq 6); do pgrep -f FL64.exe > /dev/null || break; xdotool key --clearmodifiers n; sleep 3; done
 sleep 25; ps -eo pid,etimes,args | grep -iE 'wine|\.exe' | grep -v grep | cut -c1-160; pgrep -f 'wineserver|FL64|\.exe' > /dev/null && bad "something still runs after closing" || ok "nothing runs after closing"
 grep -ohE 'err:.*' "$HERE"/apps/fl-studio/last-run.log | sort | uniq -c | sort -rn | head
