@@ -138,16 +138,14 @@ echo "== 5. Unplug the USB and start the computer"
 start disk
 for i in 1 2 3 4 5 6 7 8; do sleep 5; shot "6-first-start-${i}"; done
 answer $((240 * SLOW)) && ok "the installed computer starts by itself (Secure Boot on)" || bad "the installed computer didn't answer"
-if (( SLOW > 1 )); then   # emulated: the setup screens need about ten minutes to appear
-    for _ in $(seq 60); do vm 60 'loginctl list-sessions --no-legend | grep seat0' && break; sleep 20; done; sleep 900
-fi
-nap 40; shot 7-first-screen
-[[ -f "${HERE}/wizard.txt" ]] && { if (( SLOW > 1 )); then awk '/^wait /{print "wait", $2*12; next} {print}' "${HERE}/wizard.txt" > "${W}/wizard.txt"; else cp "${HERE}/wizard.txt" "${W}/"; fi; drive "${W}/wizard.txt"; }
 SIGNED() { vm 60 'loginctl list-sessions --no-legend | grep -E "^ *[0-9a-z]+ +1000 +[a-z]+ +seat0 .*user"' > /dev/null; }
-if (( SLOW > 1 )) && [[ -f "${HERE}/wizard.txt" ]]; then   # emulated: the sign-in screen can come long after the last page
-    for i in 1 2 3 4 5 6; do SIGNED && break
-        printf '%s\n' "key shift" "wait 45" "shot 8h-sign-in-${i}a" "key ctrl a" "type xora-test-1" "wait 15" "shot 8h-sign-in-${i}b" "key ret" "wait 240" > "${W}/sign.txt"; drive "${W}/sign.txt"; done
-    SIGNED && nap 60
+if (( SLOW > 1 )); then   # emulated: read the screen before every step
+    for _ in $(seq 60); do vm 60 'loginctl list-sessions --no-legend | grep seat0' && break; sleep 20; done
+    drive "${HERE}/wizard-slow.txt"
+    for _ in 1 2 3 4; do SIGNED && break; drive "${HERE}/sign-in-slow.txt"; done
+    drive "${HERE}/desktop-slow.txt"
+else
+    nap 40; shot 7-first-screen; drive "${HERE}/wizard.txt"
 fi
 vm 90 'mokutil --sb-state; systemctl get-default; ls -l /etc/systemd/system/default.target; bootc status; systemctl --failed --no-pager; cat /etc/fstab; systemd-analyze; free -m; df -h / /var /boot; ls -l /etc/plasma-setup-done; getent passwd | tail -3; ls /var/home; loginctl list-sessions; cat /etc/os-release | head -4; hostname' > "${OUT}/installed.txt" 2>&1
 cat "${OUT}/installed.txt"
@@ -155,7 +153,7 @@ if [[ -f "${HERE}/wizard.txt" ]]; then
     # (The test's way in may not look at other people's programs, so it asks
     # whether that account is signed in at the screen; the picture shows the rest.)
     vm 60 'loginctl list-sessions --no-legend | grep -E "^ *[0-9a-z]+ +1000 +[a-z]+ +seat0 .*user"' && ok "account made in the welcome screens, and the desktop is up" || bad "didn't reach the desktop on the installed computer"
-    nap 60; shot 9-installed-desktop
+    (( SLOW > 1 )) || nap 60; shot 9-installed-desktop
 fi
 stop
 [[ "$(sha256sum < "${W}/old.img")" == "${OLD}" ]] && ok "the old drive is byte for byte the same, after all of this" || bad "something changed on the old drive"
