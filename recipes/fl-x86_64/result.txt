@@ -1,9 +1,9 @@
 Server Name: PulseAudio (on PipeWire 1.0.5)
 Default Sink: out
 {"ok": true, "message": "Windows Apps is ready. Double-click any .exe or .msi to open it."}
--rw-r--r-- 1 runner runner 1124088176 Dec 28 16:11 /home/runner/Downloads/flstudio_win64_26.2.3.5893.exe
+-rw-r--r-- 1 runner runner 1124088176 Dec 29 00:15 /home/runner/Downloads/flstudio_win64_26.2.3.5893.exe
 {"ok": true, "kind": "installed", "id": "fl-studio", "apps": ["FL Studio 2026", "FL Cloud Plugins"]}
-16:15:52 installed in 265 s
+00:20:20 installed in 267 s
 [Desktop Entry]
 Type=Application
 Name=FL Studio 2026
@@ -13,7 +13,7 @@ Exec=/usr/libexec/xora/windows-apps run fl-studio 0 %f
 Categories=X-XORA-Windows;
 MimeType=application/x-xora-fl-studio-flp;
 StartupWMClass=fl64.exe
-{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 3264516096, "apps": [{"name": "FL Studio 2026", "programs": [{"name": "FL Studio 2026", "exe": "C:\\Program Files\\Image-Line\\FL Studio 2026\\FL64.exe", "args": ""}, {"name": "FL Cloud Plugins", "exe": "C:\\Program Files\\FL Cloud Plugins\\FL Cloud Plugins.EXE", "args": ""}], "installed": 1798474552, "id": "fl-studio", "size": 3879198720}]}
+{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 3264516096, "apps": [{"name": "FL Studio 2026", "programs": [{"name": "FL Studio 2026", "exe": "C:\\Program Files\\Image-Line\\FL Studio 2026\\FL64.exe", "args": ""}, {"name": "FL Cloud Plugins", "exe": "C:\\Program Files\\FL Cloud Plugins\\FL Cloud Plugins.EXE", "args": ""}], "installed": 1798503620, "id": "fl-studio", "size": 3879190528}]}
 1.6G	/home/runner/.local/share/xora/windows/engine/GE-Proton11-19-x86_64
 0	/home/runner/.local/share/xora/windows/engine/ready-GE-Proton11-19
 703M	/home/runner/.local/share/xora/windows/engine/umu
@@ -22,18 +22,18 @@ StartupWMClass=fl64.exe
 297M	/home/runner/.local/share/xora/windows/apps/portable
 ok    installs and gets its icon
 total 19844
--rw-r--r-- 1 runner runner   414456 Dec 28 16:11 arialbd.ttf
--rw-r--r-- 1 runner runner 19484784 Dec 28 16:11 msgothic.ttc
--rw-r--r-- 1 runner runner   410712 Dec 28 16:11 verdana.ttf
-lrwxrwxrwx 1 runner runner   22 Dec 28 16:11 /home/runner/.local/share/xora/windows/apps/fl-studio/drive_c/users/Default/Documents -> /home/runner/Documents
-drwxr-xr-x 2 runner runner 4096 Dec 28 16:11 /home/runner/.local/share/xora/windows/apps/fl-studio/drive_c/users/Public/Documents
-lrwxrwxrwx 1 runner runner   22 Dec 28 16:11 /home/runner/.local/share/xora/windows/apps/fl-studio/drive_c/users/runner/Documents -> /home/runner/Documents
-16:15:58 window after 6 s
+-rw-r--r-- 1 runner runner   414456 Dec 29 00:16 arialbd.ttf
+-rw-r--r-- 1 runner runner 19484784 Dec 29 00:16 msgothic.ttc
+-rw-r--r-- 1 runner runner   410712 Dec 29 00:16 verdana.ttf
+lrwxrwxrwx 1 runner runner   22 Dec 29 00:15 /home/runner/.local/share/xora/windows/apps/fl-studio/drive_c/users/Default/Documents -> /home/runner/Documents
+drwxr-xr-x 2 runner runner 4096 Dec 29 00:15 /home/runner/.local/share/xora/windows/apps/fl-studio/drive_c/users/Public/Documents
+lrwxrwxrwx 1 runner runner   22 Dec 29 00:15 /home/runner/.local/share/xora/windows/apps/fl-studio/drive_c/users/runner/Documents -> /home/runner/Documents
+00:20:27 window after 7 s
    FL Studio 2026 | WINDOW=12582925 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
    Welcome to FL Studio - in trial mode | WINDOW=12582943 X=363 Y=163 WIDTH=874 HEIGHT=573 SCREEN=0 
 ok    opens
-16:16:48 closing: Welcome to FL Studio - in trial mode
-note  memory, all of FL Studio: 2824 MB
+00:21:16 closing: Welcome to FL Studio - in trial mode
+note  memory, all of FL Studio: 2786 MB
 81072 Visual/ZGameEditor Visualizer/Sacco - Pumping objects.flp
 82714 Visual/ZGameEditor Visualizer/Sacco - Expanding universe.flp
 97987 Visual/ZGameEditor Visualizer/Sacco - FlashyWaves.flp
@@ -74,25 +74,25 @@ note  memory, all of FL Studio: 2824 MB
 1704507 Demo songs/Astes - Bien Duro.flp
 1974800 Demo songs/Electroconductor - Inner Days - Original.flp
 2010473 Demo songs/Electroconductor - Inner Days - SH-1 Rework (feat. Maja Mannila).flp
-16:18:12 closing: Song info
+00:22:41 closing: Song info
    Galactic - FL Studio 2026 | WINDOW=12582925 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
-16:18:37 loudest: 0.979675
+00:23:06 loudest: 0.974518
 ok    plays a song
 	Sample Specification: float32le 2ch 48000Hz
 	Buffer Latency: 0 usec
 	Sink Latency: 0 usec
 		application.name = "FL Studio"
 		module-stream-restore.id = "sink-input-by-application-name:FL Studio"
-16:18:54 closing: Buy FL Studio
+00:23:23 closing: Buy FL Studio
 total 164
--rw-r--r-- 1 runner runner 165387 Dec 28 16:18 xora-song.flp
+-rw-r--r-- 1 runner runner 165387 Dec 29 00:23 xora-song.flp
 ok    saves into the real Music folder
 ok    a double-click on a song opens FL Studio
-16:19:37 export took 31 s
+00:24:05 export took 30 s
 total 580
--rw-r--r-- 1 runner runner  65728 Dec 28 16:19 bass.flp
--rw-r--r-- 1 runner runner 353904 Dec 28 16:19 bass.wav
--rw-r--r-- 1 runner runner 165387 Dec 28 16:18 xora-song.flp
+-rw-r--r-- 1 runner runner  65728 Dec 29 00:23 bass.flp
+-rw-r--r-- 1 runner runner 353904 Dec 29 00:23 bass.wav
+-rw-r--r-- 1 runner runner 165387 Dec 29 00:23 xora-song.flp
 
 Input File     : '/home/runner/Music/bass.wav'
 Channels       : 2
@@ -103,9 +103,14 @@ File Size      : 354k
 Bit Rate       : 1.41M
 Sample Encoding: 16-bit Signed Integer PCM
 
-16:19:37 loudest in the export: 0.225311
+00:24:05 loudest in the export: 0.225311
 ok    exports a song to WAV
-16:20:40 closing: Welcome to FL Studio - in trial mode
+{"ok": true}
+"name": "FL Studio 2026, exporting a song", "value": "429.2 seconds", "good": null, "goal": "The same song on every computer"
+{"ok": true}
+"name": "FL Studio 2026, exporting a song", "value": "422.4 seconds", "good": null, "goal": "The same song on every computer"
+ok    Speed Test times a real song export
+00:39:20 closing: Welcome to FL Studio - in trial mode
 ok    nothing runs after closing
 {"ok": true, "message": "Removed. Your own documents were not touched."}
 ok    removing it leaves the songs
