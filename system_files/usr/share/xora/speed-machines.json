@@ -1,0 +1,10 @@
+{
+ "about": "Results of build_files/speed/speed.c on other machines. 1000 = one core of the M1 below. Replace the M1 with a real MacBook's numbers once someone has run it there.",
+ "bar": "m1",
+ "machines": {
+  "m1": {"name": "Apple M1", "note": "GitHub's M1 Mac, a rented slice with 3 of its 8 cores, 2026-12-28", "cores": 3,
+   "one": {"pack": 165.6, "sort": 27.1, "music": 98.0, "photo": 268.6, "scene": 793.5},
+   "all": {"pack": 471.2, "sort": 75.9, "music": 280.0, "photo": 666.5, "scene": 2386.5}}
+ },
+ "targets": {"boot_seconds": 15, "launch_seconds": 1, "memory_gb": 2, "battery_hours": 12, "overnight_percent": 3, "one": 1000}
+}

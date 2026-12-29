@@ -1,0 +1,304 @@
+#!/usr/bin/python3
+"""XORA Speed Test: how this computer does, next to an M1 Mac and XORA's own goals.
+
+  speed run            speed, boot, how fast apps open, memory (about a minute)
+  speed heat [MINUTES] keep every core busy and see how much speed is left
+  speed battery        power use while doing nothing, and hours that gives
+  speed night          first time: remember the battery. Next time: what sleep used
+  speed status         progress and results
+  speed save [FOLDER]  the results as a page and as data
+
+Runs only when asked and quits when done. Nothing leaves the computer.
+"""
+import glob, html, json, math, os, platform, re, subprocess, sys, time
+
+ENGINE = os.environ.get("XORA_SPEED_ENGINE", "/usr/lib/xora/speed")
+OTHERS = os.environ.get("XORA_SPEED_MACHINES", "/usr/share/xora/speed-machines.json")
+POWER = os.environ.get("XORA_POWER_SUPPLY", "/sys/class/power_supply")
+DATA = os.path.join(os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share"), "xora", "speed")
+RESULTS = os.path.join(DATA, "results.json")
+STATE = os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "xora-speed.json")
+# Light apps that are part of XORA: (name, command, window class)
+APPS = [("Files", ["dolphin", "--new-window"], "dolphin"), ("Text Edit", ["kwrite"], "kwrite"), ("Calculator", ["kcalc"], "kcalc")]
+
+
+def get(p):
+    try:
+        with open(p) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def put(p, d):
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p + ".new", "w") as f:
+        json.dump(d, f, indent=1)
+    os.replace(p + ".new", p)
+
+
+def read(p):
+    try:
+        with open(p) as f:
+            return f.read().strip()
+    except OSError:
+        return ""
+
+
+def sh(*c, timeout=60):
+    try:
+        p = subprocess.run(c, capture_output=True, text=True, timeout=timeout, env=dict(os.environ, LC_ALL="C.UTF-8"))
+        return p.stdout if p.returncode == 0 else ""
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+
+
+def step(s):
+    put(STATE, {"pid": os.getpid() if s else 0, "step": s})
+
+
+def keep(**new):
+    r = get(RESULTS)
+    r.update(new, computer=computer(), when=int(time.time()))
+    put(RESULTS, r)
+
+
+def computer():
+    cpu = re.search(r"^(?:model name|Model)\s*:\s*(.+)$", read("/proc/cpuinfo"), re.M)
+    chip = cpu.group(1) if cpu and platform.machine() == "x86_64" else ""
+    if not chip:
+        m = re.search(r"Model name:\s*(.+)", sh("lscpu"))
+        chip = m.group(1).strip() if m and m.group(1).strip() != "-" else platform.machine()
+    board = read("/proc/device-tree/model").strip("\0") or " ".join(dict.fromkeys((read("/sys/class/dmi/id/sys_vendor") + " " + read("/sys/class/dmi/id/product_name")).split()))
+    return {"name": board, "chip": chip, "cores": os.cpu_count(), "memory_gb": round(int(re.search(r"MemTotal:\s+(\d+)", read("/proc/meminfo")).group(1)) * 1024 / 1e9)}
+
+
+# ---- measuring ---------------------------------------------------------------
+
+def boot():
+    """Power-on to desktop. Real computers include their own start-up screen."""
+    s = sh("systemd-analyze", "time")
+    unit = lambda t: sum(float(n) * {"min": 60, "s": 1, "ms": .001}[u] for n, u in re.findall(r"([\d.]+)(min|ms|s)\b", t))
+    before = sum(unit(t) for t, k in re.findall(r"((?:[\d.]+(?:min|ms|s) ?)+)\((firmware|loader|kernel|initrd)\)", s))
+    m = re.search(r"graphical\.target reached after ((?:[\d.]+(?:min|ms|s) ?)+)", s)
+    return round(before + unit(m.group(1)), 1) if m else None
+
+
+def memory():
+    m = {k: int(v) for k, v in re.findall(r"^(\w+):\s+(\d+)", read("/proc/meminfo"), re.M)}
+    return round((m["MemTotal"] - m["MemAvailable"]) * 1024 / 1e9, 2)
+
+
+def launches():
+    """Click to window, for a few light apps. The window manager says when."""
+    js = os.path.join(os.path.dirname(STATE), "xora-speed.js")
+    with open(js, "w") as f:
+        f.write('workspace.windowAdded.connect((w) => { if (w.normalWindow) print("XORASPEED " + w.resourceClass); });')
+    bus = ["busctl", "--user", "call", "org.kde.KWin", "/Scripting", "org.kde.kwin.Scripting"]
+    sh(*bus, "unloadScript", "s", "xora-speed")
+    if not sh(*bus, "loadScript", "ss", js, "xora-speed"):
+        return {}
+    sh(*bus, "start")
+    out = {}
+    try:
+        for name, cmd, cls in APPS:
+            if not any(os.access(os.path.join(d, cmd[0]), os.X_OK) for d in os.environ.get("PATH", "/usr/bin").split(":")):
+                continue
+            got = []
+            for _ in range(3):
+                t = time.time()
+                p = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+                end, seen = t + 20, None
+                while time.time() < end and seen is None:
+                    time.sleep(.25)
+                    for line in sh("journalctl", "--user", "-o", "json", "--output-fields=MESSAGE,_SOURCE_REALTIME_TIMESTAMP", f"--since=@{t:.3f}", "--grep", "XORASPEED", "--no-pager").splitlines():
+                        d = json.loads(line)
+                        if cls in str(d.get("MESSAGE")).lower():
+                            at = int(d.get("_SOURCE_REALTIME_TIMESTAMP") or d["__REALTIME_TIMESTAMP"]) / 1e6
+                            seen = at - t if at > t else None
+                time.sleep(1)
+                p.terminate()
+                try:
+                    p.wait(5)
+                except subprocess.TimeoutExpired:
+                    p.kill()
+                time.sleep(1)
+                if seen:
+                    got.append(seen)
+            if got:
+                out[name] = round(sorted(got)[len(got) // 2], 2)
+    finally:
+        sh(*bus, "unloadScript", "s", "xora-speed")
+        os.unlink(js)
+    return out
+
+
+def scores(r):
+    """1000 = one core of an M1. Every job counts the same."""
+    o = get(OTHERS)
+    bar = (o.get("machines") or {}).get(o.get("bar"), {}).get("one", {})
+    t = r.get("tests") or []
+    if not bar or not t:
+        return {}
+    mean = lambda k: round(1000 * math.exp(sum(math.log(x[k] / bar[x["id"]]) for x in t) / len(t)))
+    return {"one": mean("one"), "all": mean("all"), "jobs": [{"name": x["name"], "score": round(1000 * x["one"] / bar[x["id"]])} for x in t]}
+
+
+def battery():
+    """(watts now, watt-hours when full, percent, unplugged) of the computer's own battery."""
+    for d in glob.glob(os.path.join(POWER, "*")):
+        f = lambda n: int(read(os.path.join(d, n)) or 0)
+        if read(os.path.join(d, "type")) != "Battery" or read(os.path.join(d, "scope")) == "Device":
+            continue
+        volt = f("voltage_now") / 1e6
+        watts = abs(f("power_now")) / 1e6 or abs(f("current_now")) / 1e6 * volt
+        left = f("energy_now") / 1e6 or f("charge_now") / 1e6 * volt
+        full = f("energy_full") / 1e6 or f("charge_full") / 1e6 * volt
+        return {"watts": watts, "full": full, "left": left, "percent": 100 * left / full if full else f("capacity"), "unplugged": read(os.path.join(d, "status")) == "Discharging"}
+    return None
+
+
+# ---- what people ask for -------------------------------------------------------
+
+def run():
+    step("Looking at start-up and memory")
+    keep(boot_seconds=boot(), memory_gb=memory())
+    step("Opening a few apps")
+    keep(launch=launches())
+    step("Working hard for half a minute")
+    p = subprocess.run([ENGINE, os.environ.get("XORA_SPEED_SECONDS", "3")], capture_output=True, text=True)
+    d = json.loads(p.stdout)
+    if not d["ok"]:
+        raise RuntimeError("This computer got an answer wrong while working hard. Its memory or chip may be failing.")
+    keep(tests=d["tests"], memory_speed=d["memory_gb_s"], memory_wait=d["memory_ns"])
+
+
+def heat(minutes):
+    step(f"Keeping every core busy for {minutes:g} minutes")
+    d = json.loads(subprocess.run([ENGINE, "long", str(minutes)], capture_output=True, text=True).stdout)
+    keep(heat={"minutes": minutes, "kept": d["kept_percent"]})
+
+
+def watts(seconds=60):
+    b = battery()
+    if not b:
+        raise RuntimeError("This computer has no battery.")
+    if not b["unplugged"]:
+        raise RuntimeError("Unplug the charger first, then try again.")
+    step("Watching the battery for a minute. Leave the computer alone")
+    time.sleep(min(15, seconds / 4))
+    got, end = [], time.time() + seconds
+    while time.time() < end:
+        got.append(battery()["watts"])
+        time.sleep(min(5, seconds / 5))
+    w = sum(got) / len(got)
+    if w <= 0:
+        raise RuntimeError("This battery doesn't say how much power it's giving.")
+    keep(battery={"idle_watts": round(w, 2), "hours": round(b["full"] / w, 1)})
+
+
+def asleep():
+    return time.clock_gettime(time.CLOCK_BOOTTIME) - time.clock_gettime(time.CLOCK_MONOTONIC)
+
+
+def night():
+    b, r = battery(), get(RESULTS)
+    if not b:
+        raise RuntimeError("This computer has no battery.")
+    n, boot_id = r.get("night_start"), read("/proc/sys/kernel/random/boot_id")
+    slept = asleep() - n["asleep"] if n and n["boot"] == boot_id else 0
+    if n and slept > 3600 and b["percent"] <= n["percent"] and b["unplugged"]:
+        used = n["percent"] - b["percent"]
+        keep(night={"hours": round(slept / 3600, 1), "used": round(used, 1), "eight_hours": round(used / slept * 8 * 3600, 1)}, night_start=None)
+        return
+    if not b["unplugged"]:
+        raise RuntimeError("Unplug the charger first, then try again.")
+    keep(night_start={"percent": b["percent"], "asleep": asleep(), "boot": boot_id}, night=None)
+
+
+def goals(r):
+    t, out = get(OTHERS).get("targets", {}), []
+    s = scores(r)
+    def add(name, value, good, goal):
+        out.append({"name": name, "value": value, "good": good, "goal": goal})
+    if s:
+        add("One core", f"{s['one']:,}", s["one"] >= t["one"], "1,000, like an M1")
+        add("All cores", f"{s['all']:,}", None, "1,000 is one M1 core")
+    if r.get("heat"):
+        add("Speed left when hot", f"{r['heat']['kept']:.0f}%", r["heat"]["kept"] >= 90, "90% or more")
+    if r.get("boot_seconds"):
+        add("Start-up", f"{r['boot_seconds']:g} seconds", r["boot_seconds"] < t["boot_seconds"], "under 15 seconds")
+    for n, v in (r.get("launch") or {}).items():
+        add(f"Opening {n}", f"{v:g} seconds", v < t["launch_seconds"], "under 1 second")
+    if r.get("memory_gb"):
+        add("Memory in use", f"{r['memory_gb']:g} GB", r["memory_gb"] < t["memory_gb"], "under 2 GB with nothing open")
+    if r.get("battery"):
+        add("Battery, doing nothing", f"{r['battery']['hours']:g} hours ({r['battery']['idle_watts']:g} watts)", None if r["battery"]["hours"] >= t["battery_hours"] else False, "12 to 16 hours of light work. Using it takes more power than this")
+    if r.get("night"):
+        add("Asleep for 8 hours", f"{r['night']['eight_hours']:g}% of the battery", r["night"]["eight_hours"] < t["overnight_percent"], "under 3%")
+    return out
+
+
+def status():
+    s, r = get(STATE), get(RESULTS)
+    busy = bool(s.get("pid")) and os.path.exists(f"/proc/{s['pid']}")
+    o = get(OTHERS)
+    m = (o.get("machines") or {}).get(o.get("bar"), {})
+    return {"ok": True, "busy": busy, "step": s.get("step", "") if busy else "", "error": "" if busy else s.get("error", ""), "computer": computer(),
+            "battery": battery() is not None, "waiting": bool(r.get("night_start")), "goals": goals(r), "jobs": scores(r).get("jobs", []),
+            "when": r.get("when", 0), "bar": f"{m.get('name', '')}: {m.get('note', '')}"}
+
+
+def save(folder):
+    r = get(RESULTS)
+    if not r:
+        return {"ok": False, "message": "There's nothing to save yet."}
+    folder = folder or sh("xdg-user-dir", "DOCUMENTS").strip() or os.path.expanduser("~")
+    c, e = r["computer"], html.escape
+    rows = "".join(f"<tr><td>{e(g['name'])}</td><td><b>{e(g['value'])}</b></td><td>{'' if g['good'] is None else 'Yes' if g['good'] else 'Not yet'}</td><td>{e(g['goal'])}</td></tr>" for g in goals(r))
+    jobs = "".join(f"<tr><td>{e(j['name'])}</td><td>{j['score']:,}</td></tr>" for j in scores(r).get("jobs", []))
+    who = re.sub(r"\((R|TM|C)\)|\bCPU\b|@.*", "", c["name"] or c["chip"], flags=re.I)
+    name = " ".join(re.sub(r"[^\w .-]", " ", f"XORA speed {who}").split())[:60].strip()
+    page = f"""<!doctype html><meta charset="utf-8"><title>{e(name)}</title>
+<style>body{{font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem}}td,th{{padding:.4rem 1rem .4rem 0;text-align:left;border-top:1px solid #ddd}}</style>
+<h1>{e(c['name'] or c['chip'])}</h1><p>{e(c['chip'])}, {c['cores']} cores, {c['memory_gb']} GB. {time.strftime('%B %d, %Y', time.localtime(r['when']))}</p>
+<table><tr><th></th><th>This computer</th><th>Meets the goal</th><th>Goal</th></tr>{rows}</table><h2>One core, job by job</h2><p>1,000 is one core of an M1.</p><table>{jobs}</table>"""
+    try:
+        os.makedirs(folder, exist_ok=True)
+        with open(os.path.join(folder, name + ".html"), "w") as f:
+            f.write(page)
+        put(os.path.join(folder, name + ".json"), dict(r, scores=scores(r)))
+    except OSError:
+        return {"ok": False, "message": "XORA couldn't save it there."}
+    return {"ok": True, "message": f"Saved in {os.path.basename(folder)} as {name}."}
+
+
+def main(a):
+    c, x = a[0] if a else "", a[1] if len(a) > 1 else ""
+    jobs = {"run": run, "heat": lambda: heat(float(x or 10)), "battery": lambda: watts(float(x or 60)), "night": night}
+    if c in jobs:
+        if status()["busy"]:
+            r = {"ok": False, "message": "A test is already running."}
+        else:
+            try:
+                jobs[c]()
+                step("")
+                r = {"ok": True}
+            except Exception as e:
+                m = str(e) if isinstance(e, RuntimeError) else "Something went wrong. Try again."
+                put(STATE, {"pid": 0, "error": m})
+                if not isinstance(e, RuntimeError):
+                    raise
+                r = {"ok": False, "message": m}
+    elif c == "status":
+        r = status()
+    elif c == "save":
+        r = save(x)
+    else:
+        print(__doc__)
+        return 2
+    print(json.dumps(r))
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
