@@ -53,7 +53,7 @@ Column {
     Panel {
         visible: !page.working
         Title { width: parent.width; font.pixelSize: 14; text: "Longer tests" }
-        Body { width: parent.width; text: "Heat keeps every core busy for 10 minutes to see how much speed is left." + (page.s.song ? " Export a Song has FL Studio do real work." : "") + (page.s.battery ? " Battery needs the charger unplugged." : "") }
+        Body { width: parent.width; text: "Heat keeps every core busy for 10 minutes to see how much speed is left." + (page.s.song ? " Export a Song has FL Studio do real work, for several minutes." : "") + (page.s.battery ? " Battery needs the charger unplugged." : "") }
         Flow { width: parent.width; spacing: 10
             XButton { text: "Heat"; onClicked: page.go(["heat", "10"]) }
             XButton { visible: page.s.song === true; text: "Export a Song"; onClicked: page.go(["song"]) }
