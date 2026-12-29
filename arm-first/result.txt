@@ -38,95 +38,97 @@ b62f11c071be8d301576e773385589d595ef990f41faca6172266fee3e81c9dc
 + for _ in $(seq 60)
 + vm true
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=30 root@localhost true
-+ sleep 10
-+ for _ in $(seq 60)
-+ vm true
-+ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=30 root@localhost true
 + break
 + set +x
- 09:58:04 up 10 min,  0 user,  load average: 2.98, 2.04, 1.08
- 09:58:09 up 4 min,  2 users,  load average: 5.89, 3.20, 1.37
+ 10:59:13 up 14 min,  0 user,  load average: 3.12, 2.11, 1.07
+ 10:59:18 up 4 min,  2 users,  load average: 5.42, 2.79, 1.17
 JOB UNIT                         TYPE  STATE
 435 xora-first-boot-apps.service start running
 
 1 jobs listed.
-1 970 plasma-setup seat0 1937 user          tty1 no -
-2 970 plasma-setup -     1984 manager-early -    no -
-4   0 root         -     2098 manager-early -    no -
-6   0 root         -     2303 user          -    no -
-   1756      65 00:00:02 root     /usr/lib/systemd/systemd-logind
-   1903      53 00:00:01 root     /usr/bin/plasmalogin
-   1937      51 00:00:01 root     /usr/libexec/plasmalogin-helper --socket /tmp/plasmalogin-auth-624c0aba-5b48-4ad8-828b-297963a2eabb --id 1 --start /
-   1984      46 00:00:07 plasma-+ /usr/lib/systemd/systemd --user
-   1995      45 00:00:00 plasma-+ (sd-pam)
-   2033      39 00:00:02 plasma-+ /usr/bin/startplasma-wayland
-   2034      39 00:00:00 plasma-+ /usr/bin/dbus-broker-launch --scope user
-   2050      38 00:00:00 plasma-+ dbus-broker --log 11 --controller 10 --machine-id b1508225b176411782e27d85a52e60d8 --max-bytes 100000000000000 --max
-   2144      27 00:00:00 plasma-+ /usr/bin/plasma_waitforname org.kde.KSplash
-   2147      25 00:00:00 plasma-+ /usr/bin/kwin_wayland_wrapper --xwayland
-   2149      25 00:00:00 plasma-+ /usr/libexec/uresourced --user
-   2154      25 00:00:15 plasma-+ /usr/bin/kwin_wayland --wayland-fd 7 --socket wayland-1 --xwayland-fd 8 --xwayland-fd 9 --xwayland-display :0 --xway
-   2159      24 00:00:01 plasma-+ /usr/bin/ksmserver
-   2160      24 00:00:01 plasma-+ /usr/bin/ksplashqml
-   2163      24 00:00:00 plasma-+ /usr/bin/kded6
-   2170      22 00:00:00 plasma-+ /usr/bin/pipewire
-   2172      22 00:00:03 plasma-+ /usr/bin/wireplumber
-   2178      20 00:00:02 plasma-+ /usr/bin/plasmashell --no-respawn
+2 970 plasma-setup seat0 1957 user          tty1 no -
+3   0 root         -     1973 manager-early -    no -
+4 970 plasma-setup -     1994 manager-early -    no -
+6   0 root         -     2211 user          -    no -
+   1779      48 00:00:02 root     /usr/lib/systemd/systemd-logind
+   1911      38 00:00:01 root     /usr/bin/plasmalogin
+   1957      34 00:00:01 root     /usr/libexec/plasmalogin-helper --socket /tmp/plasmalogin-auth-086d091a-3acd-4fe7-8023-262ace2ba242 --id 1 --start /
+   1994      29 00:00:08 plasma-+ /usr/lib/systemd/systemd --user
+   2007      28 00:00:00 plasma-+ (sd-pam)
+   2063      21 00:00:00 plasma-+ /usr/bin/dbus-broker-launch --scope user
+   2064      21 00:00:02 plasma-+ /usr/bin/startplasma-wayland
+   2073      20 00:00:00 plasma-+ dbus-broker --log 11 --controller 10 --machine-id 6bb6d4e16fab4db88b33d57eae53da3c --max-bytes 100000000000000 --max
+   2232       6 00:00:00 plasma-+ /usr/bin/plasma_waitforname org.kde.KSplash
+   2255       4 00:00:00 plasma-+ /usr/bin/kwin_wayland_wrapper --xwayland
+   2258       4 00:00:00 plasma-+ /usr/libexec/uresourced --user
+   2269       4 00:00:02 plasma-+ /usr/bin/kwin_wayland --wayland-fd 7 --socket wayland-1 --xwayland-fd 8 --xwayland-fd 9 --xwayland-display :0 --xway
+   2274       3 00:00:01 plasma-+ /usr/bin/ksmserver
+   2277       3 00:00:00 plasma-+ /usr/bin/ksplashqml
+   2280       3 00:00:01 plasma-+ /usr/bin/kded6
+   2282       2 00:00:00 plasma-+ /usr/bin/pipewire
+   2283       2 00:00:01 plasma-+ /usr/bin/wireplumber
+   2294       0 00:00:00 plasma-+ /usr/bin/plasmashell --no-respawn
 > key shift
-> reach 900 Begin Setup
-  STUCK. On the screen: + Add Widgets...
-FAIL  stuck in the setup screens
- 10:13:15 up 25 min,  0 user,  load average: 4.83, 4.71, 3.46
- 10:13:56 up 20 min,  2 users,  load average: 10.09, 10.22, 7.41
+> reach 3000 Begin Setup | key shift
+  there after 309 s
+> shot 8a-welcome
+> reach 1500 preferred language | key ret
+  there after 38 s
+> shot 8b-language
+> reach 1500 Keyboard Layout | click 954 735
+  there after 52 s
+> shot 8c-keyboard
+> reach 1500 About You | click 954 735
+  there after 33 s
+> wait 10
+> click 783 500
+> wait 10
+> type Test Person
+> reach 300 testperson
+  there after 15 s
+> click 783 572
+> wait 10
+> type xora-test-1
+> wait 15
+> click 783 608
+> wait 10
+> type xora-test-1
+> wait 15
+> shot 8d-about-you
+> reach 1500 device be called | click 954 735
+  there after 21 s
+> shot 8e-hostname
+> reach 1500 Time and Date | click 954 735
+  there after 39 s
+> shot 8f-time
+> reach 1500 Completed | click 954 735
+  there after 28 s
+> shot 8g-completed
+> reach 1500 day, .*20[0-9][0-9] | click 954 735
+  there after 127 s
+> shot 8h-after-finish
+ 11:11:43 up 26 min,  0 user,  load average: 4.04, 4.64, 3.27
+ 11:12:12 up 17 min,  1 user,  load average: 6.60, 7.97, 5.76
 No jobs running.
-1 970 plasma-setup seat0 1937 user          tty1 no -
-2 970 plasma-setup -     1984 manager-early -    no -
-7   0 root         -     3553 user          -    no -
-8   0 root         -     3564 manager-early -    no -
-   1756    1012 00:00:08 root     /usr/lib/systemd/systemd-logind
-   1903    1000 00:00:01 root     /usr/bin/plasmalogin
-   1937     998 00:00:01 root     /usr/libexec/plasmalogin-helper --socket /tmp/plasmalogin-auth-624c0aba-5b48-4ad8-828b-297963a2eabb --id 1 --start /
-   1984     993 00:00:18 plasma-+ /usr/lib/systemd/systemd --user
-   1995     992 00:00:00 plasma-+ (sd-pam)
-   2033     986 00:00:02 plasma-+ /usr/bin/startplasma-wayland
-   2034     986 00:00:00 plasma-+ /usr/bin/dbus-broker-launch --scope user
-   2050     985 00:00:05 plasma-+ dbus-broker --log 11 --controller 10 --machine-id b1508225b176411782e27d85a52e60d8 --max-bytes 100000000000000 --max
-   2147     973 00:00:00 plasma-+ /usr/bin/kwin_wayland_wrapper --xwayland
-   2149     973 00:00:01 plasma-+ /usr/libexec/uresourced --user
-   2154     972 00:18:08 plasma-+ /usr/bin/kwin_wayland --wayland-fd 7 --socket wayland-1 --xwayland-fd 8 --xwayland-fd 9 --xwayland-display :0 --xway
-   2159     972 00:00:01 plasma-+ /usr/bin/ksmserver
-   2170     970 00:00:02 plasma-+ /usr/bin/pipewire
-   2172     969 00:00:05 plasma-+ /usr/bin/wireplumber
-   2392     927 00:15:04 plasma-+ /usr/bin/plasmashell --no-respawn
-   2394     926 00:00:19 plasma-+ /usr/bin/kded6
-   2405     921 00:00:03 plasma-+ /usr/libexec/kactivitymanagerd
-   2406     919 00:00:01 plasma-+ /usr/bin/gmenudbusmenuproxy
-   2407     919 00:00:05 plasma-+ /usr/bin/kaccess
-   2408     919 00:00:05 plasma-+ /usr/libexec/kf6/polkit-kde-authentication-agent-1
-   2411     919 00:00:01 plasma-+ /usr/bin/xembedsniproxy
-   2412     919 00:00:00 plasma-+ /usr/bin/ssh-agent -D
-   2413     918 00:00:02 plasma-+ /usr/bin/Xwayland :0 -auth /run/user/970/xauth_ippReu -listenfd 8 -listenfd 9 -displayfd 103 -wm 105 -initfd 11 -roo
-   2428     912 00:00:01 plasma-+ /usr/libexec/at-spi-bus-launcher
-   2435     912 00:00:00 plasma-+ /usr/bin/dbus-broker-launch --config-file=/usr/share/defaults/at-spi2/accessibility.conf --scope user
-   2439     911 00:00:00 plasma-+ dbus-broker --log 10 --controller 9 --machine-id b1508225b176411782e27d85a52e60d8 --max-bytes 100000000000000 --max-
-   2442     911 00:00:01 plasma-+ /usr/bin/pipewire-pulse
-   2491     905 00:00:00 plasma-+ /usr/libexec/dconf-service
-   2502     904 00:00:00 plasma-+ /usr/libexec/at-spi2-registryd --use-gnome-session
-   2540     896 00:00:00 plasma-+ /usr/bin/xsettingsd
-   2541     895 00:00:00 plasma-+ /usr/libexec/bluetooth/obexd
-   3235     137 00:00:06 plasma-+ /usr/bin/kdeconnectd
-   3237     137 00:00:30 plasma-+ /usr/libexec/plasma-setup
-   3242     136 00:00:01 plasma-+ /usr/bin/kunifiedpush-distributor
-   3245     135 00:00:03 plasma-+ /usr/libexec/xdg-desktop-portal
-   3260     133 00:00:00 plasma-+ /usr/libexec/geoclue-2.0/demos/agent
-   3271     131 00:00:00 plasma-+ /usr/libexec/xdg-permission-store
-   3280     129 00:00:00 plasma-+ /usr/libexec/xdg-document-portal
-   3294     127 00:00:04 plasma-+ /usr/libexec/xdg-desktop-portal-kde
-   3300     126 00:00:01 plasma-+ /usr/libexec/kf6/kioworker /usr/lib64/qt6/plugins/kf6/kio/desktop.so desktop  local:/run/user/970/plasmashellXLacFF.
-   3317     120 00:00:01 plasma-+ /usr/libexec/kf6/baloo_file
-   3322     119 00:00:03 plasma-+ /usr/libexec/xdg-desktop-portal-gtk
-   3555      40 00:00:04 plasma-+ /usr/libexec/org_kde_powerdevil
-account: 
+ 7 969 plasmalogin -     3058 manager-early -    no -
+ 8   0 root        -     3290 user          -    no -
+ 9   0 root        -     3295 manager-early -    no -
+c1 969 plasmalogin seat0 3048 greeter       tty1 no -
+   1779     820 00:00:05 root     /usr/lib/systemd/systemd-logind
+   1911     809 00:00:01 root     /usr/bin/plasmalogin
+   3048     120 00:00:00 root     /usr/libexec/plasmalogin-helper --socket /tmp/plasmalogin-auth-086d091a-3acd-4fe7-8023-262ace2ba242 --id 3 --start /
+   3058     118 00:00:03 plasmal+ /usr/lib/systemd/systemd --user
+   3060     117 00:00:00 plasmal+ (sd-pam)
+   3077     113 00:00:01 plasmal+ /usr/bin/startplasma-login-wayland
+   3079     112 00:00:00 plasmal+ /usr/bin/dbus-broker-launch --scope user
+   3082     112 00:00:00 plasmal+ dbus-broker --log 11 --controller 10 --machine-id 6bb6d4e16fab4db88b33d57eae53da3c --max-bytes 100000000000000 --max
+   3133     104 00:01:28 plasmal+ /usr/bin/kwin_wayland --no-lockscreen --no-global-shortcuts --no-kactivities --inputmethod plasma-keyboard --locale1
+   3199      85 00:00:50 plasmal+ /usr/libexec/plasma-login-greeter
+   3200      85 00:01:05 plasmal+ /usr/bin/plasma-login-wallpaper
+   3202      82 00:00:00 plasmal+ /usr/bin/pipewire
+   3203      82 00:00:03 plasmal+ /usr/bin/wireplumber
+   3231      78 00:00:23 plasmal+ /usr/bin/plasma-keyboard
+account: testperson:x:1000:1000:Test Person:/var/home/testperson:/bin/bash
 > key shift
 > wait 30
 > key ctrl a
@@ -135,84 +137,32 @@ account:
 > shot 8i-sign-in
 > key ret
 > wait 60
-> key shift
-> wait 30
-> key ctrl a
-> type xora-test-1
-> wait 20
-> shot 8i-sign-in
-> key ret
+ok    signed in
+> reach 2400 (Mon|Tue|Wed|Thu|Fri|Sat|Sun) [A-Z][a-z][a-z] [0-9]+ | key shift
+  there after 121 s
 > wait 60
 > key shift
-> wait 30
-> key ctrl a
-> type xora-test-1
 > wait 20
-> shot 8i-sign-in
-> key ret
-> wait 60
-> key shift
-> wait 30
-> key ctrl a
-> type xora-test-1
-> wait 20
-> shot 8i-sign-in
-> key ret
-> wait 60
-FAIL  not signed in
-> reach 1500 (Mon|Tue|Wed|Thu|Fri|Sat|Sun) [A-Z][a-z][a-z] [0-9]+ | key shift
-  STUCK. On the screen: Language Please select your preferred language Q xora-test-] < Back Next > f Restart © Shut Down
-FAIL  no desktop to see
- 10:48:23 up  1:00,  0 user,  load average: 5.30, 5.21, 5.10
- 10:48:56 up 55 min,  2 users,  load average: 5.70, 4.55, 4.72
+> shot 9-desktop
+ok    the desktop is up
+ 11:18:02 up 33 min,  0 user,  load average: 1.27, 3.14, 3.15
+ 11:18:23 up 23 min,  2 users,  load average: 3.01, 5.21, 5.36
 No jobs running.
- 1 970 plasma-setup seat0 1937 user          tty1 no -
-19   0 root         -     4209 user          -    no -
- 2 970 plasma-setup -     1984 manager-early -    no -
-20   0 root         -     4216 manager-early -    no -
-   1756    3112 00:00:10 root     /usr/lib/systemd/systemd-logind
-   1903    3100 00:00:01 root     /usr/bin/plasmalogin
-   1937    3098 00:00:01 root     /usr/libexec/plasmalogin-helper --socket /tmp/plasmalogin-auth-624c0aba-5b48-4ad8-828b-297963a2eabb --id 1 --start /
-   1984    3094 00:00:19 plasma-+ /usr/lib/systemd/systemd --user
-   1995    3092 00:00:00 plasma-+ (sd-pam)
-   2033    3087 00:00:02 plasma-+ /usr/bin/startplasma-wayland
-   2034    3087 00:00:00 plasma-+ /usr/bin/dbus-broker-launch --scope user
-   2050    3086 00:00:05 plasma-+ dbus-broker --log 11 --controller 10 --machine-id b1508225b176411782e27d85a52e60d8 --max-bytes 100000000000000 --max
-   2147    3073 00:00:00 plasma-+ /usr/bin/kwin_wayland_wrapper --xwayland
-   2149    3073 00:00:01 plasma-+ /usr/libexec/uresourced --user
-   2154    3072 00:48:12 plasma-+ /usr/bin/kwin_wayland --wayland-fd 7 --socket wayland-1 --xwayland-fd 8 --xwayland-fd 9 --xwayland-display :0 --xway
-   2159    3072 00:00:01 plasma-+ /usr/bin/ksmserver
-   2170    3070 00:00:02 plasma-+ /usr/bin/pipewire
-   2172    3070 00:00:05 plasma-+ /usr/bin/wireplumber
-   2392    3027 00:16:07 plasma-+ /usr/bin/plasmashell --no-respawn
-   2394    3026 00:00:22 plasma-+ /usr/bin/kded6
-   2405    3021 00:00:03 plasma-+ /usr/libexec/kactivitymanagerd
-   2406    3020 00:00:01 plasma-+ /usr/bin/gmenudbusmenuproxy
-   2407    3020 00:00:05 plasma-+ /usr/bin/kaccess
-   2408    3020 00:00:05 plasma-+ /usr/libexec/kf6/polkit-kde-authentication-agent-1
-   2411    3019 00:00:02 plasma-+ /usr/bin/xembedsniproxy
-   2412    3019 00:00:00 plasma-+ /usr/bin/ssh-agent -D
-   2413    3019 00:00:02 plasma-+ /usr/bin/Xwayland :0 -auth /run/user/970/xauth_ippReu -listenfd 8 -listenfd 9 -displayfd 103 -wm 105 -initfd 11 -roo
-   2428    3013 00:00:01 plasma-+ /usr/libexec/at-spi-bus-launcher
-   2435    3012 00:00:00 plasma-+ /usr/bin/dbus-broker-launch --config-file=/usr/share/defaults/at-spi2/accessibility.conf --scope user
-   2439    3012 00:00:00 plasma-+ dbus-broker --log 10 --controller 9 --machine-id b1508225b176411782e27d85a52e60d8 --max-bytes 100000000000000 --max-
-   2442    3011 00:00:01 plasma-+ /usr/bin/pipewire-pulse
-   2491    3006 00:00:00 plasma-+ /usr/libexec/dconf-service
-   2502    3004 00:00:01 plasma-+ /usr/libexec/at-spi2-registryd --use-gnome-session
-   2540    2996 00:00:00 plasma-+ /usr/bin/xsettingsd
-   2541    2995 00:00:00 plasma-+ /usr/libexec/bluetooth/obexd
-   3235    2237 00:00:06 plasma-+ /usr/bin/kdeconnectd
-   3237    2237 01:19:37 plasma-+ /usr/libexec/plasma-setup
-   3242    2236 00:00:01 plasma-+ /usr/bin/kunifiedpush-distributor
-   3245    2236 00:00:04 plasma-+ /usr/libexec/xdg-desktop-portal
-   3260    2233 00:00:00 plasma-+ /usr/libexec/geoclue-2.0/demos/agent
-   3271    2231 00:00:00 plasma-+ /usr/libexec/xdg-permission-store
-   3280    2230 00:00:00 plasma-+ /usr/libexec/xdg-document-portal
-   3294    2228 00:00:04 plasma-+ /usr/libexec/xdg-desktop-portal-kde
-   3317    2220 00:00:01 plasma-+ /usr/libexec/kf6/baloo_file
-   3322    2219 00:00:04 plasma-+ /usr/libexec/xdg-desktop-portal-gtk
-   3697    2094 00:00:09 plasma-+ /usr/libexec/org_kde_powerdevil
+12 1000 testperson seat0 3439 user          tty2 no -
+13 1000 testperson -     3445 manager       -    no -
+17    0 root       -     4146 user          -    no -
+18    0 root       -     4151 manager-early -    no -
+   1779    1190 00:00:08 root     /usr/lib/systemd/systemd-logind
+   1911    1180 00:00:01 root     /usr/bin/plasmalogin
+   3439     298 00:00:01 root     /usr/libexec/plasmalogin-helper --socket /tmp/plasmalogin-auth-086d091a-3acd-4fe7-8023-262ace2ba242 --id 2 --start /
+   3469     272 00:00:05 testper+ /usr/bin/ksecretd --pam-login 8 9
+   3471     271 00:00:02 testper+ /usr/bin/startplasma-wayland
+   3539     257 00:00:00 testper+ /usr/bin/kwin_wayland_wrapper --xwayland
+   3547     256 00:01:16 testper+ /usr/bin/kwin_wayland --wayland-fd 7 --socket wayland-1 --xwayland-fd 8 --xwayland-fd 9 --xwayland-display :0 --xway
+   3570     253 00:02:19 testper+ /usr/bin/plasmashell --no-respawn
+   4122     135 00:00:00 testper+ /usr/libexec/kf6/kioworker /usr/lib64/qt6/plugins/kf6/kio/tags.so tags  local:/run/user/1000/plasmashellkobYWU.1.kio
+   4136     104 00:00:01 testper+ /usr/libexec/kf6/kioworker /usr/lib64/qt6/plugins/kf6/kio/desktop.so desktop  local:/run/user/1000/plasmashellPiZgvw
                total        used        free      shared  buff/cache   available
-Mem:            7900        1911        1302          74        4956        5989
+Mem:            7900        1738        1401          60        5015        6161
 Swap:           7899           0        7899
 1
