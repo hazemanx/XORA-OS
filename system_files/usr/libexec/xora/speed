@@ -233,7 +233,7 @@ def goals(r):
     if r.get("memory_gb"):
         add("Memory in use", f"{r['memory_gb']:g} GB", r["memory_gb"] < t["memory_gb"], "under 2 GB with nothing open")
     if r.get("battery"):
-        add("Battery, doing nothing", f"{r['battery']['hours']:g} hours ({r['battery']['idle_watts']:g} watts)", r["battery"]["hours"] >= t["battery_hours"], "12 to 16 hours of light work")
+        add("Battery, doing nothing", f"{r['battery']['hours']:g} hours ({r['battery']['idle_watts']:g} watts)", None if r["battery"]["hours"] >= t["battery_hours"] else False, "12 to 16 hours of light work. Using it takes more power than this")
     if r.get("night"):
         add("Asleep for 8 hours", f"{r['night']['eight_hours']:g}% of the battery", r["night"]["eight_hours"] < t["overnight_percent"], "under 3%")
     return out
@@ -257,7 +257,8 @@ def save(folder):
     c, e = r["computer"], html.escape
     rows = "".join(f"<tr><td>{e(g['name'])}</td><td><b>{e(g['value'])}</b></td><td>{'' if g['good'] is None else 'Yes' if g['good'] else 'Not yet'}</td><td>{e(g['goal'])}</td></tr>" for g in goals(r))
     jobs = "".join(f"<tr><td>{e(j['name'])}</td><td>{j['score']:,}</td></tr>" for j in scores(r).get("jobs", []))
-    name = re.sub(r"[^\w .-]", "", f"XORA speed {c['name'] or c['chip']}")[:60].strip()
+    who = re.sub(r"\((R|TM|C)\)|\bCPU\b|@.*", "", c["name"] or c["chip"], flags=re.I)
+    name = " ".join(re.sub(r"[^\w .-]", " ", f"XORA speed {who}").split())[:60].strip()
     page = f"""<!doctype html><meta charset="utf-8"><title>{e(name)}</title>
 <style>body{{font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem}}td,th{{padding:.4rem 1rem .4rem 0;text-align:left;border-top:1px solid #ddd}}</style>
 <h1>{e(c['name'] or c['chip'])}</h1><p>{e(c['chip'])}, {c['cores']} cores, {c['memory_gb']} GB. {time.strftime('%B %d, %Y', time.localtime(r['when']))}</p>

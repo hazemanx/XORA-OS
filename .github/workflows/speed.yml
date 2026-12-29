@@ -8,7 +8,7 @@ on:
 permissions: {contents: write}
 jobs:
   run:
-    strategy: {fail-fast: false, matrix: {os: [macos-14, macos-15, ubuntu-24.04-arm, ubuntu-24.04]}}
+    strategy: {fail-fast: false, matrix: {os: [macos-15, ubuntu-24.04-arm, ubuntu-24.04]}}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
