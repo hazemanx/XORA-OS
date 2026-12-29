@@ -169,8 +169,8 @@ shutdown_
 if (( BAD )); then   # what the computer itself says about it
     sudo qemu-nbd -r -c /dev/nbd0 "${W}/disk.qcow2"; sleep 3; mkdir -p "${W}/m"
     for p in /dev/nbd0p*; do sudo mount -o ro,rescue=nologreplay "$p" "${W}/m" 2> /dev/null || sudo mount -o ro "$p" "${W}/m" 2> /dev/null || continue
-        while read -r j; do echo "== $p ${j#"${W}/m"}"; sudo journalctl -D "$j" --no-pager -o short 2>&1 | grep -aiE 'plasmalogin|pam|user@1000|testperson|startplasma|avc|denied|remount|home|login|coredump|setup' | tail -500; done < <(sudo find "${W}/m" -type d -path '*/log/journal') >> "${OUT}/sign-in-log.txt" 2>&1
-        sudo find "${W}/m" -path '*/log/audit/audit.log' -exec tail -n 300 {} + >> "${OUT}/audit.txt" 2> /dev/null
+        while read -r j; do echo "== $p ${j#"${W}/m"}"; sudo journalctl -D "$j" --no-pager -o short 2>&1 | grep -avE 'virt_qemu_ga|qemu-ga|SERVICE_ST|type=113[01]|Consumed|kernel: (pci|ACPI)' | tail -7000; done < <(sudo find "${W}/m" -type d -path '*/log/journal') >> "${OUT}/sign-in-log.txt" 2>&1
+        sudo find "${W}/m" -path '*/log/audit/audit.log' -exec tail -n 1500 {} + >> "${OUT}/audit.txt" 2> /dev/null
         sudo umount "${W}/m"; done
     sudo qemu-nbd -d /dev/nbd0 > /dev/null; sleep 2
     [[ -n "${KEEP_DISK:-}" ]] && { mkdir -p "${KEEP_DISK}"; mv "${W}/disk.qcow2" "${W}/vars.fd" "${KEEP_DISK}/"; }

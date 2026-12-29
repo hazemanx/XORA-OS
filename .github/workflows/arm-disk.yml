@@ -8,6 +8,7 @@ on:
 permissions: {contents: write, actions: read}
 jobs:
   again:
+    strategy: {fail-fast: false, matrix: {way: [shipped, tmpfiles]}}
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 200
     steps:
@@ -25,10 +26,16 @@ jobs:
             for f in passwd shadow group gshadow subuid subgid; do sudo test -f "$E/$f" || continue; sudo sed -E '/^testperson:/d; s/([:,])testperson(,|$)/\1\2/; s/,$//' "$E/$f" > /tmp/f; sudo sh -c "cat /tmp/f > '$E/$f'"; done
             sudo grep -c testperson "$E/passwd" "$E/shadow" "$E/group" || true
             sudo rm -f "$E/plasma-setup-done"; sudo mkdir -p "$E/tmpfiles.d"
-            sudo cp system_files/usr/lib/tmpfiles.d/xora-accounts.conf "$E/tmpfiles.d/"
-            sudo setfattr -n security.selinux -v 'system_u:object_r:etc_t:s0' "$E/tmpfiles.d" "$E/tmpfiles.d/xora-accounts.conf"
+            sudo rm -f "$E/.pwd.lock"
+            if [[ "${{ matrix.way }}" == shipped ]]; then   # as if the image had the file
+              sudo install -m 600 /dev/null "$E/.pwd.lock"; sudo setfattr -n security.selinux -v 'system_u:object_r:passwd_file_t:s0' "$E/.pwd.lock"
+            else
+              sudo cp system_files/usr/lib/tmpfiles.d/xora-accounts.conf "$E/tmpfiles.d/"
+              sudo setfattr -n security.selinux -v 'system_u:object_r:etc_t:s0' "$E/tmpfiles.d" "$E/tmpfiles.d/xora-accounts.conf"
+            fi
+            sudo grep -E '^(plasma-setup|testperson|wheel)' "$E/passwd" "$E/group"
           done
-          sudo rm -r m/home/testperson; sudo umount m; sudo qemu-nbd -d /dev/nbd0; sleep 2; sudo chown "$(id -u)" kept/*
+          sudo sh -c 'ls -la m/root/ostree/deploy/default/deploy/*/etc/.pwd.lock' || true; sudo rm -r m/home/testperson; sudo umount m; sudo qemu-nbd -d /dev/nbd0; sleep 2; sudo chown "$(id -u)" kept/*
       - name: Start it, make the account, sign in
         env: {ONLY_INSTALL: "1", RESUME_DISK: kept}
         run: touch none.iso; bash tests/iso/run.sh none.iso shots
@@ -38,7 +45,7 @@ jobs:
           mkdir -p shots; echo "run ${GITHUB_RUN_ID} sha ${GITHUB_SHA}" > shots/run.txt; rm -f shots/*.ppm
           for n in 1 2 3 4 5; do
             rm -rf /tmp/b; git clone -q --depth 1 --branch ci-logs "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" /tmp/b
-            rm -rf /tmp/b/arm-disk; cp -r shots /tmp/b/arm-disk
+            rm -rf /tmp/b/arm-disk-${{ matrix.way }}; cp -r shots /tmp/b/arm-disk-${{ matrix.way }}
             git -C /tmp/b add -A; git -C /tmp/b -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "arm-disk: run ${GITHUB_RUN_NUMBER}" || true
             git -C /tmp/b push -q origin ci-logs && exit 0; sleep $((n * 5))
           done; exit 1

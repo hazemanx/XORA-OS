@@ -46,3 +46,10 @@ for d in /etc /var; do
         "TIMESTAMP_NSEC=${NOW_NS}" > "${d}/.updated"
     touch -d "@${NOW_NS:0:10}" "${d}/.updated"
 done
+
+# The password tool's lock file. If it isn't there, whichever tool makes the
+# first account creates it with a general security label, the password tool is
+# then refused, and the welcome screens make an account nobody can sign in to
+# (seen on ARM, whose base doesn't have it; the PC base does). In the image, it
+# gets its right label at install. tmpfiles.d/xora-accounts.conf looks after it.
+[[ -e /etc/.pwd.lock ]] || install -m 0600 /dev/null /etc/.pwd.lock
