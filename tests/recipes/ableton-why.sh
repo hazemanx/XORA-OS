@@ -29,12 +29,25 @@ $W status | cut -c1-500; B="$(ls "$HERE/apps" | grep -i ableton | head -1)"; fin
 
 C="$HERE/apps/$B/drive_c"
 pactl load-module module-null-sink sink_name=out > /dev/null; pactl set-default-sink out
+E="$HERE/engine/wine-11.23"; P="$HERE/apps/$B"; [[ -d "$P/pfx" && ! -L "$P/pfx" ]] && P="$P/pfx"; X=(); [[ "$(uname -m)" == aarch64 ]] && X=(HODLL=libwow64fex.dll)
+w() { env WINEPREFIX="$P" "${X[@]}" PATH="$E/bin:$PATH" WINEDEBUG=-all timeout "${T:-120}" "$E/bin/wine" "$@"; }
+echo "=== C++ parts already there"; find "$C" -iname 'msvcp140.dll' -size +200k -exec ls -l {} \; | cut -c20-220
+curl -fsSLo /tmp/vc.exe https://aka.ms/vs/17/release/vc_redist.x64.exe; ls -l /tmp/vc.exe
+T=400 w /tmp/vc.exe /install /quiet /norestart; echo "C++ installer said $?"; ls -l "$C/windows/system32/"{msvcp140,vcruntime140,vcruntime140_1,concrt140}.dll
+strings -el "$C/windows/system32/msvcp140.dll" | grep -m2 -iE 'microsoft|wine'
+CPP='winemenubuilder.exe=d;mshtml=d;msvcp140,msvcp140_1,msvcp140_2,vcruntime140,vcruntime140_1,concrt140=n,b'
+look() { # where is it stuck?
+  local p; p="$(pgrep -f 'Program.Ableton Live' | xargs -r ps -o pid=,rss= -p | sort -k2 -n | tail -1 | awk '{print $1}')"
+  echo "-- threads"; top -H -b -n 2 -d 5 -p "$p" | awk '/PID/{k++} k==2' | head -7
+  w winedbg --command "info proc" | tee /tmp/procs | grep -i ableton
+  local h; h="$(grep -i "Ableton Live" /tmp/procs | awk '{print $1}' | head -1)"
+  T=200 w winedbg --command "attach 0x$h; bt all; detach" > "$OUT/stuck-$1.txt" 2>&1; ls -l "$OUT/stuck-$1.txt"; }
 try() { # name song env...
   local n="$1" song="$2" t=$SECONDS w="" V; shift 2; pkill -f wineserver; sleep 4
   echo "=== $n: $(basename "${song:-no song}")"
   env "$@" $W run "$B" 0 ${song:+"$song"} > /dev/null 2>&1 & local j=$!
-  for i in $(seq 30); do sleep 5; w="$(xdotool search --onlyvisible --name ' - Ableton Live 12 Trial' 2>/dev/null | head -1)"; [[ -n "$w" ]] && break; done
-  if [[ -z "$w" ]]; then echo "stuck $n after $((SECONDS-t)) s"; shot "song-$n"; else
+  for i in $(seq 22); do sleep 5; w="$(xdotool search --onlyvisible --name ' - Ableton Live 12 Trial' 2>/dev/null | head -1)"; [[ -n "$w" ]] && break; done
+  if [[ -z "$w" ]]; then echo "stuck $n after $((SECONDS-t)) s"; shot "song-$n"; [[ -n "${LOOK:-}" ]] && look "$n"; else
     ok "$n: window after $((SECONDS-t)) s"; sleep 12; xdotool mousemove 661 687 click 1; sleep 25; shot "song-$n-in"; wins
     xdotool windowfocus "$w"; xdotool key space; sleep 6; timeout 10 parec -d out.monitor --format=s16le --rate=44100 --channels=2 > /tmp/a.raw; shot "song-$n-play"
     V=$(sox -t raw -r 44100 -e signed -b 16 -c 2 /tmp/a.raw -n stat 2>&1 | awk '/Maximum amplitude/{print $3}'); echo "loudest $n $V"
@@ -46,9 +59,15 @@ try() { # name song env...
   grep -vE 'plugin_rs|Dispatching|MESA|starting FEX' "$HERE/apps/$B/last-run.log" | cut -c1-160 | sort | uniq -c | sort -rn | head -8
   kill $j; sleep 6; pkill -f 'Ableton Live'; sleep 4
 }
-D="$(find "$C" -type d -path '*Lessons/Demo Songs' | head -1)"; ls "$D"
-try empty "" X=1
-try drums "$(find "$C" -name 'Drums Lesson.als' | head -1)" X=1
-for k in Lite Intro Standard Suite; do S="$(ls "$D"/*"$k"*.als 2>/dev/null | head -1)"; [[ -n "$S" ]] && try "$k" "$S" X=1; done
-try vulkan "" WINE_D3D_CONFIG=renderer=vulkan
+DR="$(find "$C" -name 'Drums Lesson.als' | head -1)"; SU="$(ls "$(find "$C" -type d -path '*Lessons/Demo Songs' | head -1)"/*Suite*.als | head -1)"
+G=(WINE_D3D_CONFIG=renderer=vulkan "WINEDLLOVERRIDES=$CPP")
+$W run "$B" 0 > /dev/null 2>&1 & j=$!; sleep 40; xdotool mousemove 661 687 click 1; sleep 150; shot warm; kill $j; sleep 8   # first run: the library
+try good "" "${G[@]}"
+LOOK=1 try drums "$DR" "${G[@]}"
+try suite "$SU" "${G[@]}"
+if [[ "$(uname -m)" == aarch64 ]]; then
+  try strict "$DR" "${G[@]}" FEX_MULTIBLOCK=0 FEX_VECTORTSOENABLED=1 FEX_MEMCPYSETTSOENABLED=1 FEX_HALFBARRIERTSOENABLED=1
+  LOOK=1 try logged "$DR" "${G[@]}" WINEDEBUG=err+all,fixme+all,+seh,+loaddll; tail -c 400000 "$HERE/apps/$B/last-run.log" | cut -c1-200 > "$OUT/logged.txt"
+  M="$(find "$C" -maxdepth 6 -type d -path '*Resources/Max' | head -1)"; mv "$M" "$M.away"; try nomax "$SU" "${G[@]}"
+fi
 exit 0
