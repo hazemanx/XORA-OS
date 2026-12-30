@@ -211,6 +211,40 @@ def recipe_engine(r):
     return os.path.join(ENG, r["engine"]) if r and r.get("engine") else None
 
 
+def unpack_debs(bundle, want, where):
+    """Programs from a tar of Debian packages, without what only developers need."""
+    with tarfile.open(bundle) as t:
+        for m in t:
+            name = os.path.basename(m.name)
+            if not (m.isfile() and name.endswith(".deb") and name.split("_")[0] in want):
+                continue
+            f, data = t.extractfile(m), None
+            f.read(8)                           # "!<arch>"
+            while len(head := f.read(60)) == 60:
+                part, size = head[:16].decode().strip().rstrip("/"), int(head[48:58])
+                if part.startswith("data.tar"):
+                    data = part
+                    break
+                f.seek(size + size % 2, 1)
+            if not data:
+                raise RuntimeError("The download isn't what XORA expected.")
+            how = {"xz": "-J", "gz": "-z", "zst": "--zstd"}[data.rsplit(".", 1)[1]]
+            p = subprocess.Popen(["tar", "-x", how, "-C", where, "--strip-components=2", "--exclude=./usr/include",
+                                  "--exclude=./usr/share/doc", "--exclude=./usr/share/man", "--exclude=*.a", "./usr"], stdin=subprocess.PIPE)
+            while size:
+                b = f.read(min(size, 1 << 20))
+                if not b:
+                    raise RuntimeError("The download is incomplete.")
+                p.stdin.write(b)
+                size -= len(b)
+            p.stdin.close()
+            if p.wait():
+                raise RuntimeError("Couldn't unpack what XORA downloaded.")
+            want = [w for w in want if w != name.split("_")[0]]
+    if want:
+        raise RuntimeError("The download isn't what XORA expected.")
+
+
 def get_recipe_engine(r):
     where = recipe_engine(r)
     if not where or os.path.exists(os.path.join(where, "bin", "wine")):
@@ -222,7 +256,10 @@ def get_recipe_engine(r):
         download(e["url"], tmp, "sha256", e["sha256"], f"Getting {r['name']} ready")
         shutil.rmtree(new, ignore_errors=True)
         os.makedirs(new)
-        subprocess.run(["tar", "xJf", tmp, "-C", new, "--strip-components=1"], check=True)
+        if e.get("debs"):
+            unpack_debs(tmp, e["debs"], new)
+        else:
+            subprocess.run(["tar", "xJf", tmp, "-C", new, "--strip-components=1"], check=True)
         os.unlink(tmp)
         os.rename(new, where)
     finally:
@@ -290,6 +327,8 @@ def wine(box, args, cwd=None, update=False, settle=5, done=None, name=""):
     log = open(os.path.join(path, "last-run.log"), "w")
     own = recipe_engine(recipe_of(box))
     if own:
+        for k, v in book()["engines"][os.path.basename(own)][ARCH].get("env", {}).items():
+            env.setdefault(k, v)
         env["PATH"] = os.path.join(own, "bin") + ":" + env.get("PATH", "/usr/bin")
         # No menu entries or old web and .NET prompts from Wine itself.
         env.setdefault("WINEDLLOVERRIDES", "winemenubuilder.exe=d;mscoree=d;mshtml=d")
