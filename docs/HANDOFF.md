@@ -414,9 +414,18 @@ real AirDrop study (OpenDrop) with a lawyer's check.
   don't open. Web views (Gecko, 208 MB) didn't work in a short try, left out.
 - Passes: Notepad++, 7-Zip, a 32-bit portable app, .NET 32 and 64, FL Studio.
 - A trimmed engine (1.0 GB) passed the small apps, not tried with FL Studio.
-- Ableton Live 12 opens (19 s) but stalls at "Starting Max" when started with the
-  Suite demo song. Its window is drawn wrong at first with plain Wine on PC too;
-  GE-Proton on PC draws it right. `tests/recipes/ableton-why.sh`.
+- **Ableton Live 12 on ARM: opens, not usable yet.** Not in the recipes.
+  - A song that uses Max devices freezes at "Starting Max": the main thread polls
+    every 100 ms for something that never comes. Same on one core and with every
+    FEX setting tried (multiblock, maxinst, TSO, no AVX, x87, SMC checks), so not
+    timing. With `Resources/Max` moved away the song opens. PC with the same Wine
+    opens everything. Next: what thread 0224 of `waits.txt` does after its last wake.
+  - Attaching winedbg kills a thread by itself: don't trust what follows it.
+  - Drawn wrong (black strip) on plain Wine, PC too: `WINE_D3D_CONFIG=renderer=vulkan`.
+  - "Serious program error" is Wine's msvcp140 lacking a function: remove Wine's C++
+    DLLs, run vc_redist x86 and x64 with /repair (not /install), override native.
+    With that and Vulkan, plain Wine on PC opens and plays the Suite demo song.
+- ARM build 52764089351 and the PC test 52772380013 passed with this.
 
 ## FL Studio on ARM (2026-12-30)
 - Recipe engine for aarch64: Hangover 12.0-rc3 (Wine 12, FEX), unpacked from its
