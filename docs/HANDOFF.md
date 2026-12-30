@@ -438,6 +438,16 @@ real AirDrop study (OpenDrop) with a lawyer's check.
     half minute 43 s, now 28 to 32 s. Long export unchanged. 308 MB for FL.
     Tests: `tests/recipes/fl-safe.sh`, `fl-cache.sh`, one line in windows.sh.
   - Later: storage. Ideas: a total limit, oldest first, compress when idle.
+- **Where Ableton splits (2026-12-30 evening).** PC and ARM recordings of the same
+  song (`ableton-why.sh`, plain Wine both) match up to Max's `Lato-Bold.ttf`. PC
+  then measures text and opens arial.ttf. ARM finishes a font lookup ("Bitstream
+  Vera Sans", not found) and the main thread goes into a 100 ms timed wait on a
+  condition variable that nobody signals. Taking out v8, maxclang, jsrepl, sqlite,
+  maxurl, cefaudio, live.guilib, gl2/sketch, max~, patcherdriver one at a time, or
+  adding Arial and friends, changes nothing. Next: which thread signals that
+  address on PC, and what it does on ARM (0x1FF08408 in the ARM run).
+- ARM build 52828911983 (saved translation) failed only on size: 4,711 MB against
+  4,700; no part grew by 1 MB, so look at what the running system wrote.
 - Ableton's Max freeze isn't the missing WebView2 either (installed on ARM with
   its own setup, still freezes).
 - ARM build 52764089351 and the PC test 52772380013 passed with this.
