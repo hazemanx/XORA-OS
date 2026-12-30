@@ -1,0 +1,39 @@
+{"ok": true, "message": "Windows Apps is ready. Double-click any .exe or .msi to open it."}
+{"ok": true, "kind": "installed", "id": "fl-studio", "apps": ["FL Studio 2026", "FL Cloud Plugins"]}
+-r--r--r-- 1 runner runner 177736 Nov 19 16:06 /home/runner/.local/share/xora/windows/apps/fl-studio/drive_c/Program Files/Image-Line/FL Studio 2026/Data/Demo projects/Product demos/nucleon - Harmless Galactic.flp
+-rw-r--r-- 1 runner runner  65728 Nov 19 16:12 /home/runner/.local/share/xora/windows/apps/fl-studio/drive_c/Program Files/Image-Line/FL Studio 2026/Data/System/Render tests/Boobass.flp
+OPEN first: window 14.974545264 s, memory 3353 MB, processor time after 25 s: 54 s
+OPEN off1: window 10.358922987 s, memory 3378 MB, processor time after 25 s: 45 s
+OPEN off2: window 10.132966877 s, memory 3287 MB, processor time after 25 s: 44 s
+OPEN off3: window 10.941110928 s, memory 3316 MB, processor time after 25 s: 46 s
+EXPORT off1: 23.752297769 s, 353904 bytes, 0.053275
+EXPORT off2: 27.279326744 s, 353904 bytes, 0.053275
+LONG off: 6335 kB of song in 145 s
+tests/recipes/fl-cache.sh: line 10: 107180 Killed                     env "$@" timeout -s KILL 150 $W run fl-studio 0 /R /Ewav ~/Music/l.flp > /dev/null 2>&1
+OPEN on-cold: window 11.352454940 s, memory 3692 MB, processor time after 25 s: 39 s
+222481587 /apps/fl-studio/drive_c/users/runner/AppData/Local/fex-emu/DiskCache/a0162ad9e8932f08/RWCacheDB_69748eb8e3bf5555.foz
+28054064 /apps/fl-studio/drive_c/users/runner/AppData/Local/fex-emu/DiskCache/a0162ad9e8932f08/RWCacheDB_69748eb8e3bf5555_idx.foz
+OPEN on1: window 9.923161906 s, memory 3182 MB, processor time after 25 s: 29 s
+OPEN on2: window 10.368908475 s, memory 3801 MB, processor time after 25 s: 30 s
+OPEN on3: window 9.478220925 s, memory 3878 MB, processor time after 25 s: 28 s
+EXPORT on1: 21.672359507 s, 353904 bytes, 0.053275
+EXPORT on2: 21.941157269 s, 353904 bytes, 0.053275
+EXPORT on3: 22.019260684 s, 353904 bytes, 0.053275
+LONG on1: 6335 kB of song in 145 s
+tests/recipes/fl-cache.sh: line 10: 111934 Killed                     env "$@" timeout -s KILL 150 $W run fl-studio 0 /R /Ewav ~/Music/l.flp > /dev/null 2>&1
+LONG on2: 6339 kB of song in 145 s
+tests/recipes/fl-cache.sh: line 10: 112398 Killed                     env "$@" timeout -s KILL 150 $W run fl-studio 0 /R /Ewav ~/Music/l.flp > /dev/null 2>&1
+331494927 /apps/fl-studio/drive_c/users/runner/AppData/Local/fex-emu/DiskCache/a0162ad9e8932f08/RWCacheDB_69748eb8e3bf5555.foz
+43490768 /apps/fl-studio/drive_c/users/runner/AppData/Local/fex-emu/DiskCache/a0162ad9e8932f08/RWCacheDB_69748eb8e3bf5555_idx.foz
+OPEN noanon: window 10.018318639 s, memory 3798 MB, processor time after 25 s: 29 s
+LONG off2: 6350 kB of song in 145 s
+tests/recipes/fl-cache.sh: line 10: 113570 Killed                     env "$@" timeout -s KILL 150 $W run fl-studio 0 /R /Ewav ~/Music/l.flp > /dev/null 2>&1
+=== damage: 4,000 spots changed in the saved work
+/apps/fl-studio/drive_c/users/runner/AppData/Local/fex-emu/DiskCache/a0162ad9e8932f08/RWCacheDB_69748eb8e3bf5555.foz
+OPEN damaged: window none s, memory 88 MB, processor time after 25 s: 0 s
+stat: cannot statx '/home/runner/Music/b.wav': No such file or directory
+EXPORT damaged: 405.082277748 s,  bytes, 
+starting FEX (Hangover 12.0-rc3) based libarm64ecfex.dll
+wine: Unhandled illegal instruction at address 00007FF7FF37BC76 (thread 0024), starting debugger...
+MESA-EGL: warning: DRI3 error: Could not get DRI3 device
+MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
