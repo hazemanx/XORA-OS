@@ -1,17 +1,19 @@
-# PC build 97: passed
+# PC build 98: did not pass
 
-2026-12-29 21:50 UTC, version `b6f3c40`, compared with build 96 (`2c60e43`), the last one that passed.
+2026-12-30 00:32 UTC, version `31e3788`, compared with build 97 (`b6f3c40`), the last one that passed.
 
-Nothing unusual.
+## Look at this
+
+- **Boot time went up by 3.67 s** since the last good build.
 
 | | Now | Last good | Change | Usual (middle of the last 5) |
 |---|---|---|---|---|
 | Installed size | 6.4 GB | 6.4 GB | same | 6.4 GB |
-| Idle memory | 1,263 MB | 1,239 MB | +24 MB | 1,251 MB |
-| Background CPU | 0.23% | 0.14% | +0.09% | 0.24% |
-| Boot time | 9.9 s | 9.02 s | +0.87 s | 12.04 s |
+| Idle memory | 1,249 MB | 1,263 MB | -14 MB | 1,263 MB |
+| Background CPU | 0.26% | 0.23% | +0.03% | 0.24% |
+| Boot time | 13.56 s | 9.9 s | +3.67 s ⬆ | 12.04 s |
 | Background services | 23 | 23 | same | 23 |
-| Wake-ups a second | 152 | 143 | +9 | 153 |
+| Wake-ups a second | 152 | 152 | same | 152 |
 
 Power use isn't measured: that needs a real computer. Changes without an arrow are normal wobble of the test computer.
 
