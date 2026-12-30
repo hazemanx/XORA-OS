@@ -31,11 +31,14 @@ C="$HERE/apps/$B/drive_c"
 pactl load-module module-null-sink sink_name=out > /dev/null; pactl set-default-sink out
 E="$HERE/engine/wine-11.23"; P="$HERE/apps/$B"; [[ -d "$P/pfx" && ! -L "$P/pfx" ]] && P="$P/pfx"; X=(); [[ "$(uname -m)" == aarch64 ]] && X=(HODLL=libwow64fex.dll)
 w() { env WINEPREFIX="$P" "${X[@]}" PATH="$E/bin:$PATH" WINEDEBUG=-all timeout "${T:-120}" "$E/bin/wine" "$@"; }
-echo "=== C++ parts already there"; find "$C" -iname 'msvcp140.dll' -size +200k -exec ls -l {} \; | cut -c20-220
-curl -fsSLo /tmp/vc.exe https://aka.ms/vs/17/release/vc_redist.x64.exe; ls -l /tmp/vc.exe
-T=400 w /tmp/vc.exe /install /quiet /norestart; echo "C++ installer said $?"; ls -l "$C/windows/system32/"{msvcp140,vcruntime140,vcruntime140_1,concrt140}.dll
-strings -el "$C/windows/system32/msvcp140.dll" | grep -m2 -iE 'microsoft|wine'
-CPP='winemenubuilder.exe=d;mshtml=d;msvcp140,msvcp140_1,msvcp140_2,vcruntime140,vcruntime140_1,concrt140=n,b'
+cpp() { # Microsoft's own C++ parts, all of them, in place of Wine's stand-ins
+  curl -fsSLo /tmp/vc.exe https://aka.ms/vs/17/release/vc_redist.x64.exe; curl -fsSLo /tmp/vc86.exe https://aka.ms/vs/17/release/vc_redist.x86.exe
+  rm -f "$C"/windows/{system32,syswow64}/{msvcp140,msvcp140_1,msvcp140_2,msvcp140_atomic_wait,msvcp140_codecvt_ids,vcruntime140,vcruntime140_1,concrt140,vccorlib140}.dll
+  export WINEDLLOVERRIDES="$CPP"
+  T=300 w /tmp/vc86.exe /install /quiet /norestart; echo "x86 said $?"; T=300 w /tmp/vc.exe /install /quiet /norestart; echo "x64 said $?"; unset WINEDLLOVERRIDES
+  ls -l "$C"/windows/{system32,syswow64}/{msvcp140,vcruntime140,vcruntime140_1,concrt140}.dll | sed "s|$HERE||"
+  for f in system32 syswow64; do strings -el "$C/windows/$f/msvcp140.dll" | grep -A1 -m1 FileVersion; done; }
+CPP='winemenubuilder.exe=d;mshtml=d;msvcp140,msvcp140_1,msvcp140_2,msvcp140_atomic_wait,vcruntime140,vcruntime140_1,concrt140=n,b'
 look() { # where is it stuck?
   local p; p="$(pgrep -f 'Program.Ableton Live' | xargs -r ps -o pid=,rss= -p | sort -k2 -n | tail -1 | awk '{print $1}')"
   echo "-- threads"; top -H -b -n 2 -d 5 -p "$p" | awk '/PID/{k++} k==2' | head -7
@@ -60,14 +63,15 @@ try() { # name song env...
   kill $j; sleep 6; pkill -f 'Ableton Live'; sleep 4
 }
 DR="$(find "$C" -name 'Drums Lesson.als' | head -1)"; SU="$(ls "$(find "$C" -type d -path '*Lessons/Demo Songs' | head -1)"/*Suite*.als | head -1)"
-G=(WINE_D3D_CONFIG=renderer=vulkan "WINEDLLOVERRIDES=$CPP")
-$W run "$B" 0 > /dev/null 2>&1 & j=$!; sleep 40; xdotool mousemove 661 687 click 1; sleep 150; shot warm; kill $j; sleep 8   # first run: the library
+V=(WINE_D3D_CONFIG=renderer=vulkan); G=("${V[@]}" "WINEDLLOVERRIDES=$CPP")
+if [[ "$(uname -m)" == aarch64 ]]; then
+  LOOK=1 try stuck "$DR" "${V[@]}"
+  LOOK=1 try logged "$DR" "${V[@]}" WINEDEBUG=err+all,fixme+all,+seh,+loaddll; tail -c 600000 "$HERE/apps/$B/last-run.log" | cut -c1-200 > "$OUT/logged.txt"
+  M="$(find "$C" -maxdepth 6 -type d -path '*Resources/Max' | head -1)"; mv "$M" "$M.away"; try nomax "$DR" "${V[@]}"; mv "$M.away" "$M"
+fi
+cpp
+env "${G[@]}" $W run "$B" 0 > /dev/null 2>&1 & j=$!; sleep 40; xdotool mousemove 661 687 click 1; sleep 150; shot warm; kill $j; sleep 8   # first run: the library
 try good "" "${G[@]}"
 LOOK=1 try drums "$DR" "${G[@]}"
 try suite "$SU" "${G[@]}"
-if [[ "$(uname -m)" == aarch64 ]]; then
-  try strict "$DR" "${G[@]}" FEX_MULTIBLOCK=0 FEX_VECTORTSOENABLED=1 FEX_MEMCPYSETTSOENABLED=1 FEX_HALFBARRIERTSOENABLED=1
-  LOOK=1 try logged "$DR" "${G[@]}" WINEDEBUG=err+all,fixme+all,+seh,+loaddll; tail -c 400000 "$HERE/apps/$B/last-run.log" | cut -c1-200 > "$OUT/logged.txt"
-  M="$(find "$C" -maxdepth 6 -type d -path '*Resources/Max' | head -1)"; mv "$M" "$M.away"; try nomax "$SU" "${G[@]}"
-fi
 exit 0
