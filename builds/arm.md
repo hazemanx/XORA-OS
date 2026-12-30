@@ -1,12 +1,14 @@
-# ARM build 38: passed
+# ARM build 39: did not pass
 
-2026-12-30 15:36 UTC, version `c7f58ea`, compared with build 37 (`fcb7586`), the last one that passed.
+2026-12-30 21:15 UTC, version `dd16db8`, compared with build 38 (`c7f58ea`), the last one that passed.
 
-Nothing unusual.
+## Look at this
+
+- **Installed size went up by 62 MB** since the last good build.
 
 | | Now | Last good | Change | Usual (middle of the last 5) |
 |---|---|---|---|---|
-| Installed size | 4,649 MB | 4,650 MB | -1 MB | 4,650 MB |
+| Installed size | 4,711 MB | 4,649 MB | +62 MB ⬆ | 4,650 MB |
 
 Power use isn't measured: that needs a real computer. Changes without an arrow are normal wobble of the test computer.
 
