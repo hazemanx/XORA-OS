@@ -34,7 +34,7 @@ UMU = "1.4.4"
 UMU_SHA256 = "eb590691841f7fad3fc3ad8fd5db4ccb87849fe7948e62b28ece7a4ee48cc851"
 GH = "https://github.com"
 ARCH = platform.machine()
-COST = "400 MB to download and 2.5 GB" if ARCH in MAIN else "1 GB to download and 3 GB"
+COST = "400 MB to download and 2.5 GB" if MAIN else "1 GB to download and 3 GB"
 
 DATA = os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share")
 ROOT = os.path.join(DATA, "xora", "windows")
