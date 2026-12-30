@@ -1,0 +1,12 @@
+#!/bin/bash
+# The password tool's lock file and its backup copies need their own security
+# labels. If they're missing, whatever makes the first account can create them
+# with a general one; the password tool is then refused, and the welcome screens
+# make an account without its password, so nobody can sign in (seen on an
+# installed ARM system, 2026-12-29). Make what's missing and put the labels back.
+cd /etc || exit 0
+umask 077
+[[ -e .pwd.lock ]] || install -m 0600 /dev/null .pwd.lock
+for f in passwd group; do [[ -e $f- ]] || install -m 0644 /dev/null "$f-"; done
+for f in shadow gshadow; do [[ -e $f- ]] || install -m 0000 /dev/null "$f-"; done
+restorecon -F .pwd.lock passwd passwd- group group- shadow shadow- gshadow gshadow-
