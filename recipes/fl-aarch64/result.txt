@@ -1,134 +1,17 @@
-Server Name: PulseAudio (on PipeWire 1.0.5)
-Default Sink: out
 {"ok": true, "message": "Windows Apps is ready. Double-click any .exe or .msi to open it."}
--rw-r--r-- 1 runner runner 1124088176 Dec 30 06:58 /home/runner/Downloads/flstudio_win64_26.2.3.5893.exe
 {"ok": true, "kind": "installed", "id": "fl-studio", "apps": ["FL Studio 2026", "FL Cloud Plugins"]}
-07:05:24 installed in 392 s
-[Desktop Entry]
-Type=Application
-Name=FL Studio 2026
-Comment=Windows app
-Icon=/home/runner/.local/share/xora/windows/icons/fl-studio-0.png
-Exec=/usr/libexec/xora/windows-apps run fl-studio 0 %f
-Categories=X-XORA-Windows;
-MimeType=application/x-xora-fl-studio-flp;
-StartupWMClass=fl64.exe
-{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 5079293952, "apps": [{"name": "FL Studio 2026", "programs": [{"name": "FL Studio 2026", "exe": "C:\\Program Files\\Image-Line\\FL Studio 2026\\FL64.exe", "args": ""}, {"name": "FL Cloud Plugins", "exe": "C:\\Program Files\\FL Cloud Plugins\\FL Cloud Plugins.EXE", "args": ""}], "installed": 1798614324, "id": "fl-studio", "size": 5652111360}]}
-2.1G	/home/runner/.local/share/xora/windows/engine/GE-Proton11-19-aarch64
-0	/home/runner/.local/share/xora/windows/engine/ready-GE-Proton11-19
-467M	/home/runner/.local/share/xora/windows/engine/umu
-2.2G	/home/runner/.local/share/xora/windows/engine/wine-11.23
-5.3G	/home/runner/.local/share/xora/windows/apps/fl-studio
-369M	/home/runner/.local/share/xora/windows/apps/portable
-ok    installs and gets its icon
-total 32732
--rw-r--r-- 1 runner runner   414456 Dec 30 06:59 arialbd.ttf
--rw-r--r-- 1 runner runner 32682580 Dec 30 06:59 msgothic.ttc
--rw-r--r-- 1 runner runner   410712 Dec 30 06:59 verdana.ttf
-lrwxrwxrwx 1 runner runner   22 Dec 30 06:59 /home/runner/.local/share/xora/windows/apps/fl-studio/drive_c/users/Default/Documents -> /home/runner/Documents
-drwxr-xr-x 2 runner runner 4096 Dec 30 06:59 /home/runner/.local/share/xora/windows/apps/fl-studio/drive_c/users/Public/Documents
-lrwxrwxrwx 1 runner runner   22 Dec 30 06:59 /home/runner/.local/share/xora/windows/apps/fl-studio/drive_c/users/runner/Documents -> /home/runner/Documents
-07:05:46 window after 22 s
-   FL Studio 2026 | WINDOW=12582925 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
-   Welcome to FL Studio - in trial mode | WINDOW=12582943 X=363 Y=163 WIDTH=874 HEIGHT=573 SCREEN=0 
-ok    opens
-07:06:35 closing: Welcome to FL Studio - in trial mode
-note  memory, all of FL Studio: 709 MB
-81072 Visual/ZGameEditor Visualizer/Sacco - Pumping objects.flp
-82714 Visual/ZGameEditor Visualizer/Sacco - Expanding universe.flp
-97987 Visual/ZGameEditor Visualizer/Sacco - FlashyWaves.flp
-138269 Performance mode/nucleon - Housework.flp
-139596 Product demos/Vocodex demo.flp
-169107 Performance mode/nucleon - Steptime.flp
-176006 Visual/ZGameEditor Visualizer/Sacco - Exploding Chips.flp
-177736 Product demos/nucleon - Harmless Galactic.flp
-183263 Demo songs/P.Priime - Use Me.flp
-226893 Demo songs/Chan Gibbons x Ceebeaats - Time.flp
-239022 Visual/ZGameEditor Visualizer/Treben - Gimbal and Sinan - RawFL.flp
-300939 Performance mode/nucleon - Complextreon.flp
-313356 Demo songs/Ookay - Thief.flp
-313356 NewStuff.flp
-356750 Performance mode/Drumloop Masher.flp
-361546 Visual/ZGameEditor Visualizer/Astes - Raubana - LIFE.flp
-364890 Demo songs/Jay Cactus x Confz - Mic Check Ready.flp
-401308 Performance mode/Charles Deluxe - Performance Demo.flp
-486096 Demo songs/Asher Postman - Future House.flp
-489646 Product demos/Olbaid - Harmless Essentials.flp
-492590 Product demos/Synth_dfr - Overcome - Sytrus.flp
-526434 Demo songs/Cuebur & Thandi Draai - Africa's Calling.flp
-561434 Product demos/Olbaid - Sytrus Essentials.flp
-578353 Product demos/nucleon - Transient Processor.flp
-582657 Product demos/Electric Loop - The Ogun Dream.flp
-590379 Demo songs/LeriQ - SHINE.flp
-657128 Product demos/nucleon - Fruity Delay 3.flp
-705246 Visual/Razer Chroma/nucleon - Razer Chroma.flp
-732977 Demo songs/Mehran Abbasi - With You.flp
-738895 Demo songs/DEDZII - NIGHT TERROR.flp
-768059 Performance mode/SeamlessR - Bass Antics Performance.flp
-802510 Demo songs/Edlan & Ella Noël - Song For You.flp
-950527 Demo songs/Eric Kauffmann & NrgMind - Exoplanet.flp
-1185322 Demo songs/Atthar Feat Mehran Abbasi & Elise Chantelle - Right Night feeling.flp
-1231813 Visual/ZGameEditor Visualizer/JuiceBass - SeamlessR - Menagerie.flp
-1449814 Demo songs/LollieVox & Lezina J - I'll Be Your Madonna.flp
-1687148 Demo songs/Øneheart - parasomnia.flp
-1704507 Demo songs/Astes - Bien Duro.flp
-1974800 Demo songs/Electroconductor - Inner Days - Original.flp
-2010473 Demo songs/Electroconductor - Inner Days - SH-1 Rework (feat. Maja Mannila).flp
-07:07:59 closing: Song info
-   Galactic - FL Studio 2026 | WINDOW=12582925 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
-07:08:25 loudest: 0.979584
-ok    plays a song
-	Sample Specification: float32le 2ch 48000Hz
-	Buffer Latency: 0 usec
-	Sink Latency: 0 usec
-		application.name = "FL Studio"
-		module-stream-restore.id = "sink-input-by-application-name:FL Studio"
-07:08:42 closing: Buy FL Studio
-total 164
--rw-r--r-- 1 runner runner 165387 Dec 30 07:08 xora-song.flp
-ok    saves into the real Music folder
-ok    a double-click on a song opens FL Studio
-07:09:25 export took 31 s
-total 580
--rw-r--r-- 1 runner runner  65728 Dec 30 07:08 bass.flp
--rw-r--r-- 1 runner runner 353904 Dec 30 07:09 bass.wav
--rw-r--r-- 1 runner runner 165387 Dec 30 07:08 xora-song.flp
-
-Input File     : '/home/runner/Music/bass.wav'
-Channels       : 2
-Sample Rate    : 44100
-Precision      : 16-bit
-Duration       : 00:00:02.01 = 88430 samples = 150.391 CDDA sectors
-File Size      : 354k
-Bit Rate       : 1.41M
-Sample Encoding: 16-bit Signed Integer PCM
-
-07:09:25 loudest in the export: 0.225311
-ok    exports a song to WAV
-Input File     : '/tmp/fast.wav'
-Precision      : 16-bit
-Duration       : 00:00:02.01 = 88430 samples = 150.391 CDDA sectors
-Input File     : '/tmp/exact.wav'
-Precision      : 16-bit
-Duration       : 00:00:02.01 = 88430 samples = 150.391 CDDA sectors
-Total Duration of 2 files: 00:00:04.01
-07:09:52 identical
-Pk lev dB       -inf      -inf      -inf
-RMS lev dB      -inf      -inf      -inf
-Pk lev dB     -12.94    -12.94    -12.94
-RMS lev dB    -25.47    -25.47    -25.47
-{"ok": true}
-"name": "FL Studio 2026, exporting a song", "value": "677.6 seconds", "good": null, "goal": "The same song on every computer"
-ok    Speed Test times a real song export
-07:22:12 closing: Welcome to FL Studio - in trial mode
- 103530     957 C:\windows\system32\services.exe
- 103533     957 C:\windows\system32\winedevice.exe
- 103542     957 C:\windows\system32\svchost.exe -k LocalServiceNetworkRestricted
- 103547     957 C:\windows\system32\plugplay.exe
- 103554     957 C:\windows\system32\winedevice.exe
- 103574     956 [explorer.exe] <defunct>
- 103589     956 C:\windows\system32\rpcss.exe
- 103679     949 C:\windows\system32\lsass.exe
-FAIL  something still runs after closing
-{"ok": true, "message": "Removed. Your own documents were not touched."}
-ok    removing it leaves the songs
+07:36:06 after installing
+   6117    4373 S        471 timeout 4500 sudo podman run --rm --privileged --net host --pid host --user 1001:1001 -e HOME=/home/runner -e USER=runner
+   6119    6117 S        471 sudo podman run --rm --privileged --net host --pid host --user 1001:1001 -e HOME=/home/runner -e USER=runner -e DISPLAY=:
+   6120    6119 Sl       471 podman run --rm --privileged --net host --pid host --user 1001:1001 -e HOME=/home/runner -e USER=runner -e DISPLAY=:9 -e 
+07:37:06 ok close: all gone after 4 s
+07:38:02 ok kill: all gone after 6 s
+07:39:00 ok close: all gone after 2 s
+07:39:56 ok kill: all gone after 6 s
+07:40:54 ok close: all gone after 2 s
+ls: cannot access '/home/runner/Music/s1.wav': No such file or directory
+-rw-r--r-- 1 runner runner 3415348 Dec 30 07:59 /home/runner/Music/s0.wav
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+  File "<stdin>", line 3, in rd
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/Music/s1.wav'
