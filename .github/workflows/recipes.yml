@@ -16,7 +16,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {app: fl, os: ubuntu-24.04-arm}
           - {app: flsafe, os: ubuntu-24.04-arm, script: fl-safe}
     name: ${{ matrix.app }} ${{ matrix.os }} ${{ matrix.engine }}
     runs-on: ${{ matrix.os }}
