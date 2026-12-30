@@ -1,12 +1,12 @@
 page gives: 
 using https://cdn-downloads.ableton.com/channels/12.4.5/ableton_live_trial_12.4.5_64.zip
--rw-r--r-- 1 runner runner 4450991194 Dec 30 16:09 /tmp/l.zip
+-rw-r--r-- 1 runner runner 4450991194 Dec 30 20:49 /tmp/l.zip
 ['Ableton Live 12 Trial Installer.exe', 'Ableton Live 12 Trial Installer-1.bin', 'Ableton Live 12 Trial Installer-2.bin', 'Ableton Live 12 Trial Installer-3.bin', 'Ableton Live 12 Trial Installer-4.bin']
 names: Ableton Live 12 Trial | kit: True
 {"ok": true, "message": "Windows Apps is ready. Double-click any .exe or .msi to open it."}
 {"ok": true, "kind": "installed", "id": "ableton-live-12-trial", "apps": ["Ableton Live 12 Trial"]}
-16:17:34 icon after 400 s
-{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 3264516096, "cost": "1 GB to download and 3 GB", "apps": [{"name": "Ableton Live 12 Trial", "programs": [{"name": "Ableton Live 12 Trial", "exe": "C:\\ProgramData\\Ableton\\Live 12 Trial\\Program\\Ableton Live 12 Trial.exe", "args": ""}], "installed": 1798647450, "id": "ableton-live-12-trial", "size": 8001007616}]}
+20:56:46 icon after 391 s
+{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 3264516096, "cost": "1 GB to download and 3 GB", "apps": [{"name": "Ableton Live 12 Trial", "programs": [{"name": "Ableton Live 12 Trial", "exe": "C:\\ProgramData\\Ableton\\Live 12 Trial\\Program\\Ableton Live 12 Trial.exe", "args": ""}], "installed": 1798664205, "id": "ableton-live-12-trial", "size": 8000999424}]}
 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Program/Ableton Live 12 Trial.exe
 7.5G	/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial
 ok    installs
@@ -26,36 +26,35 @@ FileVersion
 14.44.35211.0
 FileVersion
 14.44.35211.0
-=== good: no song
-ok    good: window after 20 s
-   Untitled - Ableton Live 12 Trial | WINDOW=12582915 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
-loudest good 0.000000
-   7667 runner    20   0   63.0g 958248 185592 S  99.2   5.9   1:05.88 MainThr+
-   7669 runner    20   0   29836  27380   2380 R  46.7   0.2   0:30.29 wineser+
-   7870 runner    20   0 8972688  70748  28992 S  33.1   0.4   0:14.80 MainThr+
-2026-12-30T16:21:49.735188: info: Performance: Startup hook 'StartLibraryRescan': Running time: 2 ms
-2026-12-30T16:21:49.756544: info: Performance: Startup hook 'FetchDownloadablePackListFromWeb': Running time: 0 ms
-2026-12-30T16:21:54.657749: warning: WebView2: The GPU process exited unexpectedly
+=== quiet: Drums Lesson.als
+ok    quiet: window after 24 s
+   Drums Lesson - Ableton Live 12 Trial | WINDOW=18874371 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
+loudest quiet 0.000000
+   6994 runner    20   0   63.0g   1.7g 175816 S 106.7  11.0   1:09.54 MainThr+
+   6996 runner    20   0   29824  27492   2392 S  46.3   0.2   0:27.31 wineser+
+   7274 runner    20   0 8972688  71088  28904 S  44.7   0.4   0:17.44 MainThr+
+2026-12-30T20:57:48.866764: warning: WebView2: The GPU process exited unexpectedly
+2026-12-30T20:57:49.289554: info: Found WebView2 runtime version 143.0.3650.96
+2026-12-30T20:57:54.832782: warning: WebView2: The GPU process exited unexpectedly
       1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
-=== drums: Drums Lesson.als
-ok    drums: window after 24 s
-   Drums Lesson - Ableton Live 12 Trial | WINDOW=12582915 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
-loudest drums 0.000000
-   8230 runner    20   0   63.0g   1.7g 192576 R 111.3  10.8   1:17.03 MainThr+
-   8496 runner    20   0 8972688  71304  29132 S  38.1   0.4   0:18.01 MainThr+
-   8232 runner    20   0   29828  27256   2232 S  30.5   0.2   0:24.12 wineser+
-2026-12-30T16:23:27.037321: info: Performance: Startup hook 'StartLibraryRescan': Running time: 2 ms
-2026-12-30T16:23:27.143302: info: Performance: Startup hook 'FetchDownloadablePackListFromWeb': Running time: 2 ms
-2026-12-30T16:23:31.205802: warning: WebView2: The GPU process exited unexpectedly
-      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
-=== suite: Chuck Sutton - Patience (Live 12 Suite Demo).als
-ok    suite: window after 24 s
-   Chuck Sutton - Patience (Live 12 Suite Demo)* - Ableton Live 12 Trial | WINDOW=12582915 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
-loudest suite 0.999969
-   8786 runner    20   0   63.0g   2.2g 190260 S 143.8  14.3   1:36.27 MainThr+
-   8788 runner    20   0   37968  35532   2376 S  16.0   0.2   0:27.25 wineser+
-   9101 runner    20   0 8972688  71308  29144 S  11.8   0.4   0:13.56 MainThr+
-2026-12-30T16:25:05.068751: info: Performance: Startup hook 'StartLibraryRescan': Running time: 1 ms
-2026-12-30T16:25:05.190965: info: Performance: Startup hook 'FetchDownloadablePackListFromWeb': Running time: 0 ms
-2026-12-30T16:25:12.502820: warning: WebView2: The GPU process exited unexpectedly
-      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
+=== steps: Drums Lesson.als
+ok    steps: window after 24 s
+   Drums Lesson - Ableton Live 12 Trial | WINDOW=18874371 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
+loudest steps 0.000000
+   7588 runner    20   0   63.0g   1.7g 187676 S  89.8  10.8   1:07.22 MainThr+
+   7890 runner    20   0 8923172 197496  27008 D  37.5   1.2   0:26.56 MainThr+
+   7590 runner    20   0   29840  27468   2440 S  35.1   0.2   0:25.02 wineser+
+2026-12-30T20:59:25.339558: info: Performance: Startup hook 'FetchDownloadablePackListFromWeb': Running time: 0 ms
+2026-12-30T20:59:27.635081: warning: WebView2: The GPU process exited unexpectedly
+2026-12-30T20:59:35.346800: warning: WebView2: The GPU process exited unexpectedly
+   1436 994.947:0024:trace:file:ReadFile 0000000000000134 000000000014E270 4096 000000000014E018 0000000000000000
+   1435 994.947:0024:trace:file:NtReadFile = SUCCESS (4096)
+   1435 994.947:0024:trace:file:NtReadFile (0x134,(nil),(nil),(nil),0x14df90,0x14e270,0x00001000,(nil),(nil))
+   1429 994.999:0024:trace:file:ReadFile 0000000000000134 000000000014E1D0 4096 000000000014DF78 0000000000000000
+   1429 994.999:0024:trace:file:NtReadFile = SUCCESS (4096)
+   1429 994.999:0024:trace:file:NtReadFile (0x134,(nil),(nil),(nil),0x14def0,0x14e1d0,0x00001000,(nil),(nil))
+   1419 994.983:0024:trace:file:NtReadFile = SUCCESS (4096)
+   1419 994.967:0024:trace:file:NtReadFile = SUCCESS (4096)
+206922 steps
+-rw-r--r-- 1 runner runner 885925969 Dec 30 21:00 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/last-run.log
+/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Max: Max.exe MaxRT.exe MaxRT_nocef.exe examples license-agreement.rtf resources  /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Max/resources: clippings docs extensions externals extras fonts help init interfaces jsextensions jsui media object-icons object-prototypes packages palettes patchers scales snippets styles support templates tours  /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Max/resources/extensions: jitter m4l max msp  /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Max/resources/externals: ad jitter m4l max mididrivers msp 
