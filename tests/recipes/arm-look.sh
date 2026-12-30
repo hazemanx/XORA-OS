@@ -1,9 +1,9 @@
 #!/bin/bash
 # The ARM translator by itself, one small step at a time.   arm-look.sh OUT
 OUT="$1"; mkdir -p "$OUT"; E=~/.local/share/xora/windows/engine/wine-11.23
-export WINEPREFIX=/tmp/look WINEDLLOVERRIDES='winemenubuilder.exe=d;mscoree=d;mshtml=d' PATH="$E/bin:$PATH"
+export WINEPREFIX=~/look WINEDLLOVERRIDES='winemenubuilder.exe=d;mscoree=d;mshtml=d' PATH="$E/bin:$PATH"
 say() { echo "$(date +%T) $*"; }
-step() { local n="$1" t="$2"; shift 2; local s=$SECONDS; timeout -k 5 "$t" "$@" > "$OUT/$n.log" 2>&1; echo "$(date +%T) $n: exit $? in $((SECONDS-s)) s"; tail -n 12 "$OUT/$n.log" | cut -c1-220; import -window root "$OUT/$n.png" 2>/dev/null; }
+step() { local n="$1" t="$2"; shift 2; local s=$SECONDS; timeout -k 5 "$t" "$@" > "$OUT/$n.log" 2>&1; local r=$?; echo "$(date +%T) $n: exit $r in $((SECONDS-s)) s"; tail -n 12 "$OUT/$n.log" | cut -c1-220; import -window root "$OUT/$n.png" 2>/dev/null; }
 getconf PAGESIZE; uname -r; ls -la "$E"/bin | head -30; ls "$E"/lib/wine; ls "$E"/lib/wine/aarch64-windows | grep -iE 'fex|wow64|box|xtajit'
 step 1-boot 400 wine wineboot -i; ps -eo etimes,args | grep -iE 'wine|\.exe' | grep -v grep | cut -c1-120
 step 2-arm-cmd 60 wine cmd /c ver
