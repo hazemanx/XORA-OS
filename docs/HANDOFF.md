@@ -402,3 +402,14 @@ real AirDrop study (OpenDrop) with a lawyer's check.
   It's an estimate: replace it once a real MacBook has run `speed.c`.
 - FL Studio export on the rented PC: 429 s and 422 s for the same song.
 - Not tried yet: a real battery, real sleep, real heat, any real computer.
+
+## FL Studio on ARM (2026-12-30)
+- Recipe engine for aarch64: Hangover 12.0-rc3 (Wine 12, FEX), unpacked from its
+  Debian packages. `HODLL=libwow64fex.dll`: the default 32-bit mode hangs on the
+  Visual C++ installer. `FEX_X87REDUCEDPRECISION=1`: about nine times faster on
+  FL's demo song. FEX_TSOENABLED=0 stops FL from exporting at all; the other
+  settings made no difference (`tests/recipes/arm-speed.sh`).
+- Sound: FL's demo song is random. Twelve exports each on PC and ARM: a handful
+  of versions of the bass, three of them seen on both, equal to 0.01 dB; one
+  export in 14 on ARM was a version not seen in 16 on PC.
+- Rented 4-core ARM: load 28 to 31 (PC 21 to 27), export 667 s (PC 384 to 453).

@@ -1,6 +1,6 @@
 #!/bin/bash
-# FL Studio on ARM: does anything stay behind after closing, and is a real song
-# the same with the fast setting on and off?   arm-close.sh OUT
+# FL Studio: does anything stay behind after closing, and how does a real song
+# come out? It's random: a few versions of the bass, the same ones on PC and ARM.   arm-close.sh OUT
 OUT="$1"; mkdir -p "$OUT"; W="python3 /usr/libexec/xora/windows-apps"; HERE=~/.local/share/xora/windows
 say() { echo "$(date +%T) $*"; }
 main() { xdotool search --onlyvisible --name 'FL Studio 2026' 2>/dev/null | head -1; }
