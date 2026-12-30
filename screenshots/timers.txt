@@ -1,23 +1,23 @@
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemctl --user list-timers --all --no-pager; systemctl list-timers --all --no-pager'
 NEXT                            LEFT LAST                           PASSED UNIT                         ACTIVATES
-Wed 2026-12-30 01:55:37 UTC 2min 58s Wed 2026-12-30 01:40:32 UTC 12min ago xora-phone-sync.timer        xora-phone-sync.service
-Wed 2026-12-30 02:15:18 UTC    22min -                                   - xora-update-check.timer      xora-update-check.service
-Thu 2026-12-31 01:35:39 UTC      23h Wed 2026-12-30 01:35:39 UTC 16min ago systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
+Wed 2026-12-30 12:33:28 UTC 4min 52s Wed 2026-12-30 12:17:53 UTC 10min ago xora-phone-sync.timer        xora-phone-sync.service
+Wed 2026-12-30 12:52:10 UTC    23min -                                   - xora-update-check.timer      xora-update-check.service
+Thu 2026-12-31 12:12:15 UTC      23h Wed 2026-12-30 12:12:15 UTC 16min ago systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
 -                                  - -                                   - flatpak-user-update.timer    -
--                                  - Wed 2026-12-30 01:32:58 UTC 19min ago grub-boot-success.timer      grub-boot-success.service
+-                                  - Wed 2026-12-30 12:09:15 UTC 19min ago grub-boot-success.timer      grub-boot-success.service
 -                                  - -                                   - xora-backup.timer            xora-backup.service
 
 6 timers listed.
-NEXT                          LEFT LAST                           PASSED UNIT                         ACTIVATES
-Wed 2026-12-30 10:46:40 UTC     8h -                                   - rpm-ostree-countme.timer     rpm-ostree-countme.service
-Thu 2026-12-31 00:00:00 UTC    22h -                                   - unbound-anchor.timer         unbound-anchor.service
-Thu 2026-12-31 00:10:59 UTC    22h -                                   - logrotate.timer              logrotate.service
-Thu 2026-12-31 01:41:08 UTC    23h Wed 2026-12-30 01:41:08 UTC 11min ago systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
-Sun 2027-01-03 01:00:00 UTC 3 days -                                   - raid-check.timer             raid-check.service
-Mon 2027-01-04 00:34:06 UTC 4 days -                                   - fstrim.timer                 fstrim.service
--                                - -                                   - dnf-makecache.timer          dnf-makecache.service
--                                - -                                   - flatpak-system-update.timer  -
--                                - -                                   - rpm-ostreed-automatic.timer  -
--                                - Wed 2026-12-30 01:28:58 UTC 23min ago xora-first-boot-apps.timer   xora-first-boot-apps.service
+NEXT                            LEFT LAST                           PASSED UNIT                         ACTIVATES
+Wed 2026-12-30 17:53:04 UTC 5h 24min -                                   - rpm-ostree-countme.timer     rpm-ostree-countme.service
+Thu 2026-12-31 00:00:00 UTC      11h -                                   - unbound-anchor.timer         unbound-anchor.service
+Thu 2026-12-31 00:03:58 UTC      11h -                                   - logrotate.timer              logrotate.service
+Thu 2026-12-31 12:17:59 UTC      23h Wed 2026-12-30 12:17:59 UTC 10min ago systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
+Sun 2027-01-03 01:00:00 UTC   3 days -                                   - raid-check.timer             raid-check.service
+Mon 2027-01-04 01:17:24 UTC   4 days -                                   - fstrim.timer                 fstrim.service
+-                                  - -                                   - dnf-makecache.timer          dnf-makecache.service
+-                                  - -                                   - flatpak-system-update.timer  -
+-                                  - -                                   - rpm-ostreed-automatic.timer  -
+-                                  - Wed 2026-12-30 12:05:15 UTC 23min ago xora-first-boot-apps.timer   xora-first-boot-apps.service
 
 10 timers listed.
