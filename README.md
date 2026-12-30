@@ -46,7 +46,7 @@ a T2 chip or Apple silicon aren't supported.
 
 **Windows apps** are an optional download inside XORA. Tested so far: FL Studio
 2026, Notepad++ and 7-Zip on both ARM and PC, and Ableton Live 12 opens and plays
-on PC. FL Studio on ARM comes with the next ARM installer.
+on PC. FL Studio is in the newest installers for both.
 
 ## What XORA is about
 
