@@ -35,7 +35,7 @@ cpp() { # Microsoft's own C++ parts, all of them, in place of Wine's stand-ins
   curl -fsSLo /tmp/vc.exe https://aka.ms/vs/17/release/vc_redist.x64.exe; curl -fsSLo /tmp/vc86.exe https://aka.ms/vs/17/release/vc_redist.x86.exe
   rm -f "$C"/windows/{system32,syswow64}/{msvcp140,msvcp140_1,msvcp140_2,msvcp140_atomic_wait,msvcp140_codecvt_ids,vcruntime140,vcruntime140_1,concrt140,vccorlib140}.dll
   export WINEDLLOVERRIDES="$CPP"
-  T=300 w /tmp/vc86.exe /install /quiet /norestart; echo "x86 said $?"; T=300 w /tmp/vc.exe /install /quiet /norestart; echo "x64 said $?"; unset WINEDLLOVERRIDES
+  T=300 w /tmp/vc86.exe /repair /quiet /norestart; echo "x86 said $?"; T=300 w /tmp/vc.exe /repair /quiet /norestart; echo "x64 said $?"; unset WINEDLLOVERRIDES
   ls -l "$C"/windows/{system32,syswow64}/{msvcp140,vcruntime140,vcruntime140_1,concrt140}.dll | sed "s|$HERE||"
   for f in system32 syswow64; do strings -el "$C/windows/$f/msvcp140.dll" | grep -A1 -m1 FileVersion; done; }
 CPP='winemenubuilder.exe=d;mshtml=d;msvcp140,msvcp140_1,msvcp140_2,msvcp140_atomic_wait,vcruntime140,vcruntime140_1,concrt140=n,b'
@@ -65,11 +65,15 @@ try() { # name song env...
 DR="$(find "$C" -name 'Drums Lesson.als' | head -1)"; SU="$(ls "$(find "$C" -type d -path '*Lessons/Demo Songs' | head -1)"/*Suite*.als | head -1)"
 V=(WINE_D3D_CONFIG=renderer=vulkan); G=("${V[@]}" "WINEDLLOVERRIDES=$CPP")
 if [[ "$(uname -m)" == aarch64 ]]; then
-  LOOK=1 try stuck "$DR" "${V[@]}"
-  LOOK=1 try logged "$DR" "${V[@]}" WINEDEBUG=err+all,fixme+all,+seh,+loaddll; tail -c 600000 "$HERE/apps/$B/last-run.log" | cut -c1-200 > "$OUT/logged.txt"
-  M="$(find "$C" -maxdepth 6 -type d -path '*Resources/Max' | head -1)"; mv "$M" "$M.away"; try nomax "$DR" "${V[@]}"; mv "$M.away" "$M"
+  try smcfull "$DR" "${V[@]}" FEX_SMCCHECKS=full
+  try smcfull-suite "$SU" "${V[@]}" FEX_SMCCHECKS=full
+  try smcnone "$DR" "${V[@]}" FEX_SMCCHECKS=none
+  LOOK=1 try virt "$DR" "${V[@]}" WINEDEBUG=+virtual,+seh,+threadname; L="$HERE/apps/$B/last-run.log"
+  F="$(grep -aoE 'handle_syscall_fault  info\[1\]=[0-9a-f]+' "$L" | tail -1 | grep -oE '[0-9a-f]+$')"; echo "fault at $F"; ls -l "$L"
+  K="${F:8:4}"; [[ -n "$K" ]] && { grep -anE "$K[0-9a-f]{4}\b" "$L" | grep -a virtual | tail -150 | cut -c1-200 > "$OUT/virt.txt"; }
 fi
 cpp
+[[ "$(uname -m)" == aarch64 ]] && G+=(FEX_SMCCHECKS=full)
 env "${G[@]}" $W run "$B" 0 > /dev/null 2>&1 & j=$!; sleep 40; xdotool mousemove 661 687 click 1; sleep 150; shot warm; kill $j; sleep 8   # first run: the library
 try good "" "${G[@]}"
 LOOK=1 try drums "$DR" "${G[@]}"
