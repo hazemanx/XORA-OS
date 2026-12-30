@@ -16,7 +16,8 @@
      "hangover-libwow64fex"
     ],
     "env": {
-     "HODLL": "libwow64fex.dll"
+     "HODLL": "libwow64fex.dll",
+     "FEX_X87REDUCEDPRECISION": "1"
     }
    }
   }
