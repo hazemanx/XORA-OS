@@ -1,231 +1,137 @@
-4096
-7.0.0-1020-azure
-total 2588
-drwxr-xr-x 2 runner runner   4096 Dec 30 03:36 .
-drwxr-xr-x 6 runner runner   4096 Dec 20 15:09 ..
--rwxr-xr-x 1 runner runner   8187 Dec 20 15:08 function_grep.pl
-lrwxrwxrwx 1 runner runner      4 Dec 20 15:08 msidb -> wine
-lrwxrwxrwx 1 runner runner      4 Dec 20 15:08 msiexec -> wine
-lrwxrwxrwx 1 runner runner      4 Dec 20 15:08 notepad -> wine
-lrwxrwxrwx 1 runner runner      4 Dec 20 15:08 regedit -> wine
-lrwxrwxrwx 1 runner runner      4 Dec 20 15:08 regsvr32 -> wine
--rwxr-xr-x 1 runner runner 661680 Dec 20 15:08 widl
--rwxr-xr-x 1 runner runner  68072 Dec 20 15:08 wine
-lrwxrwxrwx 1 runner runner      4 Dec 20 15:08 wineboot -> wine
--rwxr-xr-x 1 runner runner 200328 Dec 20 15:08 winebuild
-lrwxrwxrwx 1 runner runner      4 Dec 20 15:08 winecfg -> wine
-lrwxrwxrwx 1 runner runner      4 Dec 20 15:08 wineconsole -> wine
-lrwxrwxrwx 1 runner runner      7 Dec 20 15:08 winecpp -> winegcc
-lrwxrwxrwx 1 runner runner      4 Dec 20 15:08 winedbg -> wine
--rwxr-xr-x 1 runner runner 396784 Dec 20 15:08 winedump
-lrwxrwxrwx 1 runner runner      4 Dec 20 15:08 winefile -> wine
-lrwxrwxrwx 1 runner runner      7 Dec 20 15:08 wineg++ -> winegcc
--rwxr-xr-x 1 runner runner  68464 Dec 20 15:08 winegcc
--rwxr-xr-x 1 runner runner  95151 Dec 20 15:08 winemaker
-lrwxrwxrwx 1 runner runner      4 Dec 20 15:08 winemine -> wine
-lrwxrwxrwx 1 runner runner      4 Dec 20 15:08 winepath -> wine
--rwxr-xr-x 1 runner runner 792024 Dec 20 15:08 wineserver
--rwxr-xr-x 1 runner runner  68448 Dec 20 15:08 wmc
--rwxr-xr-x 1 runner runner 267112 Dec 20 15:08 wrc
-aarch64-unix
-aarch64-windows
-i386-windows
-libarm64ecfex.dll
-libwow64.a
-libwow64fex.dll
-wow64.dll
-wow64win.dll
-wowbox64.dll
-xtajit64.dll
-03:40:11 1-boot: exit 0 in 18 s
-00d0:fixme:msg:pack_message msg 14 (WM_ERASEBKGND) not supported yet
-starting FEX (Hangover 12.0-rc3) based libwow64fex.dll
-wine: failed to start L"\\??\\C:\\windows\\sysarm32\\rundll32.exe": c0000135
-002c:err:setupapi:do_file_copyW Unsupported style(s) 0x10
-00f4:err:ntoskrnl:ZwLoadDriver failed to create driver L"\\Registry\\Machine\\System\\CurrentControlSet\\Services\\winebth": c00000e5
-002c:err:setupapi:SetupDiInstallDevice Failed to start service L"winebth" for device L"ROOT\\WINE\\winebth", error 1359.
-002c:err:setupapi:SetupDiInstallDevice Failed to control service L"winebth" for device L"ROOT\\WINE\\winebth", error 1062.
-002c:err:setupapi:do_file_copyW Unsupported style(s) 0x10
-011c:err:setupapi:do_file_copyW Unsupported style(s) 0x10
-002c:err:setupapi:do_file_copyW Unsupported style(s) 0x10
-011c:err:setupapi:do_file_copyW Unsupported style(s) 0x10
-0148:err:wineboot:process_run_key Error running cmd L"C:\\windows\\system32\\winemenubuilder.exe -a -r" (126).
-     18 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
-     17 C:\windows\system32\services.exe
-     17 C:\windows\system32\explorer.exe /desktop
-     17 C:\windows\system32\winedevice.exe
-      6 C:\windows\system32\svchost.exe -k LocalServiceNetworkRestricted
-      6 C:\windows\system32\plugplay.exe
-      0 C:\windows\system32\winedevice.exe
-      0 C:\windows\system32\services.exe
-      0 C:\windows\system32\winedevice.exe
-03:40:12 2-arm-cmd: exit 0 in 0 s
-
-Microsoft Windows 10.0.19045
-libarm64ecfex.dll
-libwow64fex.dll
-xtajit64.dll
--rw-r--r-- 1 runner runner 1655627 Dec 30 03:40 /tmp/7z.exe
-03:40:12 3-7zip: exit 0 in 0 s
-018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\user32.dll" at 00006F2514910000: builtin
-018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\cryptbase.dll" at 00006F2515B50000: builtin
-018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\rpcrt4.dll" at 00006F2516CD0000: builtin
-018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\combase.dll" at 00006F2512340000: builtin
-018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\coml2.dll" at 00006F2512200000: builtin
-018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ole32.dll" at 00006F2512660000: builtin
-018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\shcore.dll" at 00006F2512CA0000: builtin
-018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\shlwapi.dll" at 00006F2512DC0000: builtin
-018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\SHELL32.dll" at 00006F2513020000: builtin
-018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\imm32.dll" at 00006F2514190000: builtin
-018c:trace:loaddll:build_module Loaded L"c:\\windows\\system32\\winex11.drv" at 00006F25140A0000: builtin
-018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\uxtheme.dll" at 00006F2511900000: builtin
-/home/runner/look/drive_c/Program Files/7-Zip/7z.exe
-03:40:46 4-x64: exit 0 in 34 s
-
-                       Compressing  |                  Decompressing
-Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
-         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
-
-22:       3592   100   3499   3495  |      81364    99   6987   6947
-23:       3417   100   3490   3482  |      78338    99   6833   6781
-24:       3253   100   3495   3498  |      75952   100   6674   6668
-25:       3024   100   3458   3453  |      72678   100   6465   6469
-----------------------------------  | ------------------------------
-Avr:      3322   100   3486   3482  |      77083   100   6740   6716
-Tot:             100   5113   5099
-2468
-51.8 75640      30 /tmp/fl.exe /S
- 2.6 16340      94 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
- 0.7 56256      76 C:\windows\system32\winedevice.exe
-2783
- 103 76260      60 /tmp/fl.exe /S
- 5.0 16340     124 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
- 0.9 56256     106 C:\windows\system32\winedevice.exe
-2923
- 115 75848      90 /tmp/fl.exe /S
- 7.7 16340     154 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
- 1.1 56256     136 C:\windows\system32\winedevice.exe
-3069
- 120 75048     120 /tmp/fl.exe /S
- 9.8 16340     184 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
- 1.2 56256     167 C:\windows\system32\winedevice.exe
-3604
- 128 82424     150 /tmp/fl.exe /S
-10.6 16340     214 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
- 1.3 56256     197 C:\windows\system32\winedevice.exe
-3951
- 132 75460     180 /tmp/fl.exe /S
-11.4 16340     245 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
- 1.3 56256     227 C:\windows\system32\winedevice.exe
-4619
- 129 75204     211 /tmp/fl.exe /S
-99.3 410124      7 C:\users\runner\AppData\Local\Temp\MicrosoftEdgeWebView2RuntimeInstallerX64.exe /silent /install
-10.8 16340     275 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
-4816
- 113 75212     241 /tmp/fl.exe /S
-27.9 239272     38 C:\users\runner\AppData\Local\Temp\MicrosoftEdgeWebView2RuntimeInstallerX64.exe /silent /install
- 9.8 16340     305 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
-4816
- 100 75224     271 /tmp/fl.exe /S
-15.5 239272     68 C:\users\runner\AppData\Local\Temp\MicrosoftEdgeWebView2RuntimeInstallerX64.exe /silent /install
- 8.9 16340     335 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
-4816
-90.8 75232     301 /tmp/fl.exe /S
-10.7 239272     98 C:\users\runner\AppData\Local\Temp\MicrosoftEdgeWebView2RuntimeInstallerX64.exe /silent /install
- 8.2 16360     365 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
-5697
-82.5 75188     331 /tmp/fl.exe /S
-75.6 258892     11 C:\Program Files (x86)\Microsoft\EdgeUpdate\Install\{749FBCAC-D420-49BD-B7BD-521989A32747}\EDGEMITMP_223FB.tmp\
- 9.6 66428      35 C:\Program Files (x86)\Microsoft\EdgeUpdate\MicrosoftEdgeUpdate.exe /handoff appguid={F3017226-FE2A-4295-8BDF-0
-5305
-76.1 74888     361 /tmp/fl.exe /S
-50.0 29628       0 C:\windows\system32\regsvr32.exe /s C:\Program Files\Image-Line\FL Studio ASIO\ILWASAPI2ASIO_x64.dll
-42.8 32736       0 regsvr32.exe /s C:\Program Files\Image-Line\FL Studio ASIO\ILWASAPI2ASIO_x64.dll
-03:47:04 5-fl: exit 199 in 366 s
-0434:fixme:advapi:DecryptFileW (L"C:\\ProgramData\\Package Cache\\{77B41911-CD8A-459D-827F-9DA4377AC5E0}v14.38.33135\\packages\\VC_Runtime_arm64\\cab1.cab", 00000000): stub
-0428:fixme:file:NtLockFile I/O completion on lock not implemented yet
-0428:fixme:ntdll:NtQuerySystemInformation info_class SYSTEM_PERFORMANCE_INFORMATION
-0428:fixme:wuapi:automatic_updates_Resume 
-0428:fixme:ver:GetCurrentPackageId (005FFEB4 00000000): stub
-0414:fixme:ver:GetCurrentPackageId (00A8FEB4 00000000): stub
-0408:fixme:ver:GetCurrentPackageId (0123FEB4 00000000): stub
-03f8:fixme:rstrtmgr:RmEndSession 3735928559 stub!
-03f8:fixme:graphics:ShutdownBlockReasonDestroy (000100A8): stub
-03f8:fixme:wtsapi:WTSUnRegisterSessionNotification Stub 000100A8
-03f8:fixme:uxtheme:BufferedPaintUnInit Stub ()
-0250:fixme:msvcrt:__clean_type_info_names_internal (78517340) stub
-     14 starting FEX (Hangover 12.0-rc3) based libwow64fex.dll
-      4 033c:err:combase:RoGetActivationFactory Failed to find library for L"Windows.System.UserProfile.AssignedAccessSettings"
-      3 starting FEX (Hangover 12.0-rc3) based libarm64ecfex.dll
-      1 07b8:err:combase:RoGetActivationFactory Failed to find library for L"Windows.Internal.System.Profile.RegionPolicyEvaluator"
-      1 0350:err:secur32:start_samss Failed to start SamSs service
-      1 0350:err:secur32:load_auth_packages Failed to get security packages list: 80090304
-      1 0348:err:combase:RoGetActivationFactory Failed to find library for L"Windows.System.Diagnostics.Telemetry.PlatformTelemetryClient"
-      1 033c:err:combase:RoGetActivationFactory Failed to find library for L"Windows.Internal.System.Profile.RegionPolicyEvaluator"
-      1 0320:err:ole:com_get_class_object no class object {cecddd22-2e72-4832-9606-a9b0e5e344b2} could be created for context 0x1
-      1 0320:err:dllhost:wWinMain Can't create instance of {cecddd22-2e72-4832-9606-a9b0e5e344b2}
-      1 02d8:err:secur32:start_samss Failed to start SamSs service
-      1 02d8:err:secur32:load_auth_packages Failed to get security packages list: 80090304
-      1 02c8:err:combase:RoGetActivationFactory Failed to find library for L"Windows.System.Diagnostics.Telemetry.PlatformTelemetryClient"
-      1 02c4:err:ole:start_rpcss Failed to start RpcSs service
-      1 02c4:err:ole:create_server class {cecddd22-2e72-4832-9606-a9b0e5e344b2} not registered
-      1 02c4:err:ole:com_get_class_object no class object {cecddd22-2e72-4832-9606-a9b0e5e344b2} could be created for context 0x17
-      1 02c4:err:ole:CoSetProxyBlanket -- failed with 0x80004002.
-      1 0258:err:ole:start_rpcss Failed to start RpcSs service
-      1 0250:err:secur32:start_samss Failed to start SamSs service
-      1 0250:err:secur32:load_auth_packages Failed to get security packages list: 80090304
-FL Studio 2026
-FL Studio ASIO
-Shared
-Artwork
-AudioRestore.dll
-ChromaAppInfo.xml
-Data
-FL64 (scaled).exe
-FL64.exe
-FLEngine_x64.dll
-FLMManaged.dll
-Help
-Plugins
-Shared
-System
-WebView2Loader.dll
-WhatsNew.rtf
-iZAudioRestore.dll
-speaker_x64.dll
-uninstall.exe
-/usr/share/fonts/google-noto-sans-cjk-vf-fonts/NotoSansCJK-VF.ttc
-03:47:50 a window after 20 s
- 134 461084     20 FL64.exe
-03:48:10 a window after 40 s
-77.1 457844     40 FL64.exe
-03:48:31 a window after 61 s
-55.5 454508     60 FL64.exe
-03:48:51 a window after 81 s
-44.5 454124     80 FL64.exe
-03:49:11 a window after 101 s
-38.0 453160    100 FL64.exe
-03:49:31 a window after 121 s
-33.6 455192    120 FL64.exe
-03:49:51 a window after 141 s
-30.5 455192    141 FL64.exe
-03:50:11 a window after 161 s
-28.2 455192    161 FL64.exe
-03:50:31 a window after 181 s
-26.3 455192    181 FL64.exe
-03:50:51 a window after 201 s
-24.8 455192    201 FL64.exe
-03:51:12 a window after 222 s
-23.6 455192    221 FL64.exe
-03:51:32 a window after 242 s
-22.6 455192    241 FL64.exe
-   FL Studio 2026
-   Welcome to FL Studio - in trial mode
-tests/recipes/arm-look.sh: line 25: 102920 Killed                     ( cd "$F"; exec wine FL64.exe > "$OLDPWD/$OUT/6-open.log" 2>&1 )
-Maximum amplitude:     0.000000
-RMS     amplitude:     0.000000
-27.9 707028 FL64.exe /home/runner/look/drive_c/Program Files/Image-Line/FL Studio 2026/Data/Demo projects/Product demos/nucleon - Harmless Galactic.flp
+Server Name: PulseAudio (on PipeWire 1.0.5)
+Default Sink: out
+{"ok": true, "message": "Windows Apps is ready. Double-click any .exe or .msi to open it."}
+-rw-r--r-- 1 runner runner 1124088176 Dec 30 04:00 /home/runner/Downloads/flstudio_win64_26.2.3.5893.exe
+{"ok": true, "kind": "installed", "id": "fl-studio", "apps": ["FL Studio 2026", "FL Cloud Plugins"]}
+04:06:50 installed in 366 s
+[Desktop Entry]
+Type=Application
+Name=FL Studio 2026
+Comment=Windows app
+Icon=/home/runner/.local/share/xora/windows/icons/fl-studio-0.png
+Exec=/usr/libexec/xora/windows-apps run fl-studio 0 %f
+Categories=X-XORA-Windows;
+MimeType=application/x-xora-fl-studio-flp;
+StartupWMClass=fl64.exe
+{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 5079298048, "apps": [{"name": "FL Studio 2026", "programs": [{"name": "FL Studio 2026", "exe": "C:\\Program Files\\Image-Line\\FL Studio 2026\\FL64.exe", "args": ""}, {"name": "FL Cloud Plugins", "exe": "C:\\Program Files\\FL Cloud Plugins\\FL Cloud Plugins.EXE", "args": ""}], "installed": 1798603610, "id": "fl-studio", "size": 5652103168}]}
+2.1G	/home/runner/.local/share/xora/windows/engine/GE-Proton11-19-aarch64
+0	/home/runner/.local/share/xora/windows/engine/ready-GE-Proton11-19
+467M	/home/runner/.local/share/xora/windows/engine/umu
+2.2G	/home/runner/.local/share/xora/windows/engine/wine-11.23
+5.3G	/home/runner/.local/share/xora/windows/apps/fl-studio
+369M	/home/runner/.local/share/xora/windows/apps/portable
+ok    installs and gets its icon
+total 32732
+-rw-r--r-- 1 runner runner   414456 Dec 30 04:01 arialbd.ttf
+-rw-r--r-- 1 runner runner 32682580 Dec 30 04:01 msgothic.ttc
+-rw-r--r-- 1 runner runner   410712 Dec 30 04:01 verdana.ttf
+lrwxrwxrwx 1 runner runner   22 Dec 30 04:00 /home/runner/.local/share/xora/windows/apps/fl-studio/drive_c/users/Default/Documents -> /home/runner/Documents
+drwxr-xr-x 2 runner runner 4096 Dec 30 04:00 /home/runner/.local/share/xora/windows/apps/fl-studio/drive_c/users/Public/Documents
+lrwxrwxrwx 1 runner runner   22 Dec 30 04:00 /home/runner/.local/share/xora/windows/apps/fl-studio/drive_c/users/runner/Documents -> /home/runner/Documents
+04:07:05 window after 14 s
+   FL Studio 2026 | WINDOW=12582925 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
+   Welcome to FL Studio - in trial mode | WINDOW=12582943 X=363 Y=163 WIDTH=874 HEIGHT=573 SCREEN=0 
+ok    opens
+04:07:54 closing: Welcome to FL Studio - in trial mode
+note  memory, all of FL Studio: 698 MB
+81072 Visual/ZGameEditor Visualizer/Sacco - Pumping objects.flp
+82714 Visual/ZGameEditor Visualizer/Sacco - Expanding universe.flp
+97987 Visual/ZGameEditor Visualizer/Sacco - FlashyWaves.flp
+138269 Performance mode/nucleon - Housework.flp
+139596 Product demos/Vocodex demo.flp
+169107 Performance mode/nucleon - Steptime.flp
+176006 Visual/ZGameEditor Visualizer/Sacco - Exploding Chips.flp
+177736 Product demos/nucleon - Harmless Galactic.flp
+183263 Demo songs/P.Priime - Use Me.flp
+226893 Demo songs/Chan Gibbons x Ceebeaats - Time.flp
+239022 Visual/ZGameEditor Visualizer/Treben - Gimbal and Sinan - RawFL.flp
+300939 Performance mode/nucleon - Complextreon.flp
+313356 Demo songs/Ookay - Thief.flp
+313356 NewStuff.flp
+356750 Performance mode/Drumloop Masher.flp
+361546 Visual/ZGameEditor Visualizer/Astes - Raubana - LIFE.flp
+364890 Demo songs/Jay Cactus x Confz - Mic Check Ready.flp
+401308 Performance mode/Charles Deluxe - Performance Demo.flp
+486096 Demo songs/Asher Postman - Future House.flp
+489646 Product demos/Olbaid - Harmless Essentials.flp
+492590 Product demos/Synth_dfr - Overcome - Sytrus.flp
+526434 Demo songs/Cuebur & Thandi Draai - Africa's Calling.flp
+561434 Product demos/Olbaid - Sytrus Essentials.flp
+578353 Product demos/nucleon - Transient Processor.flp
+582657 Product demos/Electric Loop - The Ogun Dream.flp
+590379 Demo songs/LeriQ - SHINE.flp
+657128 Product demos/nucleon - Fruity Delay 3.flp
+705246 Visual/Razer Chroma/nucleon - Razer Chroma.flp
+732977 Demo songs/Mehran Abbasi - With You.flp
+738895 Demo songs/DEDZII - NIGHT TERROR.flp
+768059 Performance mode/SeamlessR - Bass Antics Performance.flp
+802510 Demo songs/Edlan & Ella Noël - Song For You.flp
+950527 Demo songs/Eric Kauffmann & NrgMind - Exoplanet.flp
+1185322 Demo songs/Atthar Feat Mehran Abbasi & Elise Chantelle - Right Night feeling.flp
+1231813 Visual/ZGameEditor Visualizer/JuiceBass - SeamlessR - Menagerie.flp
+1449814 Demo songs/LollieVox & Lezina J - I'll Be Your Madonna.flp
+1687148 Demo songs/Øneheart - parasomnia.flp
+1704507 Demo songs/Astes - Bien Duro.flp
+1974800 Demo songs/Electroconductor - Inner Days - Original.flp
+2010473 Demo songs/Electroconductor - Inner Days - SH-1 Rework (feat. Maja Mannila).flp
+04:09:19 closing: Song info
+   Galactic - FL Studio 2026 | WINDOW=12582925 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
+04:09:44 loudest: 0.950012
+ok    plays a song
+	Sample Specification: float32le 2ch 48000Hz
 	Buffer Latency: 0 usec
 	Sink Latency: 0 usec
 		application.name = "FL Studio"
 		module-stream-restore.id = "sink-input-by-application-name:FL Studio"
+04:10:01 closing: Buy FL Studio
+total 164
+-rw-r--r-- 1 runner runner 165387 Dec 30 04:10 xora-song.flp
+ok    saves into the real Music folder
+ok    a double-click on a song opens FL Studio
+04:10:43 export took 30 s
+total 580
+-rw-r--r-- 1 runner runner  65728 Dec 30 04:10 bass.flp
+-rw-r--r-- 1 runner runner 353904 Dec 30 04:10 bass.wav
+-rw-r--r-- 1 runner runner 165387 Dec 30 04:10 xora-song.flp
+
+Input File     : '/home/runner/Music/bass.wav'
+Channels       : 2
+Sample Rate    : 44100
+Precision      : 16-bit
+Duration       : 00:00:02.01 = 88430 samples = 150.391 CDDA sectors
+File Size      : 354k
+Bit Rate       : 1.41M
+Sample Encoding: 16-bit Signed Integer PCM
+
+04:10:43 loudest in the export: 0.225311
+ok    exports a song to WAV
+Traceback (most recent call last):
+  File "/usr/libexec/xora/speed", line 337, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "/usr/libexec/xora/speed", line 317, in main
+    jobs[c]()
+    ~~~~~~~^^
+  File "/usr/libexec/xora/speed", line 216, in song
+    shutil.copy(src, os.path.join(tmp, "song.flp"))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.14/shutil.py", line 489, in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.14/shutil.py", line 315, in copyfile
+    with open(dst, 'wb') as fdst:
+         ~~~~^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/home/runner/.local/share/xora/speed/song/song.flp'
+FAIL  Speed Test song
+04:21:47 closing: Welcome to FL Studio - in trial mode
+ 104036     852 C:\windows\system32\services.exe
+ 104039     852 C:\windows\system32\winedevice.exe
+ 104048     852 C:\windows\system32\svchost.exe -k LocalServiceNetworkRestricted
+ 104053     852 C:\windows\system32\plugplay.exe
+ 104060     852 C:\windows\system32\winedevice.exe
+ 104080     851 [explorer.exe] <defunct>
+ 104095     851 C:\windows\system32\rpcss.exe
+ 104183     844 C:\windows\system32\lsass.exe
+FAIL  something still runs after closing
+{"ok": true, "message": "Removed. Your own documents were not touched."}
+ok    removing it leaves the songs
