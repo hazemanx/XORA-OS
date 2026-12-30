@@ -5,6 +5,10 @@
    "x86_64": {
     "url": "https://github.com/Kron4ek/Wine-Builds/releases/download/11.23/wine-11.23-staging-amd64-wow64.tar.xz",
     "sha256": "fc14d129e6c8944b2f0bfe92740ca114ddfd4c6c4b513703fb7eff6b050fcfc8"
+   },
+   "aarch64": {
+    "url": "https://github.com/AndreRH/hangover/releases/download/hangover-12.0-rc3/hangover_12.0-rc3_debian13_trixie_arm64.tar",
+    "sha256": "being tried"
    }
   }
  },
@@ -15,9 +19,15 @@
    "match": "^FL Studio",
    "engine": "wine-11.23",
    "why": "FL Studio 26.1.4 and newer check their own signature; Wine reads it correctly since 11.21.",
-   "fonts": {"arialbd.ttf": "Liberation Sans:bold", "verdana.ttf": "Liberation Sans", "msgothic.ttc": "Noto Sans CJK JP"},
+   "fonts": {
+    "arialbd.ttf": "Liberation Sans:bold",
+    "verdana.ttf": "Liberation Sans",
+    "msgothic.ttc": "Noto Sans CJK JP"
+   },
    "main": "FL64.exe",
-   "files": {"flp": "FL Studio project"}
+   "files": {
+    "flp": "FL Studio project"
+   }
   }
  ]
 }
