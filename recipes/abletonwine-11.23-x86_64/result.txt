@@ -1,219 +1,34 @@
 page gives: 
 using https://cdn-downloads.ableton.com/channels/12.4.5/ableton_live_trial_12.4.5_64.zip
--rw-r--r-- 1 runner runner 4450991194 Dec 30 14:00 /tmp/l.zip
+-rw-r--r-- 1 runner runner 4450991194 Dec 30 14:26 /tmp/l.zip
 ['Ableton Live 12 Trial Installer.exe', 'Ableton Live 12 Trial Installer-1.bin', 'Ableton Live 12 Trial Installer-2.bin', 'Ableton Live 12 Trial Installer-3.bin', 'Ableton Live 12 Trial Installer-4.bin']
-names: Ableton Live 12 Trial | kit: True
-{"ok": true, "message": "Windows Apps is ready. Double-click any .exe or .msi to open it."}
-{"ok": true, "kind": "installed", "id": "ableton-live-12-trial", "apps": ["Ableton Live 12 Trial"]}
-14:08:34 icon after 420 s
-{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 3264516096, "apps": [{"name": "Ableton Live 12 Trial", "programs": [{"name": "Ableton Live 12 Trial", "exe": "C:\\ProgramData\\Ableton\\Live 12 Trial\\Program\\Ableton Live 12 Trial.exe", "args": ""}], "installed": 1798639704, "id": "ableton-live-12-trial", "size": 8001019904}]}
-/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Program/Ableton Live 12 Trial.exe
-7.5G	/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial
-ok    installs
-max: /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Max
-ok    plain: window after 24 s
-   Untitled - Ableton Live 12 Trial | WINDOW=12582915 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
-   Ableton Live 12 Trial | WINDOW=12582924 X=544 Y=207 WIDTH=512 HEIGHT=513 SCREEN=0 
--- busiest threads
-    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
-   7530 runner    20   0   62.8g 991916 135292 S  14.0   6.1   0:01.61 llvmpip+
-   7531 runner    20   0   62.8g 991916 135292 S  12.6   6.1   0:01.48 llvmpip+
-   7533 runner    20   0   62.8g 991916 135292 S  11.6   6.1   0:01.36 llvmpip+
-   7532 runner    20   0   62.8g 991916 135292 S  11.4   6.1   0:01.43 llvmpip+
-   7621 runner    20   0   62.8g 991916 135292 S  11.0   6.1   0:02.07 MainThr+
-   7406 runner    20   0   62.8g 991916 135292 S   5.6   6.1   0:08.74 MainThr+
-   7539 runner    20   0   62.8g 991916 135292 S   5.2   6.1   0:00.82 wined3d+
--- waiting in
-     29 futex_do_wait
-     22 anon_pipe_read
-      4 hrtimer_nanosleep
-      2 0
-      1 poll_schedule_timeout.constprop.0
--- children
-   7406      30 66.8 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/pfx/drive_c/ProgramData/Ableton/Live 12 Trial/Program/Ableton Live 12 Tri
-   7634      14 12.1 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --embedded-browser-webview=1 --webview-exe-name=A
-   7638      14 48.8 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --type=crashpad-handler --user-data-dir=C:\users\
-   7649      13  8.4 C:\ProgramData\Ableton\Live 12 Trial\Resources\Extensions\AddOns\Ableton AddOns.exe --cid=1b964f2
-   7669      13 16.1 C:\ProgramData\Ableton\Live 12 Trial\Resources\Extensions\WebConnector\Ableton Web Connector.exe C:\ProgramData\Ableton\Live 12 Trial\Resou
-   7694      13  3.1 C:\ProgramData\Ableton\Live 12 Trial\Resources\Extensions\Index\Ableton Index.exe C:\users\runner\AppData\Local\Temp\com.ableton.index.41c9
-   7699      13  7.5 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --type=utility --utility-sub-type=network.mojom.N
-   7723      12  4.8 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --type=utility --utility-sub-type=storage.mojom.S
-   7742      11  6.9 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --type=renderer --noerrdialogs --user-data-dir=C:
-   7841       4 22.5 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --type=gpu-process --noerrdialogs --user-data-dir
--- app log
-2026-12-30T14:09:20.541466: warning: RemoteUpdateBanner: response is not a non-empty array, JSON: []
-2026-12-30T14:09:20.541466: info: RemoteUpdateBanner: no usable notification returned
-2026-12-30T14:09:26.233448: warning: WebView2: The GPU process exited unexpectedly
-2026-12-30T14:09:27.330443: info: WebConnector: auto-update available: 12.4.6
--- translator log
-      4 MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
-      4 MESA-EGL: warning: DRI3 error: Could not get DRI3 device
-      1 [12/30/26 14:09:18.279477][tid:36][debug] Dispatching track info to UI: 
-      1 [12/30/26 14:09:18.278477][tid:36][debug] Dispatching track info to UI: Browser
-      1 [12/30/26 14:09:18.189477][tid:36][debug] Dispatching track info to UI: 
-      1 [12/30/26 14:09:18.058478][tid:36][debug] Dispatching track info to UI: 
-      1 [12/30/26 14:09:17.951478][tid:36][debug] Dispatching track info to UI: 
-      1 [12/30/26 14:09:17.924478][tid:36][info] plugin_rs: Logging initialized with level: TRACE
-      1 [12/30/26 14:09:17.924478][tid:36][debug] plugin_rs: Testing debug message
-      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
-/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/users/runner/AppData/Local/Ableton/Cache/WebView2/EBWebView/Crashpad/reports/98e45c46-009a-46e2-9fc8-03136d660da5.dmp
-/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/users/runner/AppData/Local/Ableton/Cache/WebView2/EBWebView/Crashpad/reports/f4d89ca9-9e56-482e-9db6-fe4b13696018.dmp
-/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/users/runner/AppData/Local/Ableton/Cache/WebView2/EBWebView/Crashpad/reports/53764dc1-a185-43ac-a1eb-ca3d52f8a787.dmp
-ok    logged: window after 19 s
-   Untitled - Ableton Live 12 Trial | WINDOW=12582915 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
-   Ableton Live 12 Trial | WINDOW=12582924 X=544 Y=207 WIDTH=512 HEIGHT=513 SCREEN=0 
--- busiest threads
-    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
-   8100 runner    20   0   62.8g 997884 142268 R  13.0   6.1   0:02.03 MainThr+
-   8070 runner    20   0   62.8g 997884 142268 S  10.4   6.1   0:01.40 llvmpip+
-   8069 runner    20   0   62.8g 997884 142268 S  10.0   6.1   0:01.44 llvmpip+
-   8071 runner    20   0   62.8g 997884 142268 S   9.6   6.1   0:01.33 llvmpip+
-   8072 runner    20   0   62.8g 997884 142268 S   9.4   6.1   0:01.34 llvmpip+
-   7972 runner    20   0   62.8g 997884 142268 S   5.0   6.1   0:08.16 MainThr+
-   8078 runner    20   0   62.8g 997884 142268 S   4.2   6.1   0:00.67 wined3d+
--- waiting in
-     29 futex_do_wait
-     23 anon_pipe_read
-      4 hrtimer_nanosleep
-      1 poll_schedule_timeout.constprop.0
-      1 0
--- children
-   7972      25 75.1 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/pfx/drive_c/ProgramData/Ableton/Live 12 Trial/Program/Ableton Live 12 Tri
-   8113      14 10.7 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --embedded-browser-webview=1 --webview-exe-name=A
-   8117      13 54.2 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --type=crashpad-handler --user-data-dir=C:\users\
-   8128      13  7.5 C:\ProgramData\Ableton\Live 12 Trial\Resources\Extensions\AddOns\Ableton AddOns.exe --cid=2d49ce7
-   8148      13 17.8 C:\ProgramData\Ableton\Live 12 Trial\Resources\Extensions\WebConnector\Ableton Web Connector.exe C:\ProgramData\Ableton\Live 12 Trial\Resou
-   8172      12  3.1 C:\ProgramData\Ableton\Live 12 Trial\Resources\Extensions\Index\Ableton Index.exe C:\users\runner\AppData\Local\Temp\com.ableton.index.4ad7
-   8178      12  6.1 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --type=utility --utility-sub-type=network.mojom.N
-   8200      12  4.6 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --type=utility --utility-sub-type=storage.mojom.S
-   8211      11  6.5 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --type=renderer --noerrdialogs --user-data-dir=C:
-   8316       5 20.5 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --type=gpu-process --noerrdialogs --user-data-dir
--- app log
-2026-12-30T14:10:00.356339: info: RemoteUpdateBanner: no usable notification returned
-2026-12-30T14:10:05.576325: warning: WebView2: The GPU process exited unexpectedly
-2026-12-30T14:10:05.710324: info: Found WebView2 runtime version 143.0.3650.96
-2026-12-30T14:10:06.845321: info: WebConnector: auto-update available: 12.4.6
--- translator log
-    358 fixme:dxgi:d3d11_swapchain_GetDesc Ignoring ScanlineOrdering and Scaling.
-    318 fixme:dxgi:d3d11_swapchain_Present1 Ignored present parameters 000000000014E1B8.
-     26 fixme:file:CopyFileExW cancel_ptr is not supported
-     14 warn:module:find_builtin_dll cannot find builtin library for L"\\??\\C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\143.0.3650.96\\vk_swiftshader.dll"
-     14 warn:module:find_builtin_dll cannot find builtin library for L"\\??\\C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\143.0.3650.96\\msedge.dll"
-     14 warn:module:find_builtin_dll cannot find builtin library for L"\\??\\C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\143.0.3650.96\\libglesv2.dll"
-     14 warn:module:find_builtin_dll cannot find builtin library for L"\\??\\C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\143.0.3650.96\\libegl.dll"
-     13 fixme:winsock:setsockopt Ignoring SO_RANDOMIZE_PORT
-     12 fixme:d3d11:d3d11_device_CheckFormatSupport iface 000000C75BD07D30, format 28, format_support 000000C75B6CDAD8 partial-stub!
-     12 fixme:d3d11:d3d11_device_CheckFormatSupport iface 0000004406CD7D50, format 28, format_support 000000440669DAD8 partial-stub!
-     10 fixme:win:create_window_handle DPI context 0x22 not implemented
-      9 fixme:file:server_get_file_info Unsupported info class 4a
-      8 fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
-      8 fixme:ntdll:NtFilterToken support for restricting sids not yet implemented
-      8 fixme:d3d11:d3d11_device_CheckFormatSupport iface 000000C75BD07D30, format 87, format_support 000000C75B6CDAD8 partial-stub!
-      8 fixme:d3d11:d3d11_device_CheckFormatSupport iface 0000004406CD7D50, format 87, format_support 000000440669DAD8 partial-stub!
-      8 fixme:advapi:SetEntriesInAclW unhandled access mode 4
-      7 fixme:dxgi:d3d11_swapchain_Present1 Ignored present parameters 000000000014F498.
-      6 warn:module:LdrGetProcedureAddress "glPrimitiveRestartIndex" (ordinal 0) not found in L"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\143.0.3650.96\\
-      6 warn:module:LdrGetProcedureAddress "glPrimitiveRestartIndex" (ordinal 0) not found in L"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\143.0.3650.96\\
-      6 warn:module:LdrGetProcedureAddress "FlsGetValue2" (ordinal 0) not found in L"C:\\windows\\system32\\kernelbase.dll"
-      6 warn:module:LdrGetProcedureAddress "FlsGetValue2" (ordinal 0) not found in L"C:\\windows\\system32\\kernelbase.dll"
-      6 fixme:win:create_window_handle DPI context 0x22 not implemented
-      6 fixme:ntdll:NtSetInformationToken TokenIntegrityLevel stub!
-      6 fixme:dbghelp:elf_search_auxv can't find symbol in module
-/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/users/runner/AppData/Local/Ableton/Cache/WebView2/EBWebView/Crashpad/reports/792dccc0-522c-4bac-87ae-faeddc7e5d09.dmp
-/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/users/runner/AppData/Local/Ableton/Cache/WebView2/EBWebView/Crashpad/reports/fe3bbc51-8be7-4557-b3ec-24f0ed6a8439.dmp
-/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/users/runner/AppData/Roaming/Ableton/Live Reports/Temp/Live_12.4.5_2026-08-19_225ce5e356_2026_12_30__14_09_46.dmp
-ok    noweb: window after 19 s
-   Untitled - Ableton Live 12 Trial | WINDOW=12582915 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
-   Ableton Live 12 Trial | WINDOW=12582924 X=544 Y=207 WIDTH=512 HEIGHT=513 SCREEN=0 
--- busiest threads
-    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
-   8575 runner    20   0   62.8g 997532 141576 S  13.0   6.1   0:02.05 MainThr+
-   8544 runner    20   0   62.8g 997532 141576 S  10.2   6.1   0:01.43 llvmpip+
-   8547 runner    20   0   62.8g 997532 141576 S  10.2   6.1   0:01.40 llvmpip+
-   8546 runner    20   0   62.8g 997532 141576 S  10.0   6.1   0:01.35 llvmpip+
-   8545 runner    20   0   62.8g 997532 141576 S   9.6   6.1   0:01.34 llvmpip+
-   8447 runner    20   0   62.8g 997532 141576 S   4.8   6.1   0:08.27 MainThr+
-   8553 runner    20   0   62.8g 997532 141576 S   4.0   6.1   0:00.63 wined3d+
--- waiting in
-     28 futex_do_wait
-     22 anon_pipe_read
-      4 hrtimer_nanosleep
-      3 0
-      1 poll_schedule_timeout.constprop.0
--- children
-   8447      25 75.9 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/pfx/drive_c/ProgramData/Ableton/Live 12 Trial/Program/Ableton Live 12 Tri
-   8588      13 11.3 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --embedded-browser-webview=1 --webview-exe-name=A
-   8592      13 48.7 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --type=crashpad-handler --user-data-dir=C:\users\
-   8603      13  7.0 C:\ProgramData\Ableton\Live 12 Trial\Resources\Extensions\AddOns\Ableton AddOns.exe --cid=5db4307
-   8623      12 16.3 C:\ProgramData\Ableton\Live 12 Trial\Resources\Extensions\WebConnector\Ableton Web Connector.exe C:\ProgramData\Ableton\Live 12 Trial\Resou
-   8648      12  3.6 C:\ProgramData\Ableton\Live 12 Trial\Resources\Extensions\Index\Ableton Index.exe C:\users\runner\AppData\Local\Temp\com.ableton.index.5983
-   8653      12  6.8 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --type=utility --utility-sub-type=network.mojom.N
-   8672      12  5.2 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --type=utility --utility-sub-type=storage.mojom.S
-   8686      11  7.1 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --type=renderer --noerrdialogs --user-data-dir=C:
-   8794       3 27.9 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --type=gpu-process --noerrdialogs --user-data-dir
--- app log
-2026-12-30T14:10:41.140236: warning: RemoteUpdateBanner: response is not a non-empty array, JSON: []
-2026-12-30T14:10:41.140236: info: RemoteUpdateBanner: no usable notification returned
-2026-12-30T14:10:46.952230: warning: WebView2: The GPU process exited unexpectedly
-2026-12-30T14:10:47.577231: info: WebConnector: auto-update available: 12.4.6
--- translator log
-      4 MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
-      4 MESA-EGL: warning: DRI3 error: Could not get DRI3 device
-      1 [12/30/26 14:10:38.654240][tid:36][debug] Dispatching track info to UI: Browser
-      1 [12/30/26 14:10:38.654240][tid:36][debug] Dispatching track info to UI: 
-      1 [12/30/26 14:10:38.551240][tid:36][debug] Dispatching track info to UI: 
-      1 [12/30/26 14:10:38.389240][tid:36][debug] Dispatching track info to UI: 
-      1 [12/30/26 14:10:38.348240][tid:36][debug] Dispatching track info to UI: 
-      1 [12/30/26 14:10:38.326240][tid:36][info] plugin_rs: Logging initialized with level: TRACE
-      1 [12/30/26 14:10:38.326240][tid:36][debug] plugin_rs: Testing debug message
-      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
-/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/users/runner/AppData/Local/Ableton/Cache/WebView2/EBWebView/Crashpad/reports/c51e72c3-8f6a-4da2-b0a5-172c3a757c92.dmp
-/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/users/runner/AppData/Local/Ableton/Cache/WebView2/EBWebView/Crashpad/reports/a571816c-ffcc-4ccb-ba80-be9808c53f76.dmp
-/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/users/runner/AppData/Local/Ableton/Cache/WebView2/EBWebView/Crashpad/reports/5ec157ba-c5c0-4ad9-9893-8872079020dc.dmp
-ok    nomax: window after 14 s
-   Untitled - Ableton Live 12 Trial | WINDOW=12582915 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
-   Ableton Live 12 Trial | WINDOW=12582921 X=544 Y=207 WIDTH=512 HEIGHT=513 SCREEN=0 
--- busiest threads
-    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
-   9024 runner    20   0   62.8g 721880 134200 S  12.6   4.4   0:01.10 llvmpip+
-   9057 runner    20   0   62.8g 721880 134200 R  12.6   4.4   0:01.59 MainThr+
-   9027 runner    20   0   62.8g 721880 134200 S  12.0   4.4   0:01.04 llvmpip+
-   9025 runner    20   0   62.8g 721880 134200 S  11.6   4.4   0:01.01 llvmpip+
-   9026 runner    20   0   62.8g 721880 134200 S  11.4   4.4   0:01.01 llvmpip+
-   9033 runner    20   0   62.8g 721880 134200 R   4.8   4.4   0:00.51 wined3d+
-   8927 runner    20   0   62.8g 721880 134200 S   4.6   4.4   0:06.76 MainThr+
--- waiting in
-     24 futex_do_wait
-     20 anon_pipe_read
-      4 hrtimer_nanosleep
-      3 0
-      1 rt_mutex_schedule
--- children
-   8927      20 73.3 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/pfx/drive_c/ProgramData/Ableton/Live 12 Trial/Program/Ableton Live 12 Tri
-   9064      10 14.8 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --embedded-browser-webview=1 --webview-exe-name=A
-   9069      10 45.0 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --type=crashpad-handler --user-data-dir=C:\users\
-   9080      10 11.5 C:\ProgramData\Ableton\Live 12 Trial\Resources\Extensions\AddOns\Ableton AddOns.exe --cid=63c7026
-   9098       9 13.6 C:\ProgramData\Ableton\Live 12 Trial\Resources\Extensions\WebConnector\Ableton Web Connector.exe C:\ProgramData\Ableton\Live 12 Trial\Resou
-   9104       9  4.1 C:\ProgramData\Ableton\Live 12 Trial\Resources\Extensions\Index\Ableton Index.exe C:\users\runner\AppData\Local\Temp\com.ableton.index.4b61
-   9129       9  8.6 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --type=utility --utility-sub-type=network.mojom.N
-   9150       8  6.4 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --type=utility --utility-sub-type=storage.mojom.S
-   9168       8  9.5 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --type=renderer --noerrdialogs --user-data-dir=C:
-   9265       0 84.0 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\143.0.3650.96\msedgewebview2.exe --type=gpu-process --noerrdialogs --user-data-dir
--- app log
-2026-12-30T14:11:19.106160: warning: RemoteUpdateBanner: response is not a non-empty array, JSON: []
-2026-12-30T14:11:19.106160: info: RemoteUpdateBanner: no usable notification returned
-2026-12-30T14:11:24.803147: warning: WebView2: The GPU process exited unexpectedly
-2026-12-30T14:11:25.558147: info: WebConnector: auto-update available: 12.4.6
--- translator log
-      4 MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
-      4 MESA-EGL: warning: DRI3 error: Could not get DRI3 device
-      1 [12/30/26 14:11:17.010165][tid:36][debug] Dispatching track info to UI: 
-      1 [12/30/26 14:11:17.009165][tid:36][debug] Dispatching track info to UI: Browser
-      1 [12/30/26 14:11:16.919165][tid:36][debug] Dispatching track info to UI: 
-      1 [12/30/26 14:11:16.802165][tid:36][debug] Dispatching track info to UI: 
-      1 [12/30/26 14:11:16.762165][tid:36][debug] Dispatching track info to UI: 
-      1 [12/30/26 14:11:16.722166][tid:36][info] plugin_rs: Logging initialized with level: TRACE
-      1 [12/30/26 14:11:16.722166][tid:36][debug] plugin_rs: Testing debug message
-      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
-/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/users/runner/AppData/Local/Ableton/Cache/WebView2/EBWebView/Crashpad/reports/6f956d76-42d8-4a93-b302-e9a36fa0c5c4.dmp
-/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/users/runner/AppData/Roaming/Ableton/Live Reports/Temp/Live_12.4.5_2026-08-19_225ce5e356_2026_12_30__14_11_07.dmp
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/usr/libexec/xora/windows-apps", line 37, in <module>
+    COST = "400 MB to download and 2.5 GB" if ARCH in MAIN else "1 GB to download and 3 GB"
+                                              ^^^^^^^^^^^^
+TypeError: argument of type 'NoneType' is not a container or iterable
+Traceback (most recent call last):
+  File "/usr/libexec/xora/windows-apps", line 37, in <module>
+    COST = "400 MB to download and 2.5 GB" if ARCH in MAIN else "1 GB to download and 3 GB"
+                                              ^^^^^^^^^^^^
+TypeError: argument of type 'NoneType' is not a container or iterable
+Traceback (most recent call last):
+  File "/usr/libexec/xora/windows-apps", line 37, in <module>
+    COST = "400 MB to download and 2.5 GB" if ARCH in MAIN else "1 GB to download and 3 GB"
+                                              ^^^^^^^^^^^^
+TypeError: argument of type 'NoneType' is not a container or iterable
+14:27:01 icon after 10 s
+Traceback (most recent call last):
+  File "/usr/libexec/xora/windows-apps", line 37, in <module>
+    COST = "400 MB to download and 2.5 GB" if ARCH in MAIN else "1 GB to download and 3 GB"
+                                              ^^^^^^^^^^^^
+TypeError: argument of type 'NoneType' is not a container or iterable
+ls: cannot access '/home/runner/.local/share/xora/windows/apps': No such file or directory
+find: '/home/runner/.local/share/xora/windows/apps//drive_c': No such file or directory
+du: cannot access '/home/runner/.local/share/xora/windows/apps/': No such file or directory
+FAIL  install
+tail: cannot open '/home/runner/.local/share/xora/windows/apps//last-run.log' for reading: No such file or directory
