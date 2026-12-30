@@ -1,5 +1,5 @@
 {
- "about": "One tested setup per Windows app. windows-apps reads this when an installer is opened. match: the installer's own product name. engine: which translator to use when the usual one can't. fonts: Windows font names the app insists on, filled with the computer's own fonts. files: what a double-click opens in the app. debs: the download is a bundle of Debian packages, and these are the ones to unpack. env: settings the engine needs.",
+ "about": "One tested setup per Windows app. windows-apps reads this when an installer is opened. match: the installer's own product name. engine: which translator to use when the usual one can't. fonts: Windows font names the app insists on, filled with the computer's own fonts. files: what a double-click opens in the app. debs: the download is a bundle of Debian packages, and these are the ones to unpack. env: settings the engine needs. A recipe's env is per kind of processor. On ARM, wine-11.23 is also the translator for every other app (MAIN in windows-apps).",
  "engines": {
   "wine-11.23": {
    "x86_64": {
@@ -16,8 +16,7 @@
      "hangover-libwow64fex"
     ],
     "env": {
-     "HODLL": "libwow64fex.dll",
-     "FEX_X87REDUCEDPRECISION": "1"
+     "HODLL": "libwow64fex.dll"
     }
    }
   }
@@ -28,7 +27,7 @@
    "name": "FL Studio",
    "match": "^FL Studio",
    "engine": "wine-11.23",
-   "why": "FL Studio 26.1.4 and newer check their own signature; Wine reads it correctly since 11.21.",
+   "why": "FL Studio 26.1.4 and newer check their own signature; Wine reads it correctly since 11.21. On ARM its old-style math is done in 64 instead of 80 bits: about nine times faster on a heavy song, and the sound was compared with a PC's. Not for every app: some programs copy data that way and would break.",
    "fonts": {
     "arialbd.ttf": "Liberation Sans:bold",
     "verdana.ttf": "Liberation Sans",
@@ -37,6 +36,11 @@
    "main": "FL64.exe",
    "files": {
     "flp": "FL Studio project"
+   },
+   "env": {
+    "aarch64": {
+     "FEX_X87REDUCEDPRECISION": "1"
+    }
    }
   }
  ]

@@ -6,12 +6,16 @@ set -uo pipefail
 W=system_files/usr/libexec/xora/windows-apps; OUT="${1:-win}"; mkdir -p "${OUT}" "$HOME/Documents" "$HOME/Downloads"
 BAD=0; ok() { echo "ok    $*"; }; bad() { echo "FAIL  $*"; BAD=1; }
 shot() { xdotool mousemove 1279 799; import -window root "${OUT}/$1.png" 2>/dev/null; }
-sudo mkdir -p /usr/libexec/xora; sudo cp "$W" /usr/libexec/xora/
+sudo mkdir -p /usr/libexec/xora /usr/share/xora; sudo cp "$W" /usr/libexec/xora/; sudo cp system_files/usr/share/xora/windows-recipes.json /usr/share/xora/
 W=/usr/libexec/xora/windows-apps
 echo "$(uname -m), page size $(getconf PAGESIZE), $(nproc) cores"
 t=$SECONDS; $W install; $W status; echo "note  engine installed in $((SECONDS - t)) s"
 $W status | grep -q '"installed": true' && ok "engine installs" || { bad "engine"; tail -40 ~/.local/share/xora/windows/apps/portable/last-run.log; exit 1; }
 du -sh ~/.local/share/xora/windows/* ~/.local/share/xora/windows/engine/* ~/.local/share/xora/windows/engine/umu/* 2>/dev/null
+if [[ "$(uname -m)" == aarch64 ]]; then   # one translator, and which .NET and web parts it wants
+    ls ~/.local/share/xora/windows/engine; [[ "$(ls ~/.local/share/xora/windows/engine | grep -vc '^ready')" == 1 ]] && ok "one translator on ARM" || bad "more than one translator"
+    for f in ~/.local/share/xora/windows/engine/*/lib/wine/aarch64-windows/{appwiz.cpl,mscoree.dll}; do strings -el "$f"; strings "$f"; done | grep -iE 'wine-(mono|gecko)|^[0-9]+\.[0-9]+(\.[0-9]+)?$|^[0-9a-f]{64}$|dl\.winehq' | sort -u
+fi
 V=8.9.9
 cd ~/Downloads
 curl -fsSLO "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v${NPP:-$V}/npp.${NPP:-$V}.Installer.x64.exe"

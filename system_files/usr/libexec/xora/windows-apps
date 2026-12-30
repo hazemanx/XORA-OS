@@ -26,6 +26,10 @@ ENGINE_SHA512 = {
     "x86_64": "b50f3727df97500a25964e17325383498a9aab774851197cb08f78b3c4dd91a05b40b299b33816eb5dfbadabe8bb8ac988a1cd9890c9aef3c5c2eee596e71dc5",
     "aarch64": "694e99ec883d267c88fdc01c3eb6b2eb1e0ea3d6ce4dd14411778150f3b6aa532a850ee13374dd6a5f4bd47cb176e69be8f12ea1bc647c576b86810ccf6be131",
 }
+# On ARM one translator does it all: the recipes' Wine with FEX, the one FL Studio
+# was proven on (T, 2026-12-30). The PC keeps the engine above for ordinary apps.
+MAIN = {"aarch64": "wine-11.23"}.get(platform.machine())
+MAIN_VERSION = "hangover-12.0-rc3"
 UMU = "1.4.4"
 UMU_SHA256 = "eb590691841f7fad3fc3ad8fd5db4ccb87849fe7948e62b28ece7a4ee48cc851"
 GH = "https://github.com"
@@ -37,6 +41,7 @@ ENG = os.path.join(ROOT, "engine")
 PROTON = os.path.join(ENG, f"{ENGINE}-{ARCH}")
 UMU_RUN = os.path.join(ENG, "umu", "umu-run")
 BOXES = os.path.join(ROOT, "apps")
+BLANK = ".blank"                                 # a finished empty box, copied for each new app
 PROGRESS = os.path.join(ROOT, "progress.json")
 MENU = os.path.join(DATA, "applications")
 ICONS = os.path.join(ROOT, "icons")
@@ -49,7 +54,7 @@ def out(**k):
 
 
 def ready():
-    return os.path.exists(os.path.join(ENG, "ready-" + ENGINE))
+    return os.path.exists(os.path.join(ENG, "ready-" + (MAIN_VERSION if MAIN else ENGINE)))
 
 
 def used(path):
@@ -144,6 +149,9 @@ def install():
     if ready():
         return out(ok=True, message="Windows Apps is ready.")
     try:
+        if MAIN:
+            install_main()
+            return out(ok=True, message="Windows Apps is ready. Double-click any .exe or .msi to open it.")
         if shutil.disk_usage(ROOT).free < 6e9:
             raise RuntimeError("Windows Apps needs about 6 GB free while it installs.")
         progress("Downloading")
@@ -183,6 +191,38 @@ def install():
         out(ok=False, message=msg)
 
 
+def install_main():
+    """ARM: one translator for every app, and one finished empty box to copy."""
+    if shutil.disk_usage(ROOT).free < 5e9:
+        raise RuntimeError("Windows Apps needs about 5 GB free while it installs.")
+    for d in os.listdir(ENG):                   # what an earlier XORA used, or an older version
+        p = os.path.join(ENG, d)
+        shutil.rmtree(p) if os.path.isdir(p) else os.unlink(p)
+    where = os.path.join(ENG, MAIN)
+    get_engine(MAIN, "Downloading")
+    progress("Setting up")
+    blank = os.path.join(BOXES, BLANK)
+    shutil.rmtree(blank, ignore_errors=True)
+    os.makedirs(blank)
+    os.symlink(".", os.path.join(blank, "pfx"))
+    rc = wine(BLANK, ["wineboot", "-i"])
+    if not os.path.exists(os.path.join(blank, "system.reg")) or not os.path.exists(where):
+        raise RuntimeError(f"Setting up didn't finish (code {rc}). Try again.")
+    for f in ("running", "last-run.log"):
+        if os.path.exists(os.path.join(blank, f)):
+            os.unlink(os.path.join(blank, f))
+    open(os.path.join(ENG, "ready-" + MAIN_VERSION), "w").close()
+    progress("")
+
+
+def new_box(box):
+    """ARM: a new app starts from a copy of the finished empty box. On XORA's disk the copy takes no time or space."""
+    path = os.path.join(BOXES, box)
+    if MAIN and not os.path.lexists(os.path.join(path, "pfx")):
+        shutil.rmtree(path, ignore_errors=True)
+        subprocess.run(["cp", "-a", "--reflink=auto", os.path.join(BOXES, BLANK), path], check=True)
+
+
 # ---- recipes: a tested setup for one app ----------------------------------------
 
 def book():
@@ -207,8 +247,9 @@ def recipe_of(box):
 
 
 def recipe_engine(r):
-    """The folder of the recipe's own translator, or None for the usual one."""
-    return os.path.join(ENG, r["engine"]) if r and r.get("engine") else None
+    """The folder of the recipe's own translator, or None for the usual one (on ARM there's only one)."""
+    name = MAIN or (r and r.get("engine"))
+    return os.path.join(ENG, name) if name else None
 
 
 def unpack_debs(bundle, want, where):
@@ -249,26 +290,33 @@ def get_recipe_engine(r):
     where = recipe_engine(r)
     if not where or os.path.exists(os.path.join(where, "bin", "wine")):
         return
-    e = book()["engines"][r["engine"]][ARCH]
-    tmp, new = where + ".tar.xz", where + ".new"
     notify(f"Getting {r['name']} ready", "XORA is downloading what it needs. This happens once.")
     try:
-        download(e["url"], tmp, "sha256", e["sha256"], f"Getting {r['name']} ready")
-        shutil.rmtree(new, ignore_errors=True)
-        os.makedirs(new)
-        if e.get("debs"):
-            unpack_debs(tmp, e["debs"], new)
-        else:
-            subprocess.run(["tar", "xJf", tmp, "-C", new, "--strip-components=1"], check=True)
-        os.unlink(tmp)
-        os.rename(new, where)
+        get_engine(r["engine"], f"Getting {r['name']} ready")
     finally:
         progress("")
+
+
+def get_engine(name, step):
+    where = os.path.join(ENG, name)
+    e = book()["engines"][name][ARCH]
+    tmp, new = where + ".tar.xz", where + ".new"
+    download(e["url"], tmp, "sha256", e["sha256"], step)
+    progress("Unpacking")
+    shutil.rmtree(new, ignore_errors=True)
+    os.makedirs(new)
+    if e.get("debs"):
+        unpack_debs(tmp, e["debs"], new)
+    else:
+        subprocess.run(["tar", "xJf", tmp, "-C", new, "--strip-components=1"], check=True)
+    os.unlink(tmp)
+    os.rename(new, where)
 
 
 def prepare(box, r):
     """A new box set up the recipe's way, before the installer runs."""
     path = os.path.join(BOXES, box)
+    new_box(box)
     os.makedirs(path, exist_ok=True)
     with open(os.path.join(path, "recipe"), "w") as f:
         f.write(r["id"])
@@ -325,8 +373,17 @@ def wine(box, args, cwd=None, update=False, settle=5, done=None, name=""):
     env.setdefault("WINEDEBUG", "-all")
     env.setdefault("PROTON_USE_XALIA", "0")     # gamepad-to-mouse helper, about 150 MB
     log = open(os.path.join(path, "last-run.log"), "w")
-    own = recipe_engine(recipe_of(box))
+    rec = recipe_of(box)
+    own = recipe_engine(rec)
     if own:
+        for k, v in ((rec or {}).get("env", {}).get(ARCH, {})).items():
+            env.setdefault(k, v)
+        older = os.path.join(path, "pfx")       # a box from before ARM had one translator
+        if os.path.isdir(older) and not os.path.islink(older):
+            env["WINEPREFIX"] = older
+            me = os.path.join(older, "drive_c", "users", os.environ.get("USER") or os.path.basename(os.path.expanduser("~")))
+            if os.path.isdir(os.path.join(os.path.dirname(me), "steamuser")) and not os.path.lexists(me):
+                os.symlink("steamuser", me)
         for k, v in book()["engines"][os.path.basename(own)][ARCH].get("env", {}).items():
             env.setdefault(k, v)
         env["PATH"] = os.path.join(own, "bin") + ":" + env.get("PATH", "/usr/bin")
@@ -354,19 +411,19 @@ def wine(box, args, cwd=None, update=False, settle=5, done=None, name=""):
             p.terminate()
             name = ""
     rc = p.wait()
-    if own and args[:1] != ["wineboot"]:
-        close_box(own, path, here, settle)
+    if own and (box == BLANK or args[:1] != ["wineboot"]):
+        close_box(own, path, here, settle, env["WINEPREFIX"])
     share_folders(path)
     return rc
 
 
-def close_box(own, path, here, settle):
+def close_box(own, path, here, settle, prefix):
     """Nothing runs once an app is closed, not even updaters it brought along."""
     try:
         fcntl.flock(here, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError:
         return                                  # another window from this box is still open
-    server, env = os.path.join(own, "bin", "wineserver"), dict(os.environ, WINEPREFIX=path)
+    server, env = os.path.join(own, "bin", "wineserver"), dict(os.environ, WINEPREFIX=prefix)
     while True:
         try:
             subprocess.run([server, "-w"], env=env, timeout=settle, stderr=subprocess.DEVNULL)
@@ -487,6 +544,7 @@ def open_file(path, extra):
     setup = msi or re.search(r"(?i)set-?up|install", base + " " + (name or "") + " " + version_text(path)) \
         or installer_kind(path)
     if not setup:
+        new_box("portable")
         rc = wine("portable", [path, *extra], cwd=os.path.dirname(path))
         return out(ok=rc == 0, kind="portable")
     name = tidy(name or base)
@@ -507,6 +565,8 @@ def open_file(path, extra):
             msg = str(e) if isinstance(e, RuntimeError) else "Something went wrong while getting it ready. Try again."
             notify(f"{r['name']} wasn't installed", msg)
             return out(ok=False, message=msg)
+    if not r and fresh:
+        new_box(box)
     icons = []
 
     def finished():
@@ -611,7 +671,7 @@ def remove(box):
     forget_file_types(box)
     own = recipe_engine(recipe_of(box))
     shutil.rmtree(os.path.join(BOXES, box), ignore_errors=True)
-    if own and not any(recipe_engine(recipe_of(a["id"])) == own for a in apps()):
+    if own and not MAIN and not any(recipe_engine(recipe_of(a["id"])) == own for a in apps()):
         shutil.rmtree(own, ignore_errors=True)  # nobody else uses it
     out(ok=True, message="Removed. Your own documents were not touched.")
 
