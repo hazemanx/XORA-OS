@@ -16,6 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - {app: fl, os: ubuntu-24.04}
           - {app: ableton, os: ubuntu-24.04-arm, script: ableton-why}
           - {app: ableton, os: ubuntu-24.04, script: ableton-why, engine: wine-11.23}
     name: ${{ matrix.app }} ${{ matrix.os }} ${{ matrix.engine }}
