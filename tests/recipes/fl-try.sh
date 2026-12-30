@@ -54,7 +54,7 @@ fi
 for i in 1; do timeout 1900 python3 /usr/libexec/xora/speed song; python3 /usr/libexec/xora/speed status | grep -oE '[^{]*exporting a song[^}]*'; done > /tmp/song.txt 2>&1; cat /tmp/song.txt
 grep -q 'seconds' /tmp/song.txt && [[ ! -e ~/.local/share/xora/speed/song ]] && ok "Speed Test times a real song export" || bad "Speed Test song"
 $W run fl-studio 0 > /dev/null 2>&1 & J=$!; sleep 60; xdotool mousemove 895 471 click 1; sleep 3; popups; xdotool windowfocus "$(main)"; sleep 1; xdotool key --clearmodifiers alt+F4; sleep 5; shot 7-closing; for _ in $(seq 6); do pgrep -f FL64.exe > /dev/null || break; xdotool key --clearmodifiers n; sleep 3; done
-sleep 25; ps -eo pid,etimes,args | grep -iE 'wine|\.exe' | grep -v grep | cut -c1-160; pgrep -f 'wineserver|FL64|\.exe' > /dev/null && bad "something still runs after closing" || ok "nothing runs after closing"
+sleep 25; ps -eo pid,etimes,args | grep -iE 'wine|\.exe' | grep -v grep | cut -c1-160; pgrep -f 'wineserver|FL64|\.exe' > /dev/null && { bad "something still runs after closing"; ps -eo pid,ppid,stat,etimes,args | grep -E "windows-apps|bin/wine|xora/speed" | grep -v grep | cut -c1-170; grep ":$(stat -c %i "$HERE/apps/fl-studio/running") " /proc/locks; } || ok "nothing runs after closing"
 grep -ohE 'err:.*' "$HERE"/apps/fl-studio/last-run.log | sort | uniq -c | sort -rn | head
 $W remove fl-studio; [[ ! -e "$HERE/apps/fl-studio" && ! -e "$HERE/engine/wine-11.23" && -f ~/Music/xora-song.flp ]] && ok "removing it leaves the songs" || bad "remove"
 exit $BAD
