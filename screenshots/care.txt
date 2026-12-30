@@ -1,0 +1,112 @@
+== Nothing installs by itself ==
+PASS  every compiled piece is in the system
+PASS  rpm-ostreed-automatic.timer is off
+PASS  flatpak-system-update.timer is off
+PASS  bootc-fetch-apply-updates.timer is off
+PASS  automatic updates start off
+PASS  the daily look is on
+== Software Update ==
+PASS  finds its own version
+PASS  cancelled password changes nothing
+PASS  password turns automatic on
+PASS  turning it off is one click
+== Backups ==
+PASS  sees the drive
+PASS  uses the chosen drive
+PASS  first backup finished
+PASS  second backup
+PASS  keeps every date
+PASS  old backup still lists the deleted photo
+PASS  brings back a deleted photo
+PASS  brings back an old version
+PASS  the old version is right
+PASS  the photo is whole
+PASS  today's file wasn't touched
+PASS  nothing stays running after a backup
+== Phone files straight to the drive ==
+PASS  tools are in
+PASS  no phone, no surprise
+PASS  copies new photos
+PASS  copies only new ones
+PASS  then the next one
+PASS  nothing kept on this computer
+PASS  Android goes there too
+== Free up space on the phone ==
+PASS  says how much
+PASS  moves only old photos
+PASS  new photos and other files stay
+PASS  they're on the drive
+== Archive ==
+PASS  moved off this computer
+PASS  it's on the drive
+INFO  room on this computer: 15974 MB before, 16927 MB after
+PASS  the space really is free
+== Locked backups ==
+PASS  open before
+PASS  recovery key saved to print
+PASS  screen says locked
+PASS  nobody gets in without a password
+PASS  the password opens it
+PASS  the recovery key opens it
+PASS  a wrong password doesn't
+PASS  still backs up by itself, no password asked
+PASS  older backups are still there
+PASS  set a new password
+PASS  the old password stops working
+PASS  a new computer sees the old backups
+PASS  and is asked for the password
+PASS  the recovery key alone lets it in
+PASS  and brings a file back
+PASS  the file is right
+== After locking, a month of thinning out, and a clean-up ==
+PASS  back up and clean up
+PASS  the archive is still there and comes back
+PASS  every file is identical
+PASS  a photo deleted from the phone is still on the drive
+PASS  delete an archive
+INFO  most memory a backup used: 100 MB (ceiling 250)
+PASS  backups stay light on memory
+PASS  no index kept on this computer
+PASS  says the drive is gone
+PASS  asks for the drive
+== Notification Center ==
+PASS  the clock is XORA's
+== Nearby ==
+PASS  sees someone nearby
+PASS  Quick Share is on too
+PASS  a Word file arrives as a PDF
+PASS  accepting puts it in Downloads
+PASS  nothing runs once Nearby is closed
+== Settings and Get Apps ==
+PASS  the list is there
+PASS  gets an app
+PASS  it's installed
+PASS  removes it
+== Migration ==
+PASS  looks at a Mac folder
+PASS  saves the report in Documents
+PASS  says what a file is without opening it
+== Windows Apps ==
+PASS  nothing of it is here until added
+PASS  an .exe opens with it
+PASS  double-clicking an .exe in Files offers Windows Apps
+PASS  the button adds it
+PASS  what was double-clicked then opens
+PASS  the installed app runs
+PASS  nothing runs when no Windows app is open
+PASS  removes cleanly
+PASS  leaves nothing behind
+PASS  Speed Test scores this computer
+PASS  Speed Test times start-up
+PASS  Speed Test times opening Files
+PASS  Speed Test leaves nothing running
+== A real update, and going back ==
+INFO  the published image is public (real computers can update)
+PASS  finds the new version
+PASS  installed, waiting for a restart
+PASS  not swapped in under the user
+PASS  new version is running
+PASS  files are still there
+PASS  going back is set
+PASS  previous version is running again
+PASS  files survived going back
