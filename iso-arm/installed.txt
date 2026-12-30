@@ -4,7 +4,7 @@
 
 #
 # /etc/fstab
-# Created by anaconda on Wed Dec 30 15:52:41 2026
+# Created by anaconda on Wed Dec 30 19:38:19 2026
 #
 # Accessible filesystems, by reference, are maintained under '/dev/disk/'.
 # See man pages fstab(5), findfs(8), mount(8) and/or blkid(8) for more info.
@@ -13,25 +13,25 @@
 # units generated from this file.
 #
 # Updated by bootc-fstab-edit.service
-UUID=a09243ce-54fe-4f73-a8c9-7e74189013f5 / btrfs subvol=root,ro 0 0
-UUID=bbe9e173-a8e8-4f4c-8a3c-e0dce01bf187 /boot ext4 defaults 1 2
-UUID=B522-6472 /boot/efi vfat umask=0077,shortname=winnt 0 2
-UUID=a09243ce-54fe-4f73-a8c9-7e74189013f5 /home btrfs subvol=home 0 0
+UUID=25e8f687-288e-48ba-b44a-83471730bc4d / btrfs subvol=root,ro 0 0
+UUID=90d6bd8f-61f7-4119-b557-13ec51c2ecaa /boot ext4 defaults 1 2
+UUID=1925-88A9 /boot/efi vfat umask=0077,shortname=winnt 0 2
+UUID=25e8f687-288e-48ba-b44a-83471730bc4d /home btrfs subvol=home 0 0
                total        used        free      shared  buff/cache   available
-Mem:            7900        1718        2275          54        4148        6181
+Mem:            7900        1688        2291          54        4162        6211
 Swap:           7899           0        7899
 Filesystem      Size  Used Avail Use% Mounted on
 composefs        28M   28M     0 100% /
 /dev/vda3        58G  8.1G   48G  15% /var
 /dev/vda2       2.0G  153M  1.7G   9% /boot
--rw-r--r--. 1 root root 48 Dec 30 11:11 /etc/plasma-setup-done
+-rw-r--r--. 1 root root 48 Dec 30 14:55 /etc/plasma-setup-done
 systemd-oom:x:966:966:systemd Userspace OOM Killer:/:/usr/sbin/nologin
 unbound:x:965:965:Unbound DNS resolver:/var/lib/unbound:/sbin/nologin
 usbmuxd:x:113:113:usbmuxd user:/:/usr/sbin/nologin
 testperson
 SESSION  UID USER       SEAT  LEADER CLASS   TTY  IDLE SINCE
-      4 1000 testperson seat0 3142   user    tty2 no   -
-      5 1000 testperson -     3149   manager -    no   -
+      4 1000 testperson seat0 3009   user    tty2 no   -
+      5 1000 testperson -     3016   manager -    no   -
 
 2 sessions listed.
 NAME="XORA OS"
