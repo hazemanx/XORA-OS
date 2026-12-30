@@ -1,7 +1,7 @@
 aarch64, page size 4096, 4 cores
 {"ok": true, "message": "Windows Apps is ready. Double-click any .exe or .msi to open it."}
-{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 2608640000, "apps": []}
-note  engine installed in 42 s
+{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 2608635904, "cost": "1 GB to download and 3 GB", "apps": []}
+note  engine installed in 44 s
 ok    engine installs
 2.3G	/home/runner/.local/share/xora/windows/apps
 2.5G	/home/runner/.local/share/xora/windows/engine
@@ -11,14 +11,14 @@ ready-hangover-12.0-rc3
 wine-11.23
 ok    one translator on ARM
 total 16552
--rw-r--r-- 1 runner runner 2003456 Dec 30 13:27 7z2606-x64.msi
--rw-r--r-- 1 runner runner 7028968 Dec 30 13:27 npp.8.9.9.Installer.x64.exe
--rw-r--r-- 1 runner runner 7906415 Dec 30 13:27 npp.8.9.9.portable.zip
+-rw-r--r-- 1 runner runner 2003456 Dec 30 14:24 7z2606-x64.msi
+-rw-r--r-- 1 runner runner 7028968 Dec 30 14:24 npp.8.9.9.Installer.x64.exe
+-rw-r--r-- 1 runner runner 7906415 Dec 30 14:24 npp.8.9.9.portable.zip
 {"ok": true, "kind": "installed", "id": "notepad", "apps": ["Notepad++"]}
-note  Notepad++ installed in 10 s
+note  Notepad++ installed in 13 s
 {"ok": true, "kind": "installed", "id": "7z2606", "apps": ["7-Zip File Manager"]}
-note  7-Zip (msi) installed in 12 s
-{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 2608640000, "apps": [{"name": "7-Zip File Manager", "programs": [{"name": "7-Zip File Manager", "exe": "C:\\Program Files\\7-Zip\\7zFM.exe", "args": ""}], "installed": 1798637245, "id": "7z2606", "size": 2420961280}, {"name": "Notepad++", "programs": [{"name": "Notepad++", "exe": "C:\\Program Files\\Notepad++\\notepad++.exe", "args": ""}], "installed": 1798637233, "id": "notepad", "size": 2433994752}]}
+note  7-Zip (msi) installed in 11 s
+{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 2608635904, "cost": "1 GB to download and 3 GB", "apps": [{"name": "7-Zip File Manager", "programs": [{"name": "7-Zip File Manager", "exe": "C:\\Program Files\\7-Zip\\7zFM.exe", "args": ""}], "installed": 1798640686, "id": "7z2606", "size": 2420957184}, {"name": "Notepad++", "programs": [{"name": "Notepad++", "exe": "C:\\Program Files\\Notepad++\\notepad++.exe", "args": ""}], "installed": 1798640675, "id": "notepad", "size": 2433998848}]}
 == /home/runner/.local/share/applications/xora-win-7z2606-0.desktop
 [Desktop Entry]
 Type=Application
@@ -41,21 +41,21 @@ StartupWMClass=notepad++.exe
 /home/runner/.local/share/xora/windows/icons/notepad-0.png: PNG image data, 256 x 256, 8-bit/color RGBA, non-interlaced
 ok    Notepad++ gets an icon in the app grid
 ok    7-Zip (.msi) gets an icon
-note  Notepad++ window after 3 s
+note  Notepad++ window after 2 s
 WM_CLASS(STRING) = "notepad++.exe", "notepad++.exe"
 _NET_WM_NAME(UTF8_STRING) = "Z:\\home\\runner\\Documents\\note.txt - Notepad++ [Administrator]"
 start
 typed in a Windows app on aarch64ok    types and saves into the real Documents folder
-136012 C:\windows\system32\explorer.exe /desktop
-90912 /home/runner/.local/share/xora/windows/apps/notepad/pfx/drive_c/Program Files/Notepad++/notepad++.exe Z:\home\runner\Documents\note.tx
+136076 C:\windows\system32\explorer.exe /desktop
+92008 /home/runner/.local/share/xora/windows/apps/notepad/pfx/drive_c/Program Files/Notepad++/notepad++.exe Z:\home\runner\Documents\note.tx
 20844 C:\windows\system32\winedevice.exe
-19128 C:\windows\system32\winedevice.exe
+19076 C:\windows\system32\winedevice.exe
 18764 C:\windows\system32\plugplay.exe
-18436 /usr/bin/python3 /usr/libexec/xora/windows-apps run notepad 0 /home/runner/Documents/note.txt
-16552 C:\windows\system32\lsass.exe
-15512 /home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
+18448 /usr/bin/python3 /usr/libexec/xora/windows-apps run notepad 0 /home/runner/Documents/note.txt
+16560 C:\windows\system32\lsass.exe
+15508 /home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
                total        used        free      shared  buff/cache   available
-Mem:           15941        1293        3046          49       11907       14648
+Mem:           15941        1244        3095          49       11907       14696
 Swap:           3071           0        3071
 {"ok": true, "code": 0}
 ok    nothing runs after the app is closed
