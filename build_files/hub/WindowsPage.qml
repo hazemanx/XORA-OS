@@ -29,7 +29,7 @@ Column {
         Body { width: parent.width
             text: page.s.supported === false ? "Windows apps aren't supported on this kind of computer."
                 : page.s.busy || page.started ? "This happens once. You can close this window; it carries on."
-                : "Adds what's needed to open .exe and .msi files. About 1 GB to download and 3 GB on this computer. It runs only while a Windows app is open, and you can remove it any time." }
+                : "Adds what's needed to open .exe and .msi files. About " + (page.s.cost || "1 GB to download and 3 GB") + " on this computer. It runs only while a Windows app is open, and you can remove it any time." }
         Bar { visible: page.s.busy === true; part: page.s.part || 0 }
         Body { width: parent.width; visible: !!page.s.error && !page.s.busy && !page.started; opacity: 1; color: "#ffb4a8"; text: page.s.error || "" }
         XButton { primary: true; visible: page.s.supported !== false && !page.s.busy && !page.started; text: "Add Windows Apps"

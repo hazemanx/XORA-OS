@@ -2,16 +2,16 @@
 """XORA Windows Apps: opens and installs Windows programs, on Intel and ARM.
 
   windows-apps status            one line of JSON for the Windows Apps page
-  windows-apps install           download the engine (once, about 1 GB)
+  windows-apps install           download the engine (once)
   windows-apps open FILE [ARGS]  what a double-click on an .exe or .msi does
   windows-apps run APP N         start an installed app (its icon in the app grid)
   windows-apps remove APP        remove one app and everything it saved inside
   windows-apps removeall         remove every Windows app and the engine
 
 An add-on: nothing is on the computer until "install", and nothing runs unless
-a Windows app is open. The engine is GE-Proton (Wine, plus FEX on ARM, which
-turns Intel code into ARM code), started by umu-launcher. Both are pinned below
-with their fingerprints, so they only change with a XORA update.
+a Windows app is open. On a PC the engine is GE-Proton, started by umu-launcher;
+on ARM it's Hangover (Wine plus FEX, which turns Intel code into ARM code). All
+are pinned with their fingerprints, so they only change with a XORA update.
 
 Each installed app lives in its own box, so one bad install can't break another.
 Documents, Downloads, Desktop, Pictures, Music and Videos are the real ones.
@@ -19,7 +19,7 @@ Documents, Downloads, Desktop, Pictures, Music and Videos are the real ones.
 Some apps need more than the engine gives them. windows-recipes.json holds one
 tested setup per app, used by itself when that app's installer is opened.
 """
-import fcntl, hashlib, json, os, platform, re, shutil, signal, struct, subprocess, sys, tarfile, time
+import concurrent.futures, fcntl, glob, hashlib, json, os, platform, re, shutil, signal, struct, subprocess, sys, tarfile, time
 
 ENGINE = "GE-Proton11-19"
 ENGINE_SHA512 = {
@@ -34,6 +34,7 @@ UMU = "1.4.4"
 UMU_SHA256 = "eb590691841f7fad3fc3ad8fd5db4ccb87849fe7948e62b28ece7a4ee48cc851"
 GH = "https://github.com"
 ARCH = platform.machine()
+COST = "400 MB to download and 2.5 GB" if MAIN else "1 GB to download and 3 GB"
 
 DATA = os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share")
 ROOT = os.path.join(DATA, "xora", "windows")
@@ -98,7 +99,7 @@ def status():
     busy = alive(prog.get("pid"))
     out(ok=True, supported=ARCH in ENGINE_SHA512, installed=ready(), busy=busy,
         step=prog.get("step", "") if busy else "", part=prog.get("part", 0) if busy else 0,
-        error="" if busy else prog.get("error", ""), engineSize=used(ENG) if ready() else 0,
+        error="" if busy else prog.get("error", ""), engineSize=used(ENG) if ready() else 0, cost=COST,
         apps=[{**a, "size": used(os.path.join(BOXES, a["id"]))} for a in apps()])
 
 
@@ -368,6 +369,79 @@ def forget_file_types(box):
         subprocess.run(["update-mime-database", os.path.join(DATA, "mime")], stderr=subprocess.DEVNULL)
 
 
+# ---- saved work (ARM) -----------------------------------------------------------
+# The translator keeps what it translated, so the next start does less. It compares
+# the app's own code before using any of it, but not whether the saved file is
+# intact, and a damaged one stops the app from opening. So: sealed when the app is
+# closed, checked before it opens, thrown away when in doubt. The app then just
+# starts the slow way once.
+
+def saved_work(prefix):
+    return glob.glob(os.path.join(glob.escape(prefix), "drive_c", "users", "*", "AppData", "Local", "fex-emu", "DiskCache"))
+
+
+def fingerprint(prefix, flush=False):
+    """Every saved file with its size and checksum, read by several processor cores at once."""
+    size, jobs, found = 8 << 20, [], {}
+
+    def part(path, at):
+        with open(path, "rb") as f:
+            f.seek(at)
+            return hashlib.sha256(f.read(size)).digest()
+    with concurrent.futures.ThreadPoolExecutor(4) as pool:
+        for top in saved_work(prefix):
+            for d, _, names in os.walk(top):
+                for n in sorted(names):
+                    path = os.path.join(d, n)
+                    if flush:
+                        with open(path, "rb") as f:
+                            os.fsync(f.fileno())
+                    whole = os.path.getsize(path)
+                    jobs.append((os.path.relpath(path, prefix), whole,
+                                 [pool.submit(part, path, at) for at in range(0, whole, size)]))
+        for name, whole, parts in jobs:
+            found[name] = [whole, hashlib.sha256(b"".join(p.result() for p in parts)).hexdigest()]
+    return found
+
+
+def check_saved_work(box, prefix):
+    """Before an app opens. Until it's closed properly there's no seal, so a crash or power cut is noticed."""
+    seal = os.path.join(box, "saved-work.json")
+    try:
+        if saved_work(prefix):
+            with open(seal) as f:
+                was = json.load(f)
+            if was["translator"] != MAIN_VERSION or was["files"] != fingerprint(prefix):
+                raise ValueError
+    except (OSError, ValueError, KeyError, TypeError):
+        for top in saved_work(prefix):
+            shutil.rmtree(top, ignore_errors=True)
+    if os.path.lexists(seal):
+        os.unlink(seal)
+
+
+def seal_saved_work(box, prefix, trusted):
+    """After an app is closed. If it crashed, its saved work goes: it may be the reason."""
+    if not trusted:
+        for top in saved_work(prefix):
+            shutil.rmtree(top, ignore_errors=True)
+        return
+    try:
+        files = fingerprint(prefix, flush=True)
+        if files:
+            for top in saved_work(prefix):      # the standard mark that tells backups to skip a folder
+                with open(os.path.join(os.path.dirname(top), "CACHEDIR.TAG"), "w") as f:
+                    f.write("Signature: 8a477f597d28d172789f06886806bc55\n")
+            tmp = os.path.join(box, "saved-work.tmp")
+            with open(tmp, "w") as f:
+                json.dump({"translator": MAIN_VERSION, "files": files}, f)
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp, os.path.join(box, "saved-work.json"))
+    except OSError:
+        pass                                    # no seal: thrown away next time
+
+
 # ---- running things -----------------------------------------------------------
 
 def wine(box, args, cwd=None, update=False, settle=5, done=None, name=""):
@@ -400,6 +474,15 @@ def wine(box, args, cwd=None, update=False, settle=5, done=None, name=""):
     else:
         cmd = ["/usr/bin/python3", UMU_RUN, *args]
     here = open(os.path.join(path, "running"), "w")
+    keep = bool(MAIN) and box != BLANK and not name and args[:1] != ["wineboot"]    # not for installers
+    if keep and env.get("FEX_DISKCACHE", "1") != "0":
+        env["FEX_DISKCACHE"] = "1"
+        env.setdefault("FEX_DISKCACHEMAXFILESIZE", str(512 << 20))
+        try:
+            fcntl.flock(here, fcntl.LOCK_EX | fcntl.LOCK_NB)    # the first window of this app
+            check_saved_work(path, env["WINEPREFIX"])
+        except OSError:
+            pass
     fcntl.flock(here, fcntl.LOCK_SH)
     p = subprocess.Popen(cmd, env=env, cwd=cwd, stdout=log, stderr=log)
     # Quitting XORA's helper closes the app too, not leaving it behind.
@@ -419,7 +502,12 @@ def wine(box, args, cwd=None, update=False, settle=5, done=None, name=""):
             name = ""
     rc = p.wait()
     if own and (box == BLANK or args[:1] != ["wineboot"]):
-        close_box(own, path, here, settle, env["WINEPREFIX"])
+        last = close_box(own, path, here, settle, env["WINEPREFIX"])
+        if last and MAIN and box != BLANK:
+            log.flush()
+            with open(log.name, errors="replace") as f:
+                crashed = any(l.startswith("wine: Unhandled") for l in f)
+            seal_saved_work(path, env["WINEPREFIX"], rc >= 0 and not crashed)
     share_folders(path)
     return rc
 
@@ -429,16 +517,16 @@ def close_box(own, path, here, settle, prefix):
     try:
         fcntl.flock(here, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError:
-        return                                  # another window from this box is still open
+        return False                            # another window from this box is still open
     server, env = os.path.join(own, "bin", "wineserver"), dict(os.environ, WINEPREFIX=prefix)
     while True:
         try:
             subprocess.run([server, "-w"], env=env, timeout=settle, stderr=subprocess.DEVNULL)
-            return
+            return True
         except subprocess.TimeoutExpired:
             if not in_box(path, r"\.exe", LEFTOVERS):
                 subprocess.run([server, "-k"], env=env, stderr=subprocess.DEVNULL)
-                return
+                return True
 
 
 LEFTOVERS = r"\\windows\\|edgeupdate|msedgewebview2|crashpad|audiocpl"

@@ -40,6 +40,7 @@ ps -eo rss,args --sort=-rss | grep -iE 'wine|notepad|\.exe|FEX' | grep -v grep |
 free -m
 xdotool key alt+F4; sleep 8
 pgrep -af 'notepad\+\+|wineserver' && bad "something still runs after closing" || ok "nothing runs after the app is closed"
+if [[ "$(uname -m)" == aarch64 ]]; then [[ -s ~/.local/share/xora/windows/apps/$BOX/saved-work.json ]] && ok "keeps its translation, sealed" || bad "no sealed translation"; fi
 t=$SECONDS; $W run "$BOX" 0 & for _ in $(seq 60); do xdotool search --name 'Notepad\+\+' > /dev/null 2>&1 && break; sleep 0.5; done; echo "note  second start: window after $((SECONDS - t)) s"
 sleep 5; xdotool key alt+F4; wait
 # An app that needs no installing, 32-bit Intel.

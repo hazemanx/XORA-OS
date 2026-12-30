@@ -44,8 +44,9 @@
   its texts and wallpaper path as UTF-16 inside the program and is patched by
   Fedora (Default wallpaper, .jxl), so upstream's source misleads. The script
   prints WARNING if a text isn't found after an update.
-- **Windows Apps** (`windows-apps`, tests/windows.sh): add-on, GE-Proton + umu,
-  one box per app, works on Intel and ARM (FEX inside on ARM). Files asks
+- **Windows Apps** (`windows-apps`, tests/windows.sh): add-on, one box per app.
+  PC: GE-Proton + umu, Wine 11.23 for FL Studio. ARM: one translator for
+  everything (see "One translator on ARM"). Files asks
   "launch this file?" first; that's KDE's safety question. Needs 6 GB free.
 - **Nearby** (`nearby`, `xora-quickshare`): LocalSend + Quick Share, one list of
   people. AirDrop not in. Never tried with a real phone.
@@ -402,6 +403,44 @@ real AirDrop study (OpenDrop) with a lawyer's check.
   It's an estimate: replace it once a real MacBook has run `speed.c`.
 - FL Studio export on the rented PC: 429 s and 422 s for the same song.
 - Not tried yet: a real battery, real sleep, real heat, any real computer.
+
+## One translator on ARM (2026-12-30)
+- T's call: the translator FL Studio was proven on (Hangover 12.0-rc3) runs every
+  Windows app on ARM. A finished blank box is copied for each new app.
+- Against the old one (GE-Proton + umu), two runs each: both 12 of 12 reliable;
+  Notepad++ opens in 1.8 s (was 2.2 to 3.2), 231 MB of memory (was 316). First
+  install 10 s (17 before the blank box). Download 375 MB, 2.4 GB on disk.
+- Hangover ships without .NET: wine-mono is added (x86 and arm64), or .NET apps
+  don't open. Web views (Gecko, 208 MB) didn't work in a short try, left out.
+- Passes: Notepad++, 7-Zip, a 32-bit portable app, .NET 32 and 64, FL Studio.
+- A trimmed engine (1.0 GB) passed the small apps, not tried with FL Studio.
+- **Ableton Live 12 on ARM: opens, not usable yet.** Not in the recipes.
+  - A song that uses Max devices freezes at "Starting Max": the main thread polls
+    every 100 ms for something that never comes. Same on one core and with every
+    FEX setting tried (multiblock, maxinst, TSO, no AVX, x87, SMC checks), so not
+    timing. With `Resources/Max` moved away the song opens. PC with the same Wine
+    opens everything. Next: what thread 0224 of `waits.txt` does after its last wake.
+  - Attaching winedbg kills a thread by itself: don't trust what follows it.
+  - Drawn wrong (black strip) on plain Wine, PC too: `WINE_D3D_CONFIG=renderer=vulkan`.
+  - "Serious program error" is Wine's msvcp140 lacking a function: remove Wine's C++
+    DLLs, run vc_redist x86 and x64 with /repair (not /install), override native.
+    With that and Vulkan, plain Wine on PC opens and plays the Suite demo song.
+- **Saved translation (ARM, T 2026-12-30):** `FEX_DISKCACHE=1`, set by
+  `windows-apps`, 512 MB at most per app, in the app's own box (AppData/Local/
+  fex-emu), gone with the app, marked CACHEDIR.TAG so backups skip it.
+  - FEX compares the app's code (128-bit) and keeps chips and settings apart, but
+    never checks the saved file itself (`crc = 0, // todo`): damaged, FL Studio
+    didn't open at all. So XORA seals it (`saved-work.json`: size + SHA-256) when
+    the app is closed, checks before opening, and throws it away if the seal is
+    missing (crash, power cut), wrong, or from another translator. 375 MB takes
+    about 0.25 s. `FEX_DISKCACHEVALIDATION` is a debug mode, not a safety switch.
+  - FL Studio: window 13.6 s fresh, 10.7 s saved; processor time in the first
+    half minute 43 s, now 28 to 32 s. Long export unchanged. 308 MB for FL.
+    Tests: `tests/recipes/fl-safe.sh`, `fl-cache.sh`, one line in windows.sh.
+  - Later: storage. Ideas: a total limit, oldest first, compress when idle.
+- Ableton's Max freeze isn't the missing WebView2 either (installed on ARM with
+  its own setup, still freezes).
+- ARM build 52764089351 and the PC test 52772380013 passed with this.
 
 ## FL Studio on ARM (2026-12-30)
 - Recipe engine for aarch64: Hangover 12.0-rc3 (Wine 12, FEX), unpacked from its

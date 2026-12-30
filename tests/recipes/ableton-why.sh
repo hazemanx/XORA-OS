@@ -1,5 +1,5 @@
 #!/bin/bash
-# Ableton Live stops at "Starting Max": what is it doing, and what changes that?
+# Ableton Live: which songs open and play, and is the window drawn right?
 #   ableton-why.sh OUT      (ENGINE=usual or a recipe engine)
 set -uo pipefail
 OUT="$1"; mkdir -p "$OUT" ~/Downloads; W=/usr/libexec/xora/windows-apps; HERE=~/.local/share/xora/windows
@@ -26,26 +26,59 @@ if kill -0 $J 2>/dev/null; then say "something the installer started is still op
 $W status | cut -c1-500; B="$(ls "$HERE/apps" | grep -i ableton | head -1)"; find "$HERE/apps/$B/drive_c" -iname 'Ableton Live*.exe' | head; du -sh "$HERE/apps/$B"
 [[ -e "$HERE/apps/$B/app.json" ]] && ok "installs" || { bad install; tail -40 "$HERE/apps/$B/last-run.log"; exit 1; }
 
-C="$HERE/apps/$B/drive_c"; L="$(find "$C" -name Log.txt -path '*Preferences*' | head -1)"; MAX="$(find "$C" -maxdepth 6 -type d -path '*Resources/Max' | head -1)"; echo "max: $MAX"
-try() { # name env...
-  local n="$1" t=$SECONDS p w=""; shift; pkill -f wineserver; sleep 4
-  env "$@" $W run "$B" 0 > /dev/null 2>&1 & local j=$!
-  for i in $(seq 36); do sleep 5; w="$(xdotool search --onlyvisible --name 'Untitled|Live 12 Trial' 2>/dev/null | head -1)"; [[ -n "$w" ]] && break; done
-  if [[ -n "$w" ]]; then ok "$n: window after $((SECONDS-t)) s"; else echo "stuck $n after $((SECONDS-t)) s"; fi
-  sleep 5; shot "why-$n"; wins
-  p="$(pgrep -f 'Program/Ableton Live|Program.Ableton Live' | xargs -r ps -o pid=,rss= -p | sort -k2 -n | tail -1 | awk '{print $1}')"
-  echo "-- busiest threads"; top -H -b -n 2 -d 5 -p "${p:-1}" | awk '/PID/{k++} k==2' | head -8
-  echo "-- waiting in"; for q in /proc/"${p:-1}"/task/*; do cat "$q/wchan" 2>/dev/null; echo; done | sort | uniq -c | sort -rn | head -5
-  echo "-- children"; ps -eo pid,etimes,pcpu,args | grep -iE '\.exe' | grep -viE 'grep|system32' | cut -c1-160
-  echo "-- app log"; find "$C" -name Log.txt -path '*Preferences*' -exec tail -4 {} \; | cut -c1-200
-  echo "-- translator log"; sort "$HERE/apps/$B/last-run.log" | cut -c1-170 | sed 's/^[0-9a-f]*:\([0-9a-f]*:\)*//' | uniq -c | sort -rn | head -25
-  find "$C" -iname '*.dmp' -newer "$HERE/apps/$B/app.json" | head -3
+
+C="$HERE/apps/$B/drive_c"
+pactl load-module module-null-sink sink_name=out > /dev/null; pactl set-default-sink out
+E="$HERE/engine/wine-11.23"; P="$HERE/apps/$B"; [[ -d "$P/pfx" && ! -L "$P/pfx" ]] && P="$P/pfx"; X=(); [[ "$(uname -m)" == aarch64 ]] && X=(HODLL=libwow64fex.dll)
+w() { env WINEPREFIX="$P" "${X[@]}" PATH="$E/bin:$PATH" WINEDEBUG=-all timeout "${T:-120}" "$E/bin/wine" "$@"; }
+cpp() { # Microsoft's own C++ parts, all of them, in place of Wine's stand-ins
+  curl -fsSLo /tmp/vc.exe https://aka.ms/vs/17/release/vc_redist.x64.exe; curl -fsSLo /tmp/vc86.exe https://aka.ms/vs/17/release/vc_redist.x86.exe
+  rm -f "$C"/windows/{system32,syswow64}/{msvcp140,msvcp140_1,msvcp140_2,msvcp140_atomic_wait,msvcp140_codecvt_ids,vcruntime140,vcruntime140_1,concrt140,vccorlib140}.dll
+  export WINEDLLOVERRIDES="$CPP"
+  T=300 w /tmp/vc86.exe /repair /quiet /norestart; echo "x86 said $?"; T=300 w /tmp/vc.exe /repair /quiet /norestart; echo "x64 said $?"; unset WINEDLLOVERRIDES
+  ls -l "$C"/windows/{system32,syswow64}/{msvcp140,vcruntime140,vcruntime140_1,concrt140}.dll | sed "s|$HERE||"
+  for f in system32 syswow64; do strings -el "$C/windows/$f/msvcp140.dll" | grep -A1 -m1 FileVersion; done; }
+CPP='winemenubuilder.exe=d;mshtml=d;msvcp140,msvcp140_1,msvcp140_2,msvcp140_atomic_wait,vcruntime140,vcruntime140_1,concrt140=n,b'
+look() { # where is it stuck?
+  local p; p="$(pgrep -f 'Program.Ableton Live' | xargs -r ps -o pid=,rss= -p | sort -k2 -n | tail -1 | awk '{print $1}')"
+  echo "-- threads"; top -H -b -n 2 -d 5 -p "$p" | awk '/PID/{k++} k==2' | head -7
+  w winedbg --command "info proc" | tee /tmp/procs | grep -i ableton
+  local h; h="$(grep -i "Ableton Live" /tmp/procs | awk '{print $1}' | head -1)"
+  T=200 w winedbg --command "attach 0x$h; bt all; detach" > "$OUT/stuck-$1.txt" 2>&1; ls -l "$OUT/stuck-$1.txt"; }
+try() { # name song env...
+  local n="$1" song="$2" t=$SECONDS w="" V; shift 2; pkill -f wineserver; sleep 4
+  echo "=== $n: $(basename "${song:-no song}")"
+  env "$@" $W run "$B" 0 ${song:+"$song"} > /dev/null 2>&1 & local j=$!
+  for i in $(seq ${TRY:-22}); do sleep 5; w="$(xdotool search --onlyvisible --name ' - Ableton Live 12 Trial' 2>/dev/null | head -1)"; [[ -n "$w" ]] && break; done
+  if [[ -z "$w" ]]; then echo "stuck $n after $((SECONDS-t)) s"; shot "song-$n"; [[ -n "${LOOK:-}" ]] && look "$n"; else
+    ok "$n: window after $((SECONDS-t)) s"; sleep 12; xdotool mousemove 661 687 click 1; sleep 25; shot "song-$n-in"; wins
+    xdotool windowfocus "$w"; xdotool key space; sleep 6; timeout 10 parec -d out.monitor --format=s16le --rate=44100 --channels=2 > /tmp/a.raw; shot "song-$n-play"
+    V=$(sox -t raw -r 44100 -e signed -b 16 -c 2 /tmp/a.raw -n stat 2>&1 | awk '/Maximum amplitude/{print $3}'); echo "loudest $n $V"
+    xdotool key space
+    top -b -n 2 -d 5 | awk '/PID/{k++} k==2' | sed -n 2,4p
+    xdotool windowsize "$w" 1300 760; sleep 4; shot "song-$n-resized"
+  fi
+  find "$C" -name Log.txt -path '*Preferences*' -exec tail -3 {} \; | cut -c1-200
+  grep -vE 'plugin_rs|Dispatching|MESA|starting FEX' "$HERE/apps/$B/last-run.log" | cut -c1-160 | sort | uniq -c | sort -rn | head -8
   kill $j; sleep 6; pkill -f 'Ableton Live'; sleep 4
 }
-try plain X=1
-try logged WINEDEBUG=err+all,fixme+all,warn+module
-try noweb WINEDLLOVERRIDES='winemenubuilder.exe=d;mshtml=d;libcef=d'
-[[ "$(uname -m)" == aarch64 ]] && try reduced FEX_X87REDUCEDPRECISION=1
-[[ "$(uname -m)" == aarch64 ]] && try strict FEX_MULTIBLOCK=0 FEX_VECTORTSOENABLED=1 FEX_MEMCPYSETTSOENABLED=1 FEX_HALFBARRIERTSOENABLED=1
-mv "$MAX" "$MAX.away"; try nomax X=1; mv "$MAX.away" "$MAX"
+DR="$(find "$C" -name 'Drums Lesson.als' | head -1)"; SU="$(ls "$(find "$C" -type d -path '*Lessons/Demo Songs' | head -1)"/*Suite*.als | head -1)"
+V=(WINE_D3D_CONFIG=renderer=vulkan); G=("${V[@]}" "WINEDLLOVERRIDES=$CPP")
+if [[ "$(uname -m)" == aarch64 ]]; then
+  export TRY=14; look() { :; }
+  echo "=== web viewer before"; find "$C" -iname '*webview2*' | head; ls "$C/Program Files (x86)/Microsoft" "$C/Program Files/Microsoft" 2>&1 | head
+  cpp; try before "$DR" "${G[@]}"
+  curl -fsSLo /tmp/wv.exe 'https://go.microsoft.com/fwlink/p/?LinkId=2124703'; ls -l /tmp/wv.exe
+  WINEDLLOVERRIDES="$CPP" T=500 w /tmp/wv.exe /silent /install; echo "web viewer setup said $?"
+  find "$C" -iname 'msedgewebview2.exe' -exec ls -l {} \; | cut -c1-200; du -sh "$C/Program Files (x86)/Microsoft" 2>/dev/null
+  try after "$DR" "${G[@]}"; ps -eo args | grep -i webview | grep -v grep | head -3 | cut -c1-120
+  try after-suite "$SU" "${G[@]}"
+  exit 0
+fi
+cpp
+[[ "$(uname -m)" == aarch64 ]] && G+=(FEX_SMCCHECKS=full)
+env "${G[@]}" $W run "$B" 0 > /dev/null 2>&1 & j=$!; sleep 40; xdotool mousemove 661 687 click 1; sleep 150; shot warm; kill $j; sleep 8   # first run: the library
+try good "" "${G[@]}"
+LOOK=1 try drums "$DR" "${G[@]}"
+try suite "$SU" "${G[@]}"
 exit 0
