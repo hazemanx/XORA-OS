@@ -212,8 +212,9 @@ def song():
         raise RuntimeError("Add FL Studio in Windows Apps first.")
     step("FL Studio is exporting a song. Leave the computer alone")
     try:
-        os.makedirs(tmp, exist_ok=True)
-        shutil.copy(src, os.path.join(tmp, "song.flp"))
+        shutil.rmtree(tmp, ignore_errors=True)      # a try that was cut off
+        os.makedirs(tmp)
+        shutil.copyfile(src, os.path.join(tmp, "song.flp"))
         t = time.monotonic()
         try:
             subprocess.run([WINDOWS, "run", "fl-studio", "0", "/R", "/Ewav", os.path.join(tmp, "song.flp")], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=1800)
