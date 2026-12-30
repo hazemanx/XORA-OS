@@ -1,11 +1,12 @@
-# ARM build 35: did not pass
+# ARM build 36: passed
 
-2026-12-29 23:49 UTC, version `d77854d`, compared with build 33 (`a5d0615`), the last one that passed.
+2026-12-30 01:59 UTC, version `addcf2e`, compared with build 33 (`a5d0615`), the last one that passed.
 
 Nothing unusual.
 
 | | Now | Last good | Change | Usual (middle of the last 5) |
 |---|---|---|---|---|
+| Installed size | 4,649 MB | 4,700 MB | -51 MB | 4,686 MB |
 
 Power use isn't measured: that needs a real computer. Changes without an arrow are normal wobble of the test computer.
 
