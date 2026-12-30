@@ -1,0 +1,70 @@
+page gives: 
+using https://cdn-downloads.ableton.com/channels/12.4.5/ableton_live_trial_12.4.5_64.zip
+-rw-r--r-- 1 runner runner 4450991194 Dec 30 14:45 /tmp/l.zip
+['Ableton Live 12 Trial Installer.exe', 'Ableton Live 12 Trial Installer-1.bin', 'Ableton Live 12 Trial Installer-2.bin', 'Ableton Live 12 Trial Installer-3.bin', 'Ableton Live 12 Trial Installer-4.bin']
+names: Ableton Live 12 Trial | kit: True
+{"ok": true, "message": "Windows Apps is ready. Double-click any .exe or .msi to open it."}
+{"ok": true, "kind": "installed", "id": "ableton-live-12-trial", "apps": ["Ableton Live 12 Trial"]}
+14:48:48 icon after 170 s
+{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 2608635904, "cost": "400 MB to download and 2.5 GB", "apps": [{"name": "Ableton Live 12 Trial", "programs": [{"name": "Ableton Live 12 Trial", "exe": "C:\\ProgramData\\Ableton\\Live 12 Trial\\Program\\Ableton Live 12 Trial.exe", "args": ""}], "installed": 1798642121, "id": "ableton-live-12-trial", "size": 8916697088}]}
+/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Program/Ableton Live 12 Trial.exe
+8.4G	/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial
+ok    installs
+Chuck Sutton - Patience (Live 12 Intro Demo).als
+Chuck Sutton - Patience (Live 12 Lite Demo).als
+Chuck Sutton - Patience (Live 12 Push Demo).als
+Chuck Sutton - Patience (Live 12 Standard Demo).als
+Chuck Sutton - Patience (Live 12 Suite Demo).als
+=== empty: no song
+ok    empty: window after 19 s
+   Untitled - Ableton Live 12 Trial | WINDOW=12582915 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
+loudest empty 0.000000
+   6274 runner    20   0   73.4g   1.4g 157488 D  51.9   8.8   1:15.02 MainThr+
+   6453 runner    20   0   20.1g 110480  41808 S  22.6   0.7   0:14.81 MainThr+
+   6276 runner    20   0   20256  18012   2116 R  15.8   0.1   0:16.68 wineser+
+2026-12-30T14:49:40.433603: info: Live App: Core content folder "C:\ProgramData\Ableton\Live 12 Trial\Resources\Core Library" is incomplete
+2026-12-30T14:49:40.457602: error: Key Software\Microsoft\Windows\CurrentVersion\Themes\Personalize not found
+2026-12-30T14:49:40.462601: warning: TD3dSurface: Colors might not look as intended, because we could not set Srgb colorspace with IDXGISwapChain3::SetColorSpace1(0000) failed with error 80004001
+      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
+=== drums: Drums Lesson.als
+stuck drums after 155 s
+2026-12-30T14:50:54.451364: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
+2026-12-30T14:50:56.197265: info: Max: Version 9.1.5 (0)
+2026-12-30T14:50:57.252204: info: MemoryUsage: V: 1.4 GB, R: 1.4 GB, P: 0 Bytes
+      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
+=== Lite: Chuck Sutton - Patience (Live 12 Lite Demo).als
+stuck Lite after 154 s
+2026-12-30T14:53:40.191065: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
+2026-12-30T14:53:41.735975: info: Max: Version 9.1.5 (0)
+2026-12-30T14:53:42.794913: info: MemoryUsage: V: 1.6 GB, R: 1.6 GB, P: 0 Bytes
+      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
+=== Intro: Chuck Sutton - Patience (Live 12 Intro Demo).als
+stuck Intro after 155 s
+2026-12-30T14:56:25.203997: info: MemoryUsage: V: 1.2 GB, R: 1.2 GB, P: 0 Bytes
+2026-12-30T14:56:26.683917: info: Max: Version 9.1.5 (0)
+2026-12-30T14:56:27.771857: info: MemoryUsage: V: 1.6 GB, R: 1.6 GB, P: 0 Bytes
+      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
+=== Standard: Chuck Sutton - Patience (Live 12 Standard Demo).als
+stuck Standard after 154 s
+2026-12-30T14:59:09.614788: info: MemoryUsage: V: 1.2 GB, R: 1.2 GB, P: 0 Bytes
+2026-12-30T14:59:11.079687: info: Max: Version 9.1.5 (0)
+2026-12-30T14:59:12.139593: info: MemoryUsage: V: 1.6 GB, R: 1.6 GB, P: 0 Bytes
+      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
+=== Suite: Chuck Sutton - Patience (Live 12 Suite Demo).als
+stuck Suite after 154 s
+2026-12-30T15:01:53.820897: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
+2026-12-30T15:01:55.285798: info: Max: Version 9.1.5 (0)
+2026-12-30T15:01:56.311728: info: MemoryUsage: V: 1.7 GB, R: 1.7 GB, P: 0 Bytes
+      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
+=== vulkan: no song
+ok    vulkan: window after 19 s
+   Untitled - Ableton Live 12 Trial | WINDOW=12582915 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
+loudest vulkan 0.000000
+   8070 runner    20   0   73.1g   1.3g 201796 S 114.8   8.2   1:14.91 MainThr+
+   8249 runner    20   0   20.1g 120904  42500 S  37.7   0.7   0:15.89 MainThr+
+   8072 runner    20   0   20060  17820   2120 R  32.0   0.1   0:18.23 wineser+
+2026-12-30T15:04:54.750524: info: Performance: Startup hook 'InitializeContentLibrary': Running time: 1 ms
+2026-12-30T15:04:54.817520: info: Performance: Startup hook 'StartLibraryRescan': Running time: 1 ms
+2026-12-30T15:04:54.859517: info: Performance: Startup hook 'FetchDownloadablePackListFromWeb': Running time: 1 ms
+      1 wine: Call from 00006FFAD09DEB38 (kernelbase.dll+0008eb38) to unimplemented function msvcp140.dll.??4?$basic_istream@DU?$char_traits@D@std@@@std@@IEAAAEAV01@$$Q
+      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
