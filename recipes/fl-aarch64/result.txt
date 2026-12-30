@@ -1,17 +1,27 @@
 {"ok": true, "message": "Windows Apps is ready. Double-click any .exe or .msi to open it."}
 {"ok": true, "kind": "installed", "id": "fl-studio", "apps": ["FL Studio 2026", "FL Cloud Plugins"]}
-07:36:06 after installing
-   6117    4373 S        471 timeout 4500 sudo podman run --rm --privileged --net host --pid host --user 1001:1001 -e HOME=/home/runner -e USER=runner
-   6119    6117 S        471 sudo podman run --rm --privileged --net host --pid host --user 1001:1001 -e HOME=/home/runner -e USER=runner -e DISPLAY=:
-   6120    6119 Sl       471 podman run --rm --privileged --net host --pid host --user 1001:1001 -e HOME=/home/runner -e USER=runner -e DISPLAY=:9 -e 
-07:37:06 ok close: all gone after 4 s
-07:38:02 ok kill: all gone after 6 s
-07:39:00 ok close: all gone after 2 s
-07:39:56 ok kill: all gone after 6 s
-07:40:54 ok close: all gone after 2 s
-ls: cannot access '/home/runner/Music/s1.wav': No such file or directory
--rw-r--r-- 1 runner runner 3415348 Dec 30 07:59 /home/runner/Music/s0.wav
+08:12:18 after installing
+   5847    4031 S        451 timeout 4500 sudo podman run --rm --privileged --net host --pid host --user 1001:1001 -e HOME=/home/runner -e USER=runner
+   5849    5847 S        451 sudo podman run --rm --privileged --net host --pid host --user 1001:1001 -e HOME=/home/runner -e USER=runner -e DISPLAY=:
+   5850    5849 Sl       451 podman run --rm --privileged --net host --pid host --user 1001:1001 -e HOME=/home/runner -e USER=runner -e DISPLAY=:9 -e 
+08:12:49 1: 471300 bytes
+08:14:49 1: 6689212 bytes
+08:16:49 1: 8968960 bytes
+08:18:49 1: 11647660 bytes
+08:20:49 1: 16490148 bytes
+08:22:49 1: done by itself after 631 s
+08:22:49 ok nothing left behind
+-rw-r--r-- 1 runner runner 23874114 Dec 30 08:22 /tmp/s1.wav
+08:23:20 0: 56460 bytes
+08:25:20 0: 913236 bytes
+08:27:20 0: 1359840 bytes
+08:29:20 0: 1898012 bytes
+08:31:20 0: 2380120 bytes
+08:33:21 0: 2803368 bytes
+08:34:51 0: stopping it
+08:34:57 ok nothing left behind
+-rw-r--r-- 1 runner runner 3241564 Dec 30 08:34 /tmp/s0.wav
 Traceback (most recent call last):
   File "<stdin>", line 4, in <module>
   File "<stdin>", line 3, in rd
-FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/Music/s1.wav'
+KeyError: 0
