@@ -1,12 +1,12 @@
 page gives: 
 using https://cdn-downloads.ableton.com/channels/12.4.5/ableton_live_trial_12.4.5_64.zip
--rw-r--r-- 1 runner runner 4450991194 Dec 30 21:06 /tmp/l.zip
+-rw-r--r-- 1 runner runner 4450991194 Dec 30 21:35 /tmp/l.zip
 ['Ableton Live 12 Trial Installer.exe', 'Ableton Live 12 Trial Installer-1.bin', 'Ableton Live 12 Trial Installer-2.bin', 'Ableton Live 12 Trial Installer-3.bin', 'Ableton Live 12 Trial Installer-4.bin']
 names: Ableton Live 12 Trial | kit: True
 {"ok": true, "message": "Windows Apps is ready. Double-click any .exe or .msi to open it."}
 {"ok": true, "kind": "installed", "id": "ableton-live-12-trial", "apps": ["Ableton Live 12 Trial"]}
-21:10:46 icon after 221 s
-{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 2608635904, "cost": "400 MB to download and 2.5 GB", "apps": [{"name": "Ableton Live 12 Trial", "programs": [{"name": "Ableton Live 12 Trial", "exe": "C:\\ProgramData\\Ableton\\Live 12 Trial\\Program\\Ableton Live 12 Trial.exe", "args": ""}], "installed": 1798665042, "id": "ableton-live-12-trial", "size": 8916697088}]}
+21:40:13 icon after 200 s
+{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 2608635904, "cost": "400 MB to download and 2.5 GB", "apps": [{"name": "Ableton Live 12 Trial", "programs": [{"name": "Ableton Live 12 Trial", "exe": "C:\\ProgramData\\Ableton\\Live 12 Trial\\Program\\Ableton Live 12 Trial.exe", "args": ""}], "installed": 1798666810, "id": "ableton-live-12-trial", "size": 8916701184}]}
 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Program/Ableton Live 12 Trial.exe
 8.4G	/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial
 ok    installs
@@ -32,85 +32,847 @@ FileVersion
 14.44.35211.0
 FileVersion
 14.44.35211.0
-=== quiet: Drums Lesson.als
-stuck quiet after 74 s
-2026-12-30T21:11:33.699564: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
-2026-12-30T21:11:36.160232: info: Max: Version 9.1.5 (0)
-2026-12-30T21:11:37.673825: info: MemoryUsage: V: 1.4 GB, R: 1.4 GB, P: 0 Bytes
+
+LiberationSans-Regular.ttf: "Liberation Sans" "Regular"
+LiberationSans-Bold.ttf: "Liberation Sans" "Bold"
+=== fontlog: Drums Lesson.als
+stuck fontlog after 75 s
+2026-12-30T21:41:03.107802: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
+2026-12-30T21:41:06.306411: info: Max: Version 9.1.5 (0)
+2026-12-30T21:41:08.116884: info: MemoryUsage: V: 1.4 GB, R: 1.4 GB, P: 0 Bytes
+   1520 737.709:0024:trace:file:NtSetInformationFile (0x2fc,0x14c6e0,0x14c6d8,0x00000008,0x0000000e)
+   1485 737.902:0024:trace:file:NtSetInformationFile (0x2fc,0x14c4c0,0x14c4b8,0x00000008,0x0000000e)
+   1485 737.886:0024:trace:file:NtSetInformationFile (0x2fc,0x14c4c0,0x14c4b8,0x00000008,0x0000000e)
+   1476 737.934:0024:trace:file:NtSetInformationFile (0x2fc,0x14c4c0,0x14c4b8,0x00000008,0x0000000e)
+   1476 737.672:0024:trace:file:NtSetInformationFile (0x2fc,0x14c6e0,0x14c6d8,0x00000008,0x0000000e)
+   1473 737.741:0024:trace:file:NtSetInformationFile (0x2fc,0x14c6e0,0x14c6d8,0x00000008,0x0000000e)
+   1467 737.918:0024:trace:file:NtSetInformationFile (0x2fc,0x14c4c0,0x14c4b8,0x00000008,0x0000000e)
+   1467 737.656:0024:trace:file:NtSetInformationFile (0x2fc,0x14c6e0,0x14c6d8,0x00000008,0x0000000e)
+-rw-r--r-- 1 runner runner 397271229 Dec 30 21:42 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/last-run.log
+22879 main-thread lines after the last part; font files:
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Fonts\\AbletonSansSmall-Bold.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Fonts\\NotoSansCJKjp-Bold.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Fonts\\AbletonSansSmall-Regular.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Fonts\\NotoSansCJKjp-Regular.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Fonts\\AbletonSans-Light.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Fonts\\NotoSansCJKjp-Regular.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Fonts\\AbletonSansSmall-RegularItalic.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Fonts\\NotoSansCJKjp-Regular.otf
+   \\??\\Z:\\usr\\share\\fonts\\abattis-cantarell-fonts\\Cantarell-Bold.otf
+   \\??\\Z:\\usr\\share\\fonts\\abattis-cantarell-fonts\\Cantarell-ExtraBold.otf
+   \\??\\Z:\\usr\\share\\fonts\\abattis-cantarell-fonts\\Cantarell-Light.otf
+   \\??\\Z:\\usr\\share\\fonts\\abattis-cantarell-fonts\\Cantarell-Regular.otf
+   \\??\\Z:\\usr\\share\\fonts\\abattis-cantarell-fonts\\Cantarell-Thin.otf
+   \\??\\Z:\\usr\\share\\fonts\\adwaita-mono-fonts\\AdwaitaMono-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\adwaita-mono-fonts\\AdwaitaMono-BoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\adwaita-mono-fonts\\AdwaitaMono-Italic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\adwaita-mono-fonts\\AdwaitaMono-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\adwaita-sans-fonts\\AdwaitaSans-Italic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\adwaita-sans-fonts\\AdwaitaSans-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\gdouros-symbola\\Symbola.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-carlito-fonts\\Carlito-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-carlito-fonts\\Carlito-BoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-carlito-fonts\\Carlito-Italic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-carlito-fonts\\Carlito-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-crosextra-caladea-fonts\\Caladea-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-crosextra-caladea-fonts\\Caladea-BoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-crosextra-caladea-fonts\\Caladea-Italic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-crosextra-caladea-fonts\\Caladea-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-droid-sans-fonts\\DroidKufi-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-droid-sans-fonts\\DroidKufi-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-droid-sans-fonts\\DroidSans-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-droid-sans-fonts\\DroidSans.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-droid-sans-fonts\\DroidSansArmenian.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-droid-sans-fonts\\DroidSansDevanagari-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-droid-sans-fonts\\DroidSansEthiopic-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-droid-sans-fonts\\DroidSansEthiopic-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-droid-sans-fonts\\DroidSansFallbackFull.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-droid-sans-fonts\\DroidSansGeorgian.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-droid-sans-fonts\\DroidSansHebrew-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-droid-sans-fonts\\DroidSansHebrew-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-droid-sans-fonts\\DroidSansJapanese.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-droid-sans-fonts\\DroidSansTamil-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-droid-sans-fonts\\DroidSansTamil-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-droid-sans-fonts\\DroidSansThai.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-color-emoji-fonts\\Noto-COLRv1.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-emoji-fonts\\NotoEmoji-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-sans-cjk-vf-fonts\\NotoSansCJK-VF.ttc
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-sans-mono-cjk-vf-fonts\\NotoSansMonoCJK-VF.ttc
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-serif-cjk-vf-fonts\\NotoSerifCJK-VF.ttc
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoNaskhArabic[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansArabic[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansArmenian[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansBengali[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansCanadianAboriginal[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansCherokee[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansDevanagari[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansEthiopic[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansGeorgian[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansGujarati[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansGurmukhi[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansHebrew[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansKannada[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansKhmer[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansLao[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansMeeteiMayek[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansOlChiki[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansOriya[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansSinhala[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansSymbols[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansSyriac[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansTamil[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansTelugu[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansThaana[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansThai[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifArmenian[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifBengali[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifDevanagari[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifEthiopic[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifGeorgian[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifGujarati[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifGurmukhi[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifHebrew[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifKannada[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifKhmer[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifLao[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifOriya[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifSinhala[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifTamil-Italic[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifTamil[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifTelugu[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifThai[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-Black.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-BlackItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-BoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-Condensed.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedBlack.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedBlackItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedExtraBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedExtraBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedExtraLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedExtraLightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedLightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedMedium.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedMediumItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedSemiBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedSemiBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedThin.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedThinItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensed.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedBlack.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedBlackItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedExtraBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedExtraBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedExtraLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedExtraLightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedLightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedMedium.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedMediumItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedSemiBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedSemiBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedThin.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedThinItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraLightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-Italic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-Light.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-LightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-Medium.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-MediumItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensed.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedBlack.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedBlackItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedExtraBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedExtraBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedExtraLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedExtraLightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedLightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedMedium.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedMediumItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedSemiBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedSemiBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedThin.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedThinItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-Thin.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ThinItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansGothic-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMath-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-Black.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-Condensed.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-CondensedBlack.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-CondensedBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-CondensedExtraBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-CondensedExtraLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-CondensedLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-CondensedMedium.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-CondensedSemiBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-CondensedThin.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-ExtraBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-ExtraCondensed.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-ExtraCondensedBlack.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-ExtraCondensedBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-ExtraCondensedExtraBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-ExtraCondensedExtraLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-ExtraCondensedLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-ExtraCondensedMedium.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-ExtraCondensedSemiBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-ExtraCondensedThin.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-ExtraLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-Light.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-Medium.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-SemiBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-SemiCondensed.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-SemiCondensedBlack.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-SemiCondensedBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-SemiCondensedExtraBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-SemiCondensedExtraLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-SemiCondensedLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-SemiCondensedMedium.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-SemiCondensedSemiBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-SemiCondensedThin.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-Thin.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansNKo-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansSymbols2-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansYi-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-Black.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-BlackItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-BoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-Condensed.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedBlack.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedBlackItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedExtraBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedExtraBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedExtraLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedExtraLightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedLightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedMedium.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedMediumItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedSemiBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedSemiBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedThin.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedThinItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensed.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedBlack.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedBlackItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedExtraBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedExtraBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedExtraLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedExtraLightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedLightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedMedium.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedMediumItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedSemiBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedSemiBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedThin.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedThinItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraLightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-Italic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-Light.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-LightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-Medium.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-MediumItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensed.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedBlack.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedBlackItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedExtraBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedExtraBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedExtraLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedExtraLightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedLightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedMedium.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedMediumItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedSemiBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedSemiBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedThin.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedThinItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-Thin.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ThinItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\jomolhari-fonts\\Jomolhari-alpha3c-0605331.ttf
+   \\??\\Z:\\usr\\share\\fonts\\liberation-mono-fonts\\LiberationMono-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\liberation-mono-fonts\\LiberationMono-BoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\liberation-mono-fonts\\LiberationMono-Italic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\liberation-mono-fonts\\LiberationMono-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\liberation-sans-fonts\\LiberationSans-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\liberation-sans-fonts\\LiberationSans-BoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\liberation-sans-fonts\\LiberationSans-Italic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\liberation-sans-fonts\\LiberationSans-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\liberation-serif-fonts\\LiberationSerif-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\liberation-serif-fonts\\LiberationSerif-BoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\liberation-serif-fonts\\LiberationSerif-Italic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\liberation-serif-fonts\\LiberationSerif-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\madan-fonts\\madan.ttf
+   \\??\\Z:\\usr\\share\\fonts\\manrope\\Manrope[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\open-sans\\OpenSans-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\open-sans\\OpenSans-BoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\open-sans\\OpenSans-ExtraBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\open-sans\\OpenSans-ExtraBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\open-sans\\OpenSans-Italic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\open-sans\\OpenSans-Light.ttf
+   \\??\\Z:\\usr\\share\\fonts\\open-sans\\OpenSans-LightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\open-sans\\OpenSans-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\open-sans\\OpenSans-Semibold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\open-sans\\OpenSans-SemiboldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\paktype-naskh-basic-fonts\\PakTypeNaskhBasic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\paktype-naskh-basic-fonts\\PakTypeNaskhBasicSemiWide.ttf
+   \\??\\Z:\\usr\\share\\fonts\\paktype-naskh-basic-fonts\\PakTypeNaskhBasicWide.ttf
+   \\??\\Z:\\usr\\share\\fonts\\rit-meera-new-fonts\\RIT-MeeraNew.otf
+   \\??\\Z:\\usr\\share\\fonts\\rit-rachana-fonts\\RIT-Rachana-Bold.otf
+   \\??\\Z:\\usr\\share\\fonts\\rit-rachana-fonts\\RIT-Rachana-BoldItalic.otf
+   \\??\\Z:\\usr\\share\\fonts\\rit-rachana-fonts\\RIT-Rachana-Italic.otf
+   \\??\\Z:\\usr\\share\\fonts\\rit-rachana-fonts\\RIT-Rachana-Regular.otf
+   \\??\\Z:\\usr\\share\\fonts\\sil-padauk-fonts\\Padauk-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\sil-padauk-fonts\\Padauk-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\source-foundry-hack-fonts\\Hack-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\source-foundry-hack-fonts\\Hack-BoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\source-foundry-hack-fonts\\Hack-Italic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\source-foundry-hack-fonts\\Hack-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\stix-fonts\\STIXTwoMath-Regular.otf
+   \\??\\Z:\\usr\\share\\fonts\\stix-fonts\\STIXTwoText-Bold.otf
+   \\??\\Z:\\usr\\share\\fonts\\stix-fonts\\STIXTwoText-BoldItalic.otf
+   \\??\\Z:\\usr\\share\\fonts\\stix-fonts\\STIXTwoText-Italic.otf
+   \\??\\Z:\\usr\\share\\fonts\\stix-fonts\\STIXTwoText-Medium.otf
+   \\??\\Z:\\usr\\share\\fonts\\stix-fonts\\STIXTwoText-MediumItalic.otf
+   \\??\\Z:\\usr\\share\\fonts\\stix-fonts\\STIXTwoText-Regular.otf
+   \\??\\Z:\\usr\\share\\fonts\\stix-fonts\\STIXTwoText-SemiBold.otf
+   \\??\\Z:\\usr\\share\\fonts\\stix-fonts\\STIXTwoText-SemiBoldItalic.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\C059-BdIta.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\C059-Bold.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\C059-Italic.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\C059-Roman.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\D050000L.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\NimbusMonoPS-Bold.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\NimbusMonoPS-BoldItalic.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\NimbusMonoPS-Italic.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\NimbusMonoPS-Regular.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\NimbusRoman-Bold.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\NimbusRoman-BoldItalic.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\NimbusRoman-Italic.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\NimbusRoman-Regular.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\NimbusSans-Bold.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\NimbusSans-BoldItalic.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\NimbusSans-Italic.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\NimbusSans-Regular.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\NimbusSansNarrow-Bold.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\NimbusSansNarrow-BoldOblique.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\NimbusSansNarrow-Oblique.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\NimbusSansNarrow-Regular.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\P052-Bold.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\P052-BoldItalic.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\P052-Italic.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\P052-Roman.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\StandardSymbolsPS.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\URWBookman-Demi.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\URWBookman-DemiItalic.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\URWBookman-Light.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\URWBookman-LightItalic.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\URWGothic-Book.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\URWGothic-BookOblique.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\URWGothic-Demi.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\URWGothic-DemiOblique.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\Z003-MediumItalic.otf
+   \\??\\Z:\\usr\\share\\fonts\\vazirmatn-vf-fonts\\Vazirmatn[wght].ttf
+   \\??\\Z:\\var\\home\\runner\\.local\\share\\xora\\windows\\engine\\wine-11.23\\share\\wine\\fonts\\marlett.ttf
+   \\??\\Z:\\var\\home\\runner\\.local\\share\\xora\\windows\\engine\\wine-11.23\\share\\wine\\fonts\\symbol.ttf
+   \\??\\Z:\\var\\home\\runner\\.local\\share\\xora\\windows\\engine\\wine-11.23\\share\\wine\\fonts\\tahoma.ttf
+   \\??\\Z:\\var\\home\\runner\\.local\\share\\xora\\windows\\engine\\wine-11.23\\share\\wine\\fonts\\tahomabd.ttf
+   \\??\\Z:\\var\\home\\runner\\.local\\share\\xora\\windows\\engine\\wine-11.23\\share\\wine\\fonts\\webdings.ttf
+   \\??\\Z:\\var\\home\\runner\\.local\\share\\xora\\windows\\engine\\wine-11.23\\share\\wine\\fonts\\wingding.ttf
+   \\??\\Z:\\usr\\share\\fonts\\abattis-cantarell-fonts\\Cantarell-Bold.otf
+   \\??\\Z:\\usr\\share\\fonts\\abattis-cantarell-fonts\\Cantarell-ExtraBold.otf
+   \\??\\Z:\\usr\\share\\fonts\\abattis-cantarell-fonts\\Cantarell-Light.otf
+   \\??\\Z:\\usr\\share\\fonts\\abattis-cantarell-fonts\\Cantarell-Regular.otf
+   \\??\\Z:\\usr\\share\\fonts\\abattis-cantarell-fonts\\Cantarell-Thin.otf
+   \\??\\Z:\\usr\\share\\fonts\\adwaita-mono-fonts\\AdwaitaMono-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\adwaita-mono-fonts\\AdwaitaMono-BoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\adwaita-mono-fonts\\AdwaitaMono-Italic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\adwaita-mono-fonts\\AdwaitaMono-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\adwaita-sans-fonts\\AdwaitaSans-Italic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\adwaita-sans-fonts\\AdwaitaSans-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\gdouros-symbola\\Symbola.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-carlito-fonts\\Carlito-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-carlito-fonts\\Carlito-BoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-carlito-fonts\\Carlito-Italic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-carlito-fonts\\Carlito-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-crosextra-caladea-fonts\\Caladea-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-crosextra-caladea-fonts\\Caladea-BoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-crosextra-caladea-fonts\\Caladea-Italic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-crosextra-caladea-fonts\\Caladea-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-droid-sans-fonts\\DroidKufi-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-droid-sans-fonts\\DroidKufi-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-droid-sans-fonts\\DroidSans-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-droid-sans-fonts\\DroidSans.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-droid-sans-fonts\\DroidSansArmenian.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-droid-sans-fonts\\DroidSansDevanagari-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-droid-sans-fonts\\DroidSansEthiopic-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-droid-sans-fonts\\DroidSansEthiopic-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-droid-sans-fonts\\DroidSansFallbackFull.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-droid-sans-fonts\\DroidSansGeorgian.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-droid-sans-fonts\\DroidSansHebrew-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-droid-sans-fonts\\DroidSansHebrew-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-droid-sans-fonts\\DroidSansJapanese.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-droid-sans-fonts\\DroidSansTamil-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-droid-sans-fonts\\DroidSansTamil-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-droid-sans-fonts\\DroidSansThai.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-emoji-fonts\\NotoEmoji-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-sans-cjk-vf-fonts\\NotoSansCJK-VF.ttc
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-sans-cjk-vf-fonts\\NotoSansCJK-VF.ttc
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-sans-cjk-vf-fonts\\NotoSansCJK-VF.ttc
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-sans-cjk-vf-fonts\\NotoSansCJK-VF.ttc
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-sans-cjk-vf-fonts\\NotoSansCJK-VF.ttc
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-sans-mono-cjk-vf-fonts\\NotoSansMonoCJK-VF.ttc
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-sans-mono-cjk-vf-fonts\\NotoSansMonoCJK-VF.ttc
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-sans-mono-cjk-vf-fonts\\NotoSansMonoCJK-VF.ttc
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-sans-mono-cjk-vf-fonts\\NotoSansMonoCJK-VF.ttc
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-sans-mono-cjk-vf-fonts\\NotoSansMonoCJK-VF.ttc
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-serif-cjk-vf-fonts\\NotoSerifCJK-VF.ttc
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-serif-cjk-vf-fonts\\NotoSerifCJK-VF.ttc
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-serif-cjk-vf-fonts\\NotoSerifCJK-VF.ttc
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-serif-cjk-vf-fonts\\NotoSerifCJK-VF.ttc
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-serif-cjk-vf-fonts\\NotoSerifCJK-VF.ttc
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoNaskhArabic[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansArabic[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansArmenian[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansBengali[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansCanadianAboriginal[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansCherokee[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansDevanagari[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansEthiopic[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansGeorgian[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansGujarati[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansGurmukhi[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansHebrew[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansKannada[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansKhmer[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansLao[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansMeeteiMayek[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansOlChiki[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansOriya[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansSinhala[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansSymbols[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansSyriac[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansTamil[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansTelugu[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansThaana[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSansThai[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifArmenian[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifBengali[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifDevanagari[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifEthiopic[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifGeorgian[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifGujarati[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifGurmukhi[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifHebrew[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifKannada[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifKhmer[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifLao[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifOriya[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifSinhala[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifTamil-Italic[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifTamil[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifTelugu[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto-vf\\NotoSerifThai[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-Black.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-BlackItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-BoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-Condensed.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedBlack.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedBlackItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedExtraBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedExtraBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedExtraLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedExtraLightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedLightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedMedium.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedMediumItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedSemiBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedSemiBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedThin.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-CondensedThinItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensed.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedBlack.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedBlackItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedExtraBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedExtraBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedExtraLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedExtraLightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedLightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedMedium.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedMediumItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedSemiBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedSemiBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedThin.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraCondensedThinItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ExtraLightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-Italic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-Light.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-LightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-Medium.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-MediumItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensed.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedBlack.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedBlackItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedExtraBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedExtraBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedExtraLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedExtraLightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedLightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedMedium.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedMediumItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedSemiBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedSemiBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedThin.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-SemiCondensedThinItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-Thin.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSans-ThinItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansGothic-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMath-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-Black.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-Condensed.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-CondensedBlack.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-CondensedBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-CondensedExtraBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-CondensedExtraLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-CondensedLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-CondensedMedium.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-CondensedSemiBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-CondensedThin.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-ExtraBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-ExtraCondensed.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-ExtraCondensedBlack.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-ExtraCondensedBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-ExtraCondensedExtraBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-ExtraCondensedExtraLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-ExtraCondensedLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-ExtraCondensedMedium.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-ExtraCondensedSemiBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-ExtraCondensedThin.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-ExtraLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-Light.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-Medium.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-SemiBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-SemiCondensed.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-SemiCondensedBlack.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-SemiCondensedBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-SemiCondensedExtraBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-SemiCondensedExtraLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-SemiCondensedLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-SemiCondensedMedium.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-SemiCondensedSemiBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-SemiCondensedThin.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansMono-Thin.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansNKo-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansSymbols2-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSansYi-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-Black.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-BlackItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-BoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-Condensed.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedBlack.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedBlackItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedExtraBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedExtraBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedExtraLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedExtraLightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedLightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedMedium.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedMediumItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedSemiBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedSemiBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedThin.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-CondensedThinItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensed.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedBlack.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedBlackItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedExtraBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedExtraBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedExtraLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedExtraLightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedLightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedMedium.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedMediumItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedSemiBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedSemiBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedThin.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraCondensedThinItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ExtraLightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-Italic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-Light.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-LightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-Medium.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-MediumItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensed.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedBlack.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedBlackItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedExtraBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedExtraBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedExtraLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedExtraLightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedLight.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedLightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedMedium.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedMediumItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedSemiBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedSemiBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedThin.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-SemiCondensedThinItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-Thin.ttf
+   \\??\\Z:\\usr\\share\\fonts\\google-noto\\NotoSerif-ThinItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\jomolhari-fonts\\Jomolhari-alpha3c-0605331.ttf
+   \\??\\Z:\\usr\\share\\fonts\\liberation-mono-fonts\\LiberationMono-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\liberation-mono-fonts\\LiberationMono-BoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\liberation-mono-fonts\\LiberationMono-Italic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\liberation-mono-fonts\\LiberationMono-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\liberation-sans-fonts\\LiberationSans-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\liberation-sans-fonts\\LiberationSans-BoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\liberation-sans-fonts\\LiberationSans-Italic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\liberation-sans-fonts\\LiberationSans-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\liberation-serif-fonts\\LiberationSerif-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\liberation-serif-fonts\\LiberationSerif-BoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\liberation-serif-fonts\\LiberationSerif-Italic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\liberation-serif-fonts\\LiberationSerif-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\madan-fonts\\madan.ttf
+   \\??\\Z:\\usr\\share\\fonts\\manrope\\Manrope[wght].ttf
+   \\??\\Z:\\usr\\share\\fonts\\open-sans\\OpenSans-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\open-sans\\OpenSans-BoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\open-sans\\OpenSans-ExtraBold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\open-sans\\OpenSans-ExtraBoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\open-sans\\OpenSans-Italic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\open-sans\\OpenSans-Light.ttf
+   \\??\\Z:\\usr\\share\\fonts\\open-sans\\OpenSans-LightItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\open-sans\\OpenSans-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\open-sans\\OpenSans-Semibold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\open-sans\\OpenSans-SemiboldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\paktype-naskh-basic-fonts\\PakTypeNaskhBasic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\paktype-naskh-basic-fonts\\PakTypeNaskhBasicSemiWide.ttf
+   \\??\\Z:\\usr\\share\\fonts\\paktype-naskh-basic-fonts\\PakTypeNaskhBasicWide.ttf
+   \\??\\Z:\\usr\\share\\fonts\\rit-meera-new-fonts\\RIT-MeeraNew.otf
+   \\??\\Z:\\usr\\share\\fonts\\rit-rachana-fonts\\RIT-Rachana-Bold.otf
+   \\??\\Z:\\usr\\share\\fonts\\rit-rachana-fonts\\RIT-Rachana-BoldItalic.otf
+   \\??\\Z:\\usr\\share\\fonts\\rit-rachana-fonts\\RIT-Rachana-Italic.otf
+   \\??\\Z:\\usr\\share\\fonts\\rit-rachana-fonts\\RIT-Rachana-Regular.otf
+   \\??\\Z:\\usr\\share\\fonts\\sil-padauk-fonts\\Padauk-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\sil-padauk-fonts\\Padauk-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\source-foundry-hack-fonts\\Hack-Bold.ttf
+   \\??\\Z:\\usr\\share\\fonts\\source-foundry-hack-fonts\\Hack-BoldItalic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\source-foundry-hack-fonts\\Hack-Italic.ttf
+   \\??\\Z:\\usr\\share\\fonts\\source-foundry-hack-fonts\\Hack-Regular.ttf
+   \\??\\Z:\\usr\\share\\fonts\\stix-fonts\\STIXTwoMath-Regular.otf
+   \\??\\Z:\\usr\\share\\fonts\\stix-fonts\\STIXTwoText-Bold.otf
+   \\??\\Z:\\usr\\share\\fonts\\stix-fonts\\STIXTwoText-BoldItalic.otf
+   \\??\\Z:\\usr\\share\\fonts\\stix-fonts\\STIXTwoText-Italic.otf
+   \\??\\Z:\\usr\\share\\fonts\\stix-fonts\\STIXTwoText-Medium.otf
+   \\??\\Z:\\usr\\share\\fonts\\stix-fonts\\STIXTwoText-MediumItalic.otf
+   \\??\\Z:\\usr\\share\\fonts\\stix-fonts\\STIXTwoText-Regular.otf
+   \\??\\Z:\\usr\\share\\fonts\\stix-fonts\\STIXTwoText-SemiBold.otf
+   \\??\\Z:\\usr\\share\\fonts\\stix-fonts\\STIXTwoText-SemiBoldItalic.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\C059-BdIta.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\C059-Bold.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\C059-Italic.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\C059-Roman.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\D050000L.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\NimbusMonoPS-Bold.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\NimbusMonoPS-BoldItalic.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\NimbusMonoPS-Italic.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\NimbusMonoPS-Regular.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\NimbusRoman-Bold.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\NimbusRoman-BoldItalic.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\NimbusRoman-Italic.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\NimbusRoman-Regular.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\NimbusSans-Bold.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\NimbusSans-BoldItalic.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\NimbusSans-Italic.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\NimbusSans-Regular.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\NimbusSansNarrow-Bold.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\NimbusSansNarrow-BoldOblique.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\NimbusSansNarrow-Oblique.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\NimbusSansNarrow-Regular.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\P052-Bold.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\P052-BoldItalic.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\P052-Italic.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\P052-Roman.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\StandardSymbolsPS.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\URWBookman-Demi.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\URWBookman-DemiItalic.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\URWBookman-Light.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\URWBookman-LightItalic.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\URWGothic-Book.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\URWGothic-BookOblique.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\URWGothic-Demi.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\URWGothic-DemiOblique.otf
+   \\??\\Z:\\usr\\share\\fonts\\urw-base35\\Z003-MediumItalic.otf
+   \\??\\Z:\\usr\\share\\fonts\\vazirmatn-vf-fonts\\Vazirmatn[wght].ttf
+   \\??\\Z:\\var\\home\\runner\\.local\\share\\xora\\windows\\engine\\wine-11.23\\share\\wine\\fonts\\marlett.ttf
+   \\??\\Z:\\var\\home\\runner\\.local\\share\\xora\\windows\\engine\\wine-11.23\\share\\wine\\fonts\\symbol.ttf
+   \\??\\Z:\\var\\home\\runner\\.local\\share\\xora\\windows\\engine\\wine-11.23\\share\\wine\\fonts\\tahoma.ttf
+   \\??\\Z:\\var\\home\\runner\\.local\\share\\xora\\windows\\engine\\wine-11.23\\share\\wine\\fonts\\tahomabd.ttf
+   \\??\\Z:\\var\\home\\runner\\.local\\share\\xora\\windows\\engine\\wine-11.23\\share\\wine\\fonts\\webdings.ttf
+   \\??\\Z:\\var\\home\\runner\\.local\\share\\xora\\windows\\engine\\wine-11.23\\share\\wine\\fonts\\wingding.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSans-Bold.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSans-BoldItalic.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSans-ExtraLight.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSans-ExtraLightItalic.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSans-Light.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSans-LightItalic.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSans-Medium.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSans-MediumItalic.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSans-Regular.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSans-RegularItalic.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSansBold-Regular.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSansLight-Regular.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSansMedium-Regular.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSansSmall-Bold.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSansSmall-BoldItalic.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSansSmall-Regular.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSansSmall-RegularItalic.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-Black.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-BlackItalic.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-Bold.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-BoldItalic.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-Hairline.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-HairlineItalic.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-Heavy.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-HeavyItalic.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-Italic.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-Light.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-LightItalic.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-Medium.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-MediumItalic.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-Regular.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-Semibold.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-SemiboldItalic.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-Thin.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-ThinItalic.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSans-Bold.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSans-BoldItalic.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSans-ExtraLight.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSans-ExtraLightItalic.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSans-Light.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSans-LightItalic.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSans-Medium.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSans-MediumItalic.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSans-Regular.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSans-RegularItalic.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSansBold-Regular.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSansLight-Regular.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSansMedium-Regular.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSansSmall-Bold.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSansSmall-BoldItalic.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSansSmall-Regular.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSansSmall-RegularItalic.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-Black.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-BlackItalic.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-Bold.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-BoldItalic.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-Hairline.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-HairlineItalic.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-Heavy.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-HeavyItalic.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-Italic.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-Light.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-LightItalic.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-Medium.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-MediumItalic.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-Regular.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-Semibold.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-SemiboldItalic.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-Thin.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-ThinItalic.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-Regular.ttf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\AbletonSansMedium-Regular.otf
+   \\??\\C:\\ProgramData\\Ableton\\Live 12 Trial\\Resources\\Max\\resources\\fonts\\Lato-Bold.ttf
+=== fonts: Drums Lesson.als
+stuck fonts after 75 s
+2026-12-30T21:42:26.660950: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
+2026-12-30T21:42:29.045345: info: Max: Version 9.1.5 (0)
+2026-12-30T21:42:30.557908: info: MemoryUsage: V: 1.4 GB, R: 1.4 GB, P: 0 Bytes
       1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
-=== steps: Drums Lesson.als
-stuck steps after 74 s
-2026-12-30T21:12:55.503207: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
-2026-12-30T21:12:58.313626: info: Max: Version 9.1.5 (0)
-2026-12-30T21:13:00.045177: info: MemoryUsage: V: 1.4 GB, R: 1.4 GB, P: 0 Bytes
-   1458 892.732:0024:trace:file:NtSetInformationFile (0x2f4,0x14c4c0,0x14c4b8,0x00000008,0x0000000e)
-   1458 892.683:0024:trace:file:NtSetInformationFile (0x2f4,0x14c4c0,0x14c4b8,0x00000008,0x0000000e)
-   1456 892.475:0024:trace:file:NtSetInformationFile (0x2f4,0x14c6e0,0x14c6d8,0x00000008,0x0000000e)
-   1454 892.667:0024:trace:file:NtSetInformationFile (0x2f4,0x14c4c0,0x14c4b8,0x00000008,0x0000000e)
-   1453 892.748:0024:trace:file:NtSetInformationFile (0x2f4,0x14c4c0,0x14c4b8,0x00000008,0x0000000e)
-   1450 892.699:0024:trace:file:NtSetInformationFile (0x2f4,0x14c4c0,0x14c4b8,0x00000008,0x0000000e)
-   1449 892.523:0024:trace:file:NtSetInformationFile (0x2f4,0x14c6e0,0x14c6d8,0x00000008,0x0000000e)
-   1448 892.715:0024:trace:file:NtSetInformationFile (0x2f4,0x14c4c0,0x14c4b8,0x00000008,0x0000000e)
-26137 steps
--rw-r--r-- 1 runner runner 251262938 Dec 30 21:13 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/last-run.log
-/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Max: Max.exe MaxRT.exe MaxRT_nocef.exe examples license-agreement.rtf resources  /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Max/resources: clippings docs extensions externals extras fonts help init interfaces jsextensions jsui media object-icons object-prototypes packages palettes patchers scales snippets styles support templates tours  /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Max/resources/extensions: jitter m4l max msp  /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Max/resources/externals: ad jitter m4l max mididrivers msp 
-=== without max/v8.mxe64: Drums Lesson.als
-stuck without max/v8.mxe64 after 74 s
-2026-12-30T21:14:24.528705: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
-2026-12-30T21:14:26.922565: info: Max: Version 9.1.5 (0)
-2026-12-30T21:14:28.498583: info: MemoryUsage: V: 1.4 GB, R: 1.4 GB, P: 0 Bytes
+=== nodwritebold: Drums Lesson.als
+stuck nodwritebold after 74 s
+2026-12-30T21:43:50.984894: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
+2026-12-30T21:43:53.274245: info: Max: Version 9.1.5 (0)
+2026-12-30T21:43:54.849332: info: MemoryUsage: V: 1.4 GB, R: 1.4 GB, P: 0 Bytes
       1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
-=== without max/maxclang.mxe64: Drums Lesson.als
-stuck without max/maxclang.mxe64 after 74 s
-2026-12-30T21:15:48.974555: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
-2026-12-30T21:15:51.321867: info: Max: Version 9.1.5 (0)
-2026-12-30T21:15:52.870560: info: MemoryUsage: V: 1.4 GB, R: 1.4 GB, P: 0 Bytes
-      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
-=== without max/jsrepl.mxe64: Drums Lesson.als
-stuck without max/jsrepl.mxe64 after 74 s
-2026-12-30T21:17:13.442884: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
-2026-12-30T21:17:15.909906: info: Max: Version 9.1.5 (0)
-2026-12-30T21:17:17.479858: info: MemoryUsage: V: 1.4 GB, R: 1.4 GB, P: 0 Bytes
-      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
-=== without max/sqlite.mxe64 max/querylib.mxe64: Drums Lesson.als
-stuck without max/sqlite.mxe64 max/querylib.mxe64 after 74 s
-2026-12-30T21:18:37.413770: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
-2026-12-30T21:18:39.762779: info: Max: Version 9.1.5 (0)
-2026-12-30T21:18:41.244273: info: MemoryUsage: V: 1.4 GB, R: 1.4 GB, P: 0 Bytes
-      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
-=== without max/maxurl.mxe64: Drums Lesson.als
-stuck without max/maxurl.mxe64 after 75 s
-2026-12-30T21:20:01.660448: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
-2026-12-30T21:20:04.000159: info: Max: Version 9.1.5 (0)
-2026-12-30T21:20:05.458845: info: MemoryUsage: V: 1.4 GB, R: 1.4 GB, P: 0 Bytes
-      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
-=== without msp/cefaudio.mxe64: Drums Lesson.als
-stuck without msp/cefaudio.mxe64 after 74 s
-2026-12-30T21:21:25.929621: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
-2026-12-30T21:21:28.287926: info: Max: Version 9.1.5 (0)
-2026-12-30T21:21:29.781763: info: MemoryUsage: V: 1.4 GB, R: 1.4 GB, P: 0 Bytes
-      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
-=== without m4l/live.guilib.mxe64: Drums Lesson.als
-stuck without m4l/live.guilib.mxe64 after 74 s
-2026-12-30T21:22:54.066598: error: Message from Max: mfl_device live.line: live.line: no such object
-2026-12-30T21:22:54.068419: error: Message from Max: mfl_device live.line: live.line: no such object
-2026-12-30T21:22:54.074726: info: MemoryUsage: V: 1.4 GB, R: 1.4 GB, P: 0 Bytes
-      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
-=== without jitter/gl2.mxe64 jitter/sketch.mxe64: Drums Lesson.als
-stuck without jitter/gl2.mxe64 jitter/sketch.mxe64 after 75 s
-2026-12-30T21:24:14.714467: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
-2026-12-30T21:24:17.103006: info: Max: Version 9.1.5 (0)
-2026-12-30T21:24:18.643795: info: MemoryUsage: V: 1.4 GB, R: 1.4 GB, P: 0 Bytes
-      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
-=== without msp/max~.mxe64: Drums Lesson.als
-stuck without msp/max~.mxe64 after 74 s
-2026-12-30T21:25:38.817234: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
-2026-12-30T21:25:41.133844: info: Max: Version 9.1.5 (0)
-2026-12-30T21:25:42.619695: info: MemoryUsage: V: 1.4 GB, R: 1.4 GB, P: 0 Bytes
-      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
-=== without msp/patcherdriver.mxe64 msp/polybuffer.mxe64: Drums Lesson.als
-stuck without msp/patcherdriver.mxe64 msp/polybuffer.mxe64 after 74 s
-2026-12-30T21:27:03.193291: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
-2026-12-30T21:27:05.564623: info: Max: Version 9.1.5 (0)
-2026-12-30T21:27:07.070266: info: MemoryUsage: V: 1.4 GB, R: 1.4 GB, P: 0 Bytes
+=== fastfp: Drums Lesson.als
+stuck fastfp after 74 s
+2026-12-30T21:45:14.937505: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
+2026-12-30T21:45:17.215071: info: Max: Version 9.1.5 (0)
+2026-12-30T21:45:18.682743: info: MemoryUsage: V: 1.3 GB, R: 1.3 GB, P: 0 Bytes
       1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
