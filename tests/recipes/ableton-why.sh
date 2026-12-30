@@ -80,7 +80,7 @@ for l in open(sys.argv[1],errors="replace"):
     elif ch=="process" or ch=="thread": files.append(f"{th} {fn} {rest.strip()[:120]}")
     elif ch=="seh" and "code=" in rest: files.append(f"{th} exception "+re.sub(r".*code=(\S+) .*\((\S+)\+.*",r"\1 \2",rest.strip())[:80])
     elif ch in("module","winsock","ntoskrnl","rpc","ole") and lvl in("err","fixme","warn"): files.append(f"{th} {lvl} {fn} {rest.strip()[:140]}")
-open(sys.argv[2]+".txt","w").write("\n".join(files)); open(sys.argv[2]+"-names.txt","w").write("\n".join(names)); print(len(files),"steps")
+open(sys.argv[2]+".txt","w").write("\n".join(files)); open(sys.argv[2]+"-names.txt","w").write("\n".join(names)); print(len(files),"steps"); import lzma; lzma.open(sys.argv[2]+".xz","wt").write("\n".join(files))
 X
 }
 try quiet "$DR" "${G[@]}"
@@ -88,8 +88,6 @@ try steps "$DR" "${G[@]}" WINEDEBUG=+timestamp,+loaddll,+threadname,+thread,+pro
 grep -aE 'fixme:|err:' "$HERE/apps/$B/last-run.log" | sed 's/^[0-9.]*:[0-9a-f]*://' | cut -c1-150 | sort | uniq -c | sort -rn | head -40 > "$OUT/complaints-$(uname -m).txt"
 # Max's own files: which part stops it? Take groups away and try again.
 M="$(find "$C" -maxdepth 6 -type d -path '*Resources/Max' | head -1)"; ls "$M" "$M/resources" "$M/resources/externals" "$M/resources/extensions" 2>/dev/null | tr '\n' ' '; echo
-if [[ "$(uname -m)" == aarch64 ]]; then
-  for d in resources/extensions/jit resources/extensions/max resources/extensions/node resources/externals/m4l; do [[ -e "$M/$d" ]] || continue; mv "$M/$d" "$M/$d.away"; try "without-$(basename "$d")" "$DR" "${G[@]}"; mv "$M/$d.away" "$M/$d"; done
-  for f in "$M"/resources/extensions/*/*.mxe64 "$M"/resources/extensions/*.mxe64; do [[ -f "$f" ]] && echo "ext ${f#"$M"/}"; done
-fi
+if [[ "$(uname -m)" == aarch64 ]]; then for g in "max/v8.mxe64" "max/maxclang.mxe64" "max/jsrepl.mxe64" "max/sqlite.mxe64 max/querylib.mxe64" "max/maxurl.mxe64" "msp/cefaudio.mxe64" "m4l/live.guilib.mxe64" "jitter/gl2.mxe64 jitter/sketch.mxe64" "msp/max~.mxe64" "msp/patcherdriver.mxe64 msp/polybuffer.mxe64"; do
+  for f in $g; do mv "$M/resources/extensions/$f" "$M/resources/extensions/$f.away"; done; try "without $g" "$DR" "${G[@]}"; for f in $g; do mv "$M/resources/extensions/$f.away" "$M/resources/extensions/$f"; done; done; fi
 exit 0
