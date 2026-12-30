@@ -4,7 +4,7 @@
 set -x; OUT="$1"; mkdir -p "$OUT" test; IMG=ghcr.io/hazemanx/xora-os-arm:preview
 sudo podman pull -q "$IMG"; ssh-keygen -q -t ed25519 -N "" -f test/key; truncate -s 24G disk.raw
 sudo podman run --rm --privileged --pid=host --security-opt label=type:unconfined_t -v /dev:/dev -v /var/lib/containers:/var/lib/containers -v "$PWD:/out" "$IMG" \
-  bootc install to-disk --via-loopback --filesystem btrfs --wipe --generic-image --root-ssh-authorized-keys /out/test/key.pub --karg systemd.wants=sshd.service --karg console=tty0 --karg console=ttyAMA0 /out/disk.raw > "$OUT/install.txt" 2>&1 || { tail "$OUT/install.txt"; exit 1; }
+  bootc install to-disk --via-loopback --filesystem btrfs --wipe --generic-image --root-ssh-authorized-keys /out/test/key.pub --karg systemd.wants=sshd.service --karg systemd.default_device_timeout_sec=900 --karg console=tty0 --karg console=ttyAMA0 /out/disk.raw > "$OUT/install.txt" 2>&1 || { tail "$OUT/install.txt"; exit 1; }
 sudo chown "$(id -u)" disk.raw; cp /usr/share/AAVMF/AAVMF_VARS.fd vars.fd
 qemu-system-aarch64 -machine virt -accel tcg,thread=multi -cpu max,pauth-impdef=on -smp 4 -m 8192 -drive if=pflash,format=raw,readonly=on,file=/usr/share/AAVMF/AAVMF_CODE.fd -drive if=pflash,format=raw,file=vars.fd \
   -drive file=disk.raw,format=raw,if=virtio,cache=unsafe -device virtio-gpu-pci,xres=1440,yres=900 -device qemu-xhci -device usb-tablet -device usb-kbd \
