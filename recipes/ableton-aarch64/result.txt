@@ -1,111 +1,43 @@
 page gives: 
 using https://cdn-downloads.ableton.com/channels/12.4.5/ableton_live_trial_12.4.5_64.zip
--rw-r--r-- 1 runner runner 4450991194 Dec 30 16:07 /tmp/l.zip
+-rw-r--r-- 1 runner runner 4450991194 Dec 30 16:40 /tmp/l.zip
 ['Ableton Live 12 Trial Installer.exe', 'Ableton Live 12 Trial Installer-1.bin', 'Ableton Live 12 Trial Installer-2.bin', 'Ableton Live 12 Trial Installer-3.bin', 'Ableton Live 12 Trial Installer-4.bin']
 names: Ableton Live 12 Trial | kit: True
 {"ok": true, "message": "Windows Apps is ready. Double-click any .exe or .msi to open it."}
 {"ok": true, "kind": "installed", "id": "ableton-live-12-trial", "apps": ["Ableton Live 12 Trial"]}
-16:12:46 icon after 220 s
-{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 2608640000, "cost": "400 MB to download and 2.5 GB", "apps": [{"name": "Ableton Live 12 Trial", "programs": [{"name": "Ableton Live 12 Trial", "exe": "C:\\ProgramData\\Ableton\\Live 12 Trial\\Program\\Ableton Live 12 Trial.exe", "args": ""}], "installed": 1798647159, "id": "ableton-live-12-trial", "size": 8916713472}]}
+16:45:13 icon after 221 s
+{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 2608640000, "cost": "400 MB to download and 2.5 GB", "apps": [{"name": "Ableton Live 12 Trial", "programs": [{"name": "Ableton Live 12 Trial", "exe": "C:\\ProgramData\\Ableton\\Live 12 Trial\\Program\\Ableton Live 12 Trial.exe", "args": ""}], "installed": 1798649107, "id": "ableton-live-12-trial", "size": 8916705280}]}
 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Program/Ableton Live 12 Trial.exe
 8.4G	/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial
 ok    installs
-=== smcfull: Drums Lesson.als
-stuck smcfull after 114 s
-2026-12-30T16:13:58.577133: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
-2026-12-30T16:14:04.607935: info: Max: Version 9.1.5 (0)
-2026-12-30T16:14:09.464772: info: MemoryUsage: V: 2.3 GB, R: 2.3 GB, P: 0 Bytes
-      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
-=== smcfull-suite: Chuck Sutton - Patience (Live 12 Suite Demo).als
-stuck smcfull-suite after 114 s
-2026-12-30T16:16:17.656100: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
-2026-12-30T16:16:23.885937: info: Max: Version 9.1.5 (0)
-2026-12-30T16:16:28.291822: info: MemoryUsage: V: 2.4 GB, R: 2.4 GB, P: 0 Bytes
-      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
-=== smcnone: Drums Lesson.als
-stuck smcnone after 115 s
-2026-12-30T16:17:32.380264: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
-2026-12-30T16:17:34.679207: info: Max: Version 9.1.5 (0)
-2026-12-30T16:17:36.149170: info: MemoryUsage: V: 1.3 GB, R: 1.3 GB, P: 0 Bytes
-      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
-=== virt: Drums Lesson.als
-stuck virt after 114 s
--- threads
-    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
-   7733 runner    20   0   52.7g   1.3g 146960 S   2.4   8.1   0:02.94 MainThr+
-   7722 runner    20   0   52.7g   1.3g 146960 S   1.6   8.1   0:01.80 MainThr+
-   7724 runner    20   0   52.7g   1.3g 146960 S   0.8   8.1   0:00.86 wine_ds+
-   7731 runner    20   0   52.7g   1.3g 146960 S   0.6   8.1   0:00.34 AudioCa+
-   7723 runner    20   0   52.7g   1.3g 146960 S   0.4   8.1   0:00.53 MainThr+
-   7726 runner    20   0   52.7g   1.3g 146960 S   0.4   8.1   0:00.74 AudioCa+
- 00000020 26       'Ableton Live 12 Trial.exe'
--rw-r--r-- 1 runner runner 29 Dec 30 16:21 out/stuck-virt.txt
-2026-12-30T16:19:39.193573: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
-2026-12-30T16:19:41.833510: info: Max: Version 9.1.5 (0)
-2026-12-30T16:19:43.411473: info: MemoryUsage: V: 1.3 GB, R: 1.3 GB, P: 0 Bytes
-  13620 0024:trace:seh:validate_cxx_function_descr4 establisher frame: 0
-  13620 0024:trace:seh:validate_cxx_function_descr4 basic block transformations flags: 0x0
-  13316 0024:trace:seh:__processing_throw ()
-  11378 0024:trace:seh:validate_cxx_function_descr4 header 0x18
+=== life: Drums Lesson.als
+stuck life after 115 s
+VmPeak:	55328456 kB
+VmSize:	54742324 kB
+VmLck:	       0 kB
+VmPin:	       0 kB
+VmHWM:	 1271232 kB
+VmRSS:	 1271232 kB
+VmData:	 9651012 kB
+VmStk:	     132 kB
+VmExe:	      12 kB
+VmLib:	  380292 kB
+VmPTE:	    4944 kB
+VmSwap:	       0 kB
+Threads:	55
+               total        used        free      shared  buff/cache   available
+Mem:           15941        2354         235          51       13659       13587
+Swap:           3071           0        3071
+2026-12-30T16:45:57.237391: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
+2026-12-30T16:45:59.943471: info: Max: Version 9.1.5 (0)
+2026-12-30T16:46:01.483515: info: MemoryUsage: V: 1.3 GB, R: 1.3 GB, P: 0 Bytes
+  13788 0024:trace:seh:__processing_throw ()
+  13614 0024:trace:seh:validate_cxx_function_descr4 establisher frame: 0
+  13614 0024:trace:seh:validate_cxx_function_descr4 basic block transformations flags: 0x0
+  11374 0024:trace:seh:validate_cxx_function_descr4 header 0x18
    8960 0024:trace:seh:validate_cxx_function_descr4 unwind table: 0x7548716(0000000147548716) 2
    8960 0024:trace:seh:validate_cxx_function_descr4 ipmap: 0x77c05bf(00000001477C05BF) 4
    8960 0024:trace:seh:validate_cxx_function_descr4     1 (0000000147548717): type 0x0 prev 0000000000000000 func 0x0 object 0x0
    8960 0024:trace:seh:validate_cxx_function_descr4     0 (0000000147548716): type 0x0 prev 0000000000000000 func 0x0 object 0x0
-fault at 000000009488fba0
--rw-r--r-- 1 runner runner 59433815 Dec 30 16:24 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/last-run.log
-starting FEX (Hangover 12.0-rc3) based libwow64fex.dll
-starting FEX (Hangover 12.0-rc3) based libwow64fex.dll
-MESA-EGL: warning: DRI3 error: Could not get DRI3 device
-MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
-starting FEX (Hangover 12.0-rc3) based libwow64fex.dll
-x86 said 0
-starting FEX (Hangover 12.0-rc3) based libwow64fex.dll
-starting FEX (Hangover 12.0-rc3) based libwow64fex.dll
-starting FEX (Hangover 12.0-rc3) based libwow64fex.dll
-x64 said 0
-ls: cannot access '/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/windows/syswow64/vcruntime140_1.dll': No such file or directory
--rw-r--r-- 1 runner runner  722488 Jun 11  2025 /apps/ableton-live-12-trial/drive_c/windows/system32/concrt140.dll
--rw-r--r-- 1 runner runner 1372216 Jun 11  2025 /apps/ableton-live-12-trial/drive_c/windows/system32/msvcp140.dll
--rw-r--r-- 1 runner runner  199200 Jun 11  2025 /apps/ableton-live-12-trial/drive_c/windows/system32/vcruntime140.dll
--rw-r--r-- 1 runner runner   53320 Jun 11  2025 /apps/ableton-live-12-trial/drive_c/windows/system32/vcruntime140_1.dll
--rw-r--r-- 1 runner runner  259688 Jun 11  2025 /apps/ableton-live-12-trial/drive_c/windows/syswow64/concrt140.dll
--rw-r--r-- 1 runner runner  447616 Jun 11  2025 /apps/ableton-live-12-trial/drive_c/windows/syswow64/msvcp140.dll
--rw-r--r-- 1 runner runner   91216 Jun 11  2025 /apps/ableton-live-12-trial/drive_c/windows/syswow64/vcruntime140.dll
-FileVersion
-14.44.35211.0
-FileVersion
-14.44.35211.0
-=== good: no song
-ok    good: window after 54 s
-   Untitled - Ableton Live 12 Trial | WINDOW=12582915 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
-   Ableton Live 12 Trial | WINDOW=12582923 X=544 Y=207 WIDTH=512 HEIGHT=513 SCREEN=0 
-loudest good 0.000000
-   8205 runner    20   0   76.9g   2.6g 193844 S 117.6  16.6   2:01.66 MainThr+
-   8431 runner    20   0   20.3g 202588  40680 S  59.7   1.2   0:22.76 MainThr+
-   8207 runner    20   0   21216  17524   2128 S  23.8   0.1   0:12.98 wineser+
-2026-12-30T16:29:33.696978: warning: RemoteUpdateBanner: response is not a non-empty array, JSON: []
-2026-12-30T16:29:33.697728: info: RemoteUpdateBanner: no usable notification returned
-2026-12-30T16:29:37.965412: info: WebConnector: auto-update available: 12.4.6
-      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
-=== drums: Drums Lesson.als
-stuck drums after 115 s
--- threads
-    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
-   8683 runner    20   0   52.9g   2.2g 143296 S   4.2  14.0   0:03.67 MainThr+
-   8672 runner    20   0   52.9g   2.2g 143296 S   1.8  14.0   0:01.51 MainThr+
-   8676 runner    20   0   52.9g   2.2g 143296 S   1.6  14.0   0:01.14 AudioCa+
-   8674 runner    20   0   52.9g   2.2g 143296 S   0.8  14.0   0:00.70 wine_ds+
-   8677 runner    20   0   52.9g   2.2g 143296 S   0.8  14.0   0:00.59 AudioCa+
-   8673 runner    20   0   52.9g   2.2g 143296 S   0.6  14.0   0:00.43 MainThr+
- 00000020 26       'Ableton Live 12 Trial.exe'
--rw-r--r-- 1 runner runner 1736 Dec 30 16:32 out/stuck-drums.txt
-2026-12-30T16:31:08.134629: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
-2026-12-30T16:31:14.133583: info: Max: Version 9.1.5 (0)
-2026-12-30T16:31:19.045802: info: MemoryUsage: V: 2.3 GB, R: 2.3 GB, P: 0 Bytes
-      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
-=== suite: Chuck Sutton - Patience (Live 12 Suite Demo).als
-stuck suite after 114 s
-2026-12-30T16:33:50.976223: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
-2026-12-30T16:33:57.121564: info: Max: Version 9.1.5 (0)
-2026-12-30T16:34:01.519248: info: MemoryUsage: V: 2.4 GB, R: 2.4 GB, P: 0 Bytes
-      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
+fault at  thread trace line 
+-rw-r--r-- 1 runner runner 70160268 Dec 30 16:47 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/last-run.log
