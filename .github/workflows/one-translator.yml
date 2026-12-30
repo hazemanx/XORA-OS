@@ -1,0 +1,27 @@
+# A trial, changes nothing in XORA: every Windows app on ARM through the newer
+# translator only, and where that translator's 2.2 GB goes.
+name: One translator
+on:
+  push:
+    branches: [recipes]
+    paths: ['.github/workflows/one-translator.yml']
+permissions: {contents: read}
+jobs:
+  arm:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: |
+          sudo apt-get update -q > /dev/null; sudo apt-get install -yq xvfb openbox xdotool imagemagick x11-utils xdg-user-dirs unzip libnotify-bin bubblewrap mesa-vulkan-drivers libgl1-mesa-dri llvm libgnutls30t64 libfreetype6 libfontconfig1 libpulse0 libxkbregistry0 libxcomposite1 libxcursor1 libxi6 libxrandr2 libxinerama1 > /dev/null
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          command -v magick || sudo ln -s "$(command -v convert)" /usr/local/bin/magick
+          sudo mkdir -p /usr/share/xora; python3 - <<'P' | sudo tee /usr/share/xora/windows-recipes.json > /dev/null
+          import json; d=json.load(open("system_files/usr/share/xora/windows-recipes.json")); d["recipes"].append({"id":"everything","name":"Everything else","match":".","engine":"wine-11.23"}); print(json.dumps(d))
+          P
+          Xvfb :9 -screen 0 1280x800x24 +extension GLX > /dev/null 2>&1 & sleep 2; DISPLAY=:9 openbox > /dev/null 2>&1 & sleep 1
+          export DISPLAY=:9 XDG_RUNTIME_DIR=/run/user/$(id -u); xdg-user-dirs-update
+          bash tests/windows.sh win; R=$?; cat ~/.local/share/xora/windows/apps/*/recipe
+          E=~/.local/share/xora/windows/engine/wine-11.23; du -sh "$E" "$E"/lib/* "$E"/lib/wine/*; find "$E" -type f -size +20M -printf '%s %P\n' | sort -rn | head -15
+          cp -a "$E" /tmp/small; find /tmp/small -type f \( -name '*.dll' -o -name '*.exe' -o -name '*.drv' -o -name '*.sys' -o -name '*.so' -o -name '*.ocx' -o -name '*.cpl' \) -exec llvm-strip --strip-debug {} + 2>&1 | tail -3; du -sh /tmp/small
+          exit $R
