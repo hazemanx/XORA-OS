@@ -1,0 +1,40 @@
+     33 fixme:dxgi:d3d11_swapchain_GetDesc Ignoring ScanlineOrdering and Scaling.
+     12 fixme:file:CopyFileExW cancel_ptr is not supported
+     12 fixme:avrt:AvSetMmThreadPriority (0000000012345678)->(2) stub
+      5 fixme:win:create_window_handle DPI context 0x22 not implemented
+      3 fixme:mountmgr:query_property Faking StorageDeviceProperty data
+      3 fixme:mountmgr:disk_ioctl IOCTL_VOLUME_GET_VOLUME_DISK_EXTENTS semi-stub.
+      2 fixme:file:ReplaceFileW Ignoring flags 1
+      2 fixme:d3d:adapter_vk_init_driver_info Failed to retrieve GPU description for device "llvmpipe (LLVM 22.1.8, 128 bits)" 10005:0000.
+      2 fixme:avrt:AvSetMmThreadCharacteristicsW (L"Pro Audio",000000000B89FEE0): stub
+      2 fixme:avrt:AvSetMmThreadCharacteristicsW (L"Pro Audio",000000000B79FEE0): stub
+      2 fixme:avrt:AvSetMmThreadCharacteristicsW (L"Pro Audio",000000000B69FEE0): stub
+      2 fixme:avrt:AvSetMmThreadCharacteristicsW (L"Pro Audio",000000000B59FEE0): stub
+      2 fixme:avrt:AvSetMmThreadCharacteristicsW (L"Pro Audio",000000000B49FEE0): stub
+      2 err:d3d:validate_state_table State STATE_RENDER(WINED3D_RS_VERTEXBLEND) (0x97) should have a representative.
+      2 err:d3d:validate_state_table State STATE_RENDER(WINED3D_RS_SPECULARMATERIALSOURCE) (0x92) should have a representative.
+      2 err:d3d:validate_state_table State STATE_RENDER(WINED3D_RS_SPECULARENABLE) (0x1d) should have a representative.
+      2 err:d3d:validate_state_table State STATE_RENDER(WINED3D_RS_RANGEFOGENABLE) (0x30) should have a representative.
+      2 err:d3d:validate_state_table State STATE_RENDER(WINED3D_RS_NORMALIZENORMALS) (0x8f) should have a representative.
+      2 err:d3d:validate_state_table State STATE_RENDER(WINED3D_RS_LOCALVIEWER) (0x8e) should have a representative.
+      2 err:d3d:validate_state_table State STATE_RENDER(WINED3D_RS_LIGHTING) (0x89) should have a representative.
+      2 err:d3d:validate_state_table State STATE_RENDER(WINED3D_RS_FOGENABLE) (0x1c) should have a representative.
+      2 err:d3d:validate_state_table State STATE_RENDER(WINED3D_RS_EMISSIVEMATERIALSOURCE) (0x94) should have a representative.
+      2 err:d3d:validate_state_table State STATE_RENDER(WINED3D_RS_DIFFUSEMATERIALSOURCE) (0x91) should have a representative.
+      2 err:d3d:validate_state_table State STATE_RENDER(WINED3D_RS_COLORVERTEX) (0x8d) should have a representative.
+      2 err:d3d:validate_state_table State STATE_RENDER(WINED3D_RS_COLORKEYENABLE) (0x29) should have a representative.
+      2 err:d3d:validate_state_table State STATE_RENDER(WINED3D_RS_AMBIENTMATERIALSOURCE) (0x93) should have a representative.
+      1 fixme:system:SetThreadDpiHostingBehavior (1): stub
+      1 fixme:system:SetThreadDpiHostingBehavior (0): stub
+      1 fixme:system:EnableNonClientDpiScaling (00000000000100B6): stub
+      1 fixme:system:EnableNonClientDpiScaling (000000000001009A): stub
+      1 fixme:service:scmdatabase_autostart_services Auto-start service L"winebth" failed to start: 1359
+      1 fixme:ntdll:NtQuerySystemInformation info_class SYSTEM_PERFORMANCE_INFORMATION
+      1 fixme:graphics:ShutdownBlockReasonDestroy (000000000001009A): stub
+      1 fixme:file:NtLockFile I/O completion on lock not implemented yet
+      1 fixme:dxgi:wined3d_swapchain_desc_from_dxgi Ignoring scaling 0x1.
+      1 fixme:dxgi:wined3d_bind_flags_from_dxgi_usage Unhandled DXGI usage 0x40.
+      1 fixme:dxgi:d3d11_swapchain_SetColorSpace1 iface 0000000006DAAAC0, colour_space 0 stub!
+      1 fixme:dxgi:d3d11_swapchain_Present1 Ignored present parameters 000000000014F068.
+      1 fixme:dxgi:d3d11_swapchain_Present1 Ignored present parameters 000000000014F048.
+      1 fixme:dxgi:d3d11_swapchain_Present1 Ignored present parameters 000000000014F018.
