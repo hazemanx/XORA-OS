@@ -1,31 +1,33 @@
 using 180313268f64
 {"ok": true, "message": "Windows Apps is ready. Double-click any .exe or .msi to open it."}
 {"ok": true, "kind": "installed", "id": "fl-studio", "apps": ["FL Studio 2026", "FL Cloud Plugins"]}
-OPEN cold: window 16127 ms, processor 59 s, saved 257 MB
-still open
-FAIL  no seal
-OPEN warm1: window 11168 ms, processor 52 s, saved 254 MB
-still open
-OPEN warm2: window 12174 ms, processor 52 s, saved 255 MB
-still open
-OPEN warm3: window 12570 ms, processor 53 s, saved 254 MB
-still open
-FAIL  seal after use
-OPEN kill: window 12923 ms, processor 55 s, saved 257 MB
-tests/recipes/fl-safe.sh: line 20: 107201 Killed                     $W run fl-studio 0 > /dev/null 2>&1
+OPEN cold: window 16144 ms, processor 59 s, saved 256 MB
+closing: Welcome to FL Studio - in trial mode
+   closed with 0, crash lines: 0
+ok    closing FL Studio seals the saved work (290 MB)
+OPEN warm1: window 10699 ms, processor 32 s, saved 293 MB
+closing: Welcome to FL Studio - in trial mode
+   closed with 0, crash lines: 0
+OPEN warm2: window 10868 ms, processor 29 s, saved 307 MB
+closing: Welcome to FL Studio - in trial mode
+   closed with 0, crash lines: 0
+OPEN warm3: window 10596 ms, processor 28 s, saved 308 MB
+closing: Welcome to FL Studio - in trial mode
+   closed with 0, crash lines: 0
+ok    used and sealed again
+OPEN kill: window 10809 ms, processor 29 s, saved 308 MB
+tests/recipes/fl-safe.sh: line 23: 107331 Killed                     $W run fl-studio 0 > /dev/null 2>&1
 ok    a sudden stop leaves no seal
-OPEN after-kill: window 12252 ms, processor 52 s, saved 256 MB
+OPEN after-kill: window 13558 ms, processor 43 s, saved 247 MB
 ok    opens after a sudden stop
-still open
-Traceback (most recent call last):
-  File "<stdin>", line 2, in <module>
-  File "<frozen genericpath>", line 86, in getsize
-FileNotFoundError: [Errno 2] No such file or directory: ''
-OPEN damaged: window 12893 ms, processor 53 s, saved 257 MB
+closing: Welcome to FL Studio - in trial mode
+   closed with 0, crash lines: 0
+OPEN damaged: window 13789 ms, processor 43 s, saved 252 MB
 ok    opens with damaged saved work
-still open
-EXPORT 1: 27 s 353904
-EXPORT 2: 24 s 353904
+closing: Welcome to FL Studio - in trial mode
+   closed with 0, crash lines: 0
+EXPORT 1: 23 s 353904
+EXPORT 2: 23 s 353904
 ok    exports
 {"ok": true, "message": "Removed. Your own documents were not touched."}
 ok    removing the app removes its saved work
