@@ -9,21 +9,13 @@ mkdir -p ~/Downloads ~/Music; pactl load-module module-null-sink sink_name=out >
 $W install | tail -1; curl -fsSLo ~/Downloads/fl.exe https://support.image-line.com/redirect/flstudio_win_installer; timeout 1500 $W open ~/Downloads/fl.exe /S; sleep 40; say "after installing"; look
 F="$(find "$HERE/apps/fl-studio/drive_c/Program Files/Image-Line" -name FL64.exe | head -1)"; D="$(find "$(dirname "$F")/Data/Demo projects" -name '*Harmless Galactic.flp' | head -1)"
 # The big song, with the setting on (whole song) and off (as far as it gets), and what stays behind each time.
-for v in 1 0; do cp "$D" ~/Music/s$v.flp; chmod u+w ~/Music/s$v.flp; t=$SECONDS
-    FEX_X87REDUCEDPRECISION=$v $W run fl-studio 0 /R /Ewav "$HOME/Music/s$v.flp" > /dev/null 2>&1 & J=$!
-    for m in $(seq $((v ? 6 : 18))); do sleep 30; kill -0 $J 2>/dev/null || break; (( m % 4 == 1 )) && { import -window root "$OUT/s$v-$m.png"; say "$v: $(stat -c %s ~/Music/s$v.wav 2>/dev/null) bytes"; }; done
-    kill -0 $J 2>/dev/null && { say "$v: stopping it"; cp ~/Music/s$v.wav /tmp/s$v.wav; kill $J; } || { say "$v: done by itself after $((SECONDS-t)) s"; cp ~/Music/s$v.wav /tmp/s$v.wav; }
-    for _ in $(seq 15); do pgrep -f 'wineserver|\.exe' > /dev/null || break; sleep 2; done; pgrep -f 'wineserver|\.exe' > /dev/null && { say "FAIL left behind"; look; pkill -f FL64.exe; pkill -f wineserver; sleep 5; } || say "ok nothing left behind"; ls -l /tmp/s$v.wav; done
-python3 - <<'P'
-import array,math
-def rd(v):
-    b=open(f"/tmp/s{v}.wav","rb").read(); i=b.find(b"data",0,4096); i=i+8 if i>0 else 44
-    a=array.array("h"); r=b[i:]; a.frombytes(r[:len(r)//4*4]); return i,a
-(i,a),(j,b)=rd(1),rd(0); print("starts at",i,j,"samples",len(a),len(b)); sec=88200
-def diff(o,s):
-    x,y=a[s*sec+o:(s+1)*sec+o],b[s*sec:(s+1)*sec]; m=min(len(x),len(y)); return math.sqrt(sum((x[k]-y[k])**2 for k in range(m))/max(m,1)), math.sqrt(sum(v*v for v in y)/max(len(y),1))
-o=min(range(0,400,2),key=lambda o: diff(o,3)[0]) if min(len(a),len(b))>5*sec else 0; print("shift",o)
-db=lambda v: 20*math.log10(v/32768+1e-9)
-for s in range(min(len(a)-o,len(b))//sec):
-    e,r=diff(o,s); print(f"second {s}: level {db(r):.1f} dB, difference {db(e):.1f} dB")
-P
+for n in fast1 fast2 exact1 exact2; do v=$([[ $n == fast* ]] && echo 1 || echo 0); cp "$D" ~/Music/s.flp; chmod u+w ~/Music/s.flp; rm -f ~/Music/s.wav
+    FEX_X87REDUCEDPRECISION=$v $W run fl-studio 0 /R /Ewav "$HOME/Music/s.flp" > /dev/null 2>&1 & J=$!
+    for m in $(seq 60); do sleep 10; kill -0 $J 2>/dev/null || break; (( $(stat -c %s ~/Music/s.wav 2>/dev/null || echo 0) > 2500000 )) && break; done
+    cp ~/Music/s.wav /tmp/$n.wav; say "$n: $(stat -c %s /tmp/$n.wav) bytes after $((m*10)) s"; kill $J
+    for _ in $(seq 15); do pgrep -f 'wineserver|\.exe' > /dev/null || break; sleep 2; done; pgrep -f 'wineserver|\.exe' > /dev/null && { say "FAIL left behind"; look; pkill -f FL64.exe; pkill -f wineserver; sleep 5; } || say "ok nothing left behind"
+    tail -c +81 /tmp/$n.wav | head -c 2293200 > /tmp/$n.raw; done
+R="-t raw -r 44100 -e signed -b 16 -c 2"
+echo "band (Hz): loudness of 13 s in dB, fast1 fast2 exact1 exact2"
+for b in 20-60 60-120 120-250 250-500 500-1000 1000-2000 2000-4000 4000-8000 8000-16000; do l="$b:"; for n in fast1 fast2 exact1 exact2; do l+=" $(sox $R /tmp/$n.raw -n sinc -n 4095 $b stats 2>&1 | awk '/RMS lev/{print $4}')"; done; echo "$l"; done
+for p in "fast1 fast2" "exact1 exact2" "fast1 exact1" "fast2 exact2"; do set -- $p; echo "difference $1 and $2: $(sox -m -v 1 $R /tmp/$1.raw -v -1 $R /tmp/$2.raw -n stats 2>&1 | awk '/RMS lev/{print $4}') dB (the song: $(sox $R /tmp/$1.raw -n stats 2>&1 | awk '/RMS lev/{print $4}') dB)"; done
