@@ -65,12 +65,31 @@ try() { # name song env...
 DR="$(find "$C" -name 'Drums Lesson.als' | head -1)"; SU="$(ls "$(find "$C" -type d -path '*Lessons/Demo Songs' | head -1)"/*Suite*.als | head -1)"
 V=(WINE_D3D_CONFIG=renderer=vulkan); G=("${V[@]}" "WINEDLLOVERRIDES=$CPP")
 if [[ "$(uname -m)" == aarch64 ]]; then
-  try smcfull "$DR" "${V[@]}" FEX_SMCCHECKS=full
-  try smcfull-suite "$SU" "${V[@]}" FEX_SMCCHECKS=full
-  try smcnone "$DR" "${V[@]}" FEX_SMCCHECKS=none
-  LOOK=1 try virt "$DR" "${V[@]}" WINEDEBUG=+virtual,+seh,+threadname; L="$HERE/apps/$B/last-run.log"
-  F="$(grep -aoE 'handle_syscall_fault  info\[1\]=[0-9a-f]+' "$L" | tail -1 | grep -oE '[0-9a-f]+$')"; echo "fault at $F"; ls -l "$L"
-  K="${F:8:4}"; [[ -n "$K" ]] && { grep -anE "$K[0-9a-f]{4}\b" "$L" | grep -a virtual | tail -150 | cut -c1-200 > "$OUT/virt.txt"; }
+  maps() { p="$(pgrep -f 'Program.Ableton Live' | xargs -r ps -o pid=,rss= -p | sort -k2 -n | tail -1 | awk '{print $1}')"; cat "/proc/$p/maps" > /tmp/maps; grep -E 'Vm|Threads' "/proc/$p/status"; free -m; }
+  look() { maps; }
+  LOOK=1 try life "$DR" "${V[@]}" WINEDEBUG=+virtual,+seh,+thread,+threadname,+loaddll; L="$HERE/apps/$B/last-run.log"
+  F="$(grep -aoE 'handle_syscall_fault  info\[1\]=[0-9a-f]+' "$L" | tail -1 | grep -oE '[0-9a-f]+$')"; N="$(grep -an 'handle_syscall_fault  info' "$L" | tail -1 | cut -d: -f1)"
+  T1="$(sed -n "${N:-1}p" "$L" | cut -d: -f1)"; echo "fault at $F thread $T1 line $N"; ls -l "$L"
+  H="$(echo "${F:8:5}")"; { echo "# host map"; python3 - "$F" <<'X'
+import sys
+f=int(sys.argv[1],16)
+for l in open("/tmp/maps"):
+    a,b=[int(x,16) for x in l.split()[0].split("-")]
+    if a<f+0x300000 and b>f-0x300000: print(l.rstrip())
+X
+    echo "# the thread"; grep -an "^$T1:" "$L" | grep -v dump_view | cut -c1-220 | head -80
+    echo "# its memory"; python3 - "$L" "$F" <<'X'
+import re,sys
+f=int(sys.argv[2],16)
+for n,l in enumerate(open(sys.argv[1],errors="replace"),1):
+    for m in re.finditer(r"0x([0-9a-f]+) - 0x([0-9a-f]+)",l):
+        if int(m[1],16)<=f<=int(m[2],16) and int(m[2],16)-int(m[1],16)<1<<28: print(n,l[:200].rstrip()); break
+    else:
+        m=re.search(r"\b0*([0-9a-f]{6,16}) ([0-9a-f]{4,8})\b",l)
+        if m and "Nt" in l and int(m[1],16)<=f<int(m[1],16)+int(m[2],16)+0x100000 and int(m[1],16)>f-0x1000000: print(n,l[:200].rstrip())
+X
+    echo "# just before"; sed -n "$((${N:-300}-250)),$((${N:-300}+40))p" "$L" | cut -c1-200; } > "$OUT/life.txt" 2>&1; head -c 900000 "$OUT/life.txt" > /tmp/l && mv /tmp/l "$OUT/life.txt"
+  exit 0
 fi
 cpp
 [[ "$(uname -m)" == aarch64 ]] && G+=(FEX_SMCCHECKS=full)
