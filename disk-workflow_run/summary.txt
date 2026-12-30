@@ -1,8 +1,8 @@
 workflow: Build disk images
 event: workflow_run
-run_number: 51
+run_number: 52
 run_attempt: 1
-sha: 0597512754448c6e1eceb09960f5cecef8a2b15e
-reported_at: 2026-12-29T18:01:54Z
+sha: a091446e5d0b5cc9ab3ce111b529e30abbaf7ce3
+reported_at: 2026-12-30T17:47:31Z
 jobs:
   skipped	Build disk images (${{ matrix.hardware }}, ${{ matrix.disk-type }})
