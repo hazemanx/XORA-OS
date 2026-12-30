@@ -12,7 +12,7 @@ BOOTC=(sudo podman run --rm --privileged --pid=host --security-opt label=type:un
 # Installed copies ask here for updates (see .github/workflows/arm.yml).
 OPTS=(--generic-image --target-imgref ghcr.io/hazemanx/xora-os-arm:preview --root-ssh-authorized-keys /out/test/key.pub
     --karg systemd.wants=sshd.service --karg systemd.mask=xora-first-boot-apps.timer
-    --karg systemd.mask=flatpak-system-update.timer --karg console=tty0 --karg console=ttyAMA0)
+    --karg systemd.mask=flatpak-system-update.timer --karg systemd.default_device_timeout_sec=900 --karg console=tty0 --karg console=ttyAMA0)
 # The system disk is compressed as it's written (btrfs zstd, light setting).
 compressed() {
     sudo apt-get install -yq gdisk btrfs-progs dosfstools &&
