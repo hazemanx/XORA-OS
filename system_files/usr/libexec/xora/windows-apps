@@ -34,6 +34,7 @@ UMU = "1.4.4"
 UMU_SHA256 = "eb590691841f7fad3fc3ad8fd5db4ccb87849fe7948e62b28ece7a4ee48cc851"
 GH = "https://github.com"
 ARCH = platform.machine()
+COST = "400 MB to download and 2.5 GB" if ARCH in MAIN else "1 GB to download and 3 GB"
 
 DATA = os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share")
 ROOT = os.path.join(DATA, "xora", "windows")
@@ -98,7 +99,7 @@ def status():
     busy = alive(prog.get("pid"))
     out(ok=True, supported=ARCH in ENGINE_SHA512, installed=ready(), busy=busy,
         step=prog.get("step", "") if busy else "", part=prog.get("part", 0) if busy else 0,
-        error="" if busy else prog.get("error", ""), engineSize=used(ENG) if ready() else 0,
+        error="" if busy else prog.get("error", ""), engineSize=used(ENG) if ready() else 0, cost=COST,
         apps=[{**a, "size": used(os.path.join(BOXES, a["id"]))} for a in apps()])
 
 

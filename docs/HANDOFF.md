@@ -44,8 +44,9 @@
   its texts and wallpaper path as UTF-16 inside the program and is patched by
   Fedora (Default wallpaper, .jxl), so upstream's source misleads. The script
   prints WARNING if a text isn't found after an update.
-- **Windows Apps** (`windows-apps`, tests/windows.sh): add-on, GE-Proton + umu,
-  one box per app, works on Intel and ARM (FEX inside on ARM). Files asks
+- **Windows Apps** (`windows-apps`, tests/windows.sh): add-on, one box per app.
+  PC: GE-Proton + umu, Wine 11.23 for FL Studio. ARM: one translator for
+  everything (see "One translator on ARM"). Files asks
   "launch this file?" first; that's KDE's safety question. Needs 6 GB free.
 - **Nearby** (`nearby`, `xora-quickshare`): LocalSend + Quick Share, one list of
   people. AirDrop not in. Never tried with a real phone.
@@ -402,6 +403,20 @@ real AirDrop study (OpenDrop) with a lawyer's check.
   It's an estimate: replace it once a real MacBook has run `speed.c`.
 - FL Studio export on the rented PC: 429 s and 422 s for the same song.
 - Not tried yet: a real battery, real sleep, real heat, any real computer.
+
+## One translator on ARM (2026-12-30)
+- T's call: the translator FL Studio was proven on (Hangover 12.0-rc3) runs every
+  Windows app on ARM. A finished blank box is copied for each new app.
+- Against the old one (GE-Proton + umu), two runs each: both 12 of 12 reliable;
+  Notepad++ opens in 1.8 s (was 2.2 to 3.2), 231 MB of memory (was 316). First
+  install 10 s (17 before the blank box). Download 375 MB, 2.4 GB on disk.
+- Hangover ships without .NET: wine-mono is added (x86 and arm64), or .NET apps
+  don't open. Web views (Gecko, 208 MB) didn't work in a short try, left out.
+- Passes: Notepad++, 7-Zip, a 32-bit portable app, .NET 32 and 64, FL Studio.
+- A trimmed engine (1.0 GB) passed the small apps, not tried with FL Studio.
+- Ableton Live 12 opens (19 s) but stalls at "Starting Max" when started with the
+  Suite demo song. Its window is drawn wrong at first with plain Wine on PC too;
+  GE-Proton on PC draws it right. `tests/recipes/ableton-why.sh`.
 
 ## FL Studio on ARM (2026-12-30)
 - Recipe engine for aarch64: Hangover 12.0-rc3 (Wine 12, FEX), unpacked from its

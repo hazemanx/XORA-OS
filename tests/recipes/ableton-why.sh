@@ -1,5 +1,5 @@
 #!/bin/bash
-# Ableton Live stops at "Starting Max": what is it doing, and what changes that?
+# Ableton Live: which songs open and play, and is the window drawn right?
 #   ableton-why.sh OUT      (ENGINE=usual or a recipe engine)
 set -uo pipefail
 OUT="$1"; mkdir -p "$OUT" ~/Downloads; W=/usr/libexec/xora/windows-apps; HERE=~/.local/share/xora/windows
@@ -26,26 +26,29 @@ if kill -0 $J 2>/dev/null; then say "something the installer started is still op
 $W status | cut -c1-500; B="$(ls "$HERE/apps" | grep -i ableton | head -1)"; find "$HERE/apps/$B/drive_c" -iname 'Ableton Live*.exe' | head; du -sh "$HERE/apps/$B"
 [[ -e "$HERE/apps/$B/app.json" ]] && ok "installs" || { bad install; tail -40 "$HERE/apps/$B/last-run.log"; exit 1; }
 
-C="$HERE/apps/$B/drive_c"; L="$(find "$C" -name Log.txt -path '*Preferences*' | head -1)"; MAX="$(find "$C" -maxdepth 6 -type d -path '*Resources/Max' | head -1)"; echo "max: $MAX"
-try() { # name env...
-  local n="$1" t=$SECONDS p w=""; shift; pkill -f wineserver; sleep 4
-  env "$@" $W run "$B" 0 > /dev/null 2>&1 & local j=$!
-  for i in $(seq 36); do sleep 5; w="$(xdotool search --onlyvisible --name 'Untitled|Live 12 Trial' 2>/dev/null | head -1)"; [[ -n "$w" ]] && break; done
-  if [[ -n "$w" ]]; then ok "$n: window after $((SECONDS-t)) s"; else echo "stuck $n after $((SECONDS-t)) s"; fi
-  sleep 5; shot "why-$n"; wins
-  p="$(pgrep -f 'Program/Ableton Live|Program.Ableton Live' | xargs -r ps -o pid=,rss= -p | sort -k2 -n | tail -1 | awk '{print $1}')"
-  echo "-- busiest threads"; top -H -b -n 2 -d 5 -p "${p:-1}" | awk '/PID/{k++} k==2' | head -8
-  echo "-- waiting in"; for q in /proc/"${p:-1}"/task/*; do cat "$q/wchan" 2>/dev/null; echo; done | sort | uniq -c | sort -rn | head -5
-  echo "-- children"; ps -eo pid,etimes,pcpu,args | grep -iE '\.exe' | grep -viE 'grep|system32' | cut -c1-160
-  echo "-- app log"; find "$C" -name Log.txt -path '*Preferences*' -exec tail -4 {} \; | cut -c1-200
-  echo "-- translator log"; sort "$HERE/apps/$B/last-run.log" | cut -c1-170 | sed 's/^[0-9a-f]*:\([0-9a-f]*:\)*//' | uniq -c | sort -rn | head -25
-  find "$C" -iname '*.dmp' -newer "$HERE/apps/$B/app.json" | head -3
+
+C="$HERE/apps/$B/drive_c"
+pactl load-module module-null-sink sink_name=out > /dev/null; pactl set-default-sink out
+try() { # name song env...
+  local n="$1" song="$2" t=$SECONDS w="" V; shift 2; pkill -f wineserver; sleep 4
+  echo "=== $n: $(basename "${song:-no song}")"
+  env "$@" $W run "$B" 0 ${song:+"$song"} > /dev/null 2>&1 & local j=$!
+  for i in $(seq 30); do sleep 5; w="$(xdotool search --onlyvisible --name ' - Ableton Live 12 Trial' 2>/dev/null | head -1)"; [[ -n "$w" ]] && break; done
+  if [[ -z "$w" ]]; then echo "stuck $n after $((SECONDS-t)) s"; shot "song-$n"; else
+    ok "$n: window after $((SECONDS-t)) s"; sleep 12; xdotool mousemove 661 687 click 1; sleep 25; shot "song-$n-in"; wins
+    xdotool windowfocus "$w"; xdotool key space; sleep 6; timeout 10 parec -d out.monitor --format=s16le --rate=44100 --channels=2 > /tmp/a.raw; shot "song-$n-play"
+    V=$(sox -t raw -r 44100 -e signed -b 16 -c 2 /tmp/a.raw -n stat 2>&1 | awk '/Maximum amplitude/{print $3}'); echo "loudest $n $V"
+    xdotool key space
+    top -b -n 2 -d 5 | awk '/PID/{k++} k==2' | sed -n 2,4p
+    xdotool windowsize "$w" 1300 760; sleep 4; shot "song-$n-resized"
+  fi
+  find "$C" -name Log.txt -path '*Preferences*' -exec tail -3 {} \; | cut -c1-200
+  grep -vE 'plugin_rs|Dispatching|MESA|starting FEX' "$HERE/apps/$B/last-run.log" | cut -c1-160 | sort | uniq -c | sort -rn | head -8
   kill $j; sleep 6; pkill -f 'Ableton Live'; sleep 4
 }
-try plain X=1
-try logged WINEDEBUG=err+all,fixme+all,warn+module
-try noweb WINEDLLOVERRIDES='winemenubuilder.exe=d;mshtml=d;libcef=d'
-[[ "$(uname -m)" == aarch64 ]] && try reduced FEX_X87REDUCEDPRECISION=1
-[[ "$(uname -m)" == aarch64 ]] && try strict FEX_MULTIBLOCK=0 FEX_VECTORTSOENABLED=1 FEX_MEMCPYSETTSOENABLED=1 FEX_HALFBARRIERTSOENABLED=1
-mv "$MAX" "$MAX.away"; try nomax X=1; mv "$MAX.away" "$MAX"
+D="$(find "$C" -type d -path '*Lessons/Demo Songs' | head -1)"; ls "$D"
+try empty "" X=1
+try drums "$(find "$C" -name 'Drums Lesson.als' | head -1)" X=1
+for k in Lite Intro Standard Suite; do S="$(ls "$D"/*"$k"*.als 2>/dev/null | head -1)"; [[ -n "$S" ]] && try "$k" "$S" X=1; done
+try vulkan "" WINE_D3D_CONFIG=renderer=vulkan
 exit 0
