@@ -17,6 +17,7 @@ jobs:
       matrix:
         include:
           - {app: fl, os: ubuntu-24.04, script: arm-close}
+          - {app: fl, os: ubuntu-24.04-arm, script: arm-close}
     name: ${{ matrix.app }} ${{ matrix.os }} ${{ matrix.engine }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
