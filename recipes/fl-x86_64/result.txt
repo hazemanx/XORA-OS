@@ -1,28 +1,43 @@
 {"ok": true, "message": "Windows Apps is ready. Double-click any .exe or .msi to open it."}
 {"ok": true, "kind": "installed", "id": "fl-studio", "apps": ["FL Studio 2026", "FL Cloud Plugins"]}
-10:47:17 after installing
-   6203    4301 S        421 timeout 4500 sudo podman run --rm --privileged --net host --pid host --user 1001:1001 -e HOME=/home/runner -e USER=runner
-   6205    6203 S        421 sudo podman run --rm --privileged --net host --pid host --user 1001:1001 -e HOME=/home/runner -e USER=runner -e DISPLAY=:
-   6206    6205 Sl       421 podman run --rm --privileged --net host --pid host --user 1001:1001 -e HOME=/home/runner -e USER=runner -e DISPLAY=:9 -e 
-10:48:27 fast1: 3012656 bytes after 70 s
-10:48:33 ok nothing left behind
-10:49:33 fast2: 2566052 bytes after 60 s
-10:49:39 ok nothing left behind
-10:50:39 exact1: 2618372 bytes after 60 s
-10:50:45 ok nothing left behind
-10:51:45 exact2: 2632388 bytes after 60 s
-10:51:51 ok nothing left behind
-band (Hz): loudness of 13 s in dB, fast1 fast2 exact1 exact2
-20-60: -19.59 -19.51 -19.59 -19.51
-60-120: -22.19 -19.41 -22.19 -19.41
-120-250: -22.78 -21.85 -22.78 -21.85
-250-500: -22.98 -22.89 -23.11 -22.86
-500-1000: -23.81 -23.96 -23.78 -23.97
-1000-2000: -26.06 -26.01 -26.07 -25.97
-2000-4000: -30.74 -30.58 -30.75 -30.62
-4000-8000: -38.22 -38.20 -38.24 -38.19
-8000-16000: -42.66 -42.64 -42.72 -42.68
-difference fast1 and fast2: -10.63 dB (the song: -13.69 dB)
-difference exact1 and exact2: -10.63 dB (the song: -13.70 dB)
-difference fast1 and exact1: -27.28 dB (the song: -13.69 dB)
-difference fast2 and exact2: -27.54 dB (the song: -12.64 dB)
+11:04:54 after installing
+   6516    4068 S        410 timeout 4500 sudo podman run --rm --privileged --net host --pid host --user 1001:1001 -e HOME=/home/runner -e USER=runner
+   6518    6516 S        410 sudo podman run --rm --privileged --net host --pid host --user 1001:1001 -e HOME=/home/runner -e USER=runner -e DISPLAY=:
+   6519    6518 Sl       410 podman run --rm --privileged --net host --pid host --user 1001:1001 -e HOME=/home/runner -e USER=runner -e DISPLAY=:9 -e 
+11:05:35 fast1: 2973416 bytes after 40 s
+11:05:41 ok nothing left behind
+11:06:21 fast2: 3121972 bytes after 40 s
+11:06:27 ok nothing left behind
+11:07:07 fast3: 3070584 bytes after 40 s
+11:07:13 ok nothing left behind
+11:07:53 fast4: 3102352 bytes after 40 s
+11:07:59 ok nothing left behind
+11:08:39 fast5: 3062176 bytes after 40 s
+11:08:45 ok nothing left behind
+11:09:25 fast6: 3037884 bytes after 40 s
+11:09:31 ok nothing left behind
+11:10:11 fast7: 3224748 bytes after 40 s
+11:10:17 ok nothing left behind
+11:10:57 fast8: 3057504 bytes after 40 s
+11:11:03 ok nothing left behind
+11:11:43 fast9: 3247172 bytes after 40 s
+11:11:49 ok nothing left behind
+11:12:30 fast10: 3140660 bytes after 40 s
+11:12:36 ok nothing left behind
+11:13:16 fast11: 3169624 bytes after 40 s
+11:13:22 ok nothing left behind
+11:14:02 fast12: 3174296 bytes after 40 s
+11:14:08 ok nothing left behind
+loudness of 13 s in dB at 20-60, 60-120, 120-250, 250-500, 1000-2000, 4000-8000 Hz
+fast1: -18.82 -19.87 -22.08 -22.98 -26.00 -38.34
+fast2: -19.59 -22.19 -22.78 -22.90 -26.07 -38.28
+fast3: -18.82 -19.87 -22.08 -22.87 -26.00 -38.24
+fast4: -18.82 -19.87 -22.08 -22.89 -25.98 -38.27
+fast5: -17.45 -21.84 -22.39 -22.65 -26.07 -38.29
+fast6: -17.45 -21.84 -22.39 -22.67 -26.04 -38.27
+fast7: -18.82 -19.87 -22.08 -22.83 -25.99 -38.40
+fast8: -18.82 -19.87 -22.08 -22.87 -26.00 -38.39
+fast9: -18.82 -19.87 -22.08 -22.92 -26.06 -38.37
+fast10: -19.59 -22.19 -22.78 -23.00 -26.09 -38.38
+fast11: -17.45 -21.84 -22.39 -22.59 -26.06 -38.22
+fast12: -18.82 -19.87 -22.08 -22.79 -25.97 -38.31
