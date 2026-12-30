@@ -49,7 +49,7 @@ try() { # name song env...
   local n="$1" song="$2" t=$SECONDS w="" V; shift 2; pkill -f wineserver; sleep 4
   echo "=== $n: $(basename "${song:-no song}")"
   env "$@" $W run "$B" 0 ${song:+"$song"} > /dev/null 2>&1 & local j=$!
-  for i in $(seq 22); do sleep 5; w="$(xdotool search --onlyvisible --name ' - Ableton Live 12 Trial' 2>/dev/null | head -1)"; [[ -n "$w" ]] && break; done
+  for i in $(seq ${TRY:-22}); do sleep 5; w="$(xdotool search --onlyvisible --name ' - Ableton Live 12 Trial' 2>/dev/null | head -1)"; [[ -n "$w" ]] && break; done
   if [[ -z "$w" ]]; then echo "stuck $n after $((SECONDS-t)) s"; shot "song-$n"; [[ -n "${LOOK:-}" ]] && look "$n"; else
     ok "$n: window after $((SECONDS-t)) s"; sleep 12; xdotool mousemove 661 687 click 1; sleep 25; shot "song-$n-in"; wins
     xdotool windowfocus "$w"; xdotool key space; sleep 6; timeout 10 parec -d out.monitor --format=s16le --rate=44100 --channels=2 > /tmp/a.raw; shot "song-$n-play"
@@ -65,30 +65,28 @@ try() { # name song env...
 DR="$(find "$C" -name 'Drums Lesson.als' | head -1)"; SU="$(ls "$(find "$C" -type d -path '*Lessons/Demo Songs' | head -1)"/*Suite*.als | head -1)"
 V=(WINE_D3D_CONFIG=renderer=vulkan); G=("${V[@]}" "WINEDLLOVERRIDES=$CPP")
 if [[ "$(uname -m)" == aarch64 ]]; then
-  maps() { p="$(pgrep -f 'Program.Ableton Live' | xargs -r ps -o pid=,rss= -p | sort -k2 -n | tail -1 | awk '{print $1}')"; cat "/proc/$p/maps" > /tmp/maps; grep -E 'Vm|Threads' "/proc/$p/status"; free -m; }
-  look() { maps; }
-  LOOK=1 try life "$DR" "${V[@]}" WINEDEBUG=+virtual,+seh,+thread,+threadname,+loaddll; L="$HERE/apps/$B/last-run.log"
-  F="$(grep -aoE 'handle_syscall_fault  info\[1\]=[0-9a-f]+' "$L" | tail -1 | grep -oE '[0-9a-f]+$')"; N="$(grep -an 'handle_syscall_fault  info' "$L" | tail -1 | cut -d: -f1)"
-  T1="$(sed -n "${N:-1}p" "$L" | cut -d: -f1)"; echo "fault at $F thread $T1 line $N"; ls -l "$L"
-  H="$(echo "${F:8:5}")"; { echo "# host map"; python3 - "$F" <<'X'
-import sys
-f=int(sys.argv[1],16)
-for l in open("/tmp/maps"):
-    a,b=[int(x,16) for x in l.split()[0].split("-")]
-    if a<f+0x300000 and b>f-0x300000: print(l.rstrip())
+  export TRY=12
+  look() { sleep 1; }
+  LOOK=1 try waits "$DR" "${V[@]}" WINEDEBUG=+timestamp,+sync,+seh,+threadname,+loaddll; L="$HERE/apps/$B/last-run.log"; ls -l "$L"
+  python3 - "$L" > "$OUT/waits.txt" <<'X'
+import re,sys,collections
+last=collections.defaultdict(lambda: collections.deque(maxlen=14)); name={}; n=0
+for l in open(sys.argv[1],errors="replace"):
+    n+=1; m=re.match(r"([\d.]+):([0-9a-f]{4}):(\S+)",l)
+    if not m: continue
+    if "RtlUnwind" in l or "dispatch_exception r" in l or "cxx_function_descr" in l: continue
+    last[m[2]].append(l.rstrip()[:230])
+    if "threadname" in l or "NAME_THREAD" in l: name[m[2]]=l.rstrip()[:160]
+print(n,"lines")
+for t,q in sorted(last.items(), key=lambda x: x[1][-1]): print("\n##",t,name.get(t,"")); print("\n".join(q))
 X
-    echo "# the thread"; grep -an "^$T1:" "$L" | grep -v dump_view | cut -c1-220 | head -80
-    echo "# its memory"; python3 - "$L" "$F" <<'X'
-import re,sys
-f=int(sys.argv[2],16)
-for n,l in enumerate(open(sys.argv[1],errors="replace"),1):
-    for m in re.finditer(r"0x([0-9a-f]+) - 0x([0-9a-f]+)",l):
-        if int(m[1],16)<=f<=int(m[2],16) and int(m[2],16)-int(m[1],16)<1<<28: print(n,l[:200].rstrip()); break
-    else:
-        m=re.search(r"\b0*([0-9a-f]{6,16}) ([0-9a-f]{4,8})\b",l)
-        if m and "Nt" in l and int(m[1],16)<=f<int(m[1],16)+int(m[2],16)+0x100000 and int(m[1],16)>f-0x1000000: print(n,l[:200].rstrip())
-X
-    echo "# just before"; sed -n "$((${N:-300}-250)),$((${N:-300}+40))p" "$L" | cut -c1-200; } > "$OUT/life.txt" 2>&1; head -c 900000 "$OUT/life.txt" > /tmp/l && mv /tmp/l "$OUT/life.txt"
+  try onecore "$DR" "${V[@]}" XORA_PIN=1 & J1=$!; for i in $(seq 40); do sleep 1; for p in $(pgrep -f 'Program.Ableton Live'); do taskset -acp 0 "$p" > /dev/null 2>&1; done; done; wait $J1
+  try nomulti "$DR" "${V[@]}" FEX_MULTIBLOCK=0
+  try maxinst "$DR" "${V[@]}" FEX_MULTIBLOCK=0 FEX_MAXINST=1
+  try order "$DR" "${V[@]}" FEX_VECTORTSOENABLED=1 FEX_MEMCPYSETTSOENABLED=1 FEX_HALFBARRIERTSOENABLED=1 FEX_STRICTINPROCESSSPLITLOCKS=1
+  try noavx "$DR" "${V[@]}" FEX_HOSTFEATURES=disableavx
+  try fastmath "$DR" "${V[@]}" FEX_X87REDUCEDPRECISION=1
+  cpp; try cpp "$DR" "${G[@]}"
   exit 0
 fi
 cpp
