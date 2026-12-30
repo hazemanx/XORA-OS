@@ -16,10 +16,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {app: fl, os: ubuntu-24.04}
+          - {app: fl, os: ubuntu-24.04-arm}
     name: ${{ matrix.app }} ${{ matrix.os }} ${{ matrix.engine }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Tools
@@ -34,13 +34,18 @@ jobs:
           eval "$(dbus-launch --sh-syntax)"; for p in pipewire wireplumber pipewire-pulse; do $p > /tmp/$p.log 2>&1 & sleep 1; done; pactl info | head -8
           if [[ "${{ matrix.app }}" != reaper ]]; then   # inside XORA itself
             df -h / | tail -1; sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
-            I=ghcr.io/hazemanx/xora-os-pc:preview; sudo podman pull -q $I
+            if [[ "$(uname -m)" == aarch64 ]]; then   # trial: the ARM translator, unpacked where the recipe would put it
+              E=~/.local/share/xora/windows/engine/wine-11.23; mkdir -p "$E" /tmp/hg; curl -fsSL "$(python3 -c 'import json;print(json.load(open("system_files/usr/share/xora/windows-recipes.json"))["engines"]["wine-11.23"]["aarch64"]["url"])')" -o /tmp/hg.tar; sha256sum /tmp/hg.tar; tar xf /tmp/hg.tar -C /tmp/hg
+              find /tmp/hg -name '*.deb' -printf '%s %f\n'; for d in $(find /tmp/hg -name '*.deb'); do dpkg-deb -I "$d" | grep -E '^ (Package|Depends)' | cut -c1-600; dpkg-deb -x "$d" /tmp/hx; done
+              cp -a /tmp/hx/usr/. "$E/"; du -sh "$E"; ls "$E" "$E/bin" "$E/lib" | head -50; find "$E" -iname '*fex*' -o -iname '*box64*' | head; rm -rf /tmp/hx /tmp/hg /tmp/hg.tar
+            fi
+            I=ghcr.io/hazemanx/xora-os-$([[ "$(uname -m)" == aarch64 ]] && echo arm || echo pc):preview; sudo podman pull -q $I
             chmod -R a+rwX out "$XDG_RUNTIME_DIR/pulse"; mkdir -p ~/box
             RUN="sudo podman run --rm --privileged --net host --pid host --user $(id -u):$(id -g) -e HOME=$HOME -e USER=runner -e DISPLAY=:9 -e XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR -e PULSE_SERVER=unix:$XDG_RUNTIME_DIR/pulse/native -e XORA=1 -e ENGINE=${{ matrix.engine }} -v $HOME:/var$HOME -v /tmp:/tmp -v $XDG_RUNTIME_DIR:$XDG_RUNTIME_DIR -v $PWD/system_files/usr/libexec/xora/windows-apps:/usr/libexec/xora/windows-apps:ro -v $PWD/system_files/usr/share/xora/windows-recipes.json:/usr/share/xora/windows-recipes.json:ro -v $PWD/system_files/usr/libexec/xora/speed:/usr/libexec/xora/speed:ro -v $PWD/system_files/usr/share/xora/speed-machines.json:/usr/share/xora/speed-machines.json:ro -w /var$PWD"
             printf 'FROM %s\nRUN dnf -y install xdotool ImageMagick sox pulseaudio-utils\nRUN useradd -M -u %s -d /home/runner runner\n' $I $(id -u) | sudo podman build -q -t localhost/t -
             I=localhost/t
           else RUN=; I=; fi
-          timeout 2100 $RUN $I bash tests/recipes/${{ matrix.app }}-try.sh out 2>&1 | tee out-result.txt; R=${PIPESTATUS[0]}; mv out-result.txt out/result.txt; exit "$R"
+          timeout 4500 $RUN $I bash tests/recipes/${{ matrix.app }}-try.sh out 2>&1 | tee out-result.txt; R=${PIPESTATUS[0]}; mv out-result.txt out/result.txt; exit "$R"
       - name: Keep the pictures where they can be read
         if: always()
         run: |

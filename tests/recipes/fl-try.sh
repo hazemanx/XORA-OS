@@ -18,6 +18,7 @@ stop() { pkill -f 'FL64.exe'; sleep 6; pkill -f msedgewebview2; sleep 3; }
 if [[ -z "${XORA:-}" ]]; then sudo mkdir -p /usr/libexec/xora /usr/share/xora; sudo cp system_files/usr/libexec/xora/windows-apps /usr/libexec/xora/; sudo cp system_files/usr/share/xora/windows-recipes.json /usr/share/xora/; fi
 pactl load-module module-null-sink sink_name=out > /dev/null; pactl set-default-sink out; pactl info | grep -E 'Server Name|Default Sink'
 
+[[ "$(uname -m)" == aarch64 ]] && { export PATH="$PATH"; E="$HERE/engine/wine-11.23"; ldd "$E/bin/wine" "$E"/lib/wine/aarch64-unix/ntdll.so | grep 'not found'; WINEPREFIX=/tmp/t WINEDEBUG=-all timeout 300 "$E/bin/wine" --version; }
 $W install; S=~/Downloads/$(basename "$(curl -fsSLo /tmp/fl.exe -w '%{url_effective}' https://support.image-line.com/redirect/flstudio_win_installer)"); mv /tmp/fl.exe "$S"; ls -l "$S"
 t=$SECONDS; timeout 900 $W open "$S" /S; say "installed in $((SECONDS-t)) s"
 L=~/.local/share/applications/xora-win-fl-studio-0.desktop; cat "$L"; $W status | cut -c1-600; du -sh "$HERE"/engine/* "$HERE"/apps/*
