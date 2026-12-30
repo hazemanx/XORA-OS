@@ -1,7 +1,7 @@
 aarch64, page size 4096, 4 cores
 {"ok": true, "message": "Windows Apps is ready. Double-click any .exe or .msi to open it."}
-{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 2608635904, "cost": "400 MB to download and 2.5 GB", "apps": []}
-note  engine installed in 41 s
+{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 2608631808, "cost": "400 MB to download and 2.5 GB", "apps": []}
+note  engine installed in 44 s
 ok    engine installs
 2.3G	/home/runner/.local/share/xora/windows/apps
 2.5G	/home/runner/.local/share/xora/windows/engine
@@ -15,10 +15,10 @@ total 16552
 -rw-r--r-- 1 runner runner 7028968 Dec 30 14:42 npp.8.9.9.Installer.x64.exe
 -rw-r--r-- 1 runner runner 7906415 Dec 30 14:42 npp.8.9.9.portable.zip
 {"ok": true, "kind": "installed", "id": "notepad", "apps": ["Notepad++"]}
-note  Notepad++ installed in 10 s
+note  Notepad++ installed in 12 s
 {"ok": true, "kind": "installed", "id": "7z2606", "apps": ["7-Zip File Manager"]}
-note  7-Zip (msi) installed in 14 s
-{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 2608635904, "cost": "400 MB to download and 2.5 GB", "apps": [{"name": "7-Zip File Manager", "programs": [{"name": "7-Zip File Manager", "exe": "C:\\Program Files\\7-Zip\\7zFM.exe", "args": ""}], "installed": 1798641786, "id": "7z2606", "size": 2420953088}, {"name": "Notepad++", "programs": [{"name": "Notepad++", "exe": "C:\\Program Files\\Notepad++\\notepad++.exe", "args": ""}], "installed": 1798641772, "id": "notepad", "size": 2433990656}]}
+note  7-Zip (msi) installed in 13 s
+{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 2608631808, "cost": "400 MB to download and 2.5 GB", "apps": [{"name": "7-Zip File Manager", "programs": [{"name": "7-Zip File Manager", "exe": "C:\\Program Files\\7-Zip\\7zFM.exe", "args": ""}], "installed": 1798641792, "id": "7z2606", "size": 2420953088}, {"name": "Notepad++", "programs": [{"name": "Notepad++", "exe": "C:\\Program Files\\Notepad++\\notepad++.exe", "args": ""}], "installed": 1798641779, "id": "notepad", "size": 2433990656}]}
 == /home/runner/.local/share/applications/xora-win-7z2606-0.desktop
 [Desktop Entry]
 Type=Application
@@ -46,16 +46,16 @@ WM_CLASS(STRING) = "notepad++.exe", "notepad++.exe"
 _NET_WM_NAME(UTF8_STRING) = "Z:\\home\\runner\\Documents\\note.txt - Notepad++ [Administrator]"
 start
 typed in a Windows app on aarch64ok    types and saves into the real Documents folder
-136000 C:\windows\system32\explorer.exe /desktop
-91364 /home/runner/.local/share/xora/windows/apps/notepad/pfx/drive_c/Program Files/Notepad++/notepad++.exe Z:\home\runner\Documents\note.tx
-20848 C:\windows\system32\winedevice.exe
-19096 C:\windows\system32\winedevice.exe
-18768 C:\windows\system32\plugplay.exe
-18448 /usr/bin/python3 /usr/libexec/xora/windows-apps run notepad 0 /home/runner/Documents/note.txt
-16552 C:\windows\system32\lsass.exe
-15540 /home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
+136060 C:\windows\system32\explorer.exe /desktop
+91988 /home/runner/.local/share/xora/windows/apps/notepad/pfx/drive_c/Program Files/Notepad++/notepad++.exe Z:\home\runner\Documents\note.tx
+20856 C:\windows\system32\winedevice.exe
+19092 C:\windows\system32\winedevice.exe
+18764 C:\windows\system32\plugplay.exe
+18456 /usr/bin/python3 /usr/libexec/xora/windows-apps run notepad 0 /home/runner/Documents/note.txt
+16544 C:\windows\system32\lsass.exe
+15508 /home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
                total        used        free      shared  buff/cache   available
-Mem:           15941        1231        3061          51       11957       14710
+Mem:           15941        1225        3083          49       11938       14716
 Swap:           3071           0        3071
 {"ok": true, "code": 0}
 ok    nothing runs after the app is closed
