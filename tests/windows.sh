@@ -6,12 +6,15 @@ set -uo pipefail
 W=system_files/usr/libexec/xora/windows-apps; OUT="${1:-win}"; mkdir -p "${OUT}" "$HOME/Documents" "$HOME/Downloads"
 BAD=0; ok() { echo "ok    $*"; }; bad() { echo "FAIL  $*"; BAD=1; }
 shot() { xdotool mousemove 1279 799; import -window root "${OUT}/$1.png" 2>/dev/null; }
-sudo mkdir -p /usr/libexec/xora; sudo cp "$W" /usr/libexec/xora/
+sudo mkdir -p /usr/libexec/xora /usr/share/xora; sudo cp "$W" /usr/libexec/xora/; sudo cp system_files/usr/share/xora/windows-recipes.json /usr/share/xora/
 W=/usr/libexec/xora/windows-apps
 echo "$(uname -m), page size $(getconf PAGESIZE), $(nproc) cores"
 t=$SECONDS; $W install; $W status; echo "note  engine installed in $((SECONDS - t)) s"
 $W status | grep -q '"installed": true' && ok "engine installs" || { bad "engine"; tail -40 ~/.local/share/xora/windows/apps/portable/last-run.log; exit 1; }
 du -sh ~/.local/share/xora/windows/* ~/.local/share/xora/windows/engine/* ~/.local/share/xora/windows/engine/umu/* 2>/dev/null
+if [[ "$(uname -m)" == aarch64 ]]; then   # one translator, and which .NET and web parts it wants
+    ls ~/.local/share/xora/windows/engine; [[ "$(ls ~/.local/share/xora/windows/engine | grep -vc '^ready')" == 1 ]] && ok "one translator on ARM" || bad "more than one translator"
+fi
 V=8.9.9
 cd ~/Downloads
 curl -fsSLO "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v${NPP:-$V}/npp.${NPP:-$V}.Installer.x64.exe"
@@ -44,6 +47,14 @@ mkdir -p ~/Downloads/p && (cd ~/Downloads/p && unzip -qo ../npp.*.portable.zip);
 $W open ~/Downloads/p/notepad++.exe & for _ in $(seq 60); do xdotool search --name 'Notepad\+\+' > /dev/null 2>&1 && break; sleep 1; done
 sleep 10; shot 3-portable-32bit; xdotool search --name 'Notepad\+\+' > /dev/null && ok "opens a 32-bit portable app" || bad "32-bit portable app"
 xdotool key alt+F4; wait
+# Apps made with Microsoft's .NET need parts of their own.
+cat > /tmp/h.cs <<'C'
+using System; using System.Windows.Forms;
+class H { [STAThread] static void Main() { Application.Run(new Form { Text = "XORA dotnet " + (IntPtr.Size * 8), Width = 500, Height = 300 }); } }
+C
+for a in x64:64 x86:32; do mcs -target:winexe -platform:${a%:*} -r:System.Windows.Forms.dll -r:System.Drawing.dll -out:$HOME/Downloads/net-${a%:*}.exe /tmp/h.cs; $W open ~/Downloads/net-${a%:*}.exe & J=$!
+    for _ in $(seq 60); do xdotool search --onlyvisible --name "XORA dotnet ${a#*:}" > /dev/null 2>&1 && break; sleep 1; done; xdotool search --onlyvisible --name "XORA dotnet ${a#*:}" > /dev/null && ok "opens a ${a#*:}-bit .NET app" || bad "${a#*:}-bit .NET app"
+    xdotool key alt+F4; sleep 2; pkill -f "net-${a%:*}.exe"; wait $J; done
 echo not-an-app > ~/Downloads/bad.exe; $W open ~/Downloads/bad.exe | grep -q "Not a Windows app" && ok "refuses a broken file" || bad "opened junk"
 $W remove "$BOX"; [[ -f ~/Documents/note.txt && ! -e ~/.local/share/xora/windows/apps/$BOX ]] && ok "removing an app leaves documents alone" || bad "remove"
 exit $BAD
