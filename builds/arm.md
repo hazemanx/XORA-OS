@@ -1,12 +1,12 @@
-# ARM build 36: passed
+# ARM build 37: passed
 
-2026-12-30 01:59 UTC, version `addcf2e`, compared with build 33 (`a5d0615`), the last one that passed.
+2026-12-30 13:01 UTC, version `fcb7586`, compared with build 36 (`addcf2e`), the last one that passed.
 
 Nothing unusual.
 
 | | Now | Last good | Change | Usual (middle of the last 5) |
 |---|---|---|---|---|
-| Installed size | 4,649 MB | 4,700 MB | -51 MB | 4,686 MB |
+| Installed size | 4,650 MB | 4,649 MB | +1 MB | 4,658 MB |
 
 Power use isn't measured: that needs a real computer. Changes without an arrow are normal wobble of the test computer.
 
