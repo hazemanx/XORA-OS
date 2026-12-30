@@ -1,9 +1,9 @@
-   2400 fixme:dxgi:d3d11_swapchain_GetDesc Ignoring ScanlineOrdering and Scaling.
-   1989 fixme:dxgi:d3d11_swapchain_Present1 Ignored present parameters 000000000014F498.
-    313 fixme:dxgi:d3d11_swapchain_Present1 Ignored present parameters 000000000014E1B8.
-    136 fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
-     53 fixme:dxgi:dxgi_surface_GetDC iface 000000BEAA054840, discard 0, hdc 000000BEA9F09398 semi-stub!
-     53 fixme:d3d11:d3d11_multithread_SetMultithreadProtected iface 000000BEA9F14BA8, enable 0x1 stub!
+   2170 fixme:dxgi:d3d11_swapchain_GetDesc Ignoring ScanlineOrdering and Scaling.
+   1741 fixme:dxgi:d3d11_swapchain_Present1 Ignored present parameters 000000000014F498.
+    334 fixme:dxgi:d3d11_swapchain_Present1 Ignored present parameters 000000000014E1B8.
+    139 fixme:thread:NtSetInformationThread ThreadPowerThrottling stub!
+     49 fixme:dxgi:dxgi_surface_GetDC iface 000000658A9BBE20, discard 0, hdc 000000658A871708 semi-stub!
+     49 fixme:d3d11:d3d11_multithread_SetMultithreadProtected iface 000000658A87CF18, enable 0x1 stub!
      48 fixme:thread:NtSetInformationThread info class 24 not supported yet
      39 fixme:win:create_window_handle DPI context 0x22 not implemented
      27 fixme:file:CopyFileExW cancel_ptr is not supported
@@ -16,9 +16,9 @@
      14 fixme:advapi:SetEntriesInAclW unhandled access mode 4
      12 fixme:ntdll:NtQuerySystemInformation info_class SYSTEM_PERFORMANCE_INFORMATION
      12 fixme:dbghelp:elf_search_auxv can't find symbol in module
-     12 fixme:d3d11:d3d11_device_CheckFormatSupport iface 000000EEB3AAF490, format 28, format_support 000000EEB342DAD8 partial-stub!
-     12 fixme:d3d11:d3d11_device_CheckFormatSupport iface 000000277F561B80, format 28, format_support 000000277EEDDAD8 partial-stub!
-     12 fixme:d3d11:d3d11_device_CheckFormatSupport iface 000000207EB5EBE0, format 28, format_support 000000207E4DDAD8 partial-stub!
+     12 fixme:d3d11:d3d11_device_CheckFormatSupport iface 000000A33035EEA0, format 28, format_support 000000A32FCDDAD8 partial-stub!
+     12 fixme:d3d11:d3d11_device_CheckFormatSupport iface 00000072857A1B80, format 28, format_support 000000728511DAD8 partial-stub!
+     12 fixme:d3d11:d3d11_device_CheckFormatSupport iface 0000006543621B80, format 28, format_support 0000006542F9DAD8 partial-stub!
      12 fixme:avrt:AvSetMmThreadPriority (0000000012345678)->(2) stub
      11 err:winediag:wined3d_dll_init Using the Vulkan renderer.
      10 fixme:seh:WerRegisterCustomMetadata (L"OfficialBuild", L"1") stub
@@ -26,15 +26,15 @@
      10 fixme:ntdll:EtwRegisterTraceGuidsW   register trace class {00000000-0000-0000-0000-000000000000}
       9 fixme:seh:WerRegisterCustomMetadata (L"WV_V", L"12.4.5") stub
       9 fixme:seh:WerRegisterCustomMetadata (L"WV", L"Ableton Live 12 Trial.exe") stub
-      9 fixme:ntdll:EtwEventSetInformation (deadbeef, 2, 00006F4025F967B3, 26) stub
+      9 fixme:ntdll:EtwEventSetInformation (deadbeef, 2, 00006FD25D0267B3, 26) stub
       9 fixme:heap:RtlSetHeapInformation HEAP_INFORMATION_CLASS 1 not implemented!
       9 fixme:combase:RoGetActivationFactory (L"Windows.Security.Authentication.Web.Core.WebAuthenticationCoreManager", {6aca7c92-a581-4479-9c10-752eff44fd34}
       9 err:combase:RoGetActivationFactory Failed to find library for L"Windows.Security.Authentication.Web.Core.WebAuthenticationCoreManager"
-      8 fixme:d3d11:d3d11_device_CheckFormatSupport iface 000000EEB3AAF490, format 87, format_support 000000EEB342DAD8 partial-stub!
-      8 fixme:d3d11:d3d11_device_CheckFormatSupport iface 000000277F561B80, format 87, format_support 000000277EEDDAD8 partial-stub!
-      8 fixme:d3d11:d3d11_device_CheckFormatSupport iface 000000207EB5EBE0, format 87, format_support 000000207E4DDAD8 partial-stub!
+      8 fixme:d3d11:d3d11_device_CheckFormatSupport iface 000000A33035EEA0, format 87, format_support 000000A32FCDDAD8 partial-stub!
+      8 fixme:d3d11:d3d11_device_CheckFormatSupport iface 00000072857A1B80, format 87, format_support 000000728511DAD8 partial-stub!
+      8 fixme:d3d11:d3d11_device_CheckFormatSupport iface 0000006543621B80, format 87, format_support 0000006542F9DAD8 partial-stub!
       7 fixme:process:validate_proc_thread_attribute Unhandled attribute 26
       7 fixme:process:create_nt_process Unsupported attribute 0x2000e.
-      7 fixme:process:GetProcessMitigationPolicy (FFFFFFFFFFFFFFFF, 5, 00007FF733474DB0, 16): stub
+      7 fixme:process:GetProcessMitigationPolicy (FFFFFFFFFFFFFFFF, 5, 00007FF6C1FD4DB0, 16): stub
       7 fixme:ntdll:NtFilterToken flags 0x1 unsupported
       6 fixme:virtual:prefetch_memory (process=0xffffffffffffffff,flags=0) NtSetInformationVirtualMemory(VmPrefetchInformation) partial stub
