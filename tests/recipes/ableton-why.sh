@@ -65,28 +65,14 @@ try() { # name song env...
 DR="$(find "$C" -name 'Drums Lesson.als' | head -1)"; SU="$(ls "$(find "$C" -type d -path '*Lessons/Demo Songs' | head -1)"/*Suite*.als | head -1)"
 V=(WINE_D3D_CONFIG=renderer=vulkan); G=("${V[@]}" "WINEDLLOVERRIDES=$CPP")
 if [[ "$(uname -m)" == aarch64 ]]; then
-  export TRY=12
-  look() { sleep 1; }
-  LOOK=1 try waits "$DR" "${V[@]}" WINEDEBUG=+timestamp,+sync,+seh,+threadname,+loaddll; L="$HERE/apps/$B/last-run.log"; ls -l "$L"
-  python3 - "$L" > "$OUT/waits.txt" <<'X'
-import re,sys,collections
-last=collections.defaultdict(lambda: collections.deque(maxlen=14)); name={}; n=0
-for l in open(sys.argv[1],errors="replace"):
-    n+=1; m=re.match(r"([\d.]+):([0-9a-f]{4}):(\S+)",l)
-    if not m: continue
-    if "RtlUnwind" in l or "dispatch_exception r" in l or "cxx_function_descr" in l: continue
-    last[m[2]].append(l.rstrip()[:230])
-    if "threadname" in l or "NAME_THREAD" in l: name[m[2]]=l.rstrip()[:160]
-print(n,"lines")
-for t,q in sorted(last.items(), key=lambda x: x[1][-1]): print("\n##",t,name.get(t,"")); print("\n".join(q))
-X
-  try onecore "$DR" "${V[@]}" XORA_PIN=1 & J1=$!; for i in $(seq 40); do sleep 1; for p in $(pgrep -f 'Program.Ableton Live'); do taskset -acp 0 "$p" > /dev/null 2>&1; done; done; wait $J1
-  try nomulti "$DR" "${V[@]}" FEX_MULTIBLOCK=0
-  try maxinst "$DR" "${V[@]}" FEX_MULTIBLOCK=0 FEX_MAXINST=1
-  try order "$DR" "${V[@]}" FEX_VECTORTSOENABLED=1 FEX_MEMCPYSETTSOENABLED=1 FEX_HALFBARRIERTSOENABLED=1 FEX_STRICTINPROCESSSPLITLOCKS=1
-  try noavx "$DR" "${V[@]}" FEX_HOSTFEATURES=disableavx
-  try fastmath "$DR" "${V[@]}" FEX_X87REDUCEDPRECISION=1
-  cpp; try cpp "$DR" "${G[@]}"
+  export TRY=14; look() { :; }
+  echo "=== web viewer before"; find "$C" -iname '*webview2*' | head; ls "$C/Program Files (x86)/Microsoft" "$C/Program Files/Microsoft" 2>&1 | head
+  cpp; try before "$DR" "${G[@]}"
+  curl -fsSLo /tmp/wv.exe 'https://go.microsoft.com/fwlink/p/?LinkId=2124703'; ls -l /tmp/wv.exe
+  WINEDLLOVERRIDES="$CPP" T=500 w /tmp/wv.exe /silent /install; echo "web viewer setup said $?"
+  find "$C" -iname 'msedgewebview2.exe' -exec ls -l {} \; | cut -c1-200; du -sh "$C/Program Files (x86)/Microsoft" 2>/dev/null
+  try after "$DR" "${G[@]}"; ps -eo args | grep -i webview | grep -v grep | head -3 | cut -c1-120
+  try after-suite "$SU" "${G[@]}"
   exit 0
 fi
 cpp
