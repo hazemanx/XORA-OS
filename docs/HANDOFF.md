@@ -425,6 +425,21 @@ real AirDrop study (OpenDrop) with a lawyer's check.
   - "Serious program error" is Wine's msvcp140 lacking a function: remove Wine's C++
     DLLs, run vc_redist x86 and x64 with /repair (not /install), override native.
     With that and Vulkan, plain Wine on PC opens and plays the Suite demo song.
+- **Saved translation (ARM, T 2026-12-30):** `FEX_DISKCACHE=1`, set by
+  `windows-apps`, 512 MB at most per app, in the app's own box (AppData/Local/
+  fex-emu), gone with the app, marked CACHEDIR.TAG so backups skip it.
+  - FEX compares the app's code (128-bit) and keeps chips and settings apart, but
+    never checks the saved file itself (`crc = 0, // todo`): damaged, FL Studio
+    didn't open at all. So XORA seals it (`saved-work.json`: size + SHA-256) when
+    the app is closed, checks before opening, and throws it away if the seal is
+    missing (crash, power cut), wrong, or from another translator. 375 MB takes
+    about 0.25 s. `FEX_DISKCACHEVALIDATION` is a debug mode, not a safety switch.
+  - FL Studio: window 13.6 s fresh, 10.7 s saved; processor time in the first
+    half minute 43 s, now 28 to 32 s. Long export unchanged. 308 MB for FL.
+    Tests: `tests/recipes/fl-safe.sh`, `fl-cache.sh`, one line in windows.sh.
+  - Later: storage. Ideas: a total limit, oldest first, compress when idle.
+- Ableton's Max freeze isn't the missing WebView2 either (installed on ARM with
+  its own setup, still freezes).
 - ARM build 52764089351 and the PC test 52772380013 passed with this.
 
 ## FL Studio on ARM (2026-12-30)
