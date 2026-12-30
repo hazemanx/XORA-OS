@@ -8,18 +8,16 @@ look() { ps -eo pid,ppid,stat,etimes,args | grep -E '\.exe|wineserver|windows-ap
 mkdir -p ~/Downloads ~/Music; pactl load-module module-null-sink sink_name=out > /dev/null; pactl set-default-sink out
 $W install | tail -1; curl -fsSLo ~/Downloads/fl.exe https://support.image-line.com/redirect/flstudio_win_installer; timeout 1500 $W open ~/Downloads/fl.exe /S; sleep 40; say "after installing"; look
 F="$(find "$HERE/apps/fl-studio/drive_c/Program Files/Image-Line" -name FL64.exe | head -1)"; D="$(find "$(dirname "$F")/Data/Demo projects" -name '*Harmless Galactic.flp' | head -1)"
-for how in close kill close kill close; do
-    $W run fl-studio 0 > /dev/null 2>&1 & J=$!; sleep 50
-    if [[ $how == kill ]]; then pkill -f 'FL64.exe'; else
-        xdotool windowfocus "$(xdotool search --onlyvisible --name 'Welcome to FL' | head -1)"; xdotool key Escape; sleep 2; xdotool windowfocus "$(main)"; xdotool key --clearmodifiers alt+F4; sleep 4; for _ in 1 2 3 4 5 6; do pgrep -f FL64.exe > /dev/null || break; xdotool key --clearmodifiers n; sleep 3; done; fi
-    t=$SECONDS; for _ in $(seq 30); do pgrep -f 'wineserver|\.exe' > /dev/null || break; sleep 2; done
-    if pgrep -f 'wineserver|\.exe' > /dev/null; then say "FAIL $how: still there after 60 s"; look; kill -0 $J && say "XORA's helper is still waiting"; pkill -f wineserver; sleep 3; else say "ok $how: all gone after $((SECONDS-t)) s"; fi
-done
-for v in 1 0; do cp "$D" ~/Music/s$v.flp; chmod u+w ~/Music/s$v.flp; FEX_X87REDUCEDPRECISION=$v timeout -s TERM $((v ? 200 : 900)) $W run fl-studio 0 /R /Ewav "$HOME/Music/s$v.flp" > /dev/null 2>&1; pkill -f FL64.exe; sleep 8; ls -l ~/Music/s$v.wav; done
+# The big song, with the setting on (whole song) and off (as far as it gets), and what stays behind each time.
+for v in 1 0; do cp "$D" ~/Music/s$v.flp; chmod u+w ~/Music/s$v.flp; t=$SECONDS
+    FEX_X87REDUCEDPRECISION=$v $W run fl-studio 0 /R /Ewav "$HOME/Music/s$v.flp" > /dev/null 2>&1 & J=$!
+    for m in $(seq $((v ? 28 : 24))); do sleep 30; kill -0 $J 2>/dev/null || break; (( m % 4 == 1 )) && { import -window root "$OUT/s$v-$m.png"; say "$v: $(stat -c %s ~/Music/s$v.wav 2>/dev/null) bytes"; }; done
+    kill -0 $J 2>/dev/null && { say "$v: stopping it"; cp ~/Music/s$v.wav /tmp/s$v.wav; kill $J; } || { say "$v: done by itself after $((SECONDS-t)) s"; cp ~/Music/s$v.wav /tmp/s$v.wav; }
+    for _ in $(seq 15); do pgrep -f 'wineserver|\.exe' > /dev/null || break; sleep 2; done; pgrep -f 'wineserver|\.exe' > /dev/null && { say "FAIL left behind"; look; pkill -f FL64.exe; pkill -f wineserver; sleep 5; } || say "ok nothing left behind"; ls -l /tmp/s$v.wav; done
 python3 - <<'P'
 import os,array,math,struct
 def rd(v):
-    b=open(os.path.expanduser(f"~/Music/s{v}.wav"),"rb").read(); i=b.find(b"data"); f=struct.unpack("<HHIIHH",b[20:36]); a=array.array({16:"h",32:"f"}[f[5]]); raw=b[i+8:]; a.frombytes(raw[:len(raw)//a.itemsize*a.itemsize]); return f,a
+    b=open(f"/tmp/s{v}.wav","rb").read(); i=b.find(b"data"); f=struct.unpack("<HHIIHH",b[20:36]); a=array.array({16:"h",32:"f"}[f[5]]); raw=b[i+8:]; a.frombytes(raw[:len(raw)//a.itemsize*a.itemsize]); return f,a
 f,a=rd(1); g,b=rd(0); print(f,g,len(a),len(b)); n=min(len(a),len(b)); sec=f[1]*f[2]
 for s in range(0,n//sec+1):
     x,y=a[s*sec:(s+1)*sec],b[s*sec:min((s+1)*sec,n)]; m=min(len(x),len(y))
