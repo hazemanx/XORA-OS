@@ -1,7 +1,7 @@
 4096
 7.0.0-1020-azure
 total 2588
-drwxr-xr-x 2 runner runner   4096 Dec 30 03:19 .
+drwxr-xr-x 2 runner runner   4096 Dec 30 03:36 .
 drwxr-xr-x 6 runner runner   4096 Dec 20 15:09 ..
 -rwxr-xr-x 1 runner runner   8187 Dec 20 15:08 function_grep.pl
 lrwxrwxrwx 1 runner runner      4 Dec 20 15:08 msidb -> wine
@@ -37,9 +37,9 @@ wow64.dll
 wow64win.dll
 wowbox64.dll
 xtajit64.dll
-03:23:36 1-boot: exit 0 in 16 s
-[BOX64] WowBox64 arm64 v0.4.4 (Hangover 12.0-rc3) with Dynarec built on Dec 20 2026 15:07:36
-[BOX64] Dynarec for ARM64, with extension: ASIMD AES CRC32 PMULL ATOMICS SHA1 SHA2 USCAT FLAGM2 FRINT
+03:40:11 1-boot: exit 0 in 18 s
+00d0:fixme:msg:pack_message msg 14 (WM_ERASEBKGND) not supported yet
+starting FEX (Hangover 12.0-rc3) based libwow64fex.dll
 wine: failed to start L"\\??\\C:\\windows\\sysarm32\\rundll32.exe": c0000135
 002c:err:setupapi:do_file_copyW Unsupported style(s) 0x10
 00f4:err:ntoskrnl:ZwLoadDriver failed to create driver L"\\Registry\\Machine\\System\\CurrentControlSet\\Services\\winebth": c00000e5
@@ -50,140 +50,182 @@ wine: failed to start L"\\??\\C:\\windows\\sysarm32\\rundll32.exe": c0000135
 002c:err:setupapi:do_file_copyW Unsupported style(s) 0x10
 011c:err:setupapi:do_file_copyW Unsupported style(s) 0x10
 0148:err:wineboot:process_run_key Error running cmd L"C:\\windows\\system32\\winemenubuilder.exe -a -r" (126).
-     15 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
-     15 C:\windows\system32\services.exe
-     15 C:\windows\system32\explorer.exe /desktop
-     15 C:\windows\system32\winedevice.exe
-      4 C:\windows\system32\svchost.exe -k LocalServiceNetworkRestricted
-      4 C:\windows\system32\plugplay.exe
+     18 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
+     17 C:\windows\system32\services.exe
+     17 C:\windows\system32\explorer.exe /desktop
+     17 C:\windows\system32\winedevice.exe
+      6 C:\windows\system32\svchost.exe -k LocalServiceNetworkRestricted
+      6 C:\windows\system32\plugplay.exe
       0 C:\windows\system32\winedevice.exe
       0 C:\windows\system32\services.exe
       0 C:\windows\system32\winedevice.exe
-03:23:36 2-arm-cmd: exit 0 in 0 s
+03:40:12 2-arm-cmd: exit 0 in 0 s
 
 Microsoft Windows 10.0.19045
 libarm64ecfex.dll
 libwow64fex.dll
 xtajit64.dll
--rw-r--r-- 1 runner runner 1655627 Dec 30 03:23 /tmp/7z.exe
-03:23:37 3-7zip: exit 0 in 1 s
-018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\user32.dll" at 00006F928D780000: builtin
-018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\cryptbase.dll" at 00006F928E9C0000: builtin
-018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\rpcrt4.dll" at 00006F928FB40000: builtin
-018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\combase.dll" at 00006F928B1B0000: builtin
-018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\coml2.dll" at 00006F928B070000: builtin
-018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ole32.dll" at 00006F928B4D0000: builtin
-018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\shcore.dll" at 00006F928BB10000: builtin
-018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\shlwapi.dll" at 00006F928BC30000: builtin
-018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\SHELL32.dll" at 00006F928BE90000: builtin
-018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\imm32.dll" at 00006F928D000000: builtin
-018c:trace:loaddll:build_module Loaded L"c:\\windows\\system32\\winex11.drv" at 00006F928CF10000: builtin
-018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\uxtheme.dll" at 00006F928A770000: builtin
+-rw-r--r-- 1 runner runner 1655627 Dec 30 03:40 /tmp/7z.exe
+03:40:12 3-7zip: exit 0 in 0 s
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\user32.dll" at 00006F2514910000: builtin
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\cryptbase.dll" at 00006F2515B50000: builtin
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\rpcrt4.dll" at 00006F2516CD0000: builtin
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\combase.dll" at 00006F2512340000: builtin
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\coml2.dll" at 00006F2512200000: builtin
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ole32.dll" at 00006F2512660000: builtin
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\shcore.dll" at 00006F2512CA0000: builtin
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\shlwapi.dll" at 00006F2512DC0000: builtin
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\SHELL32.dll" at 00006F2513020000: builtin
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\imm32.dll" at 00006F2514190000: builtin
+018c:trace:loaddll:build_module Loaded L"c:\\windows\\system32\\winex11.drv" at 00006F25140A0000: builtin
+018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\uxtheme.dll" at 00006F2511900000: builtin
 /home/runner/look/drive_c/Program Files/7-Zip/7z.exe
-03:24:09 4-x64: exit 0 in 32 s
+03:40:46 4-x64: exit 0 in 34 s
 
                        Compressing  |                  Decompressing
 Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
          KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
 
-22:       3814   100   3713   3710  |      82628   100   7074   7055
-23:       3574   100   3657   3642  |      80626   100   6972   6979
-24:       3326   100   3580   3576  |      78053   100   6876   6852
-25:       3184   100   3643   3636  |      75163   100   6672   6690
+22:       3592   100   3499   3495  |      81364    99   6987   6947
+23:       3417   100   3490   3482  |      78338    99   6833   6781
+24:       3253   100   3495   3498  |      75952   100   6674   6668
+25:       3024   100   3458   3453  |      72678   100   6465   6469
 ----------------------------------  | ------------------------------
-Avr:      3474   100   3648   3641  |      79118   100   6899   6894
-Tot:             100   5273   5268
-2853
- 147 193292     45 /tmp/fl.exe /S
- 6.0 15416     100 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
- 1.0 56136      85 C:\windows\system32\winedevice.exe
- 0.1 42068      45 C:\windows\system32\explorer.exe /desktop
-3174
- 134 395052     90 /tmp/fl.exe /S
-11.5 15416     145 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
- 1.2 56136     130 C:\windows\system32\winedevice.exe
- 0.0 42068      90 C:\windows\system32\explorer.exe /desktop
-4327
- 149 484192    135 /tmp/fl.exe /S
-11.6 15416     190 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
- 1.2 54108     175 C:\windows\system32\winedevice.exe
- 0.0 40664     135 C:\windows\system32\explorer.exe /desktop
+Avr:      3322   100   3486   3482  |      77083   100   6740   6716
+Tot:             100   5113   5099
+2468
+51.8 75640      30 /tmp/fl.exe /S
+ 2.6 16340      94 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
+ 0.7 56256      76 C:\windows\system32\winedevice.exe
+2783
+ 103 76260      60 /tmp/fl.exe /S
+ 5.0 16340     124 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
+ 0.9 56256     106 C:\windows\system32\winedevice.exe
+2923
+ 115 75848      90 /tmp/fl.exe /S
+ 7.7 16340     154 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
+ 1.1 56256     136 C:\windows\system32\winedevice.exe
+3069
+ 120 75048     120 /tmp/fl.exe /S
+ 9.8 16340     184 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
+ 1.2 56256     167 C:\windows\system32\winedevice.exe
+3604
+ 128 82424     150 /tmp/fl.exe /S
+10.6 16340     214 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
+ 1.3 56256     197 C:\windows\system32\winedevice.exe
+3951
+ 132 75460     180 /tmp/fl.exe /S
+11.4 16340     245 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
+ 1.3 56256     227 C:\windows\system32\winedevice.exe
+4619
+ 129 75204     211 /tmp/fl.exe /S
+99.3 410124      7 C:\users\runner\AppData\Local\Temp\MicrosoftEdgeWebView2RuntimeInstallerX64.exe /silent /install
+10.8 16340     275 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
 4816
- 116 490840    180 /tmp/fl.exe /S
-30.1 261312     36 C:\users\runner\AppData\Local\Temp\MicrosoftEdgeWebView2RuntimeInstallerX64.exe /silent /install
- 9.6 17464     235 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
- 1.1 54084     220 C:\windows\system32\winedevice.exe
+ 113 75212     241 /tmp/fl.exe /S
+27.9 239272     38 C:\users\runner\AppData\Local\Temp\MicrosoftEdgeWebView2RuntimeInstallerX64.exe /silent /install
+ 9.8 16340     305 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
 4816
-93.3 490840    225 /tmp/fl.exe /S
-13.5 261312     81 C:\users\runner\AppData\Local\Temp\MicrosoftEdgeWebView2RuntimeInstallerX64.exe /silent /install
- 8.1 17464     281 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
- 1.0 54084     265 C:\windows\system32\winedevice.exe
-5481
-86.1 249456      9 C:\Program Files (x86)\Microsoft\EdgeUpdate\Install\{ACA606FE-C3DD-4D77-88C5-46B209ABD104}\EDGEMITMP_892A5.tmp\
-77.7 490544    271 /tmp/fl.exe /S
-10.5 105076     33 C:\Program Files (x86)\Microsoft\EdgeUpdate\MicrosoftEdgeUpdate.exe /handoff appguid={F3017226-FE2A-4295-8BDF-0
- 8.7 261300    127 C:\users\runner\AppData\Local\Temp\MicrosoftEdgeWebView2RuntimeInstallerX64.exe /silent /install
-5374
-96.6 122012     10 C:\users\runner\AppData\Local\Temp\{A9BFE6C7-487B-4947-8F2C-F88873382257}\.cr\VC_redist.x64.exe -burn.clean.roo
-67.2 493288    316 /tmp/fl.exe /S
-13.7 136060     12 C:\users\runner\AppData\Local\Temp\is-A2ZWUB8U1M.tmp\FL Cloud Plugins Installer.tmp /SL5=$C0040,31626987,893952
- 6.5 17576     371 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
-5374
-99.3 122012     55 C:\users\runner\AppData\Local\Temp\{A9BFE6C7-487B-4947-8F2C-F88873382257}\.cr\VC_redist.x64.exe -burn.clean.roo
-58.8 493288    361 /tmp/fl.exe /S
- 5.8 17576     416 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
- 3.0 136060     57 C:\users\runner\AppData\Local\Temp\is-A2ZWUB8U1M.tmp\FL Cloud Plugins Installer.tmp /SL5=$C0040,31626987,893952
-5374
-99.6 122012    100 C:\users\runner\AppData\Local\Temp\{A9BFE6C7-487B-4947-8F2C-F88873382257}\.cr\VC_redist.x64.exe -burn.clean.roo
-52.3 493288    406 /tmp/fl.exe /S
- 5.2 17576     461 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
- 1.6 136060    103 C:\users\runner\AppData\Local\Temp\is-A2ZWUB8U1M.tmp\FL Cloud Plugins Installer.tmp /SL5=$C0040,31626987,893952
-5374
-99.7 122012    146 C:\users\runner\AppData\Local\Temp\{A9BFE6C7-487B-4947-8F2C-F88873382257}\.cr\VC_redist.x64.exe -burn.clean.roo
-47.1 493288    451 /tmp/fl.exe /S
- 4.7 17576     506 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
- 1.1 136060    148 C:\users\runner\AppData\Local\Temp\is-A2ZWUB8U1M.tmp\FL Cloud Plugins Installer.tmp /SL5=$C0040,31626987,893952
-5374
-99.8 122012    191 C:\users\runner\AppData\Local\Temp\{A9BFE6C7-487B-4947-8F2C-F88873382257}\.cr\VC_redist.x64.exe -burn.clean.roo
-42.8 493288    496 /tmp/fl.exe /S
- 4.4 17576     551 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
- 0.9 136060    193 C:\users\runner\AppData\Local\Temp\is-A2ZWUB8U1M.tmp\FL Cloud Plugins Installer.tmp /SL5=$C0040,31626987,893952
-5374
-99.8 122012    236 C:\users\runner\AppData\Local\Temp\{A9BFE6C7-487B-4947-8F2C-F88873382257}\.cr\VC_redist.x64.exe -burn.clean.roo
-39.2 493288    541 /tmp/fl.exe /S
- 4.0 17576     596 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
- 0.7 53844     581 C:\windows\system32\winedevice.exe
-03:34:15 5-fl: exit 124 in 600 s
-031c:fixme:sfc:SRSetRestorePointW 00A2F4D0 00A2F6E0
-031c:trace:process:ExpandEnvironmentStringsW (L"C:\\ProgramData\\Package Cache\\" 012ABBF8 64)
-031c:trace:process:ExpandEnvironmentStringsW (L"C:\\ProgramData\\Package Cache\\" 012ABBF8 64)
-031c:trace:process:ExpandEnvironmentStringsW (L"C:\\ProgramData\\Package Cache\\" 012ABBF8 64)
-031c:trace:process:ExpandEnvironmentStringsW (L"C:\\ProgramData\\Package Cache\\" 012ABBF8 64)
-031c:trace:process:ExpandEnvironmentStringsW (L"C:\\users\\runner\\AppData\\Local\\Temp\\{75137137-3277-4653-A1CC-BA0E73B0A2DD}\\.be\\VC_redist.x64.exe" 012ABBF8 64)
-031c:trace:process:ExpandEnvironmentStringsW (L"C:\\users\\runner\\AppData\\Local\\Temp\\{75137137-3277-4653-A1CC-BA0E73B0A2DD}\\.be\\VC_redist.x64.exe" 00A67AA8 96)
-031c:trace:process:ExpandEnvironmentStringsW (L"C:\\ProgramData\\Package Cache\\{c649ede4-f16a-4486-a117-dcc2f2a35165}\\VC_redist.x64.exe" 012ABBF8 64)
-031c:trace:process:ExpandEnvironmentStringsW (L"C:\\ProgramData\\Package Cache\\{c649ede4-f16a-4486-a117-dcc2f2a35165}\\VC_redist.x64.exe" 012F9AF8 86)
-031c:trace:process:ExpandEnvironmentStringsW (L"C:\\ProgramData\\Package Cache\\{c649ede4-f16a-4486-a117-dcc2f2a35165}\\VC_redist.x64.exe" 012ABBF8 64)
-031c:trace:process:ExpandEnvironmentStringsW (L"C:\\ProgramData\\Package Cache\\{c649ede4-f16a-4486-a117-dcc2f2a35165}\\VC_redist.x64.exe" 012F9AF8 86)
-031c:trace:process:ExpandEnvironmentStringsW (L"C:\\Program Files (x86)\\Microsoft\\EdgeWebView" 012ABBF8 64)
-      4 0170:err:combase:RoGetActivationFactory Failed to find library for L"Windows.System.UserProfile.AssignedAccessSettings"
+ 100 75224     271 /tmp/fl.exe /S
+15.5 239272     68 C:\users\runner\AppData\Local\Temp\MicrosoftEdgeWebView2RuntimeInstallerX64.exe /silent /install
+ 8.9 16340     335 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
+4816
+90.8 75232     301 /tmp/fl.exe /S
+10.7 239272     98 C:\users\runner\AppData\Local\Temp\MicrosoftEdgeWebView2RuntimeInstallerX64.exe /silent /install
+ 8.2 16360     365 /var/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/../../bin/wineserver
+5697
+82.5 75188     331 /tmp/fl.exe /S
+75.6 258892     11 C:\Program Files (x86)\Microsoft\EdgeUpdate\Install\{749FBCAC-D420-49BD-B7BD-521989A32747}\EDGEMITMP_223FB.tmp\
+ 9.6 66428      35 C:\Program Files (x86)\Microsoft\EdgeUpdate\MicrosoftEdgeUpdate.exe /handoff appguid={F3017226-FE2A-4295-8BDF-0
+5305
+76.1 74888     361 /tmp/fl.exe /S
+50.0 29628       0 C:\windows\system32\regsvr32.exe /s C:\Program Files\Image-Line\FL Studio ASIO\ILWASAPI2ASIO_x64.dll
+42.8 32736       0 regsvr32.exe /s C:\Program Files\Image-Line\FL Studio ASIO\ILWASAPI2ASIO_x64.dll
+03:47:04 5-fl: exit 199 in 366 s
+0434:fixme:advapi:DecryptFileW (L"C:\\ProgramData\\Package Cache\\{77B41911-CD8A-459D-827F-9DA4377AC5E0}v14.38.33135\\packages\\VC_Runtime_arm64\\cab1.cab", 00000000): stub
+0428:fixme:file:NtLockFile I/O completion on lock not implemented yet
+0428:fixme:ntdll:NtQuerySystemInformation info_class SYSTEM_PERFORMANCE_INFORMATION
+0428:fixme:wuapi:automatic_updates_Resume 
+0428:fixme:ver:GetCurrentPackageId (005FFEB4 00000000): stub
+0414:fixme:ver:GetCurrentPackageId (00A8FEB4 00000000): stub
+0408:fixme:ver:GetCurrentPackageId (0123FEB4 00000000): stub
+03f8:fixme:rstrtmgr:RmEndSession 3735928559 stub!
+03f8:fixme:graphics:ShutdownBlockReasonDestroy (000100A8): stub
+03f8:fixme:wtsapi:WTSUnRegisterSessionNotification Stub 000100A8
+03f8:fixme:uxtheme:BufferedPaintUnInit Stub ()
+0250:fixme:msvcrt:__clean_type_info_names_internal (78517340) stub
+     14 starting FEX (Hangover 12.0-rc3) based libwow64fex.dll
+      4 033c:err:combase:RoGetActivationFactory Failed to find library for L"Windows.System.UserProfile.AssignedAccessSettings"
       3 starting FEX (Hangover 12.0-rc3) based libarm64ecfex.dll
-      1 0680:err:combase:RoGetActivationFactory Failed to find library for L"Windows.Internal.System.Profile.RegionPolicyEvaluator"
+      1 07b8:err:combase:RoGetActivationFactory Failed to find library for L"Windows.Internal.System.Profile.RegionPolicyEvaluator"
+      1 0350:err:secur32:start_samss Failed to start SamSs service
+      1 0350:err:secur32:load_auth_packages Failed to get security packages list: 80090304
+      1 0348:err:combase:RoGetActivationFactory Failed to find library for L"Windows.System.Diagnostics.Telemetry.PlatformTelemetryClient"
+      1 033c:err:combase:RoGetActivationFactory Failed to find library for L"Windows.Internal.System.Profile.RegionPolicyEvaluator"
+      1 0320:err:ole:com_get_class_object no class object {cecddd22-2e72-4832-9606-a9b0e5e344b2} could be created for context 0x1
+      1 0320:err:dllhost:wWinMain Can't create instance of {cecddd22-2e72-4832-9606-a9b0e5e344b2}
+      1 02d8:err:secur32:start_samss Failed to start SamSs service
+      1 02d8:err:secur32:load_auth_packages Failed to get security packages list: 80090304
+      1 02c8:err:combase:RoGetActivationFactory Failed to find library for L"Windows.System.Diagnostics.Telemetry.PlatformTelemetryClient"
+      1 02c4:err:ole:start_rpcss Failed to start RpcSs service
+      1 02c4:err:ole:create_server class {cecddd22-2e72-4832-9606-a9b0e5e344b2} not registered
+      1 02c4:err:ole:com_get_class_object no class object {cecddd22-2e72-4832-9606-a9b0e5e344b2} could be created for context 0x17
+      1 02c4:err:ole:CoSetProxyBlanket -- failed with 0x80004002.
+      1 0258:err:ole:start_rpcss Failed to start RpcSs service
       1 0250:err:secur32:start_samss Failed to start SamSs service
       1 0250:err:secur32:load_auth_packages Failed to get security packages list: 80090304
-      1 01c8:err:secur32:start_samss Failed to start SamSs service
-      1 01c8:err:secur32:load_auth_packages Failed to get security packages list: 80090304
-      1 0194:err:ole:com_get_class_object no class object {cecddd22-2e72-4832-9606-a9b0e5e344b2} could be created for context 0x1
-      1 0194:err:dllhost:wWinMain Can't create instance of {cecddd22-2e72-4832-9606-a9b0e5e344b2}
-      1 0170:err:combase:RoGetActivationFactory Failed to find library for L"Windows.Internal.System.Profile.RegionPolicyEvaluator"
-      1 0168:err:combase:RoGetActivationFactory Failed to find library for L"Windows.System.Diagnostics.Telemetry.PlatformTelemetryClient"
-      1 00fc:err:combase:RoGetActivationFactory Failed to find library for L"Windows.System.Diagnostics.Telemetry.PlatformTelemetryClient"
-      1 00f8:err:ole:start_rpcss Failed to start RpcSs service
-      1 00f8:err:ole:create_server class {cecddd22-2e72-4832-9606-a9b0e5e344b2} not registered
-      1 00f8:err:ole:com_get_class_object no class object {cecddd22-2e72-4832-9606-a9b0e5e344b2} could be created for context 0x17
-      1 00f8:err:ole:CoSetProxyBlanket -- failed with 0x80004002.
-      1 00f0:err:secur32:start_samss Failed to start SamSs service
-      1 00f0:err:secur32:load_auth_packages Failed to get security packages list: 80090304
 FL Studio 2026
 FL Studio ASIO
 Shared
+Artwork
+AudioRestore.dll
+ChromaAppInfo.xml
+Data
+FL64 (scaled).exe
+FL64.exe
+FLEngine_x64.dll
+FLMManaged.dll
+Help
+Plugins
+Shared
+System
+WebView2Loader.dll
+WhatsNew.rtf
+iZAudioRestore.dll
+speaker_x64.dll
+uninstall.exe
+/usr/share/fonts/google-noto-sans-cjk-vf-fonts/NotoSansCJK-VF.ttc
+03:47:50 a window after 20 s
+ 134 461084     20 FL64.exe
+03:48:10 a window after 40 s
+77.1 457844     40 FL64.exe
+03:48:31 a window after 61 s
+55.5 454508     60 FL64.exe
+03:48:51 a window after 81 s
+44.5 454124     80 FL64.exe
+03:49:11 a window after 101 s
+38.0 453160    100 FL64.exe
+03:49:31 a window after 121 s
+33.6 455192    120 FL64.exe
+03:49:51 a window after 141 s
+30.5 455192    141 FL64.exe
+03:50:11 a window after 161 s
+28.2 455192    161 FL64.exe
+03:50:31 a window after 181 s
+26.3 455192    181 FL64.exe
+03:50:51 a window after 201 s
+24.8 455192    201 FL64.exe
+03:51:12 a window after 222 s
+23.6 455192    221 FL64.exe
+03:51:32 a window after 242 s
+22.6 455192    241 FL64.exe
+   FL Studio 2026
+   Welcome to FL Studio - in trial mode
+tests/recipes/arm-look.sh: line 25: 102920 Killed                     ( cd "$F"; exec wine FL64.exe > "$OLDPWD/$OUT/6-open.log" 2>&1 )
+Maximum amplitude:     0.000000
+RMS     amplitude:     0.000000
+27.9 707028 FL64.exe /home/runner/look/drive_c/Program Files/Image-Line/FL Studio 2026/Data/Demo projects/Product demos/nucleon - Harmless Galactic.flp
+	Buffer Latency: 0 usec
+	Sink Latency: 0 usec
+		application.name = "FL Studio"
+		module-stream-restore.id = "sink-input-by-application-name:FL Studio"
