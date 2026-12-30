@@ -1,145 +1,88 @@
 page gives: 
 using https://cdn-downloads.ableton.com/channels/12.4.5/ableton_live_trial_12.4.5_64.zip
--rw-r--r-- 1 runner runner 4450991194 Dec 30 14:47 /tmp/l.zip
+-rw-r--r-- 1 runner runner 4450991194 Dec 30 15:10 /tmp/l.zip
 ['Ableton Live 12 Trial Installer.exe', 'Ableton Live 12 Trial Installer-1.bin', 'Ableton Live 12 Trial Installer-2.bin', 'Ableton Live 12 Trial Installer-3.bin', 'Ableton Live 12 Trial Installer-4.bin']
 names: Ableton Live 12 Trial | kit: True
 {"ok": true, "message": "Windows Apps is ready. Double-click any .exe or .msi to open it."}
 {"ok": true, "kind": "installed", "id": "ableton-live-12-trial", "apps": ["Ableton Live 12 Trial"]}
-14:53:57 icon after 330 s
-{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 3264516096, "cost": "1 GB to download and 3 GB", "apps": [{"name": "Ableton Live 12 Trial", "programs": [{"name": "Ableton Live 12 Trial", "exe": "C:\\ProgramData\\Ableton\\Live 12 Trial\\Program\\Ableton Live 12 Trial.exe", "args": ""}], "installed": 1798642429, "id": "ableton-live-12-trial", "size": 8000995328}]}
+15:16:04 icon after 280 s
+{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 3264507904, "cost": "1 GB to download and 3 GB", "apps": [{"name": "Ableton Live 12 Trial", "programs": [{"name": "Ableton Live 12 Trial", "exe": "C:\\ProgramData\\Ableton\\Live 12 Trial\\Program\\Ableton Live 12 Trial.exe", "args": ""}], "installed": 1798643759, "id": "ableton-live-12-trial", "size": 8000987136}]}
 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Program/Ableton Live 12 Trial.exe
 7.5G	/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial
 ok    installs
-Chuck Sutton - Patience (Live 12 Intro Demo).als
-Chuck Sutton - Patience (Live 12 Lite Demo).als
-Chuck Sutton - Patience (Live 12 Push Demo).als
-Chuck Sutton - Patience (Live 12 Standard Demo).als
-Chuck Sutton - Patience (Live 12 Suite Demo).als
-=== empty: no song
-ok    empty: window after 19 s
-   Untitled - Ableton Live 12 Trial | WINDOW=12582915 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
-loudest empty 0.000000
-   6846 runner    20   0   59.0g   1.0g 137184 R  72.9   6.6   0:56.55 MainThr+
-   7044 runner    20   0 9104032  71352  29748 S  36.0   0.4   0:15.75 MainThr+
-   6848 runner    20   0   29884  27288   2216 R  35.4   0.2   0:22.78 wineser+
-2026-12-30T14:54:49.408347: warning: TD3dSurface: Colors might not look as intended, because we could not set Srgb colorspace with IDXGISwapChain3::SetColorSpace1(0000) failed with error 80004001
-2026-12-30T14:54:53.851382: warning: WebView2: The GPU process exited unexpectedly
-2026-12-30T14:54:56.061400: info: MemoryUsage: V: 1 GB, R: 1.1 GB, P: 5.4 GB
+=== C++ parts already there
+ runner 568016 Dec 18  2025 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/Program Files (x86)/Microsoft/EdgeCore/143.0.3650.96/msvcp140.dll
+ runner 568016 Dec 18  2025 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/Program Files (x86)/Microsoft/EdgeWebView/Application/143.0.3650.96/msvcp140.dll
+ runner 1838816 Dec 30 15:11 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/windows/system32/msvcp140.dll
+ runner 1540106 Dec 30 15:11 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/windows/syswow64/msvcp140.dll
+-rw-r--r-- 1 runner runner 25635768 Dec 30 15:16 /tmp/vc.exe
+MESA: error: Opening /dev/dri/card0 failed: Permission denied
+MESA-EGL: warning: DRI3 error: Could not get DRI3 device
+MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
+C++ installer said 0
+-rw-r--r-- 1 runner runner  324208 Jun 11  2025 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/windows/system32/concrt140.dll
+-rw-r--r-- 1 runner runner 1838816 Dec 30 15:11 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/windows/system32/msvcp140.dll
+-rw-r--r-- 1 runner runner  124544 Jun 11  2025 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/windows/system32/vcruntime140.dll
+-rw-r--r-- 1 runner runner   99567 Dec 30 15:11 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/windows/system32/vcruntime140_1.dll
+Microsoft Corporation
+Wine runtime library
+=== good: no song
+ok    good: window after 14 s
+   Untitled - Ableton Live 12 Trial | WINDOW=18874371 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
+   Ableton Index | WINDOW=52428801 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
+   Ableton Index | WINDOW=67108865 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
+loudest good 0.000000
+   7467 runner    20   0   63.0g 970820 188840 S  79.3   6.0   0:59.98 MainThr+
+   7469 runner    20   0   29608  27296   2380 S  44.9   0.2   0:20.94 wineser+
+   7671 runner    20   0 8973444  72568  30020 S  42.3   0.5   0:24.60 MainThr+
+X Error of failed request:  BadWindow (invalid Window parameter)
+  Major opcode of failed request:  12 (X_ConfigureWindow)
+  Resource id in failed request:  0x4000001
+  Serial number of failed request:  18
+  Current serial number in output stream:  20
+2026-12-30T15:20:53.121944: error: Indexer: process stopped prematurely [2]. Restart
+2026-12-30T15:20:53.124945: info: Indexer: start process
+2026-12-30T15:20:53.201945: info: Live: Set process priority 2 for pid 1420
+      3 wine: Call from 00006F646E2A29FE (kernelbase.dll+000629fe) to unimplemented function msvcp140.dll.??4?$basic_istream@DU?$char_traits@D@std@@@std@@IEAAAEAV01@$$Q
       1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
 === drums: Drums Lesson.als
-ok    drums: window after 19 s
-   Drums Lesson - Ableton Live 12 Trial | WINDOW=12582915 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
+ok    drums: window after 14 s
+   Drums Lesson - Ableton Live 12 Trial | WINDOW=25165827 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
+   Ableton Index | WINDOW=52428801 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
+   Ableton Index | WINDOW=67108865 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
+   Ableton Index | WINDOW=88080385 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
 loudest drums 0.000000
-   7380 runner    20   0   59.0g   1.7g 143140 S  92.3  11.1   0:59.99 MainThr+
-   7382 runner    20   0   37856  35476   2424 R  46.3   0.2   0:20.77 wineser+
-   7832 runner    20   0 9054532 114612  27896 R  36.3   0.7   0:01.82 MainThr+
-2026-12-30T14:57:02.841425: error: Indexer: process stopped prematurely [1]. Restart
-2026-12-30T14:57:02.845425: info: Indexer: start process
-2026-12-30T14:57:03.001427: info: Live: Set process priority 2 for pid 1380
-      2 wine: Call from 00006F7A1CE029FE (kernelbase.dll+000629fe) to unimplemented function msvcp140.dll.??4?$basic_istream@DU?$char_traits@D@std@@@std@@IEAAAEAV01@$$Q
-      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
-=== Lite: Chuck Sutton - Patience (Live 12 Lite Demo).als
-ok    Lite: window after 19 s
-   Chuck Sutton - Patience (Live 12 Lite Demo) - Ableton Live 12 Trial | WINDOW=18874371 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
-   Ableton Index | WINDOW=52428801 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
-   Ableton Index | WINDOW=75497473 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
-loudest Lite 0.000000
-   7899 runner    20   0   59.0g   1.8g 142884 S  81.5  11.4   0:57.37 MainThr+
-   7901 runner    20   0   29948  27500   2364 R  51.3   0.2   0:23.71 wineser+
-   8136 runner    20   0 9104032  71672  30068 S  36.3   0.4   0:13.98 MainThr+
+   8066 runner    20   0   63.0g   1.7g 191548 S 101.6  11.0   1:05.87 MainThr+
+   8068 runner    20   0   37804  35232   2232 R  42.7   0.2   0:21.34 wineser+
+   8327 runner    20   0 8973444  71848  29752 S  40.3   0.4   0:19.26 MainThr+
 X Error of failed request:  BadWindow (invalid Window parameter)
   Major opcode of failed request:  12 (X_ConfigureWindow)
-  Resource id in failed request:  0x4800001
+  Resource id in failed request:  0x5400001
   Serial number of failed request:  18
-  Current serial number in output stream:  20
-2026-12-30T14:58:35.109158: error: Indexer: process stopped prematurely [2]. Restart
-2026-12-30T14:58:35.113158: info: Indexer: start process
-2026-12-30T14:58:35.292159: info: Live: Set process priority 2 for pid 1404
-      3 wine: Call from 00006F10541F29FE (kernelbase.dll+000629fe) to unimplemented function msvcp140.dll.??4?$basic_istream@DU?$char_traits@D@std@@@std@@IEAAAEAV01@$$Q
+  Current serial number in output stream:  18
+2026-12-30T15:22:20.555937: error: Indexer: process stopped prematurely [2]. Restart
+2026-12-30T15:22:20.558937: info: Indexer: start process
+2026-12-30T15:22:20.661938: info: Live: Set process priority 2 for pid 1416
+      3 wine: Call from 00006F70ABA329FE (kernelbase.dll+000629fe) to unimplemented function msvcp140.dll.??4?$basic_istream@DU?$char_traits@D@std@@@std@@IEAAAEAV01@$$Q
       1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
-=== Intro: Chuck Sutton - Patience (Live 12 Intro Demo).als
-ok    Intro: window after 24 s
-   Chuck Sutton - Patience (Live 12 Intro Demo)* - Ableton Live 12 Trial | WINDOW=25165827 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
+=== suite: Chuck Sutton - Patience (Live 12 Suite Demo).als
+ok    suite: window after 19 s
+   Chuck Sutton - Patience (Live 12 Suite Demo)* - Ableton Live 12 Trial | WINDOW=31457283 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
    Ableton Index | WINDOW=52428801 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
-   Ableton Index | WINDOW=75497473 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
-   Ableton Index | WINDOW=96468993 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
-loudest Intro 0.000000
-   8429 runner    20   0   59.0g   2.3g 142884 S  87.3  14.5   1:06.58 MainThr+
-   8431 runner    20   0   37864  35424   2364 R  50.1   0.2   0:25.47 wineser+
-   8904 runner    20   0 9054532 113824  27732 S  35.3   0.7   0:01.77 MainThr+
+   Ableton Index | WINDOW=67108865 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
+   Ableton Index | WINDOW=88080385 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
+   Ableton Index | WINDOW=109051905 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
+loudest suite 0.000000
+   8647 runner    20   0   63.0g   2.2g 186524 S  83.2  14.5   1:09.53 MainThr+
+   8649 runner    20   0   37796  35360   2372 R  46.3   0.2   0:22.89 wineser+
+   9173 runner    20   0 8923880 165548  27660 R  46.1   1.0   0:02.31 MainThr+
 X Error of failed request:  BadWindow (invalid Window parameter)
   Major opcode of failed request:  12 (X_ConfigureWindow)
-  Resource id in failed request:  0x5c00001
+  Resource id in failed request:  0x6800001
   Serial number of failed request:  18
-  Current serial number in output stream:  20
-2026-12-30T15:00:12.257927: error: Indexer: process stopped prematurely [2]. Restart
-2026-12-30T15:00:12.260927: info: Indexer: start process
-2026-12-30T15:00:12.470929: info: Live: Set process priority 2 for pid 1420
-      3 wine: Call from 00006F39D6DD29FE (kernelbase.dll+000629fe) to unimplemented function msvcp140.dll.??4?$basic_istream@DU?$char_traits@D@std@@@std@@IEAAAEAV01@$$Q
-      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
-=== Standard: Chuck Sutton - Patience (Live 12 Standard Demo).als
-ok    Standard: window after 24 s
-   Chuck Sutton - Patience (Live 12 Standard Demo)* - Ableton Live 12 Trial | WINDOW=31457283 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
-   Ableton Index | WINDOW=52428801 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
-   Ableton Index | WINDOW=75497473 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
-   Ableton Index | WINDOW=96468993 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
-   Ableton Index | WINDOW=117440513 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
-loudest Standard 0.000000
-   8969 runner    20   0   59.0g   2.3g 143436 S  77.3  14.5   1:07.25 MainThr+
-   8971 runner    20   0   37820  35384   2368 S  51.7   0.2   0:24.82 wineser+
-   9452 runner    20   0 9054532 114644  27924 S  37.7   0.7   0:01.89 MainThr+
-X Error of failed request:  BadWindow (invalid Window parameter)
-  Major opcode of failed request:  12 (X_ConfigureWindow)
-  Resource id in failed request:  0x7000001
-  Serial number of failed request:  18
-  Current serial number in output stream:  20
-2026-12-30T15:01:49.339696: error: Indexer: process stopped prematurely [2]. Restart
-2026-12-30T15:01:49.342696: info: Indexer: start process
-2026-12-30T15:01:49.560698: info: Live: Set process priority 2 for pid 1412
-      3 wine: Call from 00006FD2D58C29FE (kernelbase.dll+000629fe) to unimplemented function msvcp140.dll.??4?$basic_istream@DU?$char_traits@D@std@@@std@@IEAAAEAV01@$$Q
-      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
-=== Suite: Chuck Sutton - Patience (Live 12 Suite Demo).als
-ok    Suite: window after 24 s
-   Chuck Sutton - Patience (Live 12 Suite Demo)* - Ableton Live 12 Trial | WINDOW=50331651 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
-   Ableton Index | WINDOW=52428801 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
-   Ableton Index | WINDOW=75497473 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
-   Ableton Index | WINDOW=96468993 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
-   Ableton Index | WINDOW=117440513 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
-   Ableton Index | WINDOW=138412033 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
-loudest Suite 0.000000
-   9518 runner    20   0   59.0g   2.3g 142712 S  75.4  14.5   1:05.59 MainThr+
-   9520 runner    20   0   37836  35448   2424 R  53.9   0.2   0:25.91 wineser+
-   9995 runner    20   0 9055556 114444  27764 S  37.9   0.7   0:01.90 MainThr+
-X Error of failed request:  BadWindow (invalid Window parameter)
-  Major opcode of failed request:  12 (X_ConfigureWindow)
-  Resource id in failed request:  0x8400001
-  Serial number of failed request:  18
-  Current serial number in output stream:  20
-2026-12-30T15:03:26.740478: error: Indexer: process stopped prematurely [2]. Restart
-2026-12-30T15:03:26.743478: info: Indexer: start process
-2026-12-30T15:03:26.967479: info: Live: Set process priority 2 for pid 1408
-      3 wine: Call from 00006FB1084E29FE (kernelbase.dll+000629fe) to unimplemented function msvcp140.dll.??4?$basic_istream@DU?$char_traits@D@std@@@std@@IEAAAEAV01@$$Q
-      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
-=== vulkan: no song
-ok    vulkan: window after 20 s
-   Untitled - Ableton Live 12 Trial | WINDOW=65011715 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
-   Ableton Index | WINDOW=52428801 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
-   Ableton Index | WINDOW=75497473 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
-   Ableton Index | WINDOW=96468993 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
-   Ableton Index | WINDOW=117440513 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
-   Ableton Index | WINDOW=138412033 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
-   Ableton Index | WINDOW=157286401 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
-loudest vulkan 0.000000
-  10059 runner    20   0   59.2g 963880 188568 S  81.6   5.9   1:03.17 MainThr+
-  10061 runner    20   0   29760  27288   2368 S  50.3   0.2   0:25.93 wineser+
-  10596 runner    20   0 9054532 114804  27940 R  36.7   0.7   0:01.84 MainThr+
-X Error of failed request:  BadWindow (invalid Window parameter)
-  Major opcode of failed request:  12 (X_ConfigureWindow)
-  Resource id in failed request:  0x9600001
-  Serial number of failed request:  18
-  Current serial number in output stream:  20
-2026-12-30T15:04:58.874381: error: Indexer: process stopped prematurely [2]. Restart
-2026-12-30T15:04:58.877381: info: Indexer: start process
-2026-12-30T15:04:58.997382: info: Live: Set process priority 2 for pid 1412
-      3 wine: Call from 00006F714D8C29FE (kernelbase.dll+000629fe) to unimplemented function msvcp140.dll.??4?$basic_istream@DU?$char_traits@D@std@@@std@@IEAAAEAV01@$$Q
+  Current serial number in output stream:  18
+2026-12-30T15:23:52.021976: error: Indexer: process stopped prematurely [2]. Restart
+2026-12-30T15:23:52.025976: info: Indexer: start process
+2026-12-30T15:23:52.146978: info: Live: Set process priority 2 for pid 1428
+      3 wine: Call from 00006FF3A48F29FE (kernelbase.dll+000629fe) to unimplemented function msvcp140.dll.??4?$basic_istream@DU?$char_traits@D@std@@@std@@IEAAAEAV01@$$Q
       1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
