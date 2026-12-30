@@ -166,7 +166,7 @@ if [[ -f "${HERE}/wizard.txt" ]]; then
     (( SLOW > 1 )) || nap 60; shot 9-installed-desktop
 fi
 shutdown_
-if (( BAD )); then   # what the computer itself says about it
+if (( BAD )) || [[ -n "${RESUME_DISK:-}" ]]; then   # what the computer itself says about it
     sudo qemu-nbd -r -c /dev/nbd0 "${W}/disk.qcow2"; sleep 3; mkdir -p "${W}/m"
     for p in /dev/nbd0p*; do sudo mount -o ro,rescue=nologreplay "$p" "${W}/m" 2> /dev/null || sudo mount -o ro "$p" "${W}/m" 2> /dev/null || continue
         while read -r j; do echo "== $p ${j#"${W}/m"}"; sudo journalctl -D "$j" --no-pager -o short 2>&1 | grep -avE 'virt_qemu_ga|qemu-ga|SERVICE_ST|type=113[01]|Consumed|kernel: (pci|ACPI)' | tail -7000; done < <(sudo find "${W}/m" -type d -path '*/log/journal') >> "${OUT}/sign-in-log.txt" 2>&1
