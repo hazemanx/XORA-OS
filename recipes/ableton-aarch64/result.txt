@@ -1,12 +1,12 @@
 page gives: 
 using https://cdn-downloads.ableton.com/channels/12.4.5/ableton_live_trial_12.4.5_64.zip
--rw-r--r-- 1 runner runner 4450991194 Dec 30 20:47 /tmp/l.zip
+-rw-r--r-- 1 runner runner 4450991194 Dec 30 21:06 /tmp/l.zip
 ['Ableton Live 12 Trial Installer.exe', 'Ableton Live 12 Trial Installer-1.bin', 'Ableton Live 12 Trial Installer-2.bin', 'Ableton Live 12 Trial Installer-3.bin', 'Ableton Live 12 Trial Installer-4.bin']
 names: Ableton Live 12 Trial | kit: True
 {"ok": true, "message": "Windows Apps is ready. Double-click any .exe or .msi to open it."}
 {"ok": true, "kind": "installed", "id": "ableton-live-12-trial", "apps": ["Ableton Live 12 Trial"]}
-20:52:36 icon after 240 s
-{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 2608640000, "cost": "400 MB to download and 2.5 GB", "apps": [{"name": "Ableton Live 12 Trial", "programs": [{"name": "Ableton Live 12 Trial", "exe": "C:\\ProgramData\\Ableton\\Live 12 Trial\\Program\\Ableton Live 12 Trial.exe", "args": ""}], "installed": 1798663953, "id": "ableton-live-12-trial", "size": 8916705280}]}
+21:10:46 icon after 221 s
+{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 2608635904, "cost": "400 MB to download and 2.5 GB", "apps": [{"name": "Ableton Live 12 Trial", "programs": [{"name": "Ableton Live 12 Trial", "exe": "C:\\ProgramData\\Ableton\\Live 12 Trial\\Program\\Ableton Live 12 Trial.exe", "args": ""}], "installed": 1798665042, "id": "ableton-live-12-trial", "size": 8916697088}]}
 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Program/Ableton Live 12 Trial.exe
 8.4G	/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial
 ok    installs
@@ -34,64 +34,83 @@ FileVersion
 14.44.35211.0
 === quiet: Drums Lesson.als
 stuck quiet after 74 s
-2026-12-30T20:53:24.804423: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
-2026-12-30T20:53:27.317042: info: Max: Version 9.1.5 (0)
-2026-12-30T20:53:28.851329: info: MemoryUsage: V: 1.4 GB, R: 1.4 GB, P: 0 Bytes
+2026-12-30T21:11:33.699564: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
+2026-12-30T21:11:36.160232: info: Max: Version 9.1.5 (0)
+2026-12-30T21:11:37.673825: info: MemoryUsage: V: 1.4 GB, R: 1.4 GB, P: 0 Bytes
       1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
 === steps: Drums Lesson.als
 stuck steps after 74 s
-2026-12-30T20:54:45.743065: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
-2026-12-30T20:54:48.542832: info: Max: Version 9.1.5 (0)
-2026-12-30T20:54:50.243902: info: MemoryUsage: V: 1.4 GB, R: 1.4 GB, P: 0 Bytes
-   1467 1093.648:0024:trace:file:NtSetInformationFile (0x290,0x14c880,0x14c878,0x00000008,0x0000000e)
-   1463 1094.500:0024:trace:file:NtSetInformationFile (0x2f4,0x14c4c0,0x14c4b8,0x00000008,0x0000000e)
-   1458 1094.452:0024:trace:file:NtSetInformationFile (0x2f4,0x14c4c0,0x14c4b8,0x00000008,0x0000000e)
-   1458 1094.290:0024:trace:file:NtSetInformationFile (0x2f4,0x14c6e0,0x14c6d8,0x00000008,0x0000000e)
-   1458 1094.210:0024:trace:file:NtSetInformationFile (0x2f4,0x14c6e0,0x14c6d8,0x00000008,0x0000000e)
-   1455 1093.535:0024:trace:file:NtSetInformationFile (0x290,0x14c660,0x14c658,0x00000008,0x0000000e)
-   1453 1094.484:0024:trace:file:NtSetInformationFile (0x2f4,0x14c4c0,0x14c4b8,0x00000008,0x0000000e)
-   1451 1094.258:0024:trace:file:NtSetInformationFile (0x2f4,0x14c6e0,0x14c6d8,0x00000008,0x0000000e)
-26129 steps
--rw-r--r-- 1 runner runner 253903748 Dec 30 20:55 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/last-run.log
+2026-12-30T21:12:55.503207: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
+2026-12-30T21:12:58.313626: info: Max: Version 9.1.5 (0)
+2026-12-30T21:13:00.045177: info: MemoryUsage: V: 1.4 GB, R: 1.4 GB, P: 0 Bytes
+   1458 892.732:0024:trace:file:NtSetInformationFile (0x2f4,0x14c4c0,0x14c4b8,0x00000008,0x0000000e)
+   1458 892.683:0024:trace:file:NtSetInformationFile (0x2f4,0x14c4c0,0x14c4b8,0x00000008,0x0000000e)
+   1456 892.475:0024:trace:file:NtSetInformationFile (0x2f4,0x14c6e0,0x14c6d8,0x00000008,0x0000000e)
+   1454 892.667:0024:trace:file:NtSetInformationFile (0x2f4,0x14c4c0,0x14c4b8,0x00000008,0x0000000e)
+   1453 892.748:0024:trace:file:NtSetInformationFile (0x2f4,0x14c4c0,0x14c4b8,0x00000008,0x0000000e)
+   1450 892.699:0024:trace:file:NtSetInformationFile (0x2f4,0x14c4c0,0x14c4b8,0x00000008,0x0000000e)
+   1449 892.523:0024:trace:file:NtSetInformationFile (0x2f4,0x14c6e0,0x14c6d8,0x00000008,0x0000000e)
+   1448 892.715:0024:trace:file:NtSetInformationFile (0x2f4,0x14c4c0,0x14c4b8,0x00000008,0x0000000e)
+26137 steps
+-rw-r--r-- 1 runner runner 251262938 Dec 30 21:13 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/last-run.log
 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Max: Max.exe MaxRT.exe MaxRT_nocef.exe examples license-agreement.rtf resources  /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Max/resources: clippings docs extensions externals extras fonts help init interfaces jsextensions jsui media object-icons object-prototypes packages palettes patchers scales snippets styles support templates tours  /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Max/resources/extensions: jitter m4l max msp  /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Resources/Max/resources/externals: ad jitter m4l max mididrivers msp 
-=== without-max: Drums Lesson.als
-stuck without-max after 75 s
-2026-12-30T20:56:14.852526: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
-2026-12-30T20:56:17.285764: info: Max: Version 9.1.5 (0)
-2026-12-30T20:56:18.783989: info: MemoryUsage: V: 1.4 GB, R: 1.4 GB, P: 0 Bytes
+=== without max/v8.mxe64: Drums Lesson.als
+stuck without max/v8.mxe64 after 74 s
+2026-12-30T21:14:24.528705: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
+2026-12-30T21:14:26.922565: info: Max: Version 9.1.5 (0)
+2026-12-30T21:14:28.498583: info: MemoryUsage: V: 1.4 GB, R: 1.4 GB, P: 0 Bytes
       1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
-=== without-m4l: Drums Lesson.als
-stuck without-m4l after 74 s
-2026-12-30T20:57:39.359670: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
-2026-12-30T20:57:41.764124: info: Max: Version 9.1.5 (0)
-2026-12-30T20:57:43.304244: info: MemoryUsage: V: 1.4 GB, R: 1.4 GB, P: 0 Bytes
+=== without max/maxclang.mxe64: Drums Lesson.als
+stuck without max/maxclang.mxe64 after 74 s
+2026-12-30T21:15:48.974555: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
+2026-12-30T21:15:51.321867: info: Max: Version 9.1.5 (0)
+2026-12-30T21:15:52.870560: info: MemoryUsage: V: 1.4 GB, R: 1.4 GB, P: 0 Bytes
       1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
-ext resources/extensions/jitter/gl2.mxe64
-ext resources/extensions/jitter/sketch.mxe64
-ext resources/extensions/m4l/live.guilib.mxe64
-ext resources/extensions/max/autohelp.mxe64
-ext resources/extensions/max/debugwindow.mxe64
-ext resources/extensions/max/genpatcher.mxe64
-ext resources/extensions/max/jsrepl.mxe64
-ext resources/extensions/max/maxclang.mxe64
-ext resources/extensions/max/maxurl.mxe64
-ext resources/extensions/max/maxxslt.mxe64
-ext resources/extensions/max/maxzlib.mxe64
-ext resources/extensions/max/objectview.mxe64
-ext resources/extensions/max/palblocks.mxe64
-ext resources/extensions/max/paramview.mxe64
-ext resources/extensions/max/pianoroll.mxe64
-ext resources/extensions/max/querylib.mxe64
-ext resources/extensions/max/setplugpath.mxe64
-ext resources/extensions/max/sqlite.mxe64
-ext resources/extensions/max/synophrys.mxe64
-ext resources/extensions/max/v8.mxe64
-ext resources/extensions/max/yaml.mxe64
-ext resources/extensions/max/zoomer.mxe64
-ext resources/extensions/msp/cefaudio.mxe64
-ext resources/extensions/msp/max~.mxe64
-ext resources/extensions/msp/patcherdriver.mxe64
-ext resources/extensions/msp/polybuffer.mxe64
-ext resources/extensions/msp/probe.history~.mxe64
-ext resources/extensions/msp/probe.meter~.mxe64
-ext resources/extensions/msp/probe.scope~.mxe64
+=== without max/jsrepl.mxe64: Drums Lesson.als
+stuck without max/jsrepl.mxe64 after 74 s
+2026-12-30T21:17:13.442884: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
+2026-12-30T21:17:15.909906: info: Max: Version 9.1.5 (0)
+2026-12-30T21:17:17.479858: info: MemoryUsage: V: 1.4 GB, R: 1.4 GB, P: 0 Bytes
+      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
+=== without max/sqlite.mxe64 max/querylib.mxe64: Drums Lesson.als
+stuck without max/sqlite.mxe64 max/querylib.mxe64 after 74 s
+2026-12-30T21:18:37.413770: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
+2026-12-30T21:18:39.762779: info: Max: Version 9.1.5 (0)
+2026-12-30T21:18:41.244273: info: MemoryUsage: V: 1.4 GB, R: 1.4 GB, P: 0 Bytes
+      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
+=== without max/maxurl.mxe64: Drums Lesson.als
+stuck without max/maxurl.mxe64 after 75 s
+2026-12-30T21:20:01.660448: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
+2026-12-30T21:20:04.000159: info: Max: Version 9.1.5 (0)
+2026-12-30T21:20:05.458845: info: MemoryUsage: V: 1.4 GB, R: 1.4 GB, P: 0 Bytes
+      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
+=== without msp/cefaudio.mxe64: Drums Lesson.als
+stuck without msp/cefaudio.mxe64 after 74 s
+2026-12-30T21:21:25.929621: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
+2026-12-30T21:21:28.287926: info: Max: Version 9.1.5 (0)
+2026-12-30T21:21:29.781763: info: MemoryUsage: V: 1.4 GB, R: 1.4 GB, P: 0 Bytes
+      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
+=== without m4l/live.guilib.mxe64: Drums Lesson.als
+stuck without m4l/live.guilib.mxe64 after 74 s
+2026-12-30T21:22:54.066598: error: Message from Max: mfl_device live.line: live.line: no such object
+2026-12-30T21:22:54.068419: error: Message from Max: mfl_device live.line: live.line: no such object
+2026-12-30T21:22:54.074726: info: MemoryUsage: V: 1.4 GB, R: 1.4 GB, P: 0 Bytes
+      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
+=== without jitter/gl2.mxe64 jitter/sketch.mxe64: Drums Lesson.als
+stuck without jitter/gl2.mxe64 jitter/sketch.mxe64 after 75 s
+2026-12-30T21:24:14.714467: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
+2026-12-30T21:24:17.103006: info: Max: Version 9.1.5 (0)
+2026-12-30T21:24:18.643795: info: MemoryUsage: V: 1.4 GB, R: 1.4 GB, P: 0 Bytes
+      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
+=== without msp/max~.mxe64: Drums Lesson.als
+stuck without msp/max~.mxe64 after 74 s
+2026-12-30T21:25:38.817234: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
+2026-12-30T21:25:41.133844: info: Max: Version 9.1.5 (0)
+2026-12-30T21:25:42.619695: info: MemoryUsage: V: 1.4 GB, R: 1.4 GB, P: 0 Bytes
+      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
+=== without msp/patcherdriver.mxe64 msp/polybuffer.mxe64: Drums Lesson.als
+stuck without msp/patcherdriver.mxe64 msp/polybuffer.mxe64 after 74 s
+2026-12-30T21:27:03.193291: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
+2026-12-30T21:27:05.564623: info: Max: Version 9.1.5 (0)
+2026-12-30T21:27:07.070266: info: MemoryUsage: V: 1.4 GB, R: 1.4 GB, P: 0 Bytes
+      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
