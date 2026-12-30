@@ -1,88 +1,41 @@
 page gives: 
 using https://cdn-downloads.ableton.com/channels/12.4.5/ableton_live_trial_12.4.5_64.zip
--rw-r--r-- 1 runner runner 4450991194 Dec 30 15:10 /tmp/l.zip
+-rw-r--r-- 1 runner runner 4450991194 Dec 30 15:36 /tmp/l.zip
 ['Ableton Live 12 Trial Installer.exe', 'Ableton Live 12 Trial Installer-1.bin', 'Ableton Live 12 Trial Installer-2.bin', 'Ableton Live 12 Trial Installer-3.bin', 'Ableton Live 12 Trial Installer-4.bin']
 names: Ableton Live 12 Trial | kit: True
 {"ok": true, "message": "Windows Apps is ready. Double-click any .exe or .msi to open it."}
 {"ok": true, "kind": "installed", "id": "ableton-live-12-trial", "apps": ["Ableton Live 12 Trial"]}
-15:16:04 icon after 280 s
-{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 3264507904, "cost": "1 GB to download and 3 GB", "apps": [{"name": "Ableton Live 12 Trial", "programs": [{"name": "Ableton Live 12 Trial", "exe": "C:\\ProgramData\\Ableton\\Live 12 Trial\\Program\\Ableton Live 12 Trial.exe", "args": ""}], "installed": 1798643759, "id": "ableton-live-12-trial", "size": 8000987136}]}
+15:42:08 icon after 290 s
+{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 3264512000, "cost": "1 GB to download and 3 GB", "apps": [{"name": "Ableton Live 12 Trial", "programs": [{"name": "Ableton Live 12 Trial", "exe": "C:\\ProgramData\\Ableton\\Live 12 Trial\\Program\\Ableton Live 12 Trial.exe", "args": ""}], "installed": 1798645319, "id": "ableton-live-12-trial", "size": 8000974848}]}
 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Program/Ableton Live 12 Trial.exe
 7.5G	/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial
 ok    installs
-=== C++ parts already there
- runner 568016 Dec 18  2025 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/Program Files (x86)/Microsoft/EdgeCore/143.0.3650.96/msvcp140.dll
- runner 568016 Dec 18  2025 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/Program Files (x86)/Microsoft/EdgeWebView/Application/143.0.3650.96/msvcp140.dll
- runner 1838816 Dec 30 15:11 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/windows/system32/msvcp140.dll
- runner 1540106 Dec 30 15:11 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/windows/syswow64/msvcp140.dll
--rw-r--r-- 1 runner runner 25635768 Dec 30 15:16 /tmp/vc.exe
 MESA: error: Opening /dev/dri/card0 failed: Permission denied
 MESA-EGL: warning: DRI3 error: Could not get DRI3 device
 MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
-C++ installer said 0
--rw-r--r-- 1 runner runner  324208 Jun 11  2025 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/windows/system32/concrt140.dll
--rw-r--r-- 1 runner runner 1838816 Dec 30 15:11 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/windows/system32/msvcp140.dll
--rw-r--r-- 1 runner runner  124544 Jun 11  2025 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/windows/system32/vcruntime140.dll
--rw-r--r-- 1 runner runner   99567 Dec 30 15:11 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/windows/system32/vcruntime140_1.dll
-Microsoft Corporation
-Wine runtime library
+x86 said 0
+x64 said 0
+ls: cannot access '/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/windows/system32/msvcp140.dll': No such file or directory
+ls: cannot access '/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/windows/system32/vcruntime140.dll': No such file or directory
+ls: cannot access '/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/windows/system32/vcruntime140_1.dll': No such file or directory
+ls: cannot access '/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/windows/system32/concrt140.dll': No such file or directory
+ls: cannot access '/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/windows/syswow64/vcruntime140_1.dll': No such file or directory
+-rw-r--r-- 1 runner runner 259688 Jun 11  2025 /apps/ableton-live-12-trial/drive_c/windows/syswow64/concrt140.dll
+-rw-r--r-- 1 runner runner 447616 Jun 11  2025 /apps/ableton-live-12-trial/drive_c/windows/syswow64/msvcp140.dll
+-rw-r--r-- 1 runner runner  91216 Jun 11  2025 /apps/ableton-live-12-trial/drive_c/windows/syswow64/vcruntime140.dll
+strings: '/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/windows/system32/msvcp140.dll': No such file
+FileVersion
+14.44.35211.0
+tests/recipes/ableton-why.sh: line 73: kill: (6997) - No such process
 === good: no song
-ok    good: window after 14 s
-   Untitled - Ableton Live 12 Trial | WINDOW=18874371 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
-   Ableton Index | WINDOW=52428801 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
-   Ableton Index | WINDOW=67108865 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
-loudest good 0.000000
-   7467 runner    20   0   63.0g 970820 188840 S  79.3   6.0   0:59.98 MainThr+
-   7469 runner    20   0   29608  27296   2380 S  44.9   0.2   0:20.94 wineser+
-   7671 runner    20   0 8973444  72568  30020 S  42.3   0.5   0:24.60 MainThr+
-X Error of failed request:  BadWindow (invalid Window parameter)
-  Major opcode of failed request:  12 (X_ConfigureWindow)
-  Resource id in failed request:  0x4000001
-  Serial number of failed request:  18
-  Current serial number in output stream:  20
-2026-12-30T15:20:53.121944: error: Indexer: process stopped prematurely [2]. Restart
-2026-12-30T15:20:53.124945: info: Indexer: start process
-2026-12-30T15:20:53.201945: info: Live: Set process priority 2 for pid 1420
-      3 wine: Call from 00006F646E2A29FE (kernelbase.dll+000629fe) to unimplemented function msvcp140.dll.??4?$basic_istream@DU?$char_traits@D@std@@@std@@IEAAAEAV01@$$Q
-      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
+stuck good after 115 s
+tests/recipes/ableton-why.sh: line 63: kill: (7042) - No such process
 === drums: Drums Lesson.als
-ok    drums: window after 14 s
-   Drums Lesson - Ableton Live 12 Trial | WINDOW=25165827 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
-   Ableton Index | WINDOW=52428801 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
-   Ableton Index | WINDOW=67108865 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
-   Ableton Index | WINDOW=88080385 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
-loudest drums 0.000000
-   8066 runner    20   0   63.0g   1.7g 191548 S 101.6  11.0   1:05.87 MainThr+
-   8068 runner    20   0   37804  35232   2232 R  42.7   0.2   0:21.34 wineser+
-   8327 runner    20   0 8973444  71848  29752 S  40.3   0.4   0:19.26 MainThr+
-X Error of failed request:  BadWindow (invalid Window parameter)
-  Major opcode of failed request:  12 (X_ConfigureWindow)
-  Resource id in failed request:  0x5400001
-  Serial number of failed request:  18
-  Current serial number in output stream:  18
-2026-12-30T15:22:20.555937: error: Indexer: process stopped prematurely [2]. Restart
-2026-12-30T15:22:20.558937: info: Indexer: start process
-2026-12-30T15:22:20.661938: info: Live: Set process priority 2 for pid 1416
-      3 wine: Call from 00006F70ABA329FE (kernelbase.dll+000629fe) to unimplemented function msvcp140.dll.??4?$basic_istream@DU?$char_traits@D@std@@@std@@IEAAAEAV01@$$Q
-      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
+stuck drums after 114 s
+-- threads
+top: -p argument missing
+-rw-r--r-- 1 runner runner 126 Dec 30 15:49 out/stuck-drums.txt
+tests/recipes/ableton-why.sh: line 63: kill: (7218) - No such process
 === suite: Chuck Sutton - Patience (Live 12 Suite Demo).als
-ok    suite: window after 19 s
-   Chuck Sutton - Patience (Live 12 Suite Demo)* - Ableton Live 12 Trial | WINDOW=31457283 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
-   Ableton Index | WINDOW=52428801 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
-   Ableton Index | WINDOW=67108865 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
-   Ableton Index | WINDOW=88080385 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
-   Ableton Index | WINDOW=109051905 X=612 Y=395 WIDTH=376 HEIGHT=136 SCREEN=0 
-loudest suite 0.000000
-   8647 runner    20   0   63.0g   2.2g 186524 S  83.2  14.5   1:09.53 MainThr+
-   8649 runner    20   0   37796  35360   2372 R  46.3   0.2   0:22.89 wineser+
-   9173 runner    20   0 8923880 165548  27660 R  46.1   1.0   0:02.31 MainThr+
-X Error of failed request:  BadWindow (invalid Window parameter)
-  Major opcode of failed request:  12 (X_ConfigureWindow)
-  Resource id in failed request:  0x6800001
-  Serial number of failed request:  18
-  Current serial number in output stream:  18
-2026-12-30T15:23:52.021976: error: Indexer: process stopped prematurely [2]. Restart
-2026-12-30T15:23:52.025976: info: Indexer: start process
-2026-12-30T15:23:52.146978: info: Live: Set process priority 2 for pid 1428
-      3 wine: Call from 00006FF3A48F29FE (kernelbase.dll+000629fe) to unimplemented function msvcp140.dll.??4?$basic_istream@DU?$char_traits@D@std@@@std@@IEAAAEAV01@$$Q
-      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
+stuck suite after 115 s
+tests/recipes/ableton-why.sh: line 63: kill: (7471) - No such process
