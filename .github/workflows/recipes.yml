@@ -16,7 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {app: fl, os: ubuntu-24.04-arm}
+          - {app: fl, os: ubuntu-24.04-arm, script: arm-look}
     name: ${{ matrix.app }} ${{ matrix.os }} ${{ matrix.engine }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
@@ -45,7 +45,7 @@ jobs:
             printf 'FROM %s\nRUN dnf -y install xdotool ImageMagick sox pulseaudio-utils\nRUN useradd -M -u %s -d /home/runner runner\n' $I $(id -u) | sudo podman build -q -t localhost/t -
             I=localhost/t
           else RUN=; I=; fi
-          timeout 4500 $RUN $I bash tests/recipes/${{ matrix.app }}-try.sh out 2>&1 | tee out-result.txt; R=${PIPESTATUS[0]}; mv out-result.txt out/result.txt; exit "$R"
+          timeout 4500 $RUN $I bash tests/recipes/${{ matrix.script || format('{0}-try', matrix.app) }}.sh out 2>&1 | tee out-result.txt; R=${PIPESTATUS[0]}; mv out-result.txt out/result.txt; exit "$R"
       - name: Keep the pictures where they can be read
         if: always()
         run: |
