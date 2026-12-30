@@ -1,7 +1,51 @@
-Server Name: PulseAudio (on PipeWire 1.0.5)
-Default Sink: out
-ldd: warning: you do not have execution permission for `/home/runner/.local/share/xora/windows/engine/wine-11.23/lib/wine/aarch64-unix/ntdll.so'
-wine-12.0-rc3 (Hangover)
-{"ok": true, "message": "Windows Apps is ready. Double-click any .exe or .msi to open it."}
--rw-r--r-- 1 runner runner 1124088176 Dec 30 01:54 /home/runner/Downloads/flstudio_win64_26.2.3.5893.exe
-open pidfd: No such process
+4096
+7.0.0-1020-azure
+total 2588
+drwxr-xr-x 2 runner runner   4096 Dec 30 03:10 .
+drwxr-xr-x 6 runner runner   4096 Dec 20 15:09 ..
+-rwxr-xr-x 1 runner runner   8187 Dec 20 15:08 function_grep.pl
+lrwxrwxrwx 1 runner runner      4 Dec 20 15:08 msidb -> wine
+lrwxrwxrwx 1 runner runner      4 Dec 20 15:08 msiexec -> wine
+lrwxrwxrwx 1 runner runner      4 Dec 20 15:08 notepad -> wine
+lrwxrwxrwx 1 runner runner      4 Dec 20 15:08 regedit -> wine
+lrwxrwxrwx 1 runner runner      4 Dec 20 15:08 regsvr32 -> wine
+-rwxr-xr-x 1 runner runner 661680 Dec 20 15:08 widl
+-rwxr-xr-x 1 runner runner  68072 Dec 20 15:08 wine
+lrwxrwxrwx 1 runner runner      4 Dec 20 15:08 wineboot -> wine
+-rwxr-xr-x 1 runner runner 200328 Dec 20 15:08 winebuild
+lrwxrwxrwx 1 runner runner      4 Dec 20 15:08 winecfg -> wine
+lrwxrwxrwx 1 runner runner      4 Dec 20 15:08 wineconsole -> wine
+lrwxrwxrwx 1 runner runner      7 Dec 20 15:08 winecpp -> winegcc
+lrwxrwxrwx 1 runner runner      4 Dec 20 15:08 winedbg -> wine
+-rwxr-xr-x 1 runner runner 396784 Dec 20 15:08 winedump
+lrwxrwxrwx 1 runner runner      4 Dec 20 15:08 winefile -> wine
+lrwxrwxrwx 1 runner runner      7 Dec 20 15:08 wineg++ -> winegcc
+-rwxr-xr-x 1 runner runner  68464 Dec 20 15:08 winegcc
+-rwxr-xr-x 1 runner runner  95151 Dec 20 15:08 winemaker
+lrwxrwxrwx 1 runner runner      4 Dec 20 15:08 winemine -> wine
+lrwxrwxrwx 1 runner runner      4 Dec 20 15:08 winepath -> wine
+-rwxr-xr-x 1 runner runner 792024 Dec 20 15:08 wineserver
+-rwxr-xr-x 1 runner runner  68448 Dec 20 15:08 wmc
+-rwxr-xr-x 1 runner runner 267112 Dec 20 15:08 wrc
+aarch64-unix
+aarch64-windows
+i386-windows
+libarm64ecfex.dll
+libwow64.a
+libwow64fex.dll
+wow64.dll
+wow64win.dll
+wowbox64.dll
+xtajit64.dll
+03:13:37 1-boot: exit 0 in 0 s
+wine: '/tmp' is not owned by you, refusing to create a configuration directory there
+03:13:37 2-arm-cmd: exit 0 in 0 s
+wine: '/tmp' is not owned by you, refusing to create a configuration directory there
+ls: cannot access '/tmp/look/drive_c/windows/system32': No such file or directory
+-rw-r--r-- 1 runner runner 1655627 Dec 30 03:13 /tmp/7z.exe
+03:13:37 3-7zip: exit 0 in 0 s
+wine: '/tmp' is not owned by you, refusing to create a configuration directory there
+find: '/tmp/look/drive_c': No such file or directory
+find: '/tmp/look/drive_c': No such file or directory
+03:13:47 5-fl: exit 0 in 0 s
+wine: '/tmp' is not owned by you, refusing to create a configuration directory there
