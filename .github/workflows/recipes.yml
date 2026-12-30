@@ -17,6 +17,7 @@ jobs:
       matrix:
         include:
           - {app: fl, os: ubuntu-24.04-arm}
+          - {app: ableton, os: ubuntu-24.04-arm}
     name: ${{ matrix.app }} ${{ matrix.os }} ${{ matrix.engine }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
