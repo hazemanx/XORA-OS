@@ -1,10 +1,24 @@
 {
- "about": "One tested setup per Windows app. windows-apps reads this when an installer is opened. match: the installer's own product name. engine: which translator to use when the usual one can't. fonts: Windows font names the app insists on, filled with the computer's own fonts. files: what a double-click opens in the app.",
+ "about": "One tested setup per Windows app. windows-apps reads this when an installer is opened. match: the installer's own product name. engine: which translator to use when the usual one can't. fonts: Windows font names the app insists on, filled with the computer's own fonts. files: what a double-click opens in the app. debs: the download is a bundle of Debian packages, and these are the ones to unpack. env: settings the engine needs.",
  "engines": {
   "wine-11.23": {
    "x86_64": {
     "url": "https://github.com/Kron4ek/Wine-Builds/releases/download/11.23/wine-11.23-staging-amd64-wow64.tar.xz",
     "sha256": "fc14d129e6c8944b2f0bfe92740ca114ddfd4c6c4b513703fb7eff6b050fcfc8"
+   },
+   "aarch64": {
+    "what": "Hangover 12.0-rc3: Wine 12 with FEX",
+    "url": "https://github.com/AndreRH/hangover/releases/download/hangover-12.0-rc3/hangover_12.0-rc3_debian13_trixie_arm64.tar",
+    "sha256": "0dd5089160a469ed511f8ba9fa73399126247be03638429df5d4009ffae14940",
+    "debs": [
+     "hangover-wine",
+     "hangover-libarm64ecfex",
+     "hangover-libwow64fex"
+    ],
+    "env": {
+     "HODLL": "libwow64fex.dll",
+     "FEX_X87REDUCEDPRECISION": "1"
+    }
    }
   }
  },
@@ -15,9 +29,15 @@
    "match": "^FL Studio",
    "engine": "wine-11.23",
    "why": "FL Studio 26.1.4 and newer check their own signature; Wine reads it correctly since 11.21.",
-   "fonts": {"arialbd.ttf": "Liberation Sans:bold", "verdana.ttf": "Liberation Sans", "msgothic.ttc": "Noto Sans CJK JP"},
+   "fonts": {
+    "arialbd.ttf": "Liberation Sans:bold",
+    "verdana.ttf": "Liberation Sans",
+    "msgothic.ttc": "Noto Sans CJK JP"
+   },
    "main": "FL64.exe",
-   "files": {"flp": "FL Studio project"}
+   "files": {
+    "flp": "FL Studio project"
+   }
   }
  ]
 }

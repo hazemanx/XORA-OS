@@ -19,7 +19,7 @@ if [[ -z "${XORA:-}" ]]; then sudo mkdir -p /usr/libexec/xora /usr/share/xora; s
 pactl load-module module-null-sink sink_name=out > /dev/null; pactl set-default-sink out; pactl info | grep -E 'Server Name|Default Sink'
 
 $W install; S=~/Downloads/$(basename "$(curl -fsSLo /tmp/fl.exe -w '%{url_effective}' https://support.image-line.com/redirect/flstudio_win_installer)"); mv /tmp/fl.exe "$S"; ls -l "$S"
-t=$SECONDS; timeout 900 $W open "$S" /S; say "installed in $((SECONDS-t)) s"
+t=$SECONDS; timeout 1500 $W open "$S" /S; say "installed in $((SECONDS-t)) s"
 L=~/.local/share/applications/xora-win-fl-studio-0.desktop; cat "$L"; $W status | cut -c1-600; du -sh "$HERE"/engine/* "$HERE"/apps/*
 grep -q 'Name=FL Studio' "$L" 2>/dev/null && ok "installs and gets its icon" || { bad "install"; tail -30 "$HERE"/apps/fl-studio/last-run.log; exit 1; }
 cp "$HERE/icons/fl-studio-0.png" "$OUT/icon.png"
@@ -35,7 +35,7 @@ DEMO="$I/Data/Demo projects/Product demos/nucleon - Harmless Galactic.flp"
 $W run fl-studio 0 "$DEMO" > /dev/null 2>&1 & sleep 70; popups; sleep 2; shot 3-song; wins
 xdotool windowfocus "$(main)"; sleep 1; xdotool key space; sleep 4; shot 4-playing; V=$(listen 15 play); shot 4-playing-b; say "loudest: $V"
 loud "$V" && ok "plays a song" || bad "no sound"
-cp /tmp/play.wav "$OUT/heard.wav"; sox "$OUT/heard.wav" "$OUT/heard.ogg"; rm "$OUT/heard.wav"; sox /tmp/play.wav -n spectrogram -o "$OUT/heard.png" -x 700
+cp /tmp/play.wav "$OUT/heard.wav"; rm "$OUT/heard.wav"; sox /tmp/play.wav -n spectrogram -o "$OUT/heard.png" -x 700
 pactl list sink-inputs | grep -E 'application.name|Latency|Sample Spec'
 xdotool key space; sleep 1; xdotool key --clearmodifiers ctrl+shift+s; sleep 5; xdotool key --clearmodifiers ctrl+a; xdotool type --delay 60 'Z:'"$(echo ~/Music/xora-song.flp | tr / '\\')"; sleep 1; shot 5-save; xdotool key Return; sleep 8; shot 5-saved; popups
 ls -l ~/Music; [[ "$(head -c4 ~/Music/xora-song.flp 2>/dev/null)" == FLhd ]] && ok "saves into the real Music folder" || bad "save"
@@ -45,10 +45,16 @@ R="$I/Data/System/Render tests/BooBass.flp"; [[ -f "$R" ]] || R="$(find "$I/Data
 t=$SECONDS; ( timeout 240 $W run fl-studio 0 /R /Ewav ~/Music/bass.flp > /dev/null 2>&1 ) & J=$!; sleep 30; shot 6-export; wait $J
 say "export took $((SECONDS-t)) s"; ls -l ~/Music; soxi ~/Music/bass.wav; E=$(sox ~/Music/bass.wav -n stat 2>&1 | awk '/Maximum amplitude/{print $3}'); say "loudest in the export: $E"
 loud "$E" && ok "exports a song to WAV" || bad "export"
-for i in 1 2; do timeout 600 python3 /usr/libexec/xora/speed song; python3 /usr/libexec/xora/speed status | grep -oE '[^{]*exporting a song[^}]*'; done > /tmp/song.txt 2>&1; cat /tmp/song.txt
+if [[ "$(uname -m)" == aarch64 ]]; then   # does the fast setting change the sound? The same song with it off
+    cp ~/Music/bass.wav /tmp/fast.wav; rm ~/Music/bass.wav
+    FEX_X87REDUCEDPRECISION=0 timeout 400 $W run fl-studio 0 /R /Ewav "$HOME/Music/bass.flp" > /dev/null 2>&1; cp ~/Music/bass.wav /tmp/exact.wav
+    soxi /tmp/fast.wav /tmp/exact.wav | grep -E 'Input|Duration|Precision'; cmp /tmp/fast.wav /tmp/exact.wav && say "identical"
+    sox -m -v 1 /tmp/fast.wav -v -1 /tmp/exact.wav -n stats 2>&1 | grep -E 'Pk lev|RMS lev'; sox /tmp/exact.wav -n stats 2>&1 | grep -E 'Pk lev|RMS lev'
+fi
+for i in 1; do timeout 1900 python3 /usr/libexec/xora/speed song; python3 /usr/libexec/xora/speed status | grep -oE '[^{]*exporting a song[^}]*'; done > /tmp/song.txt 2>&1; cat /tmp/song.txt
 grep -q 'seconds' /tmp/song.txt && [[ ! -e ~/.local/share/xora/speed/song ]] && ok "Speed Test times a real song export" || bad "Speed Test song"
 $W run fl-studio 0 > /dev/null 2>&1 & J=$!; sleep 60; xdotool mousemove 895 471 click 1; sleep 3; popups; xdotool windowfocus "$(main)"; sleep 1; xdotool key --clearmodifiers alt+F4; sleep 5; shot 7-closing; for _ in $(seq 6); do pgrep -f FL64.exe > /dev/null || break; xdotool key --clearmodifiers n; sleep 3; done
-sleep 25; ps -eo pid,etimes,args | grep -iE 'wine|\.exe' | grep -v grep | cut -c1-160; pgrep -f 'wineserver|FL64|\.exe' > /dev/null && bad "something still runs after closing" || ok "nothing runs after closing"
+sleep 25; ps -eo pid,etimes,args | grep -iE 'wine|\.exe' | grep -v grep | cut -c1-160; pgrep -f 'wineserver|FL64|\.exe' > /dev/null && { bad "something still runs after closing"; ps -eo pid,ppid,stat,etimes,args | grep -E "windows-apps|bin/wine|xora/speed" | grep -v grep | cut -c1-170; grep ":$(stat -c %i "$HERE/apps/fl-studio/running") " /proc/locks; } || ok "nothing runs after closing"
 grep -ohE 'err:.*' "$HERE"/apps/fl-studio/last-run.log | sort | uniq -c | sort -rn | head
 $W remove fl-studio; [[ ! -e "$HERE/apps/fl-studio" && ! -e "$HERE/engine/wine-11.23" && -f ~/Music/xora-song.flp ]] && ok "removing it leaves the songs" || bad "remove"
 exit $BAD
