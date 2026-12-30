@@ -16,8 +16,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {app: ableton, os: ubuntu-24.04-arm, script: ableton-why}
-          - {app: flcache, os: ubuntu-24.04-arm, script: fl-cache}
+          - {app: fl, os: ubuntu-24.04-arm}
+          - {app: flsafe, os: ubuntu-24.04-arm, script: fl-safe}
     name: ${{ matrix.app }} ${{ matrix.os }} ${{ matrix.engine }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
