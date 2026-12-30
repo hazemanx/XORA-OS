@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - run: |
-          sudo apt-get update; sudo apt-get install -y xvfb openbox xdotool imagemagick x11-utils xdg-user-dirs unzip libnotify-bin bubblewrap mesa-vulkan-drivers libgl1-mesa-dri
+          sudo apt-get update; sudo apt-get install -y xvfb openbox xdotool imagemagick mono-mcs libmono-system-windows-forms4.0-cil libmono-system-drawing4.0-cil x11-utils xdg-user-dirs unzip libnotify-bin bubblewrap mesa-vulkan-drivers libgl1-mesa-dri
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
           command -v magick || sudo ln -s "$(command -v convert)" /usr/local/bin/magick
           Xvfb :9 -screen 0 1280x800x24 +extension GLX > /dev/null 2>&1 & sleep 2; DISPLAY=:9 openbox > /dev/null 2>&1 & sleep 1

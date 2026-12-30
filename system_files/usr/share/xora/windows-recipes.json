@@ -17,7 +17,21 @@
     ],
     "env": {
      "HODLL": "libwow64fex.dll"
-    }
+    },
+    "extras": [
+     {
+      "what": ".NET apps, 32-bit",
+      "url": "https://github.com/wine-mono/wine-mono/releases/download/wine-mono-11.3.0/wine-mono-11.3.0-x86.tar.xz",
+      "sha256": "54a1b0111c3fe4b785eae688af94d27e64995707ad648b6fee8000381b80d298",
+      "into": "share/wine/mono"
+     },
+     {
+      "what": ".NET apps, 64-bit",
+      "url": "https://github.com/wine-mono/wine-mono/releases/download/wine-mono-11.3.0/wine-mono-11.3.0-arm64.tar.xz",
+      "sha256": "227cbeef943c71d9bbcbd9d00ea026decbc4ecfb758346f13d2a34a7fd8ecfcf",
+      "into": "share/wine/mono"
+     }
+    ]
    }
   }
  },

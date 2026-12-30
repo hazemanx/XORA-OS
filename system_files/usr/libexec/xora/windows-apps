@@ -310,6 +310,12 @@ def get_engine(name, step):
     else:
         subprocess.run(["tar", "xJf", tmp, "-C", new, "--strip-components=1"], check=True)
     os.unlink(tmp)
+    for x in e.get("extras", []):               # parts some apps need, .NET for one
+        download(x["url"], tmp, "sha256", x["sha256"], step)
+        into = os.path.join(new, x["into"])
+        os.makedirs(into, exist_ok=True)
+        subprocess.run(["tar", "xJf", tmp, "-C", into], check=True)
+        os.unlink(tmp)
     os.rename(new, where)
 
 
@@ -388,7 +394,8 @@ def wine(box, args, cwd=None, update=False, settle=5, done=None, name=""):
             env.setdefault(k, v)
         env["PATH"] = os.path.join(own, "bin") + ":" + env.get("PATH", "/usr/bin")
         # No menu entries or old web and .NET prompts from Wine itself.
-        env.setdefault("WINEDLLOVERRIDES", "winemenubuilder.exe=d;mscoree=d;mshtml=d")
+        dotnet = os.path.isdir(os.path.join(own, "share", "wine", "mono"))
+        env.setdefault("WINEDLLOVERRIDES", "winemenubuilder.exe=d;mshtml=d" + ("" if dotnet else ";mscoree=d"))
         cmd = [os.path.join(own, "bin", "wine"), *args]
     else:
         cmd = ["/usr/bin/python3", UMU_RUN, *args]
