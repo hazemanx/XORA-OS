@@ -64,21 +64,32 @@ try() { # name song env...
 }
 DR="$(find "$C" -name 'Drums Lesson.als' | head -1)"; SU="$(ls "$(find "$C" -type d -path '*Lessons/Demo Songs' | head -1)"/*Suite*.als | head -1)"
 V=(WINE_D3D_CONFIG=renderer=vulkan); G=("${V[@]}" "WINEDLLOVERRIDES=$CPP")
-if [[ "$(uname -m)" == aarch64 ]]; then
-  export TRY=14; look() { :; }
-  echo "=== web viewer before"; find "$C" -iname '*webview2*' | head; ls "$C/Program Files (x86)/Microsoft" "$C/Program Files/Microsoft" 2>&1 | head
-  cpp; try before "$DR" "${G[@]}"
-  curl -fsSLo /tmp/wv.exe 'https://go.microsoft.com/fwlink/p/?LinkId=2124703'; ls -l /tmp/wv.exe
-  WINEDLLOVERRIDES="$CPP" T=500 w /tmp/wv.exe /silent /install; echo "web viewer setup said $?"
-  find "$C" -iname 'msedgewebview2.exe' -exec ls -l {} \; | cut -c1-200; du -sh "$C/Program Files (x86)/Microsoft" 2>/dev/null
-  try after "$DR" "${G[@]}"; ps -eo args | grep -i webview | grep -v grep | head -3 | cut -c1-120
-  try after-suite "$SU" "${G[@]}"
-  exit 0
-fi
+export TRY=14; look() { :; }
 cpp
-[[ "$(uname -m)" == aarch64 ]] && G+=(FEX_SMCCHECKS=full)
-env "${G[@]}" $W run "$B" 0 > /dev/null 2>&1 & j=$!; sleep 40; xdotool mousemove 661 687 click 1; sleep 150; shot warm; kill $j; sleep 8   # first run: the library
-try good "" "${G[@]}"
-LOOK=1 try drums "$DR" "${G[@]}"
-try suite "$SU" "${G[@]}"
+steps() { # what each thread did, in order, without addresses or times
+  python3 - "$HERE/apps/$B/last-run.log" "$OUT/steps-$1" <<'X'
+import re,sys
+main=[];names=[];files=[]
+for l in open(sys.argv[1],errors="replace"):
+    m=re.match(r"([\d.]+):([0-9a-f]{4}):(\w+):(\w+):(\S+) ?(.*)",l)
+    if not m: continue
+    t,th,lvl,ch,fn,rest=m.groups()
+    if ch=="loaddll" and "Loaded" in rest: files.append(f"{th} load "+re.sub(r'.*L"(.*)" at.*',r"\1",rest).replace("\\\\","\\").split("\\")[-1])
+    elif ch=="threadname": names.append(f"{t} {th} {rest.strip()[:110]}"); files.append(f"{th} name "+re.sub(r"[0-9a-f]{4}","",rest.strip())[-50:])
+    elif ch in("file","ntdll") and "NtCreateFile" in fn: files.append(f"{th} open "+rest[-150:].strip())
+    elif ch=="process" or ch=="thread": files.append(f"{th} {fn} {rest.strip()[:120]}")
+    elif ch=="seh" and "code=" in rest: files.append(f"{th} exception "+re.sub(r".*code=(\S+) .*\((\S+)\+.*",r"\1 \2",rest.strip())[:80])
+    elif ch in("module","winsock","ntoskrnl","rpc","ole") and lvl in("err","fixme","warn"): files.append(f"{th} {lvl} {fn} {rest.strip()[:140]}")
+open(sys.argv[2]+".txt","w").write("\n".join(files)); open(sys.argv[2]+"-names.txt","w").write("\n".join(names)); print(len(files),"steps")
+X
+}
+try quiet "$DR" "${G[@]}"
+try steps "$DR" "${G[@]}" WINEDEBUG=+timestamp,+loaddll,+threadname,+thread,+process,+seh,+file,err+all,fixme+all; steps "$(uname -m)"; ls -l "$HERE/apps/$B/last-run.log"
+grep -aE 'fixme:|err:' "$HERE/apps/$B/last-run.log" | sed 's/^[0-9.]*:[0-9a-f]*://' | cut -c1-150 | sort | uniq -c | sort -rn | head -40 > "$OUT/complaints-$(uname -m).txt"
+# Max's own files: which part stops it? Take groups away and try again.
+M="$(find "$C" -maxdepth 6 -type d -path '*Resources/Max' | head -1)"; ls "$M" "$M/resources" "$M/resources/externals" "$M/resources/extensions" 2>/dev/null | tr '\n' ' '; echo
+if [[ "$(uname -m)" == aarch64 ]]; then
+  for d in resources/extensions/jit resources/extensions/max resources/extensions/node resources/externals/m4l; do [[ -e "$M/$d" ]] || continue; mv "$M/$d" "$M/$d.away"; try "without-$(basename "$d")" "$DR" "${G[@]}"; mv "$M/$d.away" "$M/$d"; done
+  for f in "$M"/resources/extensions/*/*.mxe64 "$M"/resources/extensions/*.mxe64; do [[ -f "$f" ]] && echo "ext ${f#"$M"/}"; done
+fi
 exit 0
