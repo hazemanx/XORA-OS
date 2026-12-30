@@ -1,41 +1,61 @@
 page gives: 
 using https://cdn-downloads.ableton.com/channels/12.4.5/ableton_live_trial_12.4.5_64.zip
--rw-r--r-- 1 runner runner 4450991194 Dec 30 15:36 /tmp/l.zip
+-rw-r--r-- 1 runner runner 4450991194 Dec 30 16:09 /tmp/l.zip
 ['Ableton Live 12 Trial Installer.exe', 'Ableton Live 12 Trial Installer-1.bin', 'Ableton Live 12 Trial Installer-2.bin', 'Ableton Live 12 Trial Installer-3.bin', 'Ableton Live 12 Trial Installer-4.bin']
 names: Ableton Live 12 Trial | kit: True
 {"ok": true, "message": "Windows Apps is ready. Double-click any .exe or .msi to open it."}
 {"ok": true, "kind": "installed", "id": "ableton-live-12-trial", "apps": ["Ableton Live 12 Trial"]}
-15:42:08 icon after 290 s
-{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 3264512000, "cost": "1 GB to download and 3 GB", "apps": [{"name": "Ableton Live 12 Trial", "programs": [{"name": "Ableton Live 12 Trial", "exe": "C:\\ProgramData\\Ableton\\Live 12 Trial\\Program\\Ableton Live 12 Trial.exe", "args": ""}], "installed": 1798645319, "id": "ableton-live-12-trial", "size": 8000974848}]}
+16:17:34 icon after 400 s
+{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 3264516096, "cost": "1 GB to download and 3 GB", "apps": [{"name": "Ableton Live 12 Trial", "programs": [{"name": "Ableton Live 12 Trial", "exe": "C:\\ProgramData\\Ableton\\Live 12 Trial\\Program\\Ableton Live 12 Trial.exe", "args": ""}], "installed": 1798647450, "id": "ableton-live-12-trial", "size": 8001007616}]}
 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Program/Ableton Live 12 Trial.exe
 7.5G	/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial
 ok    installs
-MESA: error: Opening /dev/dri/card0 failed: Permission denied
 MESA-EGL: warning: DRI3 error: Could not get DRI3 device
 MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
 x86 said 0
 x64 said 0
-ls: cannot access '/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/windows/system32/msvcp140.dll': No such file or directory
-ls: cannot access '/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/windows/system32/vcruntime140.dll': No such file or directory
-ls: cannot access '/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/windows/system32/vcruntime140_1.dll': No such file or directory
-ls: cannot access '/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/windows/system32/concrt140.dll': No such file or directory
 ls: cannot access '/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/windows/syswow64/vcruntime140_1.dll': No such file or directory
+-rw-r--r-- 1 runner runner 324208 Jun 11  2025 /apps/ableton-live-12-trial/drive_c/windows/system32/concrt140.dll
+-rw-r--r-- 1 runner runner 557728 Jun 11  2025 /apps/ableton-live-12-trial/drive_c/windows/system32/msvcp140.dll
+-rw-r--r-- 1 runner runner 124544 Jun 11  2025 /apps/ableton-live-12-trial/drive_c/windows/system32/vcruntime140.dll
+-rw-r--r-- 1 runner runner  49792 Jun 11  2025 /apps/ableton-live-12-trial/drive_c/windows/system32/vcruntime140_1.dll
 -rw-r--r-- 1 runner runner 259688 Jun 11  2025 /apps/ableton-live-12-trial/drive_c/windows/syswow64/concrt140.dll
 -rw-r--r-- 1 runner runner 447616 Jun 11  2025 /apps/ableton-live-12-trial/drive_c/windows/syswow64/msvcp140.dll
 -rw-r--r-- 1 runner runner  91216 Jun 11  2025 /apps/ableton-live-12-trial/drive_c/windows/syswow64/vcruntime140.dll
-strings: '/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/windows/system32/msvcp140.dll': No such file
 FileVersion
 14.44.35211.0
-tests/recipes/ableton-why.sh: line 73: kill: (6997) - No such process
+FileVersion
+14.44.35211.0
 === good: no song
-stuck good after 115 s
-tests/recipes/ableton-why.sh: line 63: kill: (7042) - No such process
+ok    good: window after 20 s
+   Untitled - Ableton Live 12 Trial | WINDOW=12582915 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
+loudest good 0.000000
+   7667 runner    20   0   63.0g 958248 185592 S  99.2   5.9   1:05.88 MainThr+
+   7669 runner    20   0   29836  27380   2380 R  46.7   0.2   0:30.29 wineser+
+   7870 runner    20   0 8972688  70748  28992 S  33.1   0.4   0:14.80 MainThr+
+2026-12-30T16:21:49.735188: info: Performance: Startup hook 'StartLibraryRescan': Running time: 2 ms
+2026-12-30T16:21:49.756544: info: Performance: Startup hook 'FetchDownloadablePackListFromWeb': Running time: 0 ms
+2026-12-30T16:21:54.657749: warning: WebView2: The GPU process exited unexpectedly
+      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
 === drums: Drums Lesson.als
-stuck drums after 114 s
--- threads
-top: -p argument missing
--rw-r--r-- 1 runner runner 126 Dec 30 15:49 out/stuck-drums.txt
-tests/recipes/ableton-why.sh: line 63: kill: (7218) - No such process
+ok    drums: window after 24 s
+   Drums Lesson - Ableton Live 12 Trial | WINDOW=12582915 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
+loudest drums 0.000000
+   8230 runner    20   0   63.0g   1.7g 192576 R 111.3  10.8   1:17.03 MainThr+
+   8496 runner    20   0 8972688  71304  29132 S  38.1   0.4   0:18.01 MainThr+
+   8232 runner    20   0   29828  27256   2232 S  30.5   0.2   0:24.12 wineser+
+2026-12-30T16:23:27.037321: info: Performance: Startup hook 'StartLibraryRescan': Running time: 2 ms
+2026-12-30T16:23:27.143302: info: Performance: Startup hook 'FetchDownloadablePackListFromWeb': Running time: 2 ms
+2026-12-30T16:23:31.205802: warning: WebView2: The GPU process exited unexpectedly
+      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
 === suite: Chuck Sutton - Patience (Live 12 Suite Demo).als
-stuck suite after 115 s
-tests/recipes/ableton-why.sh: line 63: kill: (7471) - No such process
+ok    suite: window after 24 s
+   Chuck Sutton - Patience (Live 12 Suite Demo)* - Ableton Live 12 Trial | WINDOW=12582915 X=0 Y=0 WIDTH=1600 HEIGHT=900 SCREEN=0 
+loudest suite 0.999969
+   8786 runner    20   0   63.0g   2.2g 190260 S 143.8  14.3   1:36.27 MainThr+
+   8788 runner    20   0   37968  35532   2376 S  16.0   0.2   0:27.25 wineser+
+   9101 runner    20   0 8972688  71308  29144 S  11.8   0.4   0:13.56 MainThr+
+2026-12-30T16:25:05.068751: info: Performance: Startup hook 'StartLibraryRescan': Running time: 1 ms
+2026-12-30T16:25:05.190965: info: Performance: Startup hook 'FetchDownloadablePackListFromWeb': Running time: 0 ms
+2026-12-30T16:25:12.502820: warning: WebView2: The GPU process exited unexpectedly
+      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
