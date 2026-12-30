@@ -1,0 +1,1541 @@
+1384382 lines
+
+## 005c 
+715.452:005c:trace:sync:RtlWaitOnAddress addr 00006F1174740F50 cmp 000000DE7222F4DC size 0x4 timeout (infinite)
+715.452:005c:trace:sync:NtWaitForAlertByThreadId (nil) (infinite)
+
+## 0064 
+715.458:0064:trace:sync:RtlWakeAddressSingle 000000DE715100E8
+
+## 0074 
+715.498:0074:trace:sync:NtWaitForSingleObject handle 0x28, alertable 0, timeout (infinite)
+715.498:0074:trace:sync:NtWaitForSingleObject -> 0
+715.498:0074:trace:sync:NtWaitForSingleObject handle 0x28, alertable 0, timeout (infinite)
+715.499:0074:trace:sync:NtWaitForSingleObject -> 0
+715.499:0074:trace:sync:NtSetEvent handle 0x30, prev_state (nil)
+715.499:0074:trace:sync:RtlWakeAddressSingle 00006F1176030118
+715.499:0074:trace:sync:NtAlertThreadByThreadId 0x6c
+
+## 0078 715.499:0078:warn:threadname:NtSetInformationThread Thread renamed to L"wine_sechost_service"
+715.499:0078:trace:sync:CreateNamedPipeW (L"\\\\.\\pipe\\wine_plugplay", 0x40000003, 0x000006, 255, 5840, 5840, 5000, 0000000000000000)
+715.499:0078:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+715.499:0078:trace:sync:NtCreateMutant access 0x1f0001, name <null>, owned 0
+715.499:0078:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 1, state 0
+715.499:0078:trace:sync:NtWaitForSingleObject handle 0x50, alertable 0, timeout (infinite)
+715.500:0078:trace:sync:NtWaitForSingleObject -> 0
+715.500:0078:trace:sync:NtSetEvent handle 0x44, prev_state (nil)
+715.500:0078:trace:sync:NtWaitForSingleObject handle 0x54, alertable 0, timeout (infinite)
+715.500:0078:trace:sync:NtWaitForSingleObject -> 0
+715.500:0078:trace:sync:NtReleaseMutant handle 0x50, prev_count (nil)
+715.500:0078:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+715.500:0078:trace:sync:NtWaitForSingleObject handle 0x28, alertable 0, timeout (infinite)
+715.500:0078:trace:sync:NtWaitForSingleObject -> 0
+715.500:0078:trace:sync:NtWaitForSingleObject handle 0x60, alertable 0, timeout (infinite)
+
+## 008c 
+715.532:008c:trace:sync:NtWaitForSingleObject handle 0x28, alertable 0, timeout (infinite)
+715.532:008c:trace:sync:NtWaitForSingleObject -> 0
+715.533:008c:trace:sync:NtWaitForSingleObject handle 0x28, alertable 0, timeout (infinite)
+715.533:008c:trace:sync:NtWaitForSingleObject -> 0
+715.533:008c:trace:sync:NtSetEvent handle 0x30, prev_state (nil)
+715.533:008c:trace:sync:RtlWakeAddressSingle 00006F1176030118
+715.533:008c:trace:sync:NtAlertThreadByThreadId 0x84
+
+## 0090 715.533:0090:warn:threadname:NtSetInformationThread Thread renamed to L"wine_sechost_service"
+715.533:0090:warn:threadname:NtSetInformationThread Thread renamed to L"wine_sechost_service"
+715.533:0090:trace:sync:NtWaitForSingleObject handle 0x28, alertable 0, timeout (infinite)
+715.534:0090:trace:sync:NtWaitForSingleObject -> 0
+715.534:0090:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+715.534:0090:trace:sync:NtWaitForSingleObject handle 0x44, alertable 0, timeout (infinite)
+
+## 0094 715.540:0094:warn:threadname:NtSetInformationThread Thread renamed to L"wine_nsi_notification"
+715.540:0094:warn:threadname:NtSetInformationThread Thread renamed to L"wine_nsi_notification"
+
+## 0054 
+715.547:0054:trace:sync:NtWaitForSingleObject -> 0
+715.547:0054:trace:sync:NtWaitForSingleObject handle 0x28, alertable 0, timeout (infinite)
+715.547:0054:trace:sync:NtWaitForSingleObject -> 0
+715.547:0054:trace:sync:NtWaitForSingleObject handle 0x28, alertable 0, timeout (infinite)
+715.548:0054:trace:sync:NtWaitForSingleObject -> 0
+715.548:0054:trace:sync:NtWaitForSingleObject handle 0x28, alertable 0, timeout (infinite)
+715.548:0054:trace:sync:NtWaitForSingleObject -> 0
+715.554:0054:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\dnsapi.dll" at 00006F1174F20000: builtin
+715.557:0054:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\nsi.dll" at 00006F1173FB0000: builtin
+715.558:0054:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ws2_32.dll" at 00006F1175080000: builtin
+715.558:0054:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\iphlpapi.dll" at 00006F11740A0000: builtin
+715.558:0054:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\drivers\\ndis.sys" at 00006F1174270000: builtin
+715.565:0054:trace:sync:NtWaitForSingleObject handle 0x28, alertable 0, timeout (infinite)
+715.565:0054:trace:sync:NtWaitForSingleObject -> 0
+
+## 00a8 715.598:00a8:warn:threadname:NtSetInformationThread Thread renamed to L"wine_sechost_service"
+715.598:00a8:warn:threadname:NtSetInformationThread Thread renamed to L"wine_sechost_service"
+715.598:00a8:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+715.598:00a8:trace:sync:NtWaitForSingleObject handle 0x28, alertable 0, timeout (infinite)
+715.599:00a8:trace:sync:NtWaitForSingleObject -> 0
+715.599:00a8:trace:sync:NtWaitForSingleObject handle 0x28, alertable 0, timeout (infinite)
+715.599:00a8:trace:sync:NtWaitForSingleObject -> 0
+715.600:00a8:trace:sync:NtWaitForMultipleObjects type 1, alertable 1, handles {0x44, 0x40}, timeout (infinite)
+
+## 00b0 
+715.625:00b0:trace:sync:NtSetEvent handle 0x54, prev_state (nil)
+
+## 00b4 
+715.626:00b4:trace:sync:NtSetEvent handle 0x6c, prev_state (nil)
+
+## 00b8 
+715.627:00b8:trace:sync:NtSetEvent handle 0x6c, prev_state (nil)
+
+## 00c0 
+715.636:00c0:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+715.636:00c0:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+715.636:00c0:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0x94, 0x98}, timeout (infinite)
+
+## 00c4 
+715.640:00c4:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+715.640:00c4:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+715.640:00c4:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0xa4, 0xb0}, timeout (infinite)
+
+## 00a4 
+715.646:00a4:trace:sync:NtWaitForSingleObject handle 0x5c, alertable 0, timeout (infinite)
+715.646:00a4:trace:sync:NtWaitForSingleObject -> 0
+715.646:00a4:trace:sync:NtWaitForSingleObject handle 0x5c, alertable 0, timeout (infinite)
+715.646:00a4:trace:sync:NtWaitForSingleObject -> 0
+715.647:00a4:trace:sync:NtWaitForSingleObject handle 0x5c, alertable 0, timeout (infinite)
+715.647:00a4:trace:sync:NtWaitForSingleObject -> 0
+715.647:00a4:trace:sync:NtWaitForSingleObject handle 0x5c, alertable 0, timeout (infinite)
+715.647:00a4:trace:sync:NtWaitForSingleObject -> 0
+715.649:00a4:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\drivers\\winebth.sys" at 00006F11737D0000: builtin
+715.649:00a4:err:ntoskrnl:ZwLoadDriver failed to create driver L"\\Registry\\Machine\\System\\CurrentControlSet\\Services\\winebth": c00000e5
+715.650:00a4:trace:sync:NtWaitForSingleObject handle 0x5c, alertable 0, timeout (infinite)
+715.651:00a4:trace:sync:NtWaitForSingleObject -> 0
+715.651:00a4:trace:sync:NtWaitForSingleObject handle 0x5c, alertable 0, timeout (infinite)
+715.652:00a4:trace:sync:NtWaitForSingleObject -> 0
+
+## 00cc 715.648:00cc:warn:threadname:NtSetInformationThread Thread renamed to L"wine_rpcrt4_io"
+715.649:00cc:trace:sync:RtlWakeAddressSingle 0000002C235430D8
+715.649:00cc:trace:sync:NtWaitForSingleObject handle 0x68, alertable 0, timeout (infinite)
+715.724:00cc:trace:sync:NtWaitForSingleObject -> 0
+715.724:00cc:trace:sync:RtlWakeAddressSingle 0000002C235430D8
+715.724:00cc:trace:sync:NtAlertThreadByThreadId 0xd0
+715.724:00cc:trace:sync:NtWaitForSingleObject handle 0x68, alertable 0, timeout (infinite)
+715.730:00cc:trace:sync:NtWaitForSingleObject -> 0
+715.730:00cc:trace:sync:RtlWakeAddressSingle 0000002C235430D8
+715.730:00cc:trace:sync:NtAlertThreadByThreadId 0xd0
+715.730:00cc:trace:sync:NtWaitForSingleObject handle 0x68, alertable 0, timeout (infinite)
+715.731:00cc:trace:sync:NtWaitForSingleObject -> 0
+715.731:00cc:trace:sync:RtlWakeAddressSingle 0000002C235430D8
+715.731:00cc:trace:sync:NtAlertThreadByThreadId 0xd0
+715.731:00cc:trace:sync:NtWaitForSingleObject handle 0x68, alertable 0, timeout (infinite)
+
+## 00ac 
+715.647:00ac:trace:sync:SetNamedPipeHandleState 00000000000000D8 000000AC577CDA4C/2 0000000000000000 0000000000000000
+715.647:00ac:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+715.647:00ac:trace:sync:NtWaitForSingleObject handle 0xe0, alertable 0, timeout (infinite)
+715.648:00ac:trace:sync:NtWaitForSingleObject -> 0
+715.649:00ac:trace:sync:NtWaitForSingleObject handle 0xe0, alertable 0, timeout (infinite)
+715.723:00ac:trace:sync:NtWaitForSingleObject -> 0
+715.724:00ac:trace:sync:NtWaitForSingleObject handle 0xe0, alertable 0, timeout (infinite)
+715.724:00ac:trace:sync:NtWaitForSingleObject -> 0
+715.730:00ac:trace:sync:NtWaitForSingleObject handle 0xe0, alertable 0, timeout (infinite)
+715.730:00ac:trace:sync:NtWaitForSingleObject -> 0
+715.731:00ac:trace:sync:NtWaitForSingleObject handle 0xe0, alertable 0, timeout (infinite)
+715.732:00ac:trace:sync:NtWaitForSingleObject -> 0
+715.737:00ac:trace:sync:RtlWaitOnAddress addr 00006F1174740F50 cmp 000000AC577CF4DC size 0x4 timeout (infinite)
+715.737:00ac:trace:sync:NtWaitForAlertByThreadId (nil) (infinite)
+
+## 002c 
+715.718:002c:trace:sync:NtReleaseMutant handle 0x48, prev_count (nil)
+715.730:002c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\imm32.dll" at 00006F1171490000: builtin
+715.734:002c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\combase.dll" at 00006F1170B30000: builtin
+715.736:002c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\coml2.dll" at 00006F11709F0000: builtin
+715.736:002c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ole32.dll" at 00006F1170E50000: builtin
+715.804:002c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\mpr.dll" at 00006F1170530000: builtin
+715.804:002c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\wininet.dll" at 00006F1170670000: builtin
+715.804:002c:trace:sync:RtlWakeAddressSingle 00006F11775C33C2
+715.805:002c:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 1, state 0
+715.805:002c:trace:sync:NtCreateSemaphore access 0x1f0003, name <null>, initial 1, max 1
+715.805:002c:trace:sync:NtCreateMutant access 0x1f0001, name L"c:!users!runner!appdata!local!microsoft!windows!inetcache!", owned 0
+715.805:002c:trace:sync:NtCreateMutant access 0x1f0001, name L"c:!users!runner!appdata!local!microsoft!windows!history!", owned 0
+715.806:002c:trace:sync:NtCreateMutant access 0x1f0001, name L"c:!users!runner!appdata!local!microsoft!windows!inetcookies!", owned 0
+715.807:002c:trace:sync:NtSetEvent handle 0x10, prev_state (nil)
+
+## 00e4 716.333:00e4:warn:threadname:NtSetInformationThread Thread renamed to L"wine_explorer_display_settings_restorer"
+716.333:00e4:warn:threadname:NtSetInformationThread Thread renamed to L"wine_explorer_display_settings_restorer"
+716.333:00e4:trace:sync:NtCreateMutant access 0x1f0001, name L"__wine_display_settings_restorer_mutex", owned 1
+716.336:00e4:trace:sync:NtSetEvent handle 0x94, prev_state (nil)
+716.336:00e4:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0x84}, timeout (infinite)
+
+## 00e8 716.348:00e8:warn:threadname:NtSetInformationThread Thread renamed to L"wine_rpcrt4_server"
+716.348:00e8:warn:threadname:NtSetInformationThread Thread renamed to L"wine_rpcrt4_server"
+716.348:00e8:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+716.349:00e8:trace:sync:NtWaitForMultipleObjects type 1, alertable 1, handles {0x98, 0xb8}, timeout (infinite)
+716.349:00e8:trace:sync:NtWaitForMultipleObjects -> 0
+716.349:00e8:trace:sync:NtSetEvent handle 0xa8, prev_state (nil)
+716.349:00e8:trace:sync:NtWaitForMultipleObjects type 1, alertable 1, handles {0x98, 0xb8}, timeout (infinite)
+716.354:00e8:trace:sync:NtWaitForMultipleObjects -> 0
+716.354:00e8:trace:sync:NtSetEvent handle 0xa8, prev_state (nil)
+716.354:00e8:trace:sync:NtWaitForMultipleObjects type 1, alertable 1, handles {0x98, 0xb8}, timeout (infinite)
+
+## 0100 
+716.391:0100:trace:sync:NtWaitForSingleObject handle 0x2c, alertable 0, timeout (infinite)
+716.391:0100:trace:sync:NtWaitForSingleObject -> 0
+716.391:0100:trace:sync:NtWaitForSingleObject handle 0x2c, alertable 0, timeout (infinite)
+716.391:0100:trace:sync:NtWaitForSingleObject -> 0
+716.392:0100:trace:sync:NtSetEvent handle 0x34, prev_state (nil)
+716.392:0100:trace:sync:RtlWakeAddressSingle 00006F1176030118
+716.392:0100:trace:sync:NtAlertThreadByThreadId 0xf4
+
+## 010c 716.395:010c:warn:threadname:NtSetInformationThread Thread renamed to L"wine_rpcrt4_server"
+716.395:010c:warn:threadname:NtSetInformationThread Thread renamed to L"wine_rpcrt4_server"
+716.395:010c:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+716.396:010c:trace:sync:NtWaitForMultipleObjects type 1, alertable 1, handles {0x48, 0x88}, timeout (infinite)
+716.396:010c:trace:sync:NtWaitForMultipleObjects -> 0
+716.396:010c:trace:sync:NtSetEvent handle 0x80, prev_state (nil)
+716.396:010c:trace:sync:NtWaitForMultipleObjects type 1, alertable 1, handles {0x48, 0x88}, timeout (infinite)
+
+## 0104 716.392:0104:warn:threadname:NtSetInformationThread Thread renamed to L"wine_sechost_service"
+716.394:0104:trace:sync:NtWaitForSingleObject -> 0
+716.394:0104:trace:sync:NtReleaseMutant handle 0x64, prev_count (nil)
+716.394:0104:trace:sync:NtCreateMutant access 0x1f0001, name <null>, owned 0
+716.394:0104:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 1, state 0
+716.395:0104:trace:sync:NtWaitForSingleObject handle 0x7c, alertable 0, timeout (infinite)
+716.395:0104:trace:sync:NtWaitForSingleObject -> 0
+716.395:0104:trace:sync:NtSetEvent handle 0x48, prev_state (nil)
+716.395:0104:trace:sync:NtWaitForSingleObject handle 0x80, alertable 0, timeout (infinite)
+716.396:0104:trace:sync:NtWaitForSingleObject -> 0
+716.396:0104:trace:sync:NtReleaseMutant handle 0x7c, prev_count (nil)
+716.396:0104:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+716.396:0104:trace:sync:NtWaitForSingleObject handle 0x2c, alertable 0, timeout (infinite)
+716.396:0104:trace:sync:NtWaitForSingleObject -> 0
+716.397:0104:trace:sync:NtWaitForSingleObject handle 0x8c, alertable 0, timeout (infinite)
+
+## 0108 716.394:0108:warn:threadname:NtSetInformationThread Thread renamed to L"wine_rpcrt4_server"
+716.394:0108:warn:threadname:NtSetInformationThread Thread renamed to L"wine_rpcrt4_server"
+716.394:0108:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+716.394:0108:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+716.394:0108:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+716.394:0108:trace:sync:NtWaitForMultipleObjects type 1, alertable 1, handles {0x50, 0x70, 0x74, 0x78}, timeout (infinite)
+716.394:0108:trace:sync:NtWaitForMultipleObjects -> 0
+716.394:0108:trace:sync:NtSetEvent handle 0x68, prev_state (nil)
+716.394:0108:trace:sync:NtWaitForMultipleObjects type 1, alertable 1, handles {0x50, 0x70, 0x74, 0x78}, timeout (infinite)
+716.398:0108:trace:sync:NtWaitForMultipleObjects -> 0x1
+716.398:0108:trace:sync:CreateNamedPipeW (L"\\\\.\\pipe\\lrpc\\irpcss", 0x40000003, 0x000006, 255, 5840, 5840, 5000, 0000000000000000)
+716.399:0108:trace:sync:NtWaitForMultipleObjects type 1, alertable 1, handles {0x50, 0x70, 0x74, 0x78}, timeout (infinite)
+
+## 00d4 
+715.654:00d4:trace:sync:GetQueuedCompletionStatus (0000000000000030,000000D5B39FFF74,000000D5B39FFF78,000000D5B39FFFD8,-1)
+715.654:00d4:trace:sync:NtRemoveIoCompletion (0x30, 0xd5b39fff78, 0xd5b39fffd8, 0xd5b39fff20, (nil))
+715.654:00d4:trace:sync:GetQueuedCompletionStatus (0000000000000030,000000D5B39FFF74,000000D5B39FFF78,000000D5B39FFFD8,-1)
+715.654:00d4:trace:sync:NtRemoveIoCompletion (0x30, 0xd5b39fff78, 0xd5b39fffd8, 0xd5b39fff20, (nil))
+715.654:00d4:trace:sync:GetQueuedCompletionStatus (0000000000000030,000000D5B39FFF74,000000D5B39FFF78,000000D5B39FFFD8,-1)
+715.654:00d4:trace:sync:NtRemoveIoCompletion (0x30, 0xd5b39fff78, 0xd5b39fffd8, 0xd5b39fff20, (nil))
+715.654:00d4:trace:sync:GetQueuedCompletionStatus (0000000000000030,000000D5B39FFF74,000000D5B39FFF78,000000D5B39FFFD8,-1)
+715.654:00d4:trace:sync:NtRemoveIoCompletion (0x30, 0xd5b39fff78, 0xd5b39fffd8, 0xd5b39fff20, (nil))
+715.654:00d4:trace:sync:GetQueuedCompletionStatus (0000000000000030,000000D5B39FFF74,000000D5B39FFF78,000000D5B39FFFD8,-1)
+715.654:00d4:trace:sync:NtRemoveIoCompletion (0x30, 0xd5b39fff78, 0xd5b39fffd8, 0xd5b39fff20, (nil))
+716.365:00d4:trace:sync:GetQueuedCompletionStatus (0000000000000030,000000D5B39FFF74,000000D5B39FFF78,000000D5B39FFFD8,-1)
+716.365:00d4:trace:sync:NtRemoveIoCompletion (0x30, 0xd5b39fff78, 0xd5b39fffd8, 0xd5b39fff20, (nil))
+719.167:00d4:trace:sync:GetQueuedCompletionStatus (0000000000000030,000000D5B39FFF74,000000D5B39FFF78,000000D5B39FFFD8,-1)
+719.167:00d4:trace:sync:NtRemoveIoCompletion (0x30, 0xd5b39fff78, 0xd5b39fffd8, 0xd5b39fff20, (nil))
+
+## 0128 
+719.189:0128:trace:sync:NtWaitForSingleObject handle 0x2c, alertable 0, timeout (infinite)
+719.189:0128:trace:sync:NtWaitForSingleObject -> 0
+719.189:0128:trace:sync:NtWaitForSingleObject handle 0x2c, alertable 0, timeout (infinite)
+719.190:0128:trace:sync:NtWaitForSingleObject -> 0
+719.190:0128:trace:sync:NtSetEvent handle 0x34, prev_state (nil)
+719.190:0128:trace:sync:RtlWakeAddressSingle 00006F1176030118
+719.190:0128:trace:sync:NtAlertThreadByThreadId 0x120
+
+## 012c 719.190:012c:warn:threadname:NtSetInformationThread Thread renamed to L"wine_sechost_service"
+719.192:012c:trace:sync:NtWaitForSingleObject -> 0
+719.192:012c:trace:sync:NtReleaseMutant handle 0x54, prev_count (nil)
+719.196:012c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\Kerberos.dll" at 00006F1165E90000: builtin
+719.206:012c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\dnsapi.dll" at 00006F1174F20000: builtin
+719.207:012c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\nsi.dll" at 00006F1173FB0000: builtin
+719.208:012c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ws2_32.dll" at 00006F1175080000: builtin
+719.208:012c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\iphlpapi.dll" at 00006F11740A0000: builtin
+719.212:012c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\netutils.dll" at 00006F1165B00000: builtin
+719.212:012c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\netapi32.dll" at 00006F1165BF0000: builtin
+719.212:012c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\MSV1_0.dll" at 00006F1165D70000: builtin
+719.215:012c:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+719.215:012c:trace:sync:NtWaitForSingleObject handle 0x2c, alertable 0, timeout (infinite)
+719.215:012c:trace:sync:NtWaitForSingleObject -> 0
+719.215:012c:trace:sync:NtWaitForSingleObject handle 0x64, alertable 0, timeout (infinite)
+
+## 0130 719.191:0130:warn:threadname:NtSetInformationThread Thread renamed to L"wine_rpcrt4_server"
+719.191:0130:warn:threadname:NtSetInformationThread Thread renamed to L"wine_rpcrt4_server"
+719.191:0130:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+719.192:0130:trace:sync:NtWaitForMultipleObjects type 1, alertable 1, handles {0x48, 0x60}, timeout (infinite)
+719.192:0130:trace:sync:NtWaitForMultipleObjects -> 0
+719.192:0130:trace:sync:NtSetEvent handle 0x58, prev_state (nil)
+719.192:0130:trace:sync:NtWaitForMultipleObjects type 1, alertable 1, handles {0x48, 0x60}, timeout (infinite)
+719.217:0130:trace:sync:NtWaitForMultipleObjects -> 0x1
+719.217:0130:trace:sync:CreateNamedPipeW (L"\\\\.\\pipe\\lrpc\\lsasspirpc", 0x40000003, 0x000006, 255, 5840, 5840, 5000, 0000000000000000)
+719.217:0130:trace:sync:NtWaitForMultipleObjects type 1, alertable 1, handles {0x48, 0x60}, timeout (infinite)
+
+## 013c 719.238:013c:warn:threadname:NtSetInformationThread Thread renamed to L"NetIoThread"
+719.238:013c:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+719.238:013c:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+719.238:013c:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+719.238:013c:trace:sync:RtlWakeAddressAll 00006F11729E8620
+719.238:013c:trace:sync:RtlWakeAddressAll 00006F11729E8620
+719.238:013c:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+719.238:013c:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+719.238:013c:trace:sync:RtlWakeAddressAll 00006F11729E8620
+719.238:013c:trace:sync:RtlWakeAddressAll 00006F11729E8620
+719.238:013c:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+719.238:013c:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+719.238:013c:trace:sync:RtlWakeAddressAll 00006F11729E8620
+719.238:013c:trace:sync:RtlWakeAddressAll 00006F11729E8620
+719.238:013c:trace:sync:NtWaitForSingleObject handle 0x180, alertable 0, timeout (infinite)
+
+## 0144 
+719.629:0144:trace:sync:NtCreateKeyedEvent access 0xc0000000, name (null), flags 0
+719.631:0144:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\pnputil.exe" at 00007FF774330000: builtin
+719.631:0144:trace:loaddll:build_ntdll_module Loaded L"C:\\windows\\system32\\ntdll.dll" at 00006F1177440000: builtin
+719.632:0144:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernelbase.dll" at 00006F1176830000: builtin
+719.633:0144:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernel32.dll" at 00006F11770F0000: builtin
+719.635:0144:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ucrtbase.dll" at 00006F11758F0000: builtin
+719.644:0144:trace:sync:RtlWakeAddressSingle 00006F11775C33C2
+719.644:0144:trace:sync:RtlWakeAddressSingle 00006F11775C33C2
+719.645:0144:trace:sync:NtWaitForSingleObject handle 0x48, alertable 0, timeout (infinite)
+719.651:0144:trace:sync:NtWaitForSingleObject -> 0
+719.653:0144:fixme:pnputil:wmain stub: L"C:\\windows\\system32\\pnputil.exe" L"/enum-drivers"
+
+## 014c 
+719.660:014c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\msvcrt.dll" at 00006F1175330000: builtin
+719.660:014c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\advapi32.dll" at 00006F1176140000: builtin
+719.661:014c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\win32u.dll" at 00006F1173A10000: builtin
+719.661:014c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\gdi32.dll" at 00006F1172A10000: builtin
+719.661:014c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\user32.dll" at 00006F1172EB0000: builtin
+719.670:014c:trace:sync:RtlWakeAddressSingle 00006F11775C33C2
+719.671:014c:trace:sync:RtlWakeAddressSingle 00006F11775C33C2
+719.715:014c:trace:sync:NtCreateMutant access 0x1f0001, name L"\\BaseNamedObjects\\__WINE_FONT_MUTEX__", owned 0
+719.715:014c:trace:sync:NtWaitForSingleObject handle 0x38, alertable 0, timeout (infinite)
+719.716:014c:trace:sync:NtWaitForSingleObject -> 0
+719.716:014c:trace:sync:NtReleaseMutant handle 0x38, prev_count (nil)
+719.726:014c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\imm32.dll" at 00006F1171490000: builtin
+719.727:014c:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0x3c}, timeout (infinite)
+719.727:014c:trace:sync:NtWaitForMultipleObjects -> 0
+
+## 0164 
+719.921:0164:trace:sync:NtCreateKeyedEvent access 0xc0000000, name (null), flags 0
+719.923:0164:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\pnputil.exe" at 00007FF733CC0000: builtin
+719.923:0164:trace:loaddll:build_ntdll_module Loaded L"C:\\windows\\system32\\ntdll.dll" at 00006F1177440000: builtin
+719.924:0164:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernelbase.dll" at 00006F1176830000: builtin
+719.924:0164:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\kernel32.dll" at 00006F11770F0000: builtin
+719.927:0164:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\ucrtbase.dll" at 00006F11758F0000: builtin
+719.936:0164:trace:sync:RtlWakeAddressSingle 00006F11775C33C2
+719.936:0164:trace:sync:RtlWakeAddressSingle 00006F11775C33C2
+719.937:0164:trace:sync:NtWaitForSingleObject handle 0x3c, alertable 0, timeout (infinite)
+719.943:0164:trace:sync:NtWaitForSingleObject -> 0
+719.945:0164:fixme:pnputil:wmain stub: L"C:\\windows\\system32\\pnputil.exe" L"/enum-drivers"
+
+## 016c 
+719.952:016c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\msvcrt.dll" at 00006F1175330000: builtin
+719.952:016c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\advapi32.dll" at 00006F1176140000: builtin
+719.954:016c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\win32u.dll" at 00006F1173A10000: builtin
+719.954:016c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\gdi32.dll" at 00006F1172A10000: builtin
+719.954:016c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\user32.dll" at 00006F1172EB0000: builtin
+719.964:016c:trace:sync:RtlWakeAddressSingle 00006F11775C33C2
+719.965:016c:trace:sync:RtlWakeAddressSingle 00006F11775C33C2
+720.011:016c:trace:sync:NtCreateMutant access 0x1f0001, name L"\\BaseNamedObjects\\__WINE_FONT_MUTEX__", owned 0
+720.011:016c:trace:sync:NtWaitForSingleObject handle 0x3c, alertable 0, timeout (infinite)
+720.011:016c:trace:sync:NtWaitForSingleObject -> 0
+720.011:016c:trace:sync:NtReleaseMutant handle 0x3c, prev_count (nil)
+720.022:016c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\imm32.dll" at 00006F1171490000: builtin
+720.022:016c:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0x30}, timeout (infinite)
+720.022:016c:trace:sync:NtWaitForMultipleObjects -> 0
+
+## 0190 
+720.370:0190:trace:sync:RtlWakeAddressAll 00006F11729E8620
+720.370:0190:trace:sync:RtlWakeAddressAll 00006F11729E8620
+720.370:0190:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+720.370:0190:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+720.370:0190:trace:sync:RtlWakeAddressAll 00006F11729E8620
+720.370:0190:trace:sync:RtlWakeAddressAll 00006F11729E8620
+720.372:0190:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+720.372:0190:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+720.373:0190:trace:sync:RtlWakeAddressAll 00007FFEE0070508
+720.373:0190:trace:sync:RtlWakeAddressAll 00006F11729E85C8
+720.373:0190:trace:sync:RtlWakeAddressAll 00006F11729E85D0
+720.373:0190:trace:sync:RtlWakeAddressAll 00006F11729E85C8
+720.373:0190:trace:sync:RtlWakeAddressAll 00007FFEE0070550
+720.373:0190:trace:sync:RtlWakeAddressAll 00007FFEE00704C0
+
+## 0184 
+722.387:0184:err:ole:com_get_class_object no class object {ea502722-a23d-11d1-a7d3-0000f87571e3} could be created for context 0x1
+722.387:0184:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+722.387:0184:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+722.387:0184:trace:sync:RtlWakeAddressAll 00006F11729E8620
+722.387:0184:trace:sync:RtlWakeAddressAll 00006F11729E8620
+722.387:0184:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+722.387:0184:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+722.387:0184:trace:sync:RtlWakeAddressAll 00006F11729E8620
+722.387:0184:trace:sync:RtlWakeAddressAll 00006F11729E8620
+723.388:0184:trace:sync:NtSetEvent handle 0xa8, prev_state (nil)
+723.388:0184:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+723.389:0184:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+723.389:0184:trace:sync:RtlWakeAddressAll 00006F11729E8620
+723.389:0184:trace:sync:RtlWakeAddressAll 00006F11729E8620
+
+## 018c 
+720.295:018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\msvcrt.dll" at 00006F1175330000: builtin
+720.295:018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\advapi32.dll" at 00006F1176140000: builtin
+720.296:018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\win32u.dll" at 00006F1173A10000: builtin
+720.296:018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\gdi32.dll" at 00006F1172A10000: builtin
+720.296:018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\user32.dll" at 00006F1172EB0000: builtin
+720.305:018c:trace:sync:RtlWakeAddressSingle 00006F11775C33C2
+720.306:018c:trace:sync:RtlWakeAddressSingle 00006F11775C33C2
+720.347:018c:trace:sync:NtCreateMutant access 0x1f0001, name L"\\BaseNamedObjects\\__WINE_FONT_MUTEX__", owned 0
+720.351:018c:trace:sync:NtWaitForSingleObject handle 0x3c, alertable 0, timeout (infinite)
+720.351:018c:trace:sync:NtWaitForSingleObject -> 0
+720.351:018c:trace:sync:NtReleaseMutant handle 0x3c, prev_count (nil)
+720.363:018c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\imm32.dll" at 00006F1171490000: builtin
+720.363:018c:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0x38}, timeout (infinite)
+723.389:018c:trace:sync:NtWaitForMultipleObjects -> 0
+
+## 0174 
+723.428:0174:trace:sync:RtlWakeAddressAll 00006F11659C4670
+723.428:0174:trace:sync:RtlWakeAddressAll 00006F11659C4670
+723.428:0174:trace:sync:RtlWakeAddressAll 00006F11659C4670
+723.428:0174:trace:sync:RtlWakeAddressAll 00006F11659C45B0
+723.428:0174:trace:sync:RtlWakeAddressAll 00006F11659C45B0
+723.428:0174:trace:sync:RtlWakeAddressAll 00006F11659C45B0
+723.428:0174:trace:sync:RtlWakeAddressAll 00006F11659C45B0
+723.428:0174:trace:sync:RtlWakeAddressAll 00006F11659C45B0
+723.428:0174:trace:sync:RtlWakeAddressAll 00006F11659C45B0
+723.428:0174:trace:sync:RtlWakeAddressAll 00006F11659C4670
+723.428:0174:trace:sync:RtlWakeAddressAll 00006F11659C4670
+723.428:0174:trace:sync:RtlWakeAddressAll 00006F11659C4670
+723.428:0174:trace:sync:RtlWakeAddressAll 00006F11659C4670
+723.428:0174:trace:seh:RtlGetExtendedContextLength2 context_flags 0x10040, length 000000010010F13C, compaction_mask ffffffffffffffff.
+
+## 017c 
+723.372:017c:trace:sync:NtSetEvent handle 0x58, prev_state (nil)
+723.372:017c:trace:sync:NtSetEvent handle 0x58, prev_state (nil)
+723.372:017c:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0x40, 0x54}, timeout (infinite)
+723.422:017c:trace:sync:NtWaitForMultipleObjects -> 0x1
+723.422:017c:trace:sync:NtSetEvent handle 0x58, prev_state (nil)
+723.422:017c:trace:sync:NtSetEvent handle 0x58, prev_state (nil)
+723.422:017c:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0x40, 0x54}, timeout (infinite)
+723.427:017c:trace:sync:NtWaitForMultipleObjects -> 0
+723.427:017c:trace:sync:NtSetEvent handle 0x58, prev_state (nil)
+723.427:017c:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0x40, 0x54}, timeout (infinite)
+723.427:017c:trace:sync:NtWaitForMultipleObjects -> 0
+723.427:017c:trace:sync:NtSetEvent handle 0x58, prev_state (nil)
+723.427:017c:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0x40, 0x54}, timeout (infinite)
+723.429:017c:trace:sync:NtWaitForMultipleObjects -> 0
+
+## 0154 
+723.445:0154:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+723.445:0154:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+723.445:0154:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+723.445:0154:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+723.445:0154:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+723.445:0154:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+723.445:0154:trace:sync:RtlWakeAddressAll 00006F11729E8620
+723.445:0154:trace:sync:RtlWakeAddressAll 00006F11729E8620
+723.445:0154:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+723.445:0154:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+723.445:0154:trace:sync:RtlWakeAddressAll 00006F11729E8620
+723.445:0154:trace:sync:RtlWakeAddressAll 00006F11729E8620
+723.445:0154:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+723.445:0154:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+
+## 015c 
+723.440:015c:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0x38, 0x54}, timeout (infinite)
+723.440:015c:trace:sync:NtWaitForMultipleObjects -> 0
+723.441:015c:trace:sync:NtSetEvent handle 0x58, prev_state (nil)
+723.441:015c:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0x38, 0x54}, timeout (infinite)
+723.441:015c:trace:sync:NtWaitForMultipleObjects -> 0
+723.441:015c:trace:sync:NtSetEvent handle 0x58, prev_state (nil)
+723.441:015c:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0x38, 0x54}, timeout (infinite)
+723.441:015c:trace:sync:NtWaitForMultipleObjects -> 0
+723.441:015c:trace:sync:NtSetEvent handle 0x58, prev_state (nil)
+723.441:015c:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0x38, 0x54}, timeout (infinite)
+723.441:015c:trace:sync:NtWaitForMultipleObjects -> 0
+723.441:015c:trace:sync:NtSetEvent handle 0x58, prev_state (nil)
+723.441:015c:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0x38, 0x54}, timeout (infinite)
+723.448:015c:trace:sync:NtWaitForMultipleObjects -> 0
+
+## 01b4 723.858:01b4:warn:threadname:NtSetInformationThread Thread renamed to L"FileThread"
+723.858:01b4:trace:sync:RtlWakeAddressAll 0000000148837760
+723.858:01b4:trace:sync:RtlWakeAddressAll 0000000148837758
+723.858:01b4:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+723.858:01b4:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+723.858:01b4:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+723.858:01b4:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+723.858:01b4:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+723.858:01b4:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+723.858:01b4:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+723.858:01b4:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+723.858:01b4:trace:sync:RtlWakeAddressAll 0000000148837760
+723.858:01b4:trace:sync:RtlWakeAddressAll 0000000148837760
+723.858:01b4:trace:sync:RtlWakeAddressAll 0000000148837758
+723.858:01b4:trace:sync:NtWaitForSingleObject handle 0x214, alertable 0, timeout (infinite)
+
+## 007c 715.500:007c:warn:threadname:NtSetInformationThread Thread renamed to L"wine_rpcrt4_server"
+715.500:007c:warn:threadname:NtSetInformationThread Thread renamed to L"wine_rpcrt4_server"
+715.500:007c:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+715.500:007c:trace:sync:NtWaitForMultipleObjects type 1, alertable 1, handles {0x44, 0x5c}, timeout (infinite)
+715.500:007c:trace:sync:NtWaitForMultipleObjects -> 0
+715.500:007c:trace:sync:NtSetEvent handle 0x54, prev_state (nil)
+715.500:007c:trace:sync:NtWaitForMultipleObjects type 1, alertable 1, handles {0x44, 0x5c}, timeout (infinite)
+715.647:007c:trace:sync:NtWaitForMultipleObjects -> 0x1
+715.647:007c:trace:sync:CreateNamedPipeW (L"\\\\.\\pipe\\wine_plugplay", 0x40000003, 0x000006, 255, 5840, 5840, 5000, 0000000000000000)
+715.647:007c:trace:sync:NtWaitForMultipleObjects type 1, alertable 1, handles {0x44, 0x5c}, timeout (infinite)
+723.873:007c:trace:sync:NtWaitForMultipleObjects -> 0x1
+723.873:007c:trace:sync:CreateNamedPipeW (L"\\\\.\\pipe\\wine_plugplay", 0x40000003, 0x000006, 255, 5840, 5840, 5000, 0000000000000000)
+723.873:007c:trace:sync:NtWaitForMultipleObjects type 1, alertable 1, handles {0x44, 0x5c}, timeout (infinite)
+
+## 00d0 715.650:00d0:warn:threadname:NtSetInformationThread Thread renamed to L"wine_threadpool_worker"
+715.731:00d0:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+715.731:00d0:trace:sync:RtlWakeAddressAll 0000002C23544E88
+715.731:00d0:trace:sync:RtlWakeAddressAll 0000002C23544E80
+715.732:00d0:trace:sync:RtlWaitOnAddress addr 0000002C235430D8 cmp 0000002C23C6FF6C size 0x4 timeout ffffffffdc3cba00
+715.732:00d0:trace:sync:NtWaitForAlertByThreadId (nil) -60.0000000
+723.874:00d0:trace:sync:RtlWaitOnAddress returning 0x101
+723.875:00d0:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+723.875:00d0:trace:sync:RtlWakeAddressAll 0000002C235470B8
+723.875:00d0:trace:sync:RtlWakeAddressAll 0000002C235470B0
+723.875:00d0:trace:sync:RtlWaitOnAddress addr 0000002C235430D8 cmp 0000002C23C6FF6C size 0x4 timeout ffffffffdc3cba00
+723.875:00d0:trace:sync:NtWaitForAlertByThreadId (nil) -60.0000000
+723.875:00d0:trace:sync:RtlWaitOnAddress returning 0x101
+723.875:00d0:trace:sync:RtlWaitOnAddress addr 0000002C23544BE0 cmp 0000002C23C6F2FC size 0x4 timeout (infinite)
+723.875:00d0:trace:sync:NtWaitForAlertByThreadId (nil) (infinite)
+
+## 01bc 723.872:01bc:warn:threadname:NtSetInformationThread Thread renamed to L"wine_sechost_device_notify"
+723.872:01bc:trace:sync:NtAlertThreadByThreadId 0x24
+723.872:01bc:warn:threadname:NtSetInformationThread Thread renamed to L"wine_sechost_device_notify"
+723.873:01bc:trace:sync:SetNamedPipeHandleState 0000000000000244 000000000CCAEB2C/2 0000000000000000 0000000000000000
+723.873:01bc:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+723.873:01bc:trace:sync:NtWaitForSingleObject handle 0x248, alertable 0, timeout (infinite)
+723.874:01bc:trace:sync:NtWaitForSingleObject -> 0
+723.874:01bc:trace:sync:RtlWaitOnAddress addr 00007FFEE0070104 cmp 000000000CCAE0CC size 0x4 timeout (infinite)
+723.874:01bc:trace:sync:NtWaitForAlertByThreadId (nil) (infinite)
+723.874:01bc:trace:sync:RtlWaitOnAddress returning 0x101
+723.874:01bc:trace:sync:RtlWakeAddressAll 00007FFEE0070610
+723.874:01bc:trace:sync:NtWaitForSingleObject handle 0x248, alertable 0, timeout (infinite)
+723.875:01bc:trace:sync:NtWaitForSingleObject -> 0
+723.875:01bc:trace:sync:RtlWakeAddressAll 00007FFEE0070610
+723.875:01bc:trace:sync:NtWaitForSingleObject handle 0x248, alertable 0, timeout (infinite)
+
+## 01c4 723.881:01c4:warn:threadname:NtSetInformationThread Thread renamed to L"wine_rpcrt4_server"
+723.880:01c4:trace:sync:RtlWakeAddressAll 00006F11729E8620
+723.880:01c4:trace:sync:RtlWakeAddressAll 00006F11729E8628
+723.880:01c4:trace:sync:RtlWakeAddressAll 00006F11729E8620
+723.880:01c4:trace:sync:RtlWakeAddressAll 00006F11729E85C8
+723.880:01c4:trace:sync:RtlWakeAddressAll 00006F11729E85C8
+723.881:01c4:warn:threadname:NtSetInformationThread Thread renamed to L"wine_rpcrt4_server"
+723.881:01c4:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+723.881:01c4:trace:sync:NtWaitForMultipleObjects type 1, alertable 1, handles {0x250, 0x270}, timeout (infinite)
+723.881:01c4:trace:sync:NtWaitForMultipleObjects -> 0
+723.881:01c4:trace:sync:NtSetEvent handle 0x25c, prev_state (nil)
+723.881:01c4:trace:sync:NtWaitForMultipleObjects type 1, alertable 1, handles {0x250, 0x270}, timeout (infinite)
+723.881:01c4:trace:sync:NtWaitForMultipleObjects -> 0
+723.881:01c4:trace:sync:NtSetEvent handle 0x25c, prev_state (nil)
+723.881:01c4:trace:sync:NtWaitForMultipleObjects type 1, alertable 1, handles {0x250, 0x270}, timeout (infinite)
+
+## 01cc 
+724.409:01cc:trace:sync:RtlWakeAddressAll 00007FFEE00704C0
+724.409:01cc:trace:sync:RtlWakeAddressAll 00007FFEE0070550
+724.409:01cc:trace:sync:RtlWakeAddressAll 00006F11729E8620
+724.409:01cc:trace:sync:RtlWakeAddressAll 00006F11729E8620
+724.409:01cc:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+724.409:01cc:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+724.409:01cc:trace:sync:RtlWakeAddressAll 00006F11729E8620
+724.409:01cc:trace:sync:RtlWakeAddressAll 00006F11729E8620
+724.409:01cc:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+724.409:01cc:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+724.409:01cc:trace:sync:RtlWakeAddressAll 00006F11729E8620
+724.409:01cc:trace:sync:RtlWakeAddressAll 00006F11729E8620
+724.409:01cc:trace:sync:GetQueuedCompletionStatusEx 00000000000002A8 00000000114DFB10 32 00000000114DFF40 4294967295 0
+724.409:01cc:trace:sync:NtRemoveIoCompletionEx 0x2a8 0x114dfb10 32 0x114dff40 (nil) 0
+
+## 01d4 725.285:01d4:warn:threadname:NtSetInformationThread Thread renamed to L"wine_mmdevapi_notification"
+725.282:01d4:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+725.282:01d4:trace:sync:RtlWakeAddressAll 00006F11729E8620
+725.282:01d4:trace:sync:RtlWakeAddressAll 00006F11729E8620
+725.282:01d4:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+725.282:01d4:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+725.282:01d4:trace:sync:RtlWakeAddressAll 00006F11729E8620
+725.282:01d4:trace:sync:RtlWakeAddressAll 00006F11729E8620
+725.282:01d4:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+725.282:01d4:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+725.282:01d4:trace:sync:RtlWakeAddressSingle 00006F11775C0EF0
+725.282:01d4:trace:sync:NtAlertThreadByThreadId 0x24
+725.285:01d4:warn:threadname:NtSetInformationThread Thread renamed to L"wine_mmdevapi_notification"
+725.285:01d4:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 1, state 0
+725.285:01d4:trace:sync:NtWaitForSingleObject handle 0x314, alertable 0, timeout (infinite)
+
+## 01d8 730.751:01d8:warn:threadname:NtSetInformationThread Thread renamed to L"mmdevapi_midi_notify"
+730.755:01d8:trace:sync:RtlWakeAddressAll 00006F11729E8620
+730.755:01d8:trace:sync:RtlWakeAddressAll 00006F11729E8620
+730.755:01d8:trace:sync:RtlWakeAddressAll 00006F11729E8620
+730.755:01d8:trace:sync:RtlWakeAddressAll 00006F11729E8620
+730.755:01d8:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+730.755:01d8:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+730.755:01d8:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+730.755:01d8:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+730.757:01d8:trace:sync:RtlWakeAddressAll 00007FFEE0070508
+730.757:01d8:trace:sync:RtlWakeAddressAll 00006F11729E85C8
+730.757:01d8:trace:sync:RtlWakeAddressAll 00006F11729E85D0
+730.757:01d8:trace:sync:RtlWakeAddressAll 00006F11729E85C8
+730.757:01d8:trace:sync:RtlWakeAddressAll 00007FFEE0070550
+730.757:01d8:trace:sync:RtlWakeAddressAll 00007FFEE00704C0
+
+## 01dc 
+732.491:01dc:trace:sync:RtlWakeAddressAll 00007FFEE0070508
+732.491:01dc:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+732.491:01dc:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+732.491:01dc:trace:sync:RtlWakeAddressAll 00007FFEE00704C0
+732.491:01dc:trace:sync:RtlWakeAddressAll 00007FFEE0070550
+732.491:01dc:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+732.491:01dc:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+732.491:01dc:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+732.491:01dc:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+732.491:01dc:trace:sync:RtlWakeAddressAll 00006F11729E8620
+732.491:01dc:trace:sync:RtlWakeAddressAll 00006F11729E8620
+732.491:01dc:trace:sync:RtlWakeAddressAll 0000000016D46698
+732.491:01dc:trace:sync:RtlWaitOnAddress addr 0000000016D46728 cmp 0000000017E6FD34 size 0x4 timeout (infinite)
+732.491:01dc:trace:sync:NtWaitForAlertByThreadId (nil) (infinite)
+
+## 01e8 732.531:01e8:warn:threadname:NtSetInformationThread Thread renamed to L"browser"
+732.656:01e8:trace:sync:RtlWakeAddressAll 00007FFEE0070106
+732.656:01e8:trace:sync:NtAlertMultipleThreadByThreadId 0x1816dcc0 1 (nil) (nil)
+732.656:01e8:trace:sync:NtAlertThreadByThreadId 0x24
+732.656:01e8:trace:sync:RtlWakeAddressAll 00006F11729E8620
+732.656:01e8:trace:sync:RtlWakeAddressAll 00006F11729E8628
+732.656:01e8:trace:sync:RtlWakeAddressAll 00006F11729E8620
+732.657:01e8:trace:sync:RtlWakeAddressAll 0000000014910C90
+732.657:01e8:trace:sync:RtlWakeAddressAll 0000000014910C90
+732.657:01e8:trace:sync:RtlWakeAddressAll 0000000000718768
+732.657:01e8:trace:sync:RtlWakeAddressAll 0000000000718768
+732.657:01e8:trace:sync:NtWaitForSingleObject handle 0x344, alertable 0, timeout (infinite)
+732.657:01e8:trace:sync:NtWaitForSingleObject -> 0
+732.657:01e8:trace:sync:RtlWakeAddressAll 0000000000718768
+732.657:01e8:trace:sync:NtWaitForSingleObject handle 0x344, alertable 0, timeout (infinite)
+
+## 01ec 
+733.051:01ec:trace:sync:NtSetEvent handle 0x394, prev_state (nil)
+
+## 01a0 723.469:01a0:warn:threadname:NtSetInformationThread Thread renamed to L"AudioCalc"
+733.099:01a0:trace:sync:RtlWakeAddressAll 00006F11729E8620
+733.099:01a0:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+733.099:01a0:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+733.099:01a0:trace:sync:RtlWakeAddressAll 00006F11729E8620
+733.099:01a0:trace:sync:RtlWakeAddressAll 00006F11729E8620
+733.099:01a0:trace:sync:RtlWakeAddressSingle 00006F11775C1530
+733.100:01a0:trace:sync:RtlWakeAddressSingle 00006F11775C0EF0
+733.100:01a0:trace:sync:NtAlertThreadByThreadId 0x1b0
+733.100:01a0:trace:sync:RtlWakeAddressAll 00007FFEE0070508
+733.100:01a0:trace:sync:RtlWakeAddressAll 00006F11729E85C8
+733.100:01a0:trace:sync:RtlWakeAddressAll 00006F11729E85D0
+733.100:01a0:trace:sync:RtlWakeAddressAll 00006F11729E85C8
+733.100:01a0:trace:sync:RtlWakeAddressAll 00007FFEE0070550
+733.100:01a0:trace:sync:RtlWakeAddressAll 00007FFEE00704C0
+
+## 019c 723.469:019c:warn:threadname:NtSetInformationThread Thread renamed to L"AudioCalc"
+733.099:019c:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+733.099:019c:trace:sync:RtlWakeAddressAll 00006F11729E8620
+733.099:019c:trace:sync:RtlWakeAddressAll 00006F11729E8620
+733.099:019c:trace:sync:RtlWaitOnAddress addr 00006F11775C0EF0 cmp 00006F1177581D1C size 0x4 timeout fffffffffd050f80
+733.099:019c:trace:sync:NtWaitForAlertByThreadId (nil) -5.0000000
+733.100:019c:trace:sync:RtlWaitOnAddress returning 0x101
+733.101:019c:trace:sync:RtlWakeAddressSingle 00006F11775C0EF0
+733.101:019c:trace:sync:NtAlertThreadByThreadId 0x1a8
+733.101:019c:trace:sync:RtlWakeAddressAll 00007FFEE0070508
+733.101:019c:trace:sync:RtlWakeAddressAll 00006F11729E85C8
+733.101:019c:trace:sync:RtlWakeAddressAll 00006F11729E85D0
+733.101:019c:trace:sync:RtlWakeAddressAll 00006F11729E85C8
+733.101:019c:trace:sync:RtlWakeAddressAll 00007FFEE0070550
+733.101:019c:trace:sync:RtlWakeAddressAll 00007FFEE00704C0
+
+## 01ac 723.472:01ac:warn:threadname:NtSetInformationThread Thread renamed to L"AudioCalc"
+733.095:01ac:trace:sync:RtlWaitOnAddress returning 0x101
+733.095:01ac:trace:sync:RtlWaitOnAddress addr 00007FFEE03D3992 cmp 00007FFCEFACFD6E size 0x2 timeout (infinite)
+733.095:01ac:trace:sync:NtWaitForAlertByThreadId (nil) (infinite)
+733.095:01ac:trace:sync:RtlWaitOnAddress returning 0x101
+733.095:01ac:trace:sync:NtResetEvent handle 0x1b4, prev_state (nil)
+733.099:01ac:trace:sync:RtlWaitOnAddress addr 00006F11775C1530 cmp 00006F1177581D1C size 0x4 timeout fffffffffd050f80
+733.099:01ac:trace:sync:RtlWaitOnAddress addr 00006F11775C0EF0 cmp 00006F1177581D1C size 0x4 timeout fffffffffd050f80
+733.099:01ac:trace:sync:NtWaitForAlertByThreadId (nil) -5.0000000
+733.100:01ac:trace:sync:RtlWaitOnAddress returning 0x101
+733.100:01ac:trace:sync:RtlWakeAddressSingle 00006F11775C0EF0
+733.100:01ac:trace:sync:NtAlertThreadByThreadId 0x1a4
+733.101:01ac:trace:sync:RtlWakeAddressAll 00006F11729E85C8
+733.101:01ac:trace:sync:RtlWakeAddressAll 00006F11729E85D0
+733.101:01ac:trace:sync:RtlWakeAddressAll 00006F11729E85C8
+
+## 01b0 723.473:01b0:warn:threadname:NtSetInformationThread Thread renamed to L"AudioCalc"
+733.099:01b0:trace:sync:NtWaitForAlertByThreadId (nil) -5.0000000
+733.100:01b0:trace:sync:RtlWaitOnAddress returning 0x101
+733.100:01b0:trace:sync:RtlWakeAddressSingle 00006F11775C0EF0
+733.100:01b0:trace:sync:NtAlertThreadByThreadId 0x1ac
+733.100:01b0:trace:sync:RtlWaitOnAddress addr 00006F11775C0EF0 cmp 00006F1177581D1C size 0x4 timeout fffffffffd050f80
+733.100:01b0:trace:sync:NtWaitForAlertByThreadId (nil) -5.0000000
+733.101:01b0:trace:sync:RtlWaitOnAddress returning 0x101
+733.101:01b0:trace:sync:RtlWakeAddressSingle 00006F11775C0EF0
+733.101:01b0:trace:sync:NtAlertThreadByThreadId 0x1a4
+733.101:01b0:trace:sync:RtlWakeAddressAll 00007FFEE0070508
+733.101:01b0:trace:sync:RtlWakeAddressAll 00006F11729E85C8
+733.101:01b0:trace:sync:RtlWakeAddressAll 00006F11729E85D0
+733.101:01b0:trace:sync:RtlWakeAddressAll 00006F11729E85C8
+733.101:01b0:trace:sync:RtlWakeAddressAll 00007FFEE00704C0
+
+## 01a4 723.470:01a4:warn:threadname:NtSetInformationThread Thread renamed to L"AudioCalc"
+733.099:01a4:trace:sync:NtWaitForAlertByThreadId (nil) -5.0000000
+733.100:01a4:trace:sync:RtlWaitOnAddress returning 0x101
+733.100:01a4:trace:sync:RtlWakeAddressSingle 00006F11775C0EF0
+733.100:01a4:trace:sync:NtAlertThreadByThreadId 0x19c
+733.101:01a4:trace:sync:RtlWaitOnAddress addr 00006F11775C0EF0 cmp 00006F1177581D1C size 0x4 timeout fffffffffd050f80
+733.101:01a4:trace:sync:NtWaitForAlertByThreadId (nil) -5.0000000
+733.101:01a4:trace:sync:RtlWaitOnAddress returning 0x101
+733.102:01a4:trace:sync:RtlWakeAddressSingle 00006F11775C0EF0
+733.102:01a4:trace:sync:NtAlertThreadByThreadId 0x1a8
+733.102:01a4:trace:sync:RtlWakeAddressAll 00007FFEE0070508
+733.102:01a4:trace:sync:RtlWakeAddressAll 00006F11729E85C8
+733.102:01a4:trace:sync:RtlWakeAddressAll 00006F11729E85D0
+733.102:01a4:trace:sync:RtlWakeAddressAll 00006F11729E85C8
+733.102:01a4:trace:sync:RtlWakeAddressAll 00007FFEE00704C0
+
+## 01a8 723.471:01a8:warn:threadname:NtSetInformationThread Thread renamed to L"AudioCalc"
+733.099:01a8:trace:sync:RtlWakeAddressAll 00006F11729E8620
+733.099:01a8:trace:sync:RtlWaitOnAddress addr 00006F11775C0EF0 cmp 00006F1177581D1C size 0x4 timeout fffffffffd050f80
+733.099:01a8:trace:sync:NtWaitForAlertByThreadId (nil) -5.0000000
+733.101:01a8:trace:sync:RtlWaitOnAddress returning 0x101
+733.101:01a8:trace:sync:RtlWakeAddressSingle 00006F11775C0EF0
+733.101:01a8:trace:sync:NtAlertThreadByThreadId 0x1b0
+733.101:01a8:trace:sync:RtlWaitOnAddress addr 00006F11775C0EF0 cmp 00006F1177581D1C size 0x4 timeout fffffffffd050f80
+733.101:01a8:trace:sync:NtWaitForAlertByThreadId (nil) -5.0000000
+733.102:01a8:trace:sync:RtlWaitOnAddress returning 0x101
+733.102:01a8:trace:sync:RtlWakeAddressAll 00007FFEE0070508
+733.102:01a8:trace:sync:RtlWakeAddressAll 00006F11729E85C8
+733.102:01a8:trace:sync:RtlWakeAddressAll 00006F11729E85D0
+733.102:01a8:trace:sync:RtlWakeAddressAll 00006F11729E85C8
+733.102:01a8:trace:sync:RtlWakeAddressAll 00007FFEE00704C0
+
+## 01b8 723.872:01b8:warn:threadname:NtSetInformationThread Thread renamed to L"DWM-Sync"
+723.880:01b8:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+723.880:01b8:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+723.880:01b8:trace:sync:RtlWakeAddressAll 00006F11729E8620
+723.880:01b8:trace:sync:RtlWakeAddressAll 00006F11729E8620
+723.880:01b8:fixme:dwmapi:DwmGetCompositionTimingInfo (0000000000000000 000000000CBAFE40)
+723.880:01b8:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+723.880:01b8:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+723.880:01b8:trace:sync:RtlWakeAddressAll 00006F11729E8620
+723.880:01b8:trace:sync:RtlWakeAddressAll 00006F11729E8620
+723.880:01b8:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0x268}, timeout (infinite)
+730.741:01b8:trace:sync:NtWaitForMultipleObjects -> 0
+730.747:01b8:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0x268}, timeout (infinite)
+733.841:01b8:trace:sync:NtWaitForMultipleObjects -> 0
+733.847:01b8:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0x268}, timeout (infinite)
+
+## 01d0 725.057:01d0:warn:threadname:NtSetInformationThread Thread renamed to L"wined3d_cs"
+734.407:01d0:trace:sync:NtWaitForAlertByThreadId (nil) (infinite)
+734.407:01d0:trace:sync:NtWaitForAlertByThreadId (nil) (infinite)
+734.407:01d0:trace:sync:NtReleaseSemaphore handle 0x300, count 1, prev_count (nil)
+734.407:01d0:trace:sync:NtWaitForAlertByThreadId (nil) (infinite)
+734.407:01d0:trace:sync:NtWaitForAlertByThreadId (nil) (infinite)
+734.409:01d0:trace:sync:NtReleaseSemaphore handle 0x300, count 1, prev_count (nil)
+734.409:01d0:trace:sync:NtWaitForAlertByThreadId (nil) (infinite)
+734.506:01d0:trace:sync:NtWaitForAlertByThreadId (nil) (infinite)
+734.506:01d0:trace:sync:NtWaitForAlertByThreadId (nil) (infinite)
+734.507:01d0:trace:sync:NtReleaseSemaphore handle 0x300, count 1, prev_count (nil)
+734.507:01d0:trace:sync:NtWaitForAlertByThreadId (nil) (infinite)
+734.507:01d0:trace:sync:NtWaitForAlertByThreadId (nil) (infinite)
+734.510:01d0:trace:sync:NtReleaseSemaphore handle 0x300, count 1, prev_count (nil)
+734.510:01d0:trace:sync:NtWaitForAlertByThreadId (nil) (infinite)
+
+## 0228 735.768:0228:warn:threadname:NtSetInformationThread Thread renamed to L"wined3d_cs"
+735.811:0228:trace:sync:NtAlertMultipleThreadByThreadId 0x2387e940 1 (nil) (nil)
+735.811:0228:trace:sync:NtAlertThreadByThreadId 0x24
+735.811:0228:trace:sync:RtlWakeAddressAll 00006F11729E8620
+735.811:0228:trace:sync:RtlWakeAddressAll 00006F11729E8628
+735.811:0228:trace:sync:RtlWakeAddressAll 00006F11729E8620
+735.811:0228:trace:sync:RtlWaitOnAddress addr 00007FFEE0070104 cmp 000000002387F1CC size 0x4 timeout (infinite)
+735.811:0228:trace:sync:NtWaitForAlertByThreadId (nil) (infinite)
+735.811:0228:trace:sync:RtlWaitOnAddress returning 0x101
+735.811:0228:trace:sync:RtlWakeAddressAll 00007FFEE0070610
+735.811:0228:trace:sync:RtlWakeAddressAll 00007FFEE0070106
+735.811:0228:trace:sync:RtlWakeAddressAll 00006F11729E8620
+735.811:0228:trace:sync:RtlWakeAddressAll 00006F11729E8628
+735.811:0228:trace:sync:RtlWakeAddressAll 00006F11729E8620
+735.811:0228:trace:sync:NtWaitForAlertByThreadId (nil) (infinite)
+
+## 022c 736.997:022c:trace:seh:dispatch_exception code=406d1388 (EXCEPTION_WINE_NAME_THREAD) flags=0 addr=00006F11768BEB38 (kernelbase.dll+0008eb38)
+736.997:022c:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+736.997:022c:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+736.997:022c:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+736.997:022c:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+736.997:022c:trace:sync:RtlWakeAddressAll 00006F11729E8620
+736.997:022c:trace:sync:RtlWakeAddressAll 00006F11729E8620
+736.997:022c:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+736.997:022c:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+736.998:022c:trace:sync:RtlWakeAddressAll 00007FFEE0070508
+736.998:022c:trace:sync:RtlWakeAddressAll 00006F11729E85C8
+736.998:022c:trace:sync:RtlWakeAddressAll 00006F11729E85D0
+736.998:022c:trace:sync:RtlWakeAddressAll 00006F11729E85C8
+736.998:022c:trace:sync:RtlWakeAddressAll 00007FFEE0070550
+736.998:022c:trace:sync:RtlWakeAddressAll 00007FFEE00704C0
+
+## 0220 734.770:0220:trace:seh:dispatch_exception code=406d1388 (EXCEPTION_WINE_NAME_THREAD) flags=0 addr=00006F11768BEB38 (kernelbase.dll+0008eb38)
+734.770:0220:trace:sync:RtlWaitOnAddress addr 000000001ACF83B8 cmp 00000000215AFC84 size 0x4 timeout fffffffffd0584b0
+734.770:0220:trace:sync:NtWaitForAlertByThreadId (nil) -4.-9970000
+737.070:0220:trace:sync:RtlWaitOnAddress returning 0x101
+737.070:0220:trace:sync:RtlWakeAddressAll 000000001AD50BB0
+737.070:0220:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+737.070:0220:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+737.072:0220:trace:sync:RtlWakeAddressAll 00006F11729E8620
+737.072:0220:trace:sync:RtlWakeAddressAll 00006F11729E8620
+737.072:0220:trace:sync:RtlWakeAddressAll 00007FFEE0070508
+737.072:0220:trace:sync:RtlWakeAddressAll 00006F11729E85C8
+737.072:0220:trace:sync:RtlWakeAddressAll 00006F11729E85D0
+737.072:0220:trace:sync:RtlWakeAddressAll 00006F11729E85C8
+737.072:0220:trace:sync:RtlWakeAddressAll 00007FFEE0070550
+737.072:0220:trace:sync:RtlWakeAddressAll 00007FFEE00704C0
+
+## 0224 734.847:0224:trace:seh:dispatch_exception code=406d1388 (EXCEPTION_WINE_NAME_THREAD) flags=0 addr=00006F11768BEB38 (kernelbase.dll+0008eb38)
+736.402:0224:trace:sync:RtlWakeAddressSingle 000000001AD02C58
+736.402:0224:trace:sync:NtAlertThreadByThreadId 0x24
+736.403:0224:trace:sync:RtlWakeAddressSingle 000000001AD02C58
+736.403:0224:trace:sync:NtAlertThreadByThreadId 0x24
+736.403:0224:trace:sync:RtlWakeAddressSingle 000000001AD02C58
+736.403:0224:trace:sync:NtAlertThreadByThreadId 0x24
+736.404:0224:trace:sync:RtlWakeAddressSingle 000000001AD02C58
+736.404:0224:trace:sync:NtAlertThreadByThreadId 0x24
+736.405:0224:trace:sync:RtlWakeAddressSingle 000000001AD02C58
+736.405:0224:trace:sync:NtAlertThreadByThreadId 0x24
+736.405:0224:trace:sync:RtlWakeAddressSingle 000000001AD02C58
+736.405:0224:trace:sync:NtAlertThreadByThreadId 0x24
+737.079:0224:trace:sync:RtlWakeAddressSingle 000000001AD02C58
+737.079:0224:trace:sync:NtAlertThreadByThreadId 0x24
+
+## 021c 
+738.859:021c:trace:sync:RtlWaitOnAddress addr 0000000006CE4B78 cmp 00000000204DFC24 size 0x4 timeout (infinite)
+738.859:021c:trace:sync:NtWaitForAlertByThreadId (nil) (infinite)
+738.859:021c:trace:sync:RtlWaitOnAddress returning 0x101
+738.859:021c:trace:sync:RtlWakeAddressAll 0000000006CE4B30
+738.859:021c:trace:sync:RtlWakeAddressSingle 0000000006CE4BC0
+738.859:021c:trace:sync:RtlWakeAddressAll 000000001496F398
+738.859:021c:trace:sync:RtlWakeAddressAll 000000001496F398
+738.859:021c:trace:sync:RtlWakeAddressAll 0000000006CE4B30
+738.859:021c:trace:sync:RtlWakeAddressSingle 0000000006CE4BC0
+738.859:021c:trace:sync:RtlWakeAddressAll 000000001496F398
+738.859:021c:trace:sync:RtlWakeAddressAll 000000001496F398
+738.859:021c:trace:sync:RtlWakeAddressAll 0000000006CE4B30
+738.859:021c:trace:sync:RtlWaitOnAddress addr 0000000006CE4B78 cmp 00000000204DFC24 size 0x4 timeout (infinite)
+738.859:021c:trace:sync:NtWaitForAlertByThreadId (nil) (infinite)
+
+## 0114 716.400:0114:warn:threadname:NtSetInformationThread Thread renamed to L"wine_threadpool_worker"
+716.400:0114:warn:threadname:NtSetInformationThread Thread renamed to L"wine_threadpool_worker"
+716.400:0114:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+716.401:0114:trace:sync:RtlWakeAddressAll 00000054D88A3E28
+716.401:0114:trace:sync:RtlWakeAddressAll 00000054D88A3E20
+716.401:0114:trace:sync:RtlWaitOnAddress addr 00000054D88A3F18 cmp 00000054D8FCFF6C size 0x4 timeout ffffffffdc3cba00
+716.401:0114:trace:sync:NtWaitForAlertByThreadId (nil) -60.0000000
+776.401:0114:trace:sync:RtlWaitOnAddress returning 0x102
+
+## 01c8 724.248:01c8:warn:threadname:NtSetInformationThread Thread renamed to L"IPC Channel Reader"
+775.277:01c8:trace:sync:RtlWakeAddressAll 000000000CE9A608
+775.277:01c8:trace:sync:NtWaitForSingleObject handle 0x2e8, alertable 1, timeout (infinite)
+775.778:01c8:trace:sync:NtWaitForSingleObject -> 0
+775.778:01c8:trace:sync:RtlWakeAddressAll 000000000CE9A608
+775.778:01c8:trace:sync:NtWaitForSingleObject handle 0x2e8, alertable 1, timeout (infinite)
+776.278:01c8:trace:sync:NtWaitForSingleObject -> 0
+776.278:01c8:trace:sync:RtlWakeAddressAll 000000000CE9A608
+776.278:01c8:trace:sync:NtWaitForSingleObject handle 0x2e8, alertable 1, timeout (infinite)
+776.778:01c8:trace:sync:NtWaitForSingleObject -> 0
+776.778:01c8:trace:sync:RtlWakeAddressAll 000000000CE9A608
+776.778:01c8:trace:sync:NtWaitForSingleObject handle 0x2e8, alertable 1, timeout (infinite)
+777.278:01c8:trace:sync:NtWaitForSingleObject -> 0
+777.278:01c8:trace:sync:RtlWakeAddressAll 000000000CE9A608
+777.278:01c8:trace:sync:NtWaitForSingleObject handle 0x2e8, alertable 1, timeout (infinite)
+
+## 01e4 
+777.566:01e4:trace:sync:NtSetIoCompletion (0x350, 1, 0, 0, 0)
+777.566:01e4:trace:sync:NtWaitForSingleObject handle 0x35c, alertable 0, timeout (infinite)
+777.566:01e4:trace:sync:NtWaitForSingleObject -> 0
+777.566:01e4:trace:sync:PostQueuedCompletionStatus 0000000000000350 0 00000001 0000000000000000
+777.566:01e4:trace:sync:NtSetIoCompletion (0x350, 1, 0, 0, 0)
+777.566:01e4:trace:sync:NtWaitForSingleObject handle 0x35c, alertable 0, timeout (infinite)
+777.566:01e4:trace:sync:NtWaitForSingleObject -> 0
+777.566:01e4:trace:sync:PostQueuedCompletionStatus 0000000000000350 0 00000001 0000000000000000
+777.566:01e4:trace:sync:NtSetIoCompletion (0x350, 1, 0, 0, 0)
+777.566:01e4:trace:sync:NtWaitForSingleObject handle 0x35c, alertable 0, timeout (infinite)
+777.566:01e4:trace:sync:NtWaitForSingleObject -> 0
+777.567:01e4:trace:sync:PostQueuedCompletionStatus 0000000000000350 0 00000001 0000000000000000
+777.567:01e4:trace:sync:NtSetIoCompletion (0x350, 1, 0, 0, 0)
+777.567:01e4:trace:sync:NtWaitForSingleObject handle 0x35c, alertable 0, timeout (infinite)
+
+## 01e0 
+777.567:01e0:trace:sync:PostQueuedCompletionStatus 0000000000000350 0 00000000 0000000016FD0F10
+777.567:01e0:trace:sync:NtSetIoCompletion (0x350, 0, 16fd0f10, 0, 0)
+777.567:01e0:trace:sync:NtSetTimer (0x35c,0x17f6fd78,(nil),(nil),00000000,0x000493e0,(nil))
+777.567:01e0:trace:sync:GetQueuedCompletionStatus (0000000000000350,0000000017F6FDF8,0000000017F6FDF0,0000000017F6FD70,-1)
+777.567:01e0:trace:sync:NtRemoveIoCompletion (0x350, 0x17f6fdf0, 0x17f6fd70, 0x17f6fc10, (nil))
+777.567:01e0:trace:sync:NtSetTimer (0x35c,0x17f6fa50,(nil),(nil),00000000,0x000493e0,(nil))
+777.567:01e0:trace:sync:GetQueuedCompletionStatus (0000000000000350,0000000017F6FDF8,0000000017F6FDF0,0000000017F6FD70,-1)
+777.567:01e0:trace:sync:NtRemoveIoCompletion (0x350, 0x17f6fdf0, 0x17f6fd70, 0x17f6fc10, (nil))
+777.567:01e0:trace:sync:GetQueuedCompletionStatus (0000000000000350,0000000017F6FDF8,0000000017F6FDF0,0000000017F6FD70,-1)
+777.567:01e0:trace:sync:NtRemoveIoCompletion (0x350, 0x17f6fdf0, 0x17f6fd70, 0x17f6fc10, (nil))
+777.567:01e0:trace:sync:GetQueuedCompletionStatus (0000000000000350,0000000017F6FDF8,0000000017F6FDF0,0000000017F6FD70,-1)
+777.567:01e0:trace:sync:NtRemoveIoCompletion (0x350, 0x17f6fdf0, 0x17f6fd70, 0x17f6fc10, (nil))
+777.568:01e0:trace:sync:GetQueuedCompletionStatus (0000000000000350,0000000017F6FDF8,0000000017F6FDF0,0000000017F6FD70,-1)
+777.568:01e0:trace:sync:NtRemoveIoCompletion (0x350, 0x17f6fdf0, 0x17f6fd70, 0x17f6fc10, (nil))
+
+## 0024 733.117:0024:warn:threadname:NtSetInformationThread Thread ID 0214 renamed to L"audio_client_timer"
+777.292:0024:trace:sync:RtlWaitOnAddress addr 000000001FE18408 cmp 000000000014CD9C size 0x4 timeout fffffffffff0bdc0
+777.292:0024:trace:sync:NtWaitForAlertByThreadId (nil) 0.-1000000
+777.394:0024:trace:sync:RtlWaitOnAddress returning 0x102
+777.394:0024:trace:sync:RtlWaitOnAddress addr 000000001FE18408 cmp 000000000014CD9C size 0x4 timeout fffffffffff0bdc0
+777.394:0024:trace:sync:NtWaitForAlertByThreadId (nil) 0.-1000000
+777.493:0024:trace:sync:RtlWaitOnAddress returning 0x102
+777.493:0024:trace:sync:RtlWaitOnAddress addr 000000001FE18408 cmp 000000000014CD9C size 0x4 timeout fffffffffff0bdc0
+777.493:0024:trace:sync:NtWaitForAlertByThreadId (nil) 0.-1000000
+777.592:0024:trace:sync:RtlWaitOnAddress returning 0x102
+777.592:0024:trace:sync:RtlWaitOnAddress addr 000000001FE18408 cmp 000000000014CD9C size 0x4 timeout fffffffffff0bdc0
+777.592:0024:trace:sync:NtWaitForAlertByThreadId (nil) 0.-1000000
+777.693:0024:trace:sync:RtlWaitOnAddress returning 0x102
+777.693:0024:trace:sync:RtlWaitOnAddress addr 000000001FE18408 cmp 000000000014CD9C size 0x4 timeout fffffffffff0bdc0
+777.693:0024:trace:sync:NtWaitForAlertByThreadId (nil) 0.-1000000
+
+## 01f0 
+777.622:01f0:trace:sync:NtSetEvent handle 0x390, prev_state (nil)
+777.634:01f0:trace:sync:NtSetEvent handle 0x390, prev_state (nil)
+777.650:01f0:trace:sync:NtSetEvent handle 0x390, prev_state (nil)
+777.651:01f0:trace:sync:NtSetEvent handle 0x390, prev_state (nil)
+777.669:01f0:trace:sync:NtSetEvent handle 0x390, prev_state (nil)
+777.671:01f0:trace:sync:NtSetEvent handle 0x390, prev_state (nil)
+777.682:01f0:trace:sync:NtSetEvent handle 0x390, prev_state (nil)
+777.693:01f0:trace:sync:NtSetEvent handle 0x390, prev_state (nil)
+777.700:01f0:trace:sync:NtSetEvent handle 0x390, prev_state (nil)
+777.713:01f0:trace:sync:NtSetEvent handle 0x390, prev_state (nil)
+777.721:01f0:trace:sync:NtSetEvent handle 0x390, prev_state (nil)
+777.734:01f0:trace:sync:NtSetEvent handle 0x390, prev_state (nil)
+777.742:01f0:trace:sync:NtSetEvent handle 0x390, prev_state (nil)
+777.753:01f0:trace:sync:NtSetEvent handle 0x390, prev_state (nil)
+
+## 01f4 733.067:01f4:warn:threadname:NtSetInformationThread Thread renamed to L"wine_dsound_mixer"
+777.730:01f4:trace:sync:RtlWakeAddressSingle 0000000017778F92
+777.730:01f4:trace:sync:NtWaitForSingleObject handle 0x390, alertable 0, timeout 0.-500000
+777.738:01f4:trace:sync:NtWaitForSingleObject -> 0
+777.738:01f4:trace:sync:RtlWakeAddressSingle 0000000006306C3A
+777.738:01f4:trace:sync:RtlWakeAddressSingle 0000000017778F92
+777.738:01f4:trace:sync:NtWaitForSingleObject handle 0x390, alertable 0, timeout 0.-500000
+777.749:01f4:trace:sync:NtWaitForSingleObject -> 0
+777.749:01f4:trace:sync:RtlWakeAddressSingle 0000000006306C3A
+777.749:01f4:trace:sync:RtlWakeAddressSingle 0000000017778F92
+777.749:01f4:trace:sync:NtWaitForSingleObject handle 0x390, alertable 0, timeout 0.-500000
+777.760:01f4:trace:sync:NtWaitForSingleObject -> 0
+777.760:01f4:trace:sync:RtlWakeAddressSingle 0000000006306C3A
+777.760:01f4:trace:sync:RtlWakeAddressSingle 0000000017778F92
+777.760:01f4:trace:sync:NtWaitForSingleObject handle 0x390, alertable 0, timeout 0.-500000
+
+## 01f8 733.080:01f8:warn:threadname:NtSetInformationThread Thread renamed to L"wine_dsound_capture"
+777.700:01f8:trace:sync:NtWaitForSingleObject -> 0
+777.700:01f8:trace:sync:NtWaitForSingleObject handle 0x3a4, alertable 0, timeout 0.-500000
+777.712:01f8:trace:sync:NtWaitForSingleObject -> 0
+777.712:01f8:trace:sync:NtWaitForSingleObject handle 0x3a4, alertable 0, timeout 0.-500000
+777.721:01f8:trace:sync:NtWaitForSingleObject -> 0
+777.721:01f8:trace:sync:NtWaitForSingleObject handle 0x3a4, alertable 0, timeout 0.-500000
+777.732:01f8:trace:sync:NtWaitForSingleObject -> 0
+777.732:01f8:trace:sync:NtWaitForSingleObject handle 0x3a4, alertable 0, timeout 0.-500000
+777.742:01f8:trace:sync:NtWaitForSingleObject -> 0
+777.742:01f8:trace:sync:NtWaitForSingleObject handle 0x3a4, alertable 0, timeout 0.-500000
+777.753:01f8:trace:sync:NtWaitForSingleObject -> 0
+777.753:01f8:trace:sync:NtWaitForSingleObject handle 0x3a4, alertable 0, timeout 0.-500000
+777.760:01f8:trace:sync:NtWaitForSingleObject -> 0
+777.760:01f8:trace:sync:NtWaitForSingleObject handle 0x3a4, alertable 0, timeout 0.-500000
+
+## 01fc 733.107:01fc:warn:threadname:NtSetInformationThread Thread renamed to L"AudioCalc"
+777.739:01fc:trace:sync:NtResetEvent handle 0x1a0, prev_state (nil)
+777.739:01fc:trace:sync:NtWaitForSingleObject handle 0x1a0, alertable 0, timeout (infinite)
+777.740:01fc:trace:sync:NtWaitForSingleObject -> 0
+777.740:01fc:trace:sync:NtResetEvent handle 0x1a0, prev_state (nil)
+777.740:01fc:trace:sync:NtWaitForSingleObject handle 0x1a0, alertable 0, timeout (infinite)
+777.750:01fc:trace:sync:NtWaitForSingleObject -> 0
+777.750:01fc:trace:sync:NtResetEvent handle 0x1a0, prev_state (nil)
+777.750:01fc:trace:sync:NtWaitForSingleObject handle 0x1a0, alertable 0, timeout (infinite)
+777.751:01fc:trace:sync:NtWaitForSingleObject -> 0
+777.751:01fc:trace:sync:NtResetEvent handle 0x1a0, prev_state (nil)
+777.751:01fc:trace:sync:NtWaitForSingleObject handle 0x1a0, alertable 0, timeout (infinite)
+777.760:01fc:trace:sync:NtWaitForSingleObject -> 0
+777.760:01fc:trace:sync:NtResetEvent handle 0x1a0, prev_state (nil)
+777.760:01fc:trace:sync:NtWaitForSingleObject handle 0x1a0, alertable 0, timeout (infinite)
+
+## 0200 733.107:0200:warn:threadname:NtSetInformationThread Thread renamed to L"AudioCalc"
+777.739:0200:trace:sync:NtResetEvent handle 0x1a8, prev_state (nil)
+777.739:0200:trace:sync:NtWaitForSingleObject handle 0x1a8, alertable 0, timeout (infinite)
+777.740:0200:trace:sync:NtWaitForSingleObject -> 0
+777.740:0200:trace:sync:NtResetEvent handle 0x1a8, prev_state (nil)
+777.740:0200:trace:sync:NtWaitForSingleObject handle 0x1a8, alertable 0, timeout (infinite)
+777.750:0200:trace:sync:NtWaitForSingleObject -> 0
+777.750:0200:trace:sync:NtResetEvent handle 0x1a8, prev_state (nil)
+777.750:0200:trace:sync:NtWaitForSingleObject handle 0x1a8, alertable 0, timeout (infinite)
+777.751:0200:trace:sync:NtWaitForSingleObject -> 0
+777.751:0200:trace:sync:NtResetEvent handle 0x1a8, prev_state (nil)
+777.751:0200:trace:sync:NtWaitForSingleObject handle 0x1a8, alertable 0, timeout (infinite)
+777.760:0200:trace:sync:NtWaitForSingleObject -> 0
+777.760:0200:trace:sync:NtResetEvent handle 0x1a8, prev_state (nil)
+777.760:0200:trace:sync:NtWaitForSingleObject handle 0x1a8, alertable 0, timeout (infinite)
+
+## 0204 733.107:0204:warn:threadname:NtSetInformationThread Thread renamed to L"AudioCalc"
+777.739:0204:trace:sync:NtResetEvent handle 0x1ac, prev_state (nil)
+777.739:0204:trace:sync:NtWaitForSingleObject handle 0x1ac, alertable 0, timeout (infinite)
+777.740:0204:trace:sync:NtWaitForSingleObject -> 0
+777.740:0204:trace:sync:NtResetEvent handle 0x1ac, prev_state (nil)
+777.740:0204:trace:sync:NtWaitForSingleObject handle 0x1ac, alertable 0, timeout (infinite)
+777.750:0204:trace:sync:NtWaitForSingleObject -> 0
+777.750:0204:trace:sync:NtResetEvent handle 0x1ac, prev_state (nil)
+777.750:0204:trace:sync:NtWaitForSingleObject handle 0x1ac, alertable 0, timeout (infinite)
+777.751:0204:trace:sync:NtWaitForSingleObject -> 0
+777.751:0204:trace:sync:NtResetEvent handle 0x1ac, prev_state (nil)
+777.751:0204:trace:sync:NtWaitForSingleObject handle 0x1ac, alertable 0, timeout (infinite)
+777.760:0204:trace:sync:NtWaitForSingleObject -> 0
+777.760:0204:trace:sync:NtResetEvent handle 0x1ac, prev_state (nil)
+777.760:0204:trace:sync:NtWaitForSingleObject handle 0x1ac, alertable 0, timeout (infinite)
+
+## 0214 
+777.631:0214:trace:sync:NtSetEvent handle 0x3a4, prev_state (nil)
+777.641:0214:trace:sync:NtSetEvent handle 0x3a4, prev_state (nil)
+777.642:0214:trace:sync:NtSetEvent handle 0x3a4, prev_state (nil)
+777.659:0214:trace:sync:NtSetEvent handle 0x3a4, prev_state (nil)
+777.662:0214:trace:sync:NtSetEvent handle 0x3a4, prev_state (nil)
+777.681:0214:trace:sync:NtSetEvent handle 0x3a4, prev_state (nil)
+777.692:0214:trace:sync:NtSetEvent handle 0x3a4, prev_state (nil)
+777.699:0214:trace:sync:NtSetEvent handle 0x3a4, prev_state (nil)
+777.712:0214:trace:sync:NtSetEvent handle 0x3a4, prev_state (nil)
+777.721:0214:trace:sync:NtSetEvent handle 0x3a4, prev_state (nil)
+777.731:0214:trace:sync:NtSetEvent handle 0x3a4, prev_state (nil)
+777.740:0214:trace:sync:NtSetEvent handle 0x3a4, prev_state (nil)
+777.751:0214:trace:sync:NtSetEvent handle 0x3a4, prev_state (nil)
+777.760:0214:trace:sync:NtSetEvent handle 0x3a4, prev_state (nil)
+
+## 0208 733.108:0208:warn:threadname:NtSetInformationThread Thread renamed to L"AudioCalc"
+777.739:0208:trace:sync:NtResetEvent handle 0x1b0, prev_state (nil)
+777.739:0208:trace:sync:NtWaitForSingleObject handle 0x1b0, alertable 0, timeout (infinite)
+777.740:0208:trace:sync:NtWaitForSingleObject -> 0
+777.740:0208:trace:sync:NtResetEvent handle 0x1b0, prev_state (nil)
+777.740:0208:trace:sync:NtWaitForSingleObject handle 0x1b0, alertable 0, timeout (infinite)
+777.750:0208:trace:sync:NtWaitForSingleObject -> 0
+777.750:0208:trace:sync:NtResetEvent handle 0x1b0, prev_state (nil)
+777.750:0208:trace:sync:NtWaitForSingleObject handle 0x1b0, alertable 0, timeout (infinite)
+777.751:0208:trace:sync:NtWaitForSingleObject -> 0
+777.751:0208:trace:sync:NtResetEvent handle 0x1b0, prev_state (nil)
+777.751:0208:trace:sync:NtWaitForSingleObject handle 0x1b0, alertable 0, timeout (infinite)
+777.760:0208:trace:sync:NtWaitForSingleObject -> 0
+777.760:0208:trace:sync:NtResetEvent handle 0x1b0, prev_state (nil)
+777.761:0208:trace:sync:NtWaitForSingleObject handle 0x1b0, alertable 0, timeout (infinite)
+
+## 020c 733.109:020c:warn:threadname:NtSetInformationThread Thread renamed to L"AudioCalc"
+777.739:020c:trace:sync:NtResetEvent handle 0x1b4, prev_state (nil)
+777.739:020c:trace:sync:NtWaitForSingleObject handle 0x1b4, alertable 0, timeout (infinite)
+777.740:020c:trace:sync:NtWaitForSingleObject -> 0
+777.740:020c:trace:sync:NtResetEvent handle 0x1b4, prev_state (nil)
+777.740:020c:trace:sync:NtWaitForSingleObject handle 0x1b4, alertable 0, timeout (infinite)
+777.750:020c:trace:sync:NtWaitForSingleObject -> 0
+777.750:020c:trace:sync:NtResetEvent handle 0x1b4, prev_state (nil)
+777.750:020c:trace:sync:NtWaitForSingleObject handle 0x1b4, alertable 0, timeout (infinite)
+777.751:020c:trace:sync:NtWaitForSingleObject -> 0
+777.751:020c:trace:sync:NtResetEvent handle 0x1b4, prev_state (nil)
+777.751:020c:trace:sync:NtWaitForSingleObject handle 0x1b4, alertable 0, timeout (infinite)
+777.761:020c:trace:sync:NtWaitForSingleObject -> 0
+777.761:020c:trace:sync:NtResetEvent handle 0x1b4, prev_state (nil)
+777.761:020c:trace:sync:NtWaitForSingleObject handle 0x1b4, alertable 0, timeout (infinite)
+
+## 0210 733.110:0210:warn:threadname:NtSetInformationThread Thread renamed to L"AudioCalc"
+777.739:0210:trace:sync:NtResetEvent handle 0x1b8, prev_state (nil)
+777.739:0210:trace:sync:NtWaitForSingleObject handle 0x1b8, alertable 0, timeout (infinite)
+777.740:0210:trace:sync:NtWaitForSingleObject -> 0
+777.740:0210:trace:sync:NtResetEvent handle 0x1b8, prev_state (nil)
+777.740:0210:trace:sync:NtWaitForSingleObject handle 0x1b8, alertable 0, timeout (infinite)
+777.750:0210:trace:sync:NtWaitForSingleObject -> 0
+777.750:0210:trace:sync:NtResetEvent handle 0x1b8, prev_state (nil)
+777.750:0210:trace:sync:NtWaitForSingleObject handle 0x1b8, alertable 0, timeout (infinite)
+777.751:0210:trace:sync:NtWaitForSingleObject -> 0
+777.751:0210:trace:sync:NtResetEvent handle 0x1b8, prev_state (nil)
+777.751:0210:trace:sync:NtWaitForSingleObject handle 0x1b8, alertable 0, timeout (infinite)
+777.761:0210:trace:sync:NtWaitForSingleObject -> 0
+777.761:0210:trace:sync:NtResetEvent handle 0x1b8, prev_state (nil)
+777.761:0210:trace:sync:NtWaitForSingleObject handle 0x1b8, alertable 0, timeout (infinite)
+
+## 0218 
+777.761:0218:trace:sync:RtlWaitOnAddress returning 0x102
+777.761:0218:trace:sync:RtlWakeAddressSingle 0000000006306C3A
+777.761:0218:trace:sync:RtlWakeAddressSingle 0000000006306C3A
+777.761:0218:trace:sync:RtlWakeAddressSingle 0000000006306C3A
+777.761:0218:trace:sync:RtlWakeAddressAll 000000000CEFA370
+777.761:0218:trace:sync:RtlWaitOnAddress addr 00006F11684C5148 cmp 0000000018C4FF3C size 0x4 timeout ffffffffffffd8f0
+777.761:0218:trace:sync:NtWaitForAlertByThreadId (nil) 0.-010000
+777.761:0218:trace:sync:RtlWaitOnAddress returning 0x102
+777.761:0218:trace:sync:RtlWakeAddressSingle 0000000006306C3A
+777.761:0218:trace:sync:RtlWakeAddressSingle 0000000006306C3A
+777.761:0218:trace:sync:RtlWakeAddressSingle 0000000006306C3A
+777.761:0218:trace:sync:RtlWakeAddressAll 000000000CEFA370
+777.761:0218:trace:sync:RtlWaitOnAddress addr 00006F11684C5148 cmp 0000000018C4FF3C size 0x4 timeout ffffffffffffd8f0
+777.761:0218:trace:sync:NtWaitForAlertByThreadId (nil) 0.-010000
+
+## 00e0 
+716.348:00e0:trace:sync:NtSetEvent handle 0xb4, prev_state (nil)
+716.348:00e0:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0xb0}, timeout (infinite)
+725.120:00e0:trace:sync:NtWaitForMultipleObjects -> 0
+725.121:00e0:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0xb0}, timeout (infinite)
+725.122:00e0:trace:sync:NtWaitForMultipleObjects -> 0
+725.122:00e0:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0xb0}, timeout (infinite)
+725.122:00e0:trace:sync:NtWaitForMultipleObjects -> 0
+725.123:00e0:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0xb0}, timeout (infinite)
+730.739:00e0:trace:sync:NtWaitForMultipleObjects -> 0
+730.739:00e0:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0xb0}, timeout (infinite)
+730.739:00e0:trace:sync:NtWaitForMultipleObjects -> 0
+730.740:00e0:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0xb0}, timeout (infinite)
+777.858:00e0:trace:sync:NtWaitForMultipleObjects -> 0
+777.858:00e0:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0xb0}, timeout (infinite)
+
+## 0118 719.155:0118:warn:threadname:NtSetInformationThread Thread renamed to L"wine_rpcrt4_io"
+719.157:0118:trace:sync:NtWaitForSingleObject handle 0x188, alertable 0, timeout (infinite)
+719.215:0118:trace:sync:NtWaitForSingleObject -> 0
+719.216:0118:trace:sync:RtlWakeAddressSingle 000000D5B28E9188
+719.216:0118:trace:sync:NtAlertThreadByThreadId 0xfc
+719.216:0118:trace:sync:NtWaitForSingleObject handle 0x188, alertable 0, timeout (infinite)
+719.216:0118:trace:sync:NtWaitForSingleObject -> 0
+719.216:0118:trace:sync:RtlWakeAddressSingle 000000D5B28E9188
+719.216:0118:trace:sync:NtAlertThreadByThreadId 0x50
+719.216:0118:trace:sync:NtWaitForSingleObject handle 0x188, alertable 0, timeout (infinite)
+719.216:0118:trace:sync:NtWaitForSingleObject -> 0
+719.217:0118:trace:sync:RtlWakeAddressSingle 000000D5B28E9188
+719.217:0118:trace:sync:NtAlertThreadByThreadId 0xfc
+719.217:0118:trace:sync:NtWaitForSingleObject handle 0x188, alertable 0, timeout (infinite)
+777.858:0118:trace:sync:NtWaitForSingleObject -> 0
+
+## 0134 719.217:0134:warn:threadname:NtSetInformationThread Thread renamed to L"wine_rpcrt4_io"
+719.217:0134:warn:threadname:NtSetInformationThread Thread renamed to L"wine_rpcrt4_io"
+719.218:0134:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+719.218:0134:trace:sync:NtWaitForSingleObject handle 0x6c, alertable 0, timeout (infinite)
+719.218:0134:trace:sync:NtWaitForSingleObject -> 0
+719.218:0134:trace:sync:RtlWakeAddressSingle 00000026C7828EA8
+719.219:0134:trace:sync:NtWaitForSingleObject handle 0x6c, alertable 0, timeout (infinite)
+777.858:0134:trace:sync:NtWaitForSingleObject -> 0
+
+## 01c0 723.873:01c0:warn:threadname:NtSetInformationThread Thread renamed to L"wine_rpcrt4_io"
+723.873:01c0:warn:threadname:NtSetInformationThread Thread renamed to L"wine_rpcrt4_io"
+723.873:01c0:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+723.874:01c0:trace:sync:NtWaitForSingleObject handle 0xc0, alertable 0, timeout (infinite)
+723.874:01c0:trace:sync:NtWaitForSingleObject -> 0
+723.874:01c0:trace:sync:RtlWakeAddressSingle 0000002C235430D8
+723.874:01c0:trace:sync:NtAlertThreadByThreadId 0xd0
+723.875:01c0:trace:sync:NtWaitForSingleObject handle 0xc0, alertable 0, timeout (infinite)
+723.875:01c0:trace:sync:NtWaitForSingleObject -> 0
+723.875:01c0:trace:sync:RtlWakeAddressSingle 0000002C235430D8
+723.875:01c0:trace:sync:NtAlertThreadByThreadId 0xd0
+723.875:01c0:trace:sync:NtWaitForSingleObject handle 0xc0, alertable 0, timeout (infinite)
+777.858:01c0:trace:sync:NtWaitForSingleObject -> 0
+
+## 0058 715.450:0058:warn:threadname:NtSetInformationThread Thread renamed to L"wine_sechost_service"
+777.548:0058:trace:sync:NtWaitForMultipleObjects -> 0x1
+777.548:0058:trace:sync:NtWaitForMultipleObjects type 1, alertable 1, handles {0x44, 0x40}, timeout (infinite)
+777.548:0058:trace:sync:NtWaitForMultipleObjects -> 0x1
+777.548:0058:trace:sync:NtWaitForMultipleObjects type 1, alertable 1, handles {0x44, 0x40}, timeout (infinite)
+777.548:0058:trace:sync:NtWaitForMultipleObjects -> 0x1
+777.549:0058:trace:sync:NtWaitForMultipleObjects type 1, alertable 1, handles {0x44, 0x40}, timeout (infinite)
+777.549:0058:trace:sync:NtWaitForMultipleObjects -> 0x1
+777.549:0058:trace:sync:NtWaitForMultipleObjects type 1, alertable 1, handles {0x44, 0x40}, timeout (infinite)
+777.549:0058:trace:sync:NtWaitForMultipleObjects -> 0x1
+777.549:0058:trace:sync:NtWaitForMultipleObjects type 1, alertable 1, handles {0x44, 0x40}, timeout (infinite)
+777.851:0058:trace:sync:NtWaitForMultipleObjects -> 0x1
+777.858:0058:trace:sync:NtWaitForMultipleObjects type 1, alertable 1, handles {0x44, 0x40}, timeout (infinite)
+777.867:0058:trace:sync:NtWaitForMultipleObjects -> 0x1
+777.867:0058:trace:sync:NtWaitForMultipleObjects type 1, alertable 1, handles {0x44, 0x40}, timeout (infinite)
+
+## 00dc 
+730.739:00dc:trace:sync:NtWaitForMultipleObjects -> 0
+730.740:00dc:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0xcc}, timeout (infinite)
+735.320:00dc:trace:sync:NtWaitForMultipleObjects -> 0
+735.320:00dc:trace:sync:NtSetEvent handle 0xd0, prev_state (nil)
+735.320:00dc:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0xcc}, timeout (infinite)
+735.769:00dc:trace:sync:NtWaitForMultipleObjects -> 0
+735.770:00dc:trace:sync:NtSetEvent handle 0xd0, prev_state (nil)
+735.770:00dc:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0xcc}, timeout (infinite)
+777.851:00dc:trace:sync:NtWaitForMultipleObjects -> 0
+777.859:00dc:trace:sync:NtSetEvent handle 0xd0, prev_state (nil)
+777.859:00dc:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0xcc}, timeout (infinite)
+778.851:00dc:trace:sync:NtWaitForMultipleObjects -> 0
+778.853:00dc:trace:sync:NtWaitForSingleObject handle 0xc8, alertable 0, timeout (infinite)
+778.853:00dc:trace:sync:NtWaitForSingleObject -> 0
+
+## 0230 778.853:0230:warn:threadname:NtSetInformationThread Thread renamed to L"wine_threadpool_worker"
+778.853:0230:warn:threadname:NtSetInformationThread Thread renamed to L"wine_threadpool_worker"
+778.853:0230:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+778.853:0230:trace:sync:RtlWakeAddressAll 00000054D88A4B98
+778.853:0230:trace:sync:RtlWakeAddressAll 00000054D88A4B90
+778.853:0230:trace:sync:RtlWaitOnAddress addr 00000054D88A3F18 cmp 00000054D91DFF6C size 0x4 timeout ffffffffdc3cba00
+778.853:0230:trace:sync:NtWaitForAlertByThreadId (nil) -60.0000000
+
+## 00ec 716.355:00ec:warn:threadname:NtSetInformationThread Thread renamed to L"wine_rpcrt4_io"
+716.357:00ec:trace:sync:NtWaitForSingleObject handle 0x160, alertable 0, timeout (infinite)
+716.397:00ec:trace:sync:NtWaitForSingleObject -> 0
+716.397:00ec:trace:sync:RtlWakeAddressSingle 000000D5B28E9188
+716.397:00ec:trace:sync:NtAlertThreadByThreadId 0xfc
+716.397:00ec:trace:sync:NtWaitForSingleObject handle 0x160, alertable 0, timeout (infinite)
+716.397:00ec:trace:sync:NtWaitForSingleObject -> 0
+716.397:00ec:trace:sync:RtlWakeAddressSingle 000000D5B28E9188
+716.397:00ec:trace:sync:NtAlertThreadByThreadId 0x50
+716.397:00ec:trace:sync:NtWaitForSingleObject handle 0x160, alertable 0, timeout (infinite)
+716.398:00ec:trace:sync:NtWaitForSingleObject -> 0
+716.398:00ec:trace:sync:RtlWakeAddressSingle 000000D5B28E9188
+716.398:00ec:trace:sync:NtAlertThreadByThreadId 0xfc
+716.398:00ec:trace:sync:NtWaitForSingleObject handle 0x160, alertable 0, timeout (infinite)
+778.854:00ec:trace:sync:NtWaitForSingleObject -> 0
+
+## 0110 716.399:0110:warn:threadname:NtSetInformationThread Thread renamed to L"wine_rpcrt4_io"
+716.399:0110:warn:threadname:NtSetInformationThread Thread renamed to L"wine_rpcrt4_io"
+716.399:0110:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+716.400:0110:trace:sync:NtWaitForSingleObject handle 0x94, alertable 0, timeout (infinite)
+716.400:0110:trace:sync:NtWaitForSingleObject -> 0
+716.400:0110:trace:sync:RtlWakeAddressSingle 00000054D88A3F18
+716.400:0110:trace:sync:NtWaitForSingleObject handle 0x94, alertable 0, timeout (infinite)
+778.853:0110:trace:sync:NtWaitForSingleObject -> 0
+778.853:0110:trace:sync:RtlWakeAddressSingle 00000054D88A3F18
+778.853:0110:trace:sync:NtWaitForSingleObject handle 0x94, alertable 0, timeout (infinite)
+778.854:0110:trace:sync:NtWaitForSingleObject -> 0
+
+## 0050 715.448:0050:warn:threadname:NtSetInformationThread Thread renamed to L"wine_threadpool_worker"
+719.215:0050:trace:sync:RtlWaitOnAddress addr 000000D5B22BB7F8 cmp 00006F1177570AEC size 0x4 timeout fffffffffd050f80
+719.215:0050:trace:sync:NtReleaseMutant handle 0x18c, prev_count (nil)
+719.215:0050:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+719.215:0050:trace:sync:RtlWakeAddressAll 000000D5B2903C48
+719.215:0050:trace:sync:RtlWakeAddressAll 000000D5B2903C40
+719.215:0050:trace:sync:RtlWaitOnAddress addr 000000D5B28E9188 cmp 000000D5B2FAFF6C size 0x4 timeout ffffffffdc3cba00
+719.215:0050:trace:sync:NtWaitForAlertByThreadId (nil) -60.0000000
+719.216:0050:trace:sync:RtlWaitOnAddress returning 0x101
+719.216:0050:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+719.216:0050:trace:sync:RtlWakeAddressAll 000000D5B2908558
+719.216:0050:trace:sync:RtlWakeAddressAll 000000D5B2908550
+719.216:0050:trace:sync:RtlWaitOnAddress addr 000000D5B28E9188 cmp 000000D5B2FAFF6C size 0x4 timeout ffffffffdc3cba00
+719.216:0050:trace:sync:NtWaitForAlertByThreadId (nil) -60.0000000
+779.207:0050:trace:sync:RtlWaitOnAddress returning 0x102
+
+## 00fc 716.388:00fc:warn:threadname:NtSetInformationThread Thread renamed to L"wine_threadpool_worker"
+719.215:00fc:trace:sync:NtWaitForAlertByThreadId (nil) -60.0000000
+719.216:00fc:trace:sync:RtlWaitOnAddress returning 0x101
+719.216:00fc:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+719.216:00fc:trace:sync:RtlWakeAddressAll 000000D5B2908558
+719.216:00fc:trace:sync:RtlWakeAddressAll 000000D5B2908550
+719.216:00fc:trace:sync:RtlWaitOnAddress addr 000000D5B28E9188 cmp 000000D5B402FF6C size 0x4 timeout ffffffffdc3cba00
+719.216:00fc:trace:sync:NtWaitForAlertByThreadId (nil) -60.0000000
+719.217:00fc:trace:sync:RtlWaitOnAddress returning 0x101
+719.217:00fc:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+719.217:00fc:trace:sync:RtlWakeAddressAll 000000D5B2908558
+719.217:00fc:trace:sync:RtlWakeAddressAll 000000D5B2908550
+719.217:00fc:trace:sync:RtlWaitOnAddress addr 000000D5B28E9188 cmp 000000D5B402FF6C size 0x4 timeout ffffffffdc3cba00
+719.217:00fc:trace:sync:NtWaitForAlertByThreadId (nil) -60.0000000
+779.217:00fc:trace:sync:RtlWaitOnAddress returning 0x102
+
+## 0138 719.219:0138:warn:threadname:NtSetInformationThread Thread renamed to L"wine_threadpool_worker"
+719.219:0138:warn:threadname:NtSetInformationThread Thread renamed to L"wine_threadpool_worker"
+719.219:0138:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+719.219:0138:trace:sync:RtlWakeAddressAll 00000026C7828DB8
+719.219:0138:trace:sync:RtlWakeAddressAll 00000026C7828DB0
+719.219:0138:trace:sync:RtlWaitOnAddress addr 00000026C7828EA8 cmp 00000026C7D3FF6C size 0x4 timeout ffffffffdc3cba00
+719.219:0138:trace:sync:NtWaitForAlertByThreadId (nil) -60.0000000
+779.217:0138:trace:sync:RtlWaitOnAddress returning 0x102
+
+## 0048 
+715.447:0048:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+715.447:0048:trace:sync:NtWaitForSingleObject handle 0x28, alertable 0, timeout (infinite)
+715.447:0048:trace:sync:NtWaitForSingleObject -> 0
+715.448:0048:trace:sync:NtWaitForSingleObject handle 0x28, alertable 0, timeout (infinite)
+715.448:0048:trace:sync:NtWaitForSingleObject -> 0
+715.448:0048:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 1, state 0
+715.449:0048:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0x34, 0x38, 0x30}, timeout (infinite)
+715.450:0048:trace:sync:NtWaitForMultipleObjects -> 0x2
+715.450:0048:trace:sync:RtlWaitOnAddress addr 00006F1176030118 cmp 00006F1177570AEC size 0x4 timeout fffffffffd050f80
+715.450:0048:trace:sync:NtWaitForAlertByThreadId (nil) -5.0000000
+715.450:0048:trace:sync:RtlWaitOnAddress returning 0x101
+715.450:0048:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0x34, 0x38, 0x30, 0x3c}, timeout (infinite)
+781.869:0048:trace:sync:NtWaitForMultipleObjects -> 0
+781.870:0048:trace:sync:NtWaitForSingleObject handle 0x28, alertable 0, timeout (infinite)
+
+## 006c 
+715.496:006c:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+715.496:006c:trace:sync:NtWaitForSingleObject handle 0x28, alertable 0, timeout (infinite)
+715.497:006c:trace:sync:NtWaitForSingleObject -> 0
+715.497:006c:trace:sync:NtWaitForSingleObject handle 0x28, alertable 0, timeout (infinite)
+715.497:006c:trace:sync:NtWaitForSingleObject -> 0
+715.497:006c:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 1, state 0
+715.498:006c:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0x34, 0x38, 0x30}, timeout (infinite)
+715.499:006c:trace:sync:NtWaitForMultipleObjects -> 0x2
+715.499:006c:trace:sync:RtlWaitOnAddress addr 00006F1176030118 cmp 00006F1177570AEC size 0x4 timeout fffffffffd050f80
+715.499:006c:trace:sync:NtWaitForAlertByThreadId (nil) -5.0000000
+715.499:006c:trace:sync:RtlWaitOnAddress returning 0x101
+715.499:006c:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0x34, 0x38, 0x30, 0x3c}, timeout (infinite)
+781.869:006c:trace:sync:NtWaitForMultipleObjects -> 0
+781.870:006c:trace:sync:NtWaitForSingleObject handle 0x28, alertable 0, timeout (infinite)
+
+## 0084 
+715.530:0084:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+715.530:0084:trace:sync:NtWaitForSingleObject handle 0x28, alertable 0, timeout (infinite)
+715.531:0084:trace:sync:NtWaitForSingleObject -> 0
+715.531:0084:trace:sync:NtWaitForSingleObject handle 0x28, alertable 0, timeout (infinite)
+715.531:0084:trace:sync:NtWaitForSingleObject -> 0
+715.531:0084:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 1, state 0
+715.532:0084:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0x34, 0x38, 0x30}, timeout (infinite)
+715.533:0084:trace:sync:NtWaitForMultipleObjects -> 0x2
+715.533:0084:trace:sync:RtlWaitOnAddress addr 00006F1176030118 cmp 00006F1177570AEC size 0x4 timeout fffffffffd050f80
+715.533:0084:trace:sync:NtWaitForAlertByThreadId (nil) -5.0000000
+715.533:0084:trace:sync:RtlWaitOnAddress returning 0x101
+715.533:0084:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0x34, 0x38, 0x30, 0x3c}, timeout (infinite)
+781.869:0084:trace:sync:NtWaitForMultipleObjects -> 0
+781.870:0084:trace:sync:NtWaitForSingleObject handle 0x28, alertable 0, timeout (infinite)
+
+## 009c 
+715.594:009c:trace:loaddll:build_module Loaded L"C:\\windows\\system32\\rpcrt4.dll" at 00006F11763C0000: builtin
+715.595:009c:trace:sync:SetNamedPipeHandleState 0000000000000024 000000AC56A7E81C/2 0000000000000000 0000000000000000
+715.595:009c:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+715.595:009c:trace:sync:NtWaitForSingleObject handle 0x28, alertable 0, timeout (infinite)
+715.596:009c:trace:sync:NtWaitForSingleObject -> 0
+715.596:009c:trace:sync:NtWaitForSingleObject handle 0x28, alertable 0, timeout (infinite)
+715.596:009c:trace:sync:NtWaitForSingleObject -> 0
+715.596:009c:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 1, state 0
+715.597:009c:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0x34, 0x38, 0x30}, timeout (infinite)
+715.598:009c:trace:sync:NtWaitForMultipleObjects -> 0x2
+715.598:009c:trace:sync:RtlWaitOnAddress addr 00006F1176030118 cmp 00006F1177570AEC size 0x4 timeout fffffffffd050f80
+715.598:009c:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0x34, 0x38, 0x30, 0x3c}, timeout (infinite)
+781.869:009c:trace:sync:NtWaitForMultipleObjects -> 0
+781.870:009c:trace:sync:NtWaitForSingleObject handle 0x5c, alertable 0, timeout (infinite)
+
+## 00f4 
+716.385:00f4:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+716.385:00f4:trace:sync:NtWaitForSingleObject handle 0x2c, alertable 0, timeout (infinite)
+716.387:00f4:trace:sync:NtWaitForSingleObject -> 0
+716.388:00f4:trace:sync:NtWaitForSingleObject handle 0x2c, alertable 0, timeout (infinite)
+716.389:00f4:trace:sync:NtWaitForSingleObject -> 0
+716.389:00f4:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 1, state 0
+716.389:00f4:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0x38, 0x3c, 0x34}, timeout (infinite)
+716.392:00f4:trace:sync:NtWaitForMultipleObjects -> 0x2
+716.392:00f4:trace:sync:RtlWaitOnAddress addr 00006F1176030118 cmp 00006F1177570AEC size 0x4 timeout fffffffffd050f80
+716.392:00f4:trace:sync:NtWaitForAlertByThreadId (nil) -5.0000000
+716.392:00f4:trace:sync:RtlWaitOnAddress returning 0x101
+716.392:00f4:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0x38, 0x3c, 0x34, 0x40}, timeout (infinite)
+781.869:00f4:trace:sync:NtWaitForMultipleObjects -> 0
+781.870:00f4:trace:sync:NtWaitForSingleObject handle 0x2c, alertable 0, timeout (infinite)
+
+## 0120 
+719.186:0120:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+719.186:0120:trace:sync:NtWaitForSingleObject handle 0x2c, alertable 0, timeout (infinite)
+719.187:0120:trace:sync:NtWaitForSingleObject -> 0
+719.188:0120:trace:sync:NtWaitForSingleObject handle 0x2c, alertable 0, timeout (infinite)
+719.188:0120:trace:sync:NtWaitForSingleObject -> 0
+719.188:0120:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 1, state 0
+719.188:0120:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0x38, 0x3c, 0x34}, timeout (infinite)
+719.190:0120:trace:sync:NtWaitForMultipleObjects -> 0x2
+719.190:0120:trace:sync:RtlWaitOnAddress addr 00006F1176030118 cmp 00006F1177570AEC size 0x4 timeout fffffffffd050f80
+719.190:0120:trace:sync:NtWaitForAlertByThreadId (nil) -5.0000000
+719.190:0120:trace:sync:RtlWaitOnAddress returning 0x101
+719.190:0120:trace:sync:NtWaitForMultipleObjects type 1, alertable 0, handles {0x38, 0x3c, 0x34, 0x40}, timeout (infinite)
+781.869:0120:trace:sync:NtWaitForMultipleObjects -> 0
+781.870:0120:trace:sync:NtWaitForSingleObject handle 0x2c, alertable 0, timeout (infinite)
+
+## 00a0 715.595:00a0:warn:threadname:NtSetInformationThread Thread renamed to L"wine_rpcrt4_io"
+715.631:00a0:trace:sync:NtWaitForSingleObject handle 0x148, alertable 0, timeout (infinite)
+715.631:00a0:trace:sync:NtWaitForSingleObject -> 0
+715.631:00a0:trace:sync:RtlWakeAddressSingle 000000D5B28E9188
+715.631:00a0:trace:sync:NtAlertThreadByThreadId 0x50
+715.631:00a0:trace:sync:NtWaitForSingleObject handle 0x148, alertable 0, timeout (infinite)
+715.632:00a0:trace:sync:NtWaitForSingleObject -> 0
+715.632:00a0:trace:sync:RtlWakeAddressSingle 000000D5B28E9188
+715.632:00a0:trace:sync:NtAlertThreadByThreadId 0x50
+715.632:00a0:trace:sync:NtWaitForSingleObject handle 0x148, alertable 0, timeout (infinite)
+715.632:00a0:trace:sync:NtWaitForSingleObject -> 0
+715.632:00a0:trace:sync:RtlWakeAddressSingle 000000D5B28E9188
+715.632:00a0:trace:sync:NtAlertThreadByThreadId 0x50
+715.632:00a0:trace:sync:NtWaitForSingleObject handle 0x148, alertable 0, timeout (infinite)
+781.871:00a0:trace:sync:NtWaitForSingleObject -> 0
+
+## 0070 715.496:0070:warn:threadname:NtSetInformationThread Thread renamed to L"wine_rpcrt4_io"
+715.498:0070:trace:sync:NtWaitForSingleObject -> 0
+715.498:0070:trace:sync:RtlWakeAddressSingle 000000D5B28E9188
+715.498:0070:trace:sync:NtAlertThreadByThreadId 0x50
+715.499:0070:trace:sync:NtWaitForSingleObject handle 0x10c, alertable 0, timeout (infinite)
+715.500:0070:trace:sync:NtWaitForSingleObject -> 0
+715.500:0070:trace:sync:RtlWakeAddressSingle 000000D5B28E9188
+715.500:0070:trace:sync:NtAlertThreadByThreadId 0x50
+715.500:0070:trace:sync:NtWaitForSingleObject handle 0x10c, alertable 0, timeout (infinite)
+781.870:0070:trace:sync:NtWaitForSingleObject -> 0
+781.873:0070:trace:sync:RtlWakeAddressSingle 000000D5B28E9148
+781.873:0070:trace:sync:NtAlertThreadByThreadId 0x4c
+781.873:0070:trace:sync:RtlWakeAddressSingle 000000D5B28E9188
+781.873:0070:trace:sync:RtlWakeAddressSingle 000000D5B28E9148
+781.873:0070:trace:sync:NtAlertThreadByThreadId 0xf8
+
+## 0088 715.530:0088:warn:threadname:NtSetInformationThread Thread renamed to L"wine_rpcrt4_io"
+715.534:0088:trace:sync:RtlWakeAddressSingle 000000D5B28E9188
+715.534:0088:trace:sync:NtAlertThreadByThreadId 0x50
+715.534:0088:trace:sync:NtWaitForSingleObject handle 0x128, alertable 0, timeout (infinite)
+781.871:0088:trace:sync:NtWaitForSingleObject -> 0
+781.871:0088:trace:sync:RtlWaitOnAddress addr 000000D5B28E9148 cmp 00006F1177570AEC size 0x4 timeout fffffffffd050f80
+781.871:0088:trace:sync:NtWaitForAlertByThreadId (nil) -5.0000000
+781.874:0088:trace:sync:RtlWaitOnAddress returning 0x101
+781.874:0088:trace:sync:RtlWaitOnAddress addr 000000D5B28E9148 cmp 00006F1177570AEC size 0x4 timeout fffffffffd050f80
+781.874:0088:trace:sync:NtWaitForAlertByThreadId (nil) -5.0000000
+781.874:0088:trace:sync:RtlWaitOnAddress returning 0x101
+781.874:0088:trace:sync:RtlWakeAddressSingle 000000D5B28E9148
+781.874:0088:trace:sync:NtAlertThreadByThreadId 0x4c
+781.874:0088:trace:sync:RtlWakeAddressSingle 000000D5B28E9148
+781.874:0088:trace:sync:NtAlertThreadByThreadId 0xf8
+
+## 00f8 716.386:00f8:warn:threadname:NtSetInformationThread Thread renamed to L"wine_rpcrt4_io"
+716.396:00f8:trace:sync:RtlWakeAddressSingle 000000D5B28E9188
+716.396:00f8:trace:sync:NtAlertThreadByThreadId 0xfc
+716.396:00f8:trace:sync:NtWaitForSingleObject handle 0x174, alertable 0, timeout (infinite)
+781.870:00f8:trace:sync:NtWaitForSingleObject -> 0
+781.871:00f8:trace:sync:RtlWaitOnAddress addr 000000D5B28E9148 cmp 00006F1177570AEC size 0x4 timeout fffffffffd050f80
+781.871:00f8:trace:sync:NtWaitForAlertByThreadId (nil) -5.0000000
+781.874:00f8:trace:sync:RtlWaitOnAddress returning 0x101
+781.874:00f8:trace:sync:RtlWaitOnAddress addr 000000D5B28E9148 cmp 00006F1177570AEC size 0x4 timeout fffffffffd050f80
+781.874:00f8:trace:sync:NtWaitForAlertByThreadId (nil) -5.0000000
+781.874:00f8:trace:sync:RtlWaitOnAddress returning 0x101
+781.874:00f8:trace:sync:RtlWakeAddressSingle 000000D5B28E9148
+781.874:00f8:trace:sync:NtAlertThreadByThreadId 0x4c
+781.874:00f8:trace:sync:RtlWakeAddressSingle 000000D5B28E9148
+781.874:00f8:trace:sync:NtAlertThreadByThreadId 0x238
+
+## 0124 719.187:0124:warn:threadname:NtSetInformationThread Thread renamed to L"wine_rpcrt4_io"
+719.189:0124:trace:sync:NtAlertThreadByThreadId 0xfc
+719.189:0124:trace:sync:NtWaitForSingleObject handle 0x19c, alertable 0, timeout (infinite)
+719.215:0124:trace:sync:NtWaitForSingleObject -> 0
+719.215:0124:trace:sync:RtlWakeAddressSingle 000000D5B28E9188
+719.215:0124:trace:sync:NtAlertThreadByThreadId 0xfc
+719.215:0124:trace:sync:NtWaitForSingleObject handle 0x19c, alertable 0, timeout (infinite)
+781.870:0124:trace:sync:NtWaitForSingleObject -> 0
+781.874:0124:trace:sync:RtlWakeAddressSingle 000000D5B28E9148
+781.874:0124:trace:sync:NtAlertThreadByThreadId 0x88
+781.874:0124:trace:sync:RtlWakeAddressSingle 000000D5B28E9148
+781.874:0124:trace:sync:NtAlertThreadByThreadId 0x88
+781.874:0124:trace:sync:RtlWaitOnAddress addr 000000D5B22B7BD0 cmp 00006F1177570AEC size 0x4 timeout fffffffffd050f80
+781.874:0124:trace:sync:NtWaitForAlertByThreadId (nil) -5.0000000
+781.874:0124:trace:sync:RtlWaitOnAddress returning 0x101
+
+## 0040 715.405:0040:warn:threadname:NtSetInformationThread Thread renamed to L"wine_rpcrt4_server"
+716.386:0040:trace:sync:NtWaitForMultipleObjects type 1, alertable 1, handles {0xa4, 0xbc}, timeout (infinite)
+719.155:0040:trace:sync:NtWaitForMultipleObjects -> 0x1
+719.155:0040:trace:sync:CreateNamedPipeW (L"\\\\.\\pipe\\svcctl", 0x40000003, 0x000006, 255, 5840, 5840, 5000, 0000000000000000)
+719.155:0040:trace:sync:NtWaitForMultipleObjects type 1, alertable 1, handles {0xa4, 0xbc}, timeout (infinite)
+719.186:0040:trace:sync:NtWaitForMultipleObjects -> 0x1
+719.186:0040:trace:sync:CreateNamedPipeW (L"\\\\.\\pipe\\svcctl", 0x40000003, 0x000006, 255, 5840, 5840, 5000, 0000000000000000)
+719.187:0040:trace:sync:NtWaitForMultipleObjects type 1, alertable 1, handles {0xa4, 0xbc}, timeout (infinite)
+781.874:0040:trace:sync:NtWaitForMultipleObjects -> 0
+781.874:0040:trace:sync:RtlWakeAddressSingle 000000D5B22B7BD0
+781.874:0040:trace:sync:NtAlertThreadByThreadId 0x124
+781.874:0040:trace:sync:NtSetEvent handle 0xb4, prev_state (nil)
+781.874:0040:trace:sync:NtCreateEvent access 0x1f0003, name <null>, type 0, state 0
+781.874:0040:trace:sync:NtWaitForSingleObject handle 0xbc, alertable 0, timeout (infinite)
+781.875:0040:trace:sync:NtWaitForSingleObject -> 0
+
+## 004c 715.447:004c:warn:threadname:NtSetInformationThread Thread renamed to L"wine_rpcrt4_io"
+781.874:004c:trace:sync:RtlWaitOnAddress addr 000000D5B28E9148 cmp 00006F1177570AEC size 0x4 timeout fffffffffd050f80
+781.874:004c:trace:sync:NtWaitForAlertByThreadId (nil) -5.0000000
+781.874:004c:trace:sync:RtlWaitOnAddress returning 0x101
+781.874:004c:trace:sync:RtlWaitOnAddress addr 000000D5B28E9148 cmp 00006F1177570AEC size 0x4 timeout fffffffffd050f80
+781.874:004c:trace:sync:NtWaitForAlertByThreadId (nil) -5.0000000
+781.874:004c:trace:sync:RtlWaitOnAddress returning 0x101
+781.874:004c:trace:sync:RtlWakeAddressSingle 000000D5B28E9148
+781.875:004c:trace:sync:NtAlertThreadByThreadId 0x234
+781.875:004c:trace:sync:RtlWaitOnAddress addr 000000D5B28E9148 cmp 00006F1177570AEC size 0x4 timeout fffffffffd050f80
+781.875:004c:trace:sync:NtWaitForAlertByThreadId (nil) -5.0000000
+781.875:004c:trace:sync:RtlWaitOnAddress returning 0x101
+781.875:004c:trace:sync:RtlWakeAddressSingle 000000D5B28E9188
+781.875:004c:trace:sync:RtlWakeAddressSingle 000000D5B28E9148
+781.875:004c:trace:sync:NtAlertThreadByThreadId 0x234
+
+## 00bc 715.633:00bc:warn:threadname:NtSetInformationThread Thread renamed to L"wine_rpcrt4_io"
+715.650:00bc:trace:sync:NtAlertThreadByThreadId 0x50
+715.650:00bc:trace:sync:NtWaitForSingleObject handle 0x158, alertable 0, timeout (infinite)
+715.651:00bc:trace:sync:NtWaitForSingleObject -> 0
+715.652:00bc:trace:sync:RtlWakeAddressSingle 000000D5B28E9188
+715.652:00bc:trace:sync:NtAlertThreadByThreadId 0x50
+715.652:00bc:trace:sync:NtWaitForSingleObject handle 0x158, alertable 0, timeout (infinite)
+781.870:00bc:trace:sync:NtWaitForSingleObject -> 0
+781.871:00bc:trace:sync:RtlWaitOnAddress addr 000000D5B28E9148 cmp 00006F1177570AEC size 0x4 timeout fffffffffd050f80
+781.871:00bc:trace:sync:NtWaitForAlertByThreadId (nil) -5.0000000
+781.874:00bc:trace:sync:RtlWaitOnAddress returning 0x101
+781.874:00bc:trace:sync:RtlWakeAddressSingle 000000D5B28E9148
+781.874:00bc:trace:sync:NtAlertThreadByThreadId 0x234
+781.875:00bc:trace:sync:RtlWakeAddressSingle 000000D5B28E9148
+781.875:00bc:trace:sync:NtAlertThreadByThreadId 0x238
+
+## 0234 781.874:0234:warn:threadname:NtSetInformationThread Thread renamed to L"wine_threadpool_worker"
+781.875:0234:trace:sync:NtWaitForAlertByThreadId (nil) -5.0000000
+781.875:0234:trace:sync:RtlWaitOnAddress returning 0x101
+781.875:0234:trace:sync:RtlWaitOnAddress addr 000000D5B28E9148 cmp 00006F1177570AEC size 0x4 timeout fffffffffd050f80
+781.875:0234:trace:sync:NtWaitForAlertByThreadId (nil) -5.0000000
+781.875:0234:trace:sync:RtlWaitOnAddress returning 0x101
+781.875:0234:trace:sync:RtlWakeAddressAll 000000D5B2908558
+781.875:0234:trace:sync:RtlWakeAddressAll 000000D5B2908550
+781.875:0234:trace:sync:RtlWakeAddressSingle 000000D5B28E9148
+781.875:0234:trace:sync:NtAlertThreadByThreadId 0x23c
+781.875:0234:trace:sync:RtlWakeAddressAll 000000D5B290C778
+781.875:0234:trace:sync:RtlWakeAddressAll 000000D5B290C770
+781.875:0234:trace:sync:RtlWakeAddressSingle 000000D5B28E9148
+781.875:0234:trace:sync:RtlWaitOnAddress addr 000000D5B28E9188 cmp 000000D5B2FAFF6C size 0x4 timeout ffffffffdc3cba00
+781.875:0234:trace:sync:NtWaitForAlertByThreadId (nil) -60.0000000
+
+## 0238 781.874:0238:warn:threadname:NtSetInformationThread Thread renamed to L"wine_threadpool_worker"
+781.875:0238:trace:sync:NtWaitForAlertByThreadId (nil) -5.0000000
+781.875:0238:trace:sync:RtlWaitOnAddress returning 0x101
+781.875:0238:trace:sync:RtlWakeAddressAll 000000D5B2906448
+781.875:0238:trace:sync:RtlWakeAddressAll 000000D5B2906440
+781.875:0238:trace:sync:RtlWakeAddressSingle 000000D5B28E9148
+781.875:0238:trace:sync:NtAlertThreadByThreadId 0x4c
+781.875:0238:trace:sync:RtlWakeAddressAll 000000D5B2910998
+781.875:0238:trace:sync:RtlWakeAddressAll 000000D5B2910990
+781.875:0238:trace:sync:RtlWakeAddressSingle 000000D5B28E9148
+781.875:0238:trace:sync:NtAlertThreadByThreadId 0x240
+781.875:0238:trace:sync:RtlWakeAddressAll 000000D5B290E888
+781.875:0238:trace:sync:RtlWakeAddressAll 000000D5B290E880
+781.875:0238:trace:sync:RtlWaitOnAddress addr 000000D5B28E9188 cmp 000000D5B35DFF6C size 0x4 timeout ffffffffdc3cba00
+781.875:0238:trace:sync:NtWaitForAlertByThreadId (nil) -60.0000000
+
+## 023c 781.874:023c:warn:threadname:NtSetInformationThread Thread renamed to L"wine_threadpool_worker"
+781.874:023c:warn:threadname:NtSetInformationThread Thread renamed to L"wine_threadpool_worker"
+781.875:023c:trace:sync:RtlWaitOnAddress addr 000000D5B28E9148 cmp 00006F1177570AEC size 0x4 timeout fffffffffd050f80
+781.875:023c:trace:sync:NtWaitForAlertByThreadId (nil) -5.0000000
+781.875:023c:trace:sync:RtlWaitOnAddress returning 0x101
+781.875:023c:trace:sync:RtlWaitOnAddress addr 000000D5B28E9148 cmp 00006F1177570AEC size 0x4 timeout fffffffffd050f80
+781.875:023c:trace:sync:RtlWaitOnAddress addr 000000D5B28E9188 cmp 000000D5B39FFF6C size 0x4 timeout ffffffffdc3cba00
+781.875:023c:trace:sync:NtWaitForAlertByThreadId (nil) -60.0000000
+
+## 0240 781.875:0240:warn:threadname:NtSetInformationThread Thread renamed to L"wine_threadpool_worker"
+781.875:0240:warn:threadname:NtSetInformationThread Thread renamed to L"wine_threadpool_worker"
+781.875:0240:trace:sync:RtlWaitOnAddress addr 000000D5B28E9148 cmp 00006F1177570AEC size 0x4 timeout fffffffffd050f80
+781.875:0240:trace:sync:NtWaitForAlertByThreadId (nil) -5.0000000
+781.875:0240:trace:sync:RtlWaitOnAddress returning 0x101
+781.875:0240:trace:sync:RtlWakeAddressSingle 000000D5B28E9148
+781.875:0240:trace:sync:NtSetEvent handle 0xbc, prev_state (nil)
+781.875:0240:trace:sync:RtlWakeAddressAll 000000D5B290A668
+781.875:0240:trace:sync:RtlWakeAddressAll 000000D5B290A660
+781.875:0240:trace:sync:RtlWaitOnAddress addr 000000D5B28E9188 cmp 000000D5B3C0FF6C size 0x4 timeout ffffffffdc3cba00
+781.875:0240:trace:sync:NtWaitForAlertByThreadId (nil) -60.0000000
+
+## 0244 781.875:0244:warn:threadname:NtSetInformationThread Thread renamed to L"wine_threadpool_worker"
+781.875:0244:warn:threadname:NtSetInformationThread Thread renamed to L"wine_threadpool_worker"
+781.875:0244:trace:sync:RtlWaitOnAddress addr 000000D5B28E9188 cmp 000000D5B31BFF6C size 0x4 timeout ffffffffdc3cba00
+781.875:0244:trace:sync:NtWaitForAlertByThreadId (nil) -60.0000000
+
+## 003c 
+781.874:003c:trace:sync:NtWaitForSingleObject handle 0xb0, alertable 0, timeout (infinite)
+781.874:003c:trace:sync:NtWaitForSingleObject -> 0
+781.874:003c:trace:sync:NtSetEvent handle 0xa4, prev_state (nil)
+781.874:003c:trace:sync:NtWaitForSingleObject handle 0xb4, alertable 0, timeout (infinite)
+781.874:003c:trace:sync:NtWaitForSingleObject -> 0
+781.874:003c:trace:sync:NtReleaseMutant handle 0xb0, prev_count (nil)
+781.874:003c:trace:sync:RtlWakeAddressSingle 00006F11764D02E8
+781.874:003c:trace:sync:NtAlertThreadByThreadId 0x234
+781.874:003c:trace:sync:NtSetEvent handle 0xac, prev_state (nil)
+781.874:003c:trace:sync:RtlWakeAddressSingle 00006F11764D02E8
+781.874:003c:trace:sync:NtWaitForSingleObject handle 0xac, alertable 0, timeout (infinite)
+781.874:003c:trace:sync:NtWaitForSingleObject -> 0
+781.874:003c:trace:sync:NtWaitForSingleObject handle 0xb8, alertable 0, timeout (infinite)
+781.876:003c:trace:sync:NtWaitForSingleObject -> 0

@@ -1,43 +1,90 @@
 page gives: 
 using https://cdn-downloads.ableton.com/channels/12.4.5/ableton_live_trial_12.4.5_64.zip
--rw-r--r-- 1 runner runner 4450991194 Dec 30 16:40 /tmp/l.zip
+-rw-r--r-- 1 runner runner 4450991194 Dec 30 16:53 /tmp/l.zip
 ['Ableton Live 12 Trial Installer.exe', 'Ableton Live 12 Trial Installer-1.bin', 'Ableton Live 12 Trial Installer-2.bin', 'Ableton Live 12 Trial Installer-3.bin', 'Ableton Live 12 Trial Installer-4.bin']
 names: Ableton Live 12 Trial | kit: True
 {"ok": true, "message": "Windows Apps is ready. Double-click any .exe or .msi to open it."}
 {"ok": true, "kind": "installed", "id": "ableton-live-12-trial", "apps": ["Ableton Live 12 Trial"]}
-16:45:13 icon after 221 s
-{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 2608640000, "cost": "400 MB to download and 2.5 GB", "apps": [{"name": "Ableton Live 12 Trial", "programs": [{"name": "Ableton Live 12 Trial", "exe": "C:\\ProgramData\\Ableton\\Live 12 Trial\\Program\\Ableton Live 12 Trial.exe", "args": ""}], "installed": 1798649107, "id": "ableton-live-12-trial", "size": 8916705280}]}
+16:58:18 icon after 221 s
+{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 2608635904, "cost": "400 MB to download and 2.5 GB", "apps": [{"name": "Ableton Live 12 Trial", "programs": [{"name": "Ableton Live 12 Trial", "exe": "C:\\ProgramData\\Ableton\\Live 12 Trial\\Program\\Ableton Live 12 Trial.exe", "args": ""}], "installed": 1798649894, "id": "ableton-live-12-trial", "size": 8916701184}]}
 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/ProgramData/Ableton/Live 12 Trial/Program/Ableton Live 12 Trial.exe
 8.4G	/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial
 ok    installs
-=== life: Drums Lesson.als
-stuck life after 115 s
-VmPeak:	55328456 kB
-VmSize:	54742324 kB
-VmLck:	       0 kB
-VmPin:	       0 kB
-VmHWM:	 1271232 kB
-VmRSS:	 1271232 kB
-VmData:	 9651012 kB
-VmStk:	     132 kB
-VmExe:	      12 kB
-VmLib:	  380292 kB
-VmPTE:	    4944 kB
-VmSwap:	       0 kB
-Threads:	55
-               total        used        free      shared  buff/cache   available
-Mem:           15941        2354         235          51       13659       13587
-Swap:           3071           0        3071
-2026-12-30T16:45:57.237391: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
-2026-12-30T16:45:59.943471: info: Max: Version 9.1.5 (0)
-2026-12-30T16:46:01.483515: info: MemoryUsage: V: 1.3 GB, R: 1.3 GB, P: 0 Bytes
-  13788 0024:trace:seh:__processing_throw ()
-  13614 0024:trace:seh:validate_cxx_function_descr4 establisher frame: 0
-  13614 0024:trace:seh:validate_cxx_function_descr4 basic block transformations flags: 0x0
-  11374 0024:trace:seh:validate_cxx_function_descr4 header 0x18
-   8960 0024:trace:seh:validate_cxx_function_descr4 unwind table: 0x7548716(0000000147548716) 2
-   8960 0024:trace:seh:validate_cxx_function_descr4 ipmap: 0x77c05bf(00000001477C05BF) 4
-   8960 0024:trace:seh:validate_cxx_function_descr4     1 (0000000147548717): type 0x0 prev 0000000000000000 func 0x0 object 0x0
-   8960 0024:trace:seh:validate_cxx_function_descr4     0 (0000000147548716): type 0x0 prev 0000000000000000 func 0x0 object 0x0
-fault at  thread trace line 
--rw-r--r-- 1 runner runner 70160268 Dec 30 16:47 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/last-run.log
+=== waits: Drums Lesson.als
+stuck waits after 64 s
+2026-12-30T16:59:01.901295: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
+2026-12-30T16:59:04.588203: info: Max: Version 9.1.5 (0)
+2026-12-30T16:59:06.298145: info: MemoryUsage: V: 1.3 GB, R: 1.3 GB, P: 0 Bytes
+   2588 716.937:0024:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+   2448 716.873:0024:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+   2368 716.921:0024:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+   2320 716.905:0024:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+   2315 716.977:0024:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+   2248 716.855:0024:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+   2132 716.889:0024:trace:sync:RtlWakeAddressAll 00006F11729E86E0
+   1965 718.416:0024:trace:sync:RtlWakeAddressAll 00007FFEE0070610
+-rw-r--r-- 1 runner runner 108126174 Dec 30 16:59 /home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/last-run.log
+=== onecore: Drums Lesson.als
+stuck onecore after 65 s
+2026-12-30T17:00:14.948929: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
+2026-12-30T17:00:19.394820: info: Max: Version 9.1.5 (0)
+2026-12-30T17:00:22.770766: info: MemoryUsage: V: 1.3 GB, R: 1.3 GB, P: 0 Bytes
+      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
+=== nomulti: Drums Lesson.als
+stuck nomulti after 64 s
+2026-12-30T17:01:33.570811: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
+2026-12-30T17:01:36.872724: info: Max: Version 9.1.5 (0)
+2026-12-30T17:01:40.202638: info: MemoryUsage: V: 1.4 GB, R: 1.4 GB, P: 0 Bytes
+      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
+=== maxinst: Drums Lesson.als
+stuck maxinst after 64 s
+2026-12-30T17:03:13.813432: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
+2026-12-30T17:03:19.912289: info: Max: Version 9.1.5 (0)
+2026-12-30T17:03:26.122142: info: MemoryUsage: V: 2.4 GB, R: 2.4 GB, P: 0 Bytes
+      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
+=== order: Drums Lesson.als
+stuck order after 65 s
+2026-12-30T17:03:56.984899: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
+2026-12-30T17:03:59.355768: info: Max: Version 9.1.5 (0)
+2026-12-30T17:04:00.923682: info: MemoryUsage: V: 1.3 GB, R: 1.3 GB, P: 0 Bytes
+      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
+=== noavx: Drums Lesson.als
+stuck noavx after 64 s
+2026-12-30T17:03:56.984899: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
+2026-12-30T17:03:59.355768: info: Max: Version 9.1.5 (0)
+2026-12-30T17:04:00.923682: info: MemoryUsage: V: 1.3 GB, R: 1.3 GB, P: 0 Bytes
+      1 wine: Unhandled illegal instruction at address 00000001404DB4E0 (thread 0024), starting debugger...
+=== fastmath: Drums Lesson.als
+stuck fastmath after 64 s
+2026-12-30T17:06:25.743617: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
+2026-12-30T17:06:28.200326: info: Max: Version 9.1.5 (0)
+2026-12-30T17:06:29.798032: info: MemoryUsage: V: 1.3 GB, R: 1.3 GB, P: 0 Bytes
+      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
+starting FEX (Hangover 12.0-rc3) based libwow64fex.dll
+starting FEX (Hangover 12.0-rc3) based libwow64fex.dll
+MESA-EGL: warning: DRI3 error: Could not get DRI3 device
+MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
+starting FEX (Hangover 12.0-rc3) based libwow64fex.dll
+x86 said 0
+starting FEX (Hangover 12.0-rc3) based libwow64fex.dll
+starting FEX (Hangover 12.0-rc3) based libwow64fex.dll
+starting FEX (Hangover 12.0-rc3) based libwow64fex.dll
+x64 said 0
+ls: cannot access '/home/runner/.local/share/xora/windows/apps/ableton-live-12-trial/drive_c/windows/syswow64/vcruntime140_1.dll': No such file or directory
+-rw-r--r-- 1 runner runner  722488 Jun 11  2025 /apps/ableton-live-12-trial/drive_c/windows/system32/concrt140.dll
+-rw-r--r-- 1 runner runner 1372216 Jun 11  2025 /apps/ableton-live-12-trial/drive_c/windows/system32/msvcp140.dll
+-rw-r--r-- 1 runner runner  199200 Jun 11  2025 /apps/ableton-live-12-trial/drive_c/windows/system32/vcruntime140.dll
+-rw-r--r-- 1 runner runner   53320 Jun 11  2025 /apps/ableton-live-12-trial/drive_c/windows/system32/vcruntime140_1.dll
+-rw-r--r-- 1 runner runner  259688 Jun 11  2025 /apps/ableton-live-12-trial/drive_c/windows/syswow64/concrt140.dll
+-rw-r--r-- 1 runner runner  447616 Jun 11  2025 /apps/ableton-live-12-trial/drive_c/windows/syswow64/msvcp140.dll
+-rw-r--r-- 1 runner runner   91216 Jun 11  2025 /apps/ableton-live-12-trial/drive_c/windows/syswow64/vcruntime140.dll
+FileVersion
+14.44.35211.0
+FileVersion
+14.44.35211.0
+=== cpp: Drums Lesson.als
+stuck cpp after 64 s
+2026-12-30T17:07:45.032171: info: Audio time allocations: Max Remote Automation Events: Capacity/Used/Failures: 5041/0/0
+2026-12-30T17:07:47.474940: info: Max: Version 9.1.5 (0)
+2026-12-30T17:07:49.056378: info: MemoryUsage: V: 1.3 GB, R: 1.3 GB, P: 0 Bytes
+      1 ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
