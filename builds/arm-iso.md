@@ -1,6 +1,6 @@
-# ARM-ISO build 13: passed
+# ARM-ISO build 14: passed
 
-2026-12-30 16:59 UTC, version `beb0aa9`, compared with build 12 (`c5b78f9`), the last one that passed.
+2026-12-30 20:43 UTC, version `c16c9d4`, compared with build 13 (`beb0aa9`), the last one that passed.
 
 Nothing unusual.
 
