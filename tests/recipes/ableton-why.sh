@@ -83,11 +83,22 @@ for l in open(sys.argv[1],errors="replace"):
 open(sys.argv[2]+".txt","w").write("\n".join(files)); open(sys.argv[2]+"-names.txt","w").write("\n".join(names)); print(len(files),"steps"); import lzma; lzma.open(sys.argv[2]+".xz","wt").write("\n".join(files))
 X
 }
-try quiet "$DR" "${G[@]}"
-try steps "$DR" "${G[@]}" WINEDEBUG=+timestamp,+loaddll,+threadname,+thread,+process,+seh,+file,err+all,fixme+all; steps "$(uname -m)"; ls -l "$HERE/apps/$B/last-run.log"
-grep -aE 'fixme:|err:' "$HERE/apps/$B/last-run.log" | sed 's/^[0-9.]*:[0-9a-f]*://' | cut -c1-150 | sort | uniq -c | sort -rn | head -40 > "$OUT/complaints-$(uname -m).txt"
-# Max's own files: which part stops it? Take groups away and try again.
-M="$(find "$C" -maxdepth 6 -type d -path '*Resources/Max' | head -1)"; ls "$M" "$M/resources" "$M/resources/externals" "$M/resources/extensions" 2>/dev/null | tr '\n' ' '; echo
-if [[ "$(uname -m)" == aarch64 ]]; then for g in "max/v8.mxe64" "max/maxclang.mxe64" "max/jsrepl.mxe64" "max/sqlite.mxe64 max/querylib.mxe64" "max/maxurl.mxe64" "msp/cefaudio.mxe64" "m4l/live.guilib.mxe64" "jitter/gl2.mxe64 jitter/sketch.mxe64" "msp/max~.mxe64" "msp/patcherdriver.mxe64 msp/polybuffer.mxe64"; do
-  for f in $g; do mv "$M/resources/extensions/$f" "$M/resources/extensions/$f.away"; done; try "without $g" "$DR" "${G[@]}"; for f in $g; do mv "$M/resources/extensions/$f.away" "$M/resources/extensions/$f"; done; done; fi
+ls "$C/windows/Fonts" | head -80 | tr '\n' ' '; echo; fc-match Arial; fc-match "Arial:bold"
+try fontlog "$DR" "${G[@]}" WINEDEBUG=+timestamp,+file,+font,+dwrite,+d2d,+dxgi,+d3d10,+sync,+loaddll,+gdi,+heap+err
+L="$HERE/apps/$B/last-run.log"; ls -l "$L"
+python3 - "$L" "$OUT/font-$(uname -m)" <<'X'
+import sys,re,lzma
+L=[l.rstrip() for l in open(sys.argv[1],errors="replace")]
+hits=[i for i,l in enumerate(L) if "live.banks.mxe64" in l and "Loaded" in l]; i=hits[-1] if hits else max(0,len(L)-60000)
+main=[l[:330] for l in L[i:i+400000] if re.match(r"[\d.]+:0024:",l)]
+lzma.open(sys.argv[2]+".xz","wt").write("\n".join(main[:60000])); print(len(main),"main-thread lines after the last part; font files:")
+for l in L:
+    if ("NtCreateFile" in l or "NtOpenFile" in l) and re.search(r"\.(ttf|otf|ttc|fon)",l,re.I) and ":0024:" in l[:30]: print("  ",re.sub(r'.*name=L"([^"]*)".*',r"\1",l)[:200])
+X
+if [[ "$(uname -m)" == aarch64 ]]; then
+  F="$C/windows/Fonts"; for x in "arial:Liberation Sans" "arialbd:Liberation Sans:bold" "ariali:Liberation Sans:italic" "tahoma:Liberation Sans" "tahomabd:Liberation Sans:bold" "verdana:Liberation Sans" "segoeui:Liberation Sans" "segoeuib:Liberation Sans:bold"; do n="${x%%:*}"; [[ -e "$F/$n.ttf" ]] && echo "have $n"; cp -n "$(fc-match -f '%{file}' "${x#*:}")" "$F/$n.ttf"; done
+  try fonts "$DR" "${G[@]}"
+  try nodwritebold "$DR" "${V[@]}" "WINEDLLOVERRIDES=$CPP;d2d1=d"
+  try fastfp "$DR" "${G[@]}" FEX_X87REDUCEDPRECISION=1 FEX_DISKCACHE=0
+fi
 exit 0
