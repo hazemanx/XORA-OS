@@ -8,7 +8,7 @@ error: ../../grub-core/fs/fshelp.c:find_file:257:file `/EFI/BOOT/arm64-efi/chain
       Press enter to boot the selected OS, `e' to edit the commands before booting or `c' for 
       a command-line.                                                                         [05;:0H [0m[30m[47m[05;03H*Start XORA                                                                                     [0m[37m[40m[05;98H[06;03H Start XORA (basic graphics, if the screen stays black)                                         [06;98H[07;03H                                                                                                [07;98H[08;03H                                                                                                [08;98H[09;03H                                                                                                [09;98H[10;03H                                                                                                [10;98H[11;03H                                                                                                [11;98H[12;03H                                                                                                [12;98H[13;03H                                                                                                [13;98H[14;03H                                                                                                [14;98H[15;03H                                                                                                [15;98H[16;03H                                                                                                [16;98H[17;03H                                                                                                [17;98H[18;03H                                                                                                [18;98H[19;03H                                                                                                [19;98H[20;03H                                                                                                [20;98H[21;03H                                                                                                [21;98H[22;03H                                                                                                [22;98H[23;03H                                                                                                [23;98H[23;:0H [05;98H[29;01H   The highlighted entry will be executed automatically in 3s.                                     [05;98H[29;01H   The highlighted entry will be executed automatically in 2s.                                     [05;98H[29;01H   The highlighted entry will be executed automatically in 1s.                                     [05;98H[29;01H   The highlighted entry will be executed automatically in 0s.                                     [05;98H[0m[30m[40m[2J[01;01H[0m[37m[40m[0m[30m[40m[2J[01;01H[0m[37m[40m  Booting `Start XORA'
 
-P+q6E616D65\[6n[32766;32766H[6n[!p]104\[0m[?7h[1G[0J]3008;start=9f502e8ddcb14df3ae794f3269e1c725;user=root;hostname=xora;machineid=eedd469947fc4a79977c7032a7bdac9a;bootid=74a61df6d1e64e16b60142bd283b3b03;pid=1;pidfdid=1;comm=systemd;type=boot\[[0;32m  OK  [0m] Started [0;1;39mplymouth-start.service[0m - Show Plymouth Boot Screen.
+P+q6E616D65\[6n[32766;32766H[6n[!p]104\[0m[?7h[1G[0J]3008;start=72453c29999041f594e26660191ec9a7;user=root;hostname=xora;machineid=2e7c4b07541045069b90fe97a401c616;bootid=6d7ba7ffa2a7440cb56f1a4470a8fe86;pid=1;pidfdid=1;comm=systemd;type=boot\[[0;32m  OK  [0m] Started [0;1;39mplymouth-start.service[0m - Show Plymouth Boot Screen.
 [[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-plymo…[0mquests to Plymouth Directory Watch.
 [[0;32m  OK  [0m] Reached target [0;1;39mcryptsetup.target[0m - Local Encrypted Volumes.
 [[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
@@ -16,11 +16,11 @@ error: ../../grub-core/fs/fshelp.c:find_file:257:file `/EFI/BOOT/arm64-efi/chain
 [[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
 [[0;32m  OK  [0m] Reached target [0;1;39minitrd-root-device.target[0m - Initrd Root Device.
 [[0m[0;31m*     [0m] (1 of 2) Job dev-mapper-live\x2drw.device/start running (35s / 50min)
-M[K[[0;1;31m*[0m[0;31m*    [0m] (1 of 2) Job dev-mapper-live\x2drw.device/start running (35s / 50min)
+M[K[[0;1;31m*[0m[0;31m*    [0m] (1 of 2) Job dev-mapper-live\x2drw.device/start running (36s / 50min)
 M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (1 of 2) Job dev-mapper-live\x2drw.device/start running (36s / 50min)
 M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (2 of 2) Job dracut-initqueue.service/start running (37s / no limit)
 M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (2 of 2) Job dracut-initqueue.service/start running (37s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (2 of 2) Job dracut-initqueue.service/start running (38s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (2 of 2) Job dracut-initqueue.service/start running (37s / no limit)
 M[K[[0;32m  OK  [0m] Stopped [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
 [K         Stopping [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
          Starting [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
@@ -53,10 +53,10 @@ error: ../../grub-core/fs/fshelp.c:find_file:257:file `/EFI/BOOT/arm64-efi/chain
          Starting [0;1;39mdracut-mount.service[0m - dracut mount hook...
 [[0;32m  OK  [0m] Finished [0;1;39mdracut-mount.service[0m - dracut mount hook.
          Starting [0;1;39mdracut-pre-pivot.service[0m …racut pre-pivot and cleanup hook...
-[   73.776580] dracut-pre-pivot[864]: 73.764544 | /etc/multipath.conf does not exist, blacklisting all devices.
-[   73.779123] dracut-pre-pivot[864]: 73.766772 | You can run "/sbin/mpathconf --enable" to create
-[   73.780976] dracut-pre-pivot[864]: 73.766889 | /etc/multipath.conf. See man mpathconf(8) for more details
-[   73.788848] dracut-pre-pivot[864]: 73.787966 | updated bindings file /etc/multipath/bindings
+[   73.343607] dracut-pre-pivot[864]: 73.331472 | /etc/multipath.conf does not exist, blacklisting all devices.
+[   73.347445] dracut-pre-pivot[864]: 73.333573 | You can run "/sbin/mpathconf --enable" to create
+[   73.348763] dracut-pre-pivot[864]: 73.333698 | /etc/multipath.conf. See man mpathconf(8) for more details
+[   73.357463] dracut-pre-pivot[864]: 73.356427 | updated bindings file /etc/multipath/bindings
 [  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job dracut-pre-pivot.service/start running (58s / no limit)
 M[K[[0;32m  OK  [0m] Finished [0;1;39mdracut-pre-pivot.service[0m - dracut pre-pivot and cleanup hook.
 [K         Starting [0;1;39minitrd-cleanup.service[0m - …ing Up and Shutting Down Daemons...
@@ -105,7 +105,7 @@ error: ../../grub-core/fs/fshelp.c:find_file:257:file `/EFI/BOOT/arm64-efi/chain
 [[0;32m  OK  [0m] Finished [0;1;39minitrd-udevadm-cleanup-db.service[0m - Cleanup udev Database.
 [[0;32m  OK  [0m] Reached target [0;1;39minitrd-switch-root.target[0m - Switch Root.
          Starting [0;1;39minitrd-switch-root.service[0m - Switch Root...
-P+q6E616D65\[6n[32766;32766H[6n[!p]104\[0m[?7h[1G[0J]3008;start=82d25111a0594357b679e3ae0f339849;user=root;hostname=xora;machineid=d965d0db73df40e4b0b53d6eb5f7e02b;bootid=74a61df6d1e64e16b60142bd283b3b03;pid=1;pidfdid=1;comm=systemd;type=boot\[[0;32m  OK  [0m] Stopped [0;1;39minitrd-switch-root.service[0m - Switch Root.
+P+q6E616D65\[6n[32766;32766H[6n[!p]104\[0m[?7h[1G[0J]3008;start=6a60df460a7c4d19abab3c843f6292dd;user=root;hostname=xora;machineid=24af434e125547e8b3dc388438229815;bootid=6d7ba7ffa2a7440cb56f1a4470a8fe86;pid=1;pidfdid=1;comm=systemd;type=boot\[[0;32m  OK  [0m] Stopped [0;1;39minitrd-switch-root.service[0m - Switch Root.
 [[0;32m  OK  [0m] Created slice [0;1;39msystem-getty.slice[0m - Slice /system/getty.
 [[0;32m  OK  [0m] Created slice [0;1;39msystem-serial\x2dget…slice[0m - Slice /system/serial-getty.
 [[0;32m  OK  [0m] Created slice [0;1;39msystem-systemd\x2dzr…[0m- Slice /system/systemd-zram-setup.
@@ -171,15 +171,15 @@ error: ../../grub-core/fs/fshelp.c:find_file:257:file `/EFI/BOOT/arm64-efi/chain
          Starting [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed...
 [[0;32m  OK  [0m] Finished [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
 [[0;32m  OK  [0m] Finished [0;1;39msystemd-network-generator…[0mork Units from Kernel Command Line.
+         Starting [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables...
 [[0;32m  OK  [0m] Finished [0;1;39mlvm2-monitor.service[0m - Mo…using dmeventd or progress polling.
 [[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-load-credent…[0m- Load udev Rules from Credentials.
-         Starting [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables...
 [[0;32m  OK  [0m] Finished [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed.
 [[0;32m  OK  [0m] Started [0;1;39msystemd-journald.service[0m - Journal Service.
          Starting [0;1;39msystemd-journal-flush.ser…[0msh Journal to Persistent Storage...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
          Starting [0;1;39mmodprobe@tun.service[0m - Load Kernel Module tun...
          Starting [0;1;39msystemd-userdbd.service[0m - User Database Manager...
-[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
 [[0;32m  OK  [0m] Finished [0;1;39mmodprobe@tun.service[0m - Load Kernel Module tun.
          Starting [0;1;39msystemd-nsresourced.service[0m - Namespace Resource Manager...
 [[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-flush.ser…[0mlush Journal to Persistent Storage.
@@ -192,9 +192,9 @@ error: ../../grub-core/fs/fshelp.c:find_file:257:file `/EFI/BOOT/arm64-efi/chain
 [[0;32m  OK  [0m] Reached target [0;1;39mmachines.target[0m - Virtual Machines and Containers.
 [[0;32m  OK  [0m] Listening on [0;1;39msystemd-importd.socke…[0mDisk Image Download Service Socket.
          Starting [0;1;39msystemd-udevd.service[0m - R…ager for Device Events and Files...
-[[0m[0;31m*     [0m] (1 of 4) Job systemd-udevd.service/start running (12s / 55s)
-M[K[[0;1;31m*[0m[0;31m*    [0m] (1 of 4) Job systemd-udevd.service/start running (13s / 55s)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (1 of 4) Job systemd-udevd.service/start running (13s / 55s)
+[[0m[0;31m*     [0m] (1 of 4) Job systemd-udevd.service/start running (13s / 56s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] (1 of 4) Job systemd-udevd.service/start running (13s / 56s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (1 of 4) Job systemd-udevd.service/start running (13s / 56s)
 M[K[[0;32m  OK  [0m] Started [0;1;39msystemd-udevd.service[0m - Ru…anager for Device Events and Files.
 [K[[0;32m  OK  [0m] Found device [0;1;39mdev-zram0.device[0m - /dev/zram0.
          Starting [0;1;39msystemd-zram-setup@zram0.…vice[0m - Create swap on /dev/zram0...
@@ -222,23 +222,26 @@ error: ../../grub-core/fs/fshelp.c:find_file:257:file `/EFI/BOOT/arm64-efi/chain
 [[0;32m  OK  [0m] Mounted [0;1;39mproc-sys-fs-binfmt_misc.mo…[0mxecutable File Formats File System.
 [[0;32m  OK  [0m] Finished [0;1;39msystemd-binfmt.service[0m - Set Up Additional Binary Formats.
 [[0;32m  OK  [0m] Started [0;1;39msystemd-oomd.service[0m - Userspace Out-Of-Memory (OOM) Killer.
-[[0;32m  OK  [0m] Started [0;1;39msystemd-resolved.service[0m - Network Name Resolution.
-[[0;32m  OK  [0m] Reached target [0;1;39mnss-lookup.target[0m - Host and Network Name Lookups.
-[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job systemd-tmpfiles-setup.service/start running (27s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job systemd-tmpfiles-setup.service/start running (28s / no limit)
+[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (2 of 3) Job systemd-tmpfiles-setup…ice/start running (25s / no limit)
+M[K[[0;32m  OK  [0m] Started [0;1;39msystemd-resolved.service[0m - Network Name Resolution.
+[K[[0;32m  OK  [0m] Reached target [0;1;39mnss-lookup.target[0m - Host and Network Name Lookups.
+[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job systemd-tmpfiles-setup.service/start running (28s / no limit)
 M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job systemd-tmpfiles-setup.service/start running (28s / no limit)
 M[K[    [0;31m*[0;1;31m*[0m] Job systemd-tmpfiles-setup.service/start running (28s / no limit)
 M[K[     [0;31m*[0m] Job systemd-tmpfiles-setup.service/start running (29s / no limit)
 M[K[    [0;31m*[0;1;31m*[0m] Job systemd-tmpfiles-setup.service/start running (29s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job systemd-tmpfiles-setup.service/start running (30s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job systemd-tmpfiles-setup.service/start running (29s / no limit)
 M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job systemd-tmpfiles-setup.service/start running (30s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job systemd-tmpfiles-setup.service/start running (31s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job systemd-tmpfiles-setup.service/start running (30s / no limit)
 M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job systemd-tmpfiles-setup.service/start running (31s / no limit)
 M[K[[0;1;31m*[0m[0;31m*    [0m] Job systemd-tmpfiles-setup.service/start running (31s / no limit)
 M[K[[0m[0;31m*     [0m] Job systemd-tmpfiles-setup.service/start running (32s / no limit)
 M[K[[0;1;31m*[0m[0;31m*    [0m] Job systemd-tmpfiles-setup.service/start running (32s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job systemd-tmpfiles-setup.service/start running (32s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job systemd-tmpfiles-setup.service/start running (33s / no limit)
 M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job systemd-tmpfiles-setup.service/start running (33s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job systemd-tmpfiles-setup.service/start running (34s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job systemd-tmpfiles-setup.service/start running (34s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job systemd-tmpfiles-setup.service/start running (34s / no limit)
 M[K[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup.se…[0mreate System Files and Directories.
 [K         Starting [0;1;39mauditd.service[0m - Security Audit Logging Service...
 [[0;32m  OK  [0m] Started [0;1;39mauditd.service[0m - Security Audit Logging Service.
@@ -287,40 +290,45 @@ error: ../../grub-core/fs/fshelp.c:find_file:257:file `/EFI/BOOT/arm64-efi/chain
          Starting [0;1;39mudisks2.service[0m - Disk Manager...
          Starting [0;1;39mupower.service[0m - Daemon for power management...
 [[0;32m  OK  [0m] Finished [0;1;39mdracut-shutdown.service[0m - Restore /run/initramfs on shutdown.
-[[0;32m  OK  [0m] Finished [0;1;39mmultipathd-queueing.servi…[0m Enable queuing for multipath maps.
-[[0;32m  OK  [0m] Started [0;1;39mqemu-guest-agent.service[0m - QEMU Guest Agent.
-[[0;32m  OK  [0m] Finished [0;1;39mlvm-devices-import.service[0m - Create lvm system.devices.
-[[0;32m  OK  [0m] Started [0;1;39mrtkit-daemon.service[0m - RealtimeKit Scheduling Policy Service.
-[[0;32m  OK  [0m] Started [0;1;39mswitcheroo-control.service[0m - Switcheroo Control Proxy service.
-[[0;32m  OK  [0m] Finished [0;1;39mauthselect-apply-changes.service[0m - Apply authselect changes.
-[[0;32m  OK  [0m] Reached target [0;1;39mnss-user-lookup.target[0m - User and Group Name Lookups.
-         Starting [0;1;39maccounts-daemon.service[0m - Accounts Service...
-         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
 [[0;32m  OK  [0m] Stopped [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
          Stopping [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
          Starting [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
+[[0;32m  OK  [0m] Finished [0;1;39mmultipathd-queueing.servi…[0m Enable queuing for multipath maps.
+[[0;32m  OK  [0m] Finished [0;1;39mlvm-devices-import.service[0m - Create lvm system.devices.
+[[0;32m  OK  [0m] Started [0;1;39mqemu-guest-agent.service[0m - QEMU Guest Agent.
+[[0;32m  OK  [0m] Started [0;1;39mrtkit-daemon.service[0m - RealtimeKit Scheduling Policy Service.
+[[0;32m  OK  [0m] Finished [0;1;39mauthselect-apply-changes.service[0m - Apply authselect changes.
+[[0;32m  OK  [0m] Started [0;1;39mswitcheroo-control.service[0m - Switcheroo Control Proxy service.
+[[0;32m  OK  [0m] Reached target [0;1;39mnss-user-lookup.target[0m - User and Group Name Lookups.
+         Starting [0;1;39maccounts-daemon.service[0m - Accounts Service...
+         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
          Starting [0;1;39mpolkit.service[0m - Authorization Manager...
          Starting [0;1;39msystemd-hostnamed.service[0m - Hostname Service...
-[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (7 of 9) Job systemd-vconsole-setup…vice/start running (2s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (7 of 9) Job systemd-vconsole-setup…vice/start running (2s / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] (7 of 9) Job systemd-vconsole-setup…vice/start running (3s / no limit)
+[     [0;31m*[0m] (8 of 9) Job livesys.service/start running (47s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] (8 of 9) Job livesys.service/start running (48s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (8 of 9) Job livesys.service/start running (48s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (9 of 9) Job accounts-daemon.service/start running (48s / 1min 30s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (9 of 9) Job accounts-daemon.service/start running (49s / 1min 30s)
 M[K[[0;32m  OK  [0m] Started [0;1;39msystemd-logind.service[0m - User Login Management.
-[K[[0;32m  OK  [0m] Started [0;1;39msystemd-hostnamed.service[0m - Hostname Service.
-[[0;32m  OK  [0m] Listening on [0;1;39msystemd-rfkill.socket[0m…ll Switch Status /dev/rfkill Watch.
-[[0;32m  OK  [0m] Finished [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
+[K[[0;32m  OK  [0m] Finished [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-hostnamed.service[0m - Hostname Service.
 [[0;32m  OK  [0m] Started [0;1;39mpolkit.service[0m - Authorization Manager.
 [[0;32m  OK  [0m] Started [0;1;39maccounts-daemon.service[0m - Accounts Service.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-rfkill.socket[0m…ll Switch Status /dev/rfkill Watch.
+         Starting [0;1;39mNetworkManager-dispatcher…[0manager Script Dispatcher Service...
 [[0;32m  OK  [0m] Started [0;1;39mNetworkManager.service[0m - Network Manager.
 [[0;32m  OK  [0m] Reached target [0;1;39mnetwork.target[0m - Network.
-         Starting [0;1;39mNetworkManager-dispatcher…[0manager Script Dispatcher Service...
          Starting [0;1;39mNetworkManager-wait-onlin…ce[0m - Network Manager Wait Online...
          Starting [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions...
+[[0;32m  OK  [0m] Started [0;1;39mudisks2.service[0m - Disk Manager.
+[[0;32m  OK  [0m] Started [0;1;39mNetworkManager-dispatcher.…[0m Manager Script Dispatcher Service.
+[[0;32m  OK  [0m] Started [0;1;39mupower.service[0m - Daemon for power management.
 [[0;32m  OK  [0m] Finished [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions.
          Starting [0;1;39mplymouth-quit-wait.servic…[0md until boot process finishes up...
          Starting [0;1;39mplymouth-quit.service[0m - Terminate Plymouth Boot Screen...
-[[0;32m  OK  [0m] Started [0;1;39mNetworkManager-dispatcher.…[0m Manager Script Dispatcher Service.
-[[0;32m  OK  [0m] Started [0;1;39mudisks2.service[0m - Disk Manager.
-[!p]104\[0m[?7h[1G[0J[6n[32766;32766H[6n[!p]104\[0m[?7h[1G[0J[6n[32766;32766H[6n]3008;start=b8cbcf4314b443e59d80da09a16f61cb;user=root;hostname=localhost-live;machineid=d965d0db73df40e4b0b53d6eb5f7e02b;bootid=74a61df6d1e64e16b60142bd283b3b03;pid=1243;pidfdid=12622;comm=(agetty);servicename=serial-getty@ttyAMA0.service;invocationid=f8fe25100abf44ae8e7d6dc262dc9c8b;type=service\P+q6E616D65\
+[[0;32m  OK  [0m] Finished [0;1;39mplymouth-quit-wait.servic…[0mold until boot process finishes up.
+[[0;32m  OK  [0m] Finished [0;1;39mplymouth-quit.service[0m - Terminate Plymouth Boot Screen.
+[!p]104\[0m[?7h[1G[0J[6n[32766;32766H[6n[!p]104\[0m[?7h[1G[0J[6n[32766;32766H[6n]3008;start=7d92b5938bdd425b856af77442bf0955;user=root;hostname=localhost-live;machineid=24af434e125547e8b3dc388438229815;bootid=6d7ba7ffa2a7440cb56f1a4470a8fe86;pid=1256;pidfdid=8544;comm=(agetty);servicename=serial-getty@ttyAMA0.service;invocationid=144cde742f354fa1922c660657094126;type=service\P+q6E616D65\
 XORA OS (preview)
 Kernel 7.3.10-200.fc44.aarch64 on aarch64 (ttyAMA0)
 
@@ -328,31 +336,27 @@ Activate the web console with: systemctl enable --now cockpit.socket
 
 Try contacting this VM's SSH server via 'ssh vsock%4294967295' from host.
 
-localhost-live login: [!p]104\[0m[?7h[1G[0J[6n[32766;32766H[6n]3008;end=b8cbcf4314b443e59d80da09a16f61cb\[[0;32m  OK  [0m] Removed slice [0;1;39msystem-serial\x2dget…slice[0m - Slice /system/serial-getty.
-[[0;32m  OK  [0m] Stopped [0;1;39mplymouth-quit-wait.service[0m…old until boot process finishes up.
+localhost-live login: [!p]104\[0m[?7h[1G[0J[6n[32766;32766H[6n]3008;end=7d92b5938bdd425b856af77442bf0955\[[0;32m  OK  [0m] Unmounted [0;1;39mrun-user-1000-doc.mount[0m - /run/user/1000/doc.
 [[0;32m  OK  [0m] Started [0;1;39mplymouth-poweroff.service[0m - Show Plymouth Power Off Screen.
-[[0;32m  OK  [0m] Unmounted [0;1;39mrun-user-1000-doc.mount[0m - /run/user/1000/doc.
-[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job user@1000.service/stop running …vating special unit exit.target...
-M[K[    [0;31m*[0;1;31m*[0m] Job user@1000.service/stop running …vating special unit exit.target...
-M[K[     [0;31m*[0m] Job user@1000.service/stop running …vating special unit exit.target...
-M[K[    [0;31m*[0;1;31m*[0m] Job user@1000.service/stop running …service/stop running (5s / 43s)...
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job user@1000.service/stop running …service/stop running (5s / 43s)...
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job user@1000.service/stop running …service/stop running (5s / 43s)...
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job user@1000.service/stop running …service/stop running (5s / 43s)...
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job user@1000.service/stop running …service/stop running (7s / 43s)...
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job user@1000.service/stop running …service/stop running (7s / 43s)...
-M[K[[0m[0;31m*     [0m] Job user@1000.service/stop running …service/stop running (8s / 43s)...
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job user@1000.service/stop running …service/stop running (8s / 43s)...
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job user@1000.service/stop running …service/stop running (9s / 43s)...
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job user@1000.service/stop running …service/stop running (9s / 43s)...
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job user@1000.service/stop running …ervice/stop running (10s / 43s)...
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job user@1000.service/stop running …ervice/stop running (10s / 43s)...
-M[K[    [0;31m*[0;1;31m*[0m] Job user@1000.service/stop running …ervice/stop running (10s / 43s)...
-M[K[     [0;31m*[0m] Job user@1000.service/stop running …ervice/stop running (10s / 43s)...
-M[K[    [0;31m*[0;1;31m*[0m] Job user@1000.service/stop running …ervice/stop running (10s / 43s)...
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job user@1000.service/stop running …ervice/stop running (10s / 43s)...
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job user@1000.service/stop running …ervice/stop running (13s / 56s)...
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job user@1000.service/stop running …ervice/stop running (13s / 56s)...
+[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job user@1000.service/stop running …vating special unit exit.target...
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job user@1000.service/stop running …vating special unit exit.target...
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job user@1000.service/stop running ….service/stop running (6s / 9s)...
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job user@1000.service/stop running ….service/stop running (6s / 9s)...
+M[K[[0m[0;31m*     [0m] Job user@1000.service/stop running ….service/stop running (6s / 9s)...
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job user@1000.service/stop running ….service/stop running (6s / 9s)...
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job user@1000.service/stop running …service/stop running (7s / 44s)...
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job user@1000.service/stop running …service/stop running (8s / 44s)...
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job user@1000.service/stop running …service/stop running (8s / 44s)...
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job user@1000.service/stop running …service/stop running (9s / 44s)...
+M[K[    [0;31m*[0;1;31m*[0m] Job user@1000.service/stop running …service/stop running (9s / 44s)...
+M[K[     [0;31m*[0m] Job user@1000.service/stop running …ervice/stop running (10s / 44s)...
+M[K[    [0;31m*[0;1;31m*[0m] Job user@1000.service/stop running …ervice/stop running (10s / 44s)...
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job user@1000.service/stop running …ervice/stop running (11s / 44s)...
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job user@1000.service/stop running …ervice/stop running (11s / 44s)...
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job user@1000.service/stop running …ervice/stop running (11s / 44s)...
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job user@1000.service/stop running …ervice/stop running (11s / 44s)...
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job user@1000.service/stop running …ervice/stop running (13s / 56s)...
+M[K[[0m[0;31m*     [0m] Job user@1000.service/stop running …ervice/stop running (13s / 56s)...
 M[K[[0;32m  OK  [0m] Stopped [0;1;39muser@1000.service[0m - User Manager for UID 1000.
 [K         Stopping [0;1;39msystemd-oomd.service[0m - Us…space Out-Of-Memory (OOM) Killer...
          Stopping [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions...
@@ -370,14 +374,14 @@ localhost-live login: [!p]104\[0m[?7h[1G[0J[6n[32766;32766H[6n]3008;e
          Stopping [0;1;39mNetworkManager.service[0m - Network Manager...
          Stopping [0;1;39msystemd-logind.service[0m - User Login Management...
 [[0;32m  OK  [0m] Stopped [0;1;39muresourced.service[0m - User resource assignment daemon.
-[[0;32m  OK  [0m] Stopped [0;1;39mNetworkManager.service[0m - Network Manager.
-[[0;32m  OK  [0m] Stopped target [0;1;39mnetwork-pre.target[0m - Preparation for Network.
-         Stopping [0;1;39mfirewalld.service[0m - firewalld - dynamic firewall daemon...
-[[0;32m  OK  [0m] Stopped [0;1;39msystemd-network-generator.…[0mork Units from Kernel Command Line.
 [[0;32m  OK  [0m] Stopped [0;1;39msystemd-logind.service[0m - User Login Management.
 [[0;32m  OK  [0m] Stopped target [0;1;39mnss-user-lookup.target[0m - User and Group Name Lookups.
 [[0;32m  OK  [0m] Stopped [0;1;39mauthselect-apply-changes.service[0m - Apply authselect changes.
 [[0;32m  OK  [0m] Stopped [0;1;39msystemd-userdb-load-creden…[0mser/group Records from Credentials.
+[[0;32m  OK  [0m] Stopped [0;1;39mNetworkManager.service[0m - Network Manager.
+[[0;32m  OK  [0m] Stopped target [0;1;39mnetwork-pre.target[0m - Preparation for Network.
+         Stopping [0;1;39mfirewalld.service[0m - firewalld - dynamic firewall daemon...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-network-generator.…[0mork Units from Kernel Command Line.
 [[0;32m  OK  [0m] Stopped [0;1;39mfirewalld.service[0m - firewalld - dynamic firewall daemon.
 [[0;32m  OK  [0m] Stopped target [0;1;39mbasic.target[0m - Basic System.
 [[0;32m  OK  [0m] Stopped [0;1;39msystemd-ask-password-plymo…[0mquests to Plymouth Directory Watch.
@@ -415,8 +419,8 @@ localhost-live login: [!p]104\[0m[?7h[1G[0J[6n[32766;32766H[6n]3008;e
          Stopping [0;1;39msystemd-resolved.service[0m - Network Name Resolution...
          Stopping [0;1;39msystemd-update-utmp.servi…[0mord System Boot/Shutdown in UTMP...
 [[0;32m  OK  [0m] Stopped [0;1;39msystemd-nsresourced.service[0m - Namespace Resource Manager.
-[[0;32m  OK  [0m] Stopped [0;1;39msystemd-resolved.service[0m - Network Name Resolution.
 [[0;32m  OK  [0m] Closed [0;1;39msystemd-nsresourced.socket[0m - Namespace Resource Manager Socket.
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-resolved.service[0m - Network Name Resolution.
 [[0;32m  OK  [0m] Closed [0;1;39msystemd-resolved-monitor.so…t[0m - Resolve Monitor Varlink Socket.
 [[0;32m  OK  [0m] Closed [0;1;39msystemd-resolved-varlink.so…t[0m - Resolve Service Varlink Socket.
 [[0;32m  OK  [0m] Stopped [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
@@ -447,10 +451,10 @@ localhost-live login: [!p]104\[0m[?7h[1G[0J[6n[32766;32766H[6n]3008;e
 [[0;32m  OK  [0m] Deactivated swap [0;1;39mdev-disk-by\x2ddi…eq-6.swap[0m - /dev/disk/by-diskseq/6.
 [[0;32m  OK  [0m] Deactivated swap [0;1;39mdev-zram0.swap[0m - Compressed Swap on /dev/zram0.
          Stopping [0;1;39msystemd-zram-setup@zram0.…vice[0m - Create swap on /dev/zram0...
-[[0;32m  OK  [0m] Stopped [0;1;39msystemd-zram-setup@zram0.service[0m - Create swap on /dev/zram0.
-[[0;32m  OK  [0m] Removed slice [0;1;39msystem-systemd\x2dzr…[0m- Slice /system/systemd-zram-setup.
 [[0;32m  OK  [0m] Unmounted [0;1;39mmnt-sysimage-boot.mount[0m - /mnt/sysimage/boot.
          Unmounting [0;1;39mmnt-sysimage.mount[0m - /mnt/sysimage...
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-zram-setup@zram0.service[0m - Create swap on /dev/zram0.
+[[0;32m  OK  [0m] Removed slice [0;1;39msystem-systemd\x2dzr…[0m- Slice /system/systemd-zram-setup.
 [[0;32m  OK  [0m] Unmounted [0;1;39mmnt-sysimage.mount[0m - /mnt/sysimage.
 [[0;32m  OK  [0m] Stopped target [0;1;39mlocal-fs-pre.target[0m…Preparation for Local File Systems.
 [[0;32m  OK  [0m] Reached target [0;1;39mumount.target[0m - Unmount All Filesystems.
@@ -463,4 +467,4 @@ localhost-live login: [!p]104\[0m[?7h[1G[0J[6n[32766;32766H[6n]3008;e
 [[0;32m  OK  [0m] Reached target [0;1;39mfinal.target[0m - Late Shutdown Services.
 [[0;32m  OK  [0m] Finished [0;1;39msystemd-poweroff.service[0m - System Power Off.
 [[0;32m  OK  [0m] Reached target [0;1;39mpoweroff.target[0m - System Power Off.
-]3008;end=82d25111a0594357b679e3ae0f339849\[ 8436.626102] reboot: Power down
+]3008;end=6a60df460a7c4d19abab3c843f6292dd\[ 8917.064404] reboot: Power down
