@@ -1,31 +1,31 @@
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'journalctl --user -b --no-pager | grep -iE '\''xora-hub|qrc:'\'' | tail -30'
-Dec 30 00:08:05 fedora xora-hub[22997]: MESA: error: vdrm_device_connect failed
-Dec 30 00:08:05 fedora xora-hub[22997]: radv/amdgpu: failed to initialize device.
-Dec 30 00:08:05 fedora xora-hub[22997]: MESA: error: ZINK: failed to choose pdev
-Dec 30 00:08:05 fedora xora-hub[22997]: MESA-EGL: warning: egl: failed to create dri2 screen
-Dec 30 00:10:20 fedora systemd[3430]: Started run-p23921-i26230.service - [systemd-run] /usr/libexec/xora/xora-hub backups.
-Dec 30 00:10:20 fedora xora-hub[23952]: MESA-EGL: warning: failed to get driver name for fd -1
-Dec 30 00:10:20 fedora xora-hub[23952]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
-Dec 30 00:10:20 fedora xora-hub[23952]: MESA-EGL: warning: failed to get driver name for fd -1
-Dec 30 00:10:20 fedora xora-hub[23952]: MESA: info: could not get caps: Function not implemented
-Dec 30 00:10:20 fedora xora-hub[23952]: MESA: error: vdrm_device_connect failed
-Dec 30 00:10:20 fedora xora-hub[23952]: radv/amdgpu: failed to initialize device.
-Dec 30 00:10:20 fedora xora-hub[23952]: MESA: info: could not get caps: Function not implemented
-Dec 30 00:10:20 fedora xora-hub[23952]: MESA: info: could not get caps: Function not implemented
-Dec 30 00:10:20 fedora xora-hub[23952]: MESA: error: vdrm_device_connect failed
-Dec 30 00:10:20 fedora xora-hub[23952]: radv/amdgpu: failed to initialize device.
-Dec 30 00:10:20 fedora xora-hub[23952]: MESA: error: ZINK: failed to choose pdev
-Dec 30 00:10:20 fedora xora-hub[23952]: MESA-EGL: warning: egl: failed to create dri2 screen
-Dec 30 00:11:53 fedora systemd[3430]: Started run-p24949-i26525.service - [systemd-run] /usr/libexec/xora/xora-hub phone.
-Dec 30 00:11:53 fedora xora-hub[24980]: MESA-EGL: warning: failed to get driver name for fd -1
-Dec 30 00:11:53 fedora xora-hub[24980]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
-Dec 30 00:11:53 fedora xora-hub[24980]: MESA-EGL: warning: failed to get driver name for fd -1
-Dec 30 00:11:54 fedora xora-hub[24980]: MESA: info: could not get caps: Function not implemented
-Dec 30 00:11:54 fedora xora-hub[24980]: MESA: error: vdrm_device_connect failed
-Dec 30 00:11:54 fedora xora-hub[24980]: radv/amdgpu: failed to initialize device.
-Dec 30 00:11:54 fedora xora-hub[24980]: MESA: info: could not get caps: Function not implemented
-Dec 30 00:11:54 fedora xora-hub[24980]: MESA: info: could not get caps: Function not implemented
-Dec 30 00:11:54 fedora xora-hub[24980]: MESA: error: vdrm_device_connect failed
-Dec 30 00:11:54 fedora xora-hub[24980]: radv/amdgpu: failed to initialize device.
-Dec 30 00:11:54 fedora xora-hub[24980]: MESA: error: ZINK: failed to choose pdev
-Dec 30 00:11:54 fedora xora-hub[24980]: MESA-EGL: warning: egl: failed to create dri2 screen
+Dec 30 01:57:34 fedora xora-hub[22991]: MESA: error: vdrm_device_connect failed
+Dec 30 01:57:34 fedora xora-hub[22991]: radv/amdgpu: failed to initialize device.
+Dec 30 01:57:34 fedora xora-hub[22991]: MESA: error: ZINK: failed to choose pdev
+Dec 30 01:57:34 fedora xora-hub[22991]: MESA-EGL: warning: egl: failed to create dri2 screen
+Dec 30 01:59:50 fedora systemd[3433]: Started run-p23925-i26436.service - [systemd-run] /usr/libexec/xora/xora-hub backups.
+Dec 30 01:59:50 fedora xora-hub[23956]: MESA-EGL: warning: failed to get driver name for fd -1
+Dec 30 01:59:50 fedora xora-hub[23956]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+Dec 30 01:59:50 fedora xora-hub[23956]: MESA-EGL: warning: failed to get driver name for fd -1
+Dec 30 01:59:50 fedora xora-hub[23956]: MESA: info: could not get caps: Function not implemented
+Dec 30 01:59:50 fedora xora-hub[23956]: MESA: error: vdrm_device_connect failed
+Dec 30 01:59:50 fedora xora-hub[23956]: radv/amdgpu: failed to initialize device.
+Dec 30 01:59:50 fedora xora-hub[23956]: MESA: info: could not get caps: Function not implemented
+Dec 30 01:59:50 fedora xora-hub[23956]: MESA: info: could not get caps: Function not implemented
+Dec 30 01:59:50 fedora xora-hub[23956]: MESA: error: vdrm_device_connect failed
+Dec 30 01:59:50 fedora xora-hub[23956]: radv/amdgpu: failed to initialize device.
+Dec 30 01:59:50 fedora xora-hub[23956]: MESA: error: ZINK: failed to choose pdev
+Dec 30 01:59:50 fedora xora-hub[23956]: MESA-EGL: warning: egl: failed to create dri2 screen
+Dec 30 02:01:27 fedora systemd[3433]: Started run-p24956-i22756.service - [systemd-run] /usr/libexec/xora/xora-hub phone.
+Dec 30 02:01:27 fedora xora-hub[24987]: MESA-EGL: warning: failed to get driver name for fd -1
+Dec 30 02:01:27 fedora xora-hub[24987]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+Dec 30 02:01:27 fedora xora-hub[24987]: MESA-EGL: warning: failed to get driver name for fd -1
+Dec 30 02:01:28 fedora xora-hub[24987]: MESA: info: could not get caps: Function not implemented
+Dec 30 02:01:28 fedora xora-hub[24987]: MESA: error: vdrm_device_connect failed
+Dec 30 02:01:28 fedora xora-hub[24987]: radv/amdgpu: failed to initialize device.
+Dec 30 02:01:28 fedora xora-hub[24987]: MESA: info: could not get caps: Function not implemented
+Dec 30 02:01:28 fedora xora-hub[24987]: MESA: info: could not get caps: Function not implemented
+Dec 30 02:01:28 fedora xora-hub[24987]: MESA: error: vdrm_device_connect failed
+Dec 30 02:01:28 fedora xora-hub[24987]: radv/amdgpu: failed to initialize device.
+Dec 30 02:01:28 fedora xora-hub[24987]: MESA: error: ZINK: failed to choose pdev
+Dec 30 02:01:28 fedora xora-hub[24987]: MESA-EGL: warning: egl: failed to create dri2 screen

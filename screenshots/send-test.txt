@@ -32,36 +32,36 @@ stream,aac
 menu entries: 26
 == docpdf letter.docx
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --wait --collect --working-directory=$HOME/Send-docs /usr/libexec/xora/convert-as docpdf save letter.docx'
-Running as unit: run-p6849-i9824.service
+Running as unit: run-p6863-i1665.service
           Finished with result: success
 Main processes terminated with: code=exited, status=0/SUCCESS
-               Service runtime: 6.462s
-             CPU time consumed: 565ms
-                   Memory peak: 344.5M (swap: 0B)
+               Service runtime: 8.551s
+             CPU time consumed: 648ms
+                   Memory peak: 341.8M (swap: 0B)
 == docpdf sales.xlsx
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --wait --collect --working-directory=$HOME/Send-docs /usr/libexec/xora/convert-as docpdf save sales.xlsx'
-Running as unit: run-p6975-i5870.service; invocation ID: 5cab597637b34873bac44194a9307345
-          Finished with result: success
-Main processes terminated with: code=exited, status=0/SUCCESS
-               Service runtime: 962ms
-             CPU time consumed: 180ms
-                   Memory peak: 4.9M (swap: 0B)
-== docpdf deck.pptx
-+ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --wait --collect --working-directory=$HOME/Send-docs /usr/libexec/xora/convert-as docpdf save deck.pptx'
-Running as unit: run-p7079-i14148.service; invocation ID: 8c91997893fd4f69998e2aa3b4ce7376
+Running as unit: run-p6988-i13989.service; invocation ID: 081d1f670efb4befb8365e29a78f363c
           Finished with result: success
 Main processes terminated with: code=exited, status=0/SUCCESS
                Service runtime: 1.183s
-             CPU time consumed: 184ms
-                   Memory peak: 4.2M (swap: 0B)
-== pdfpng deck.pdf
-+ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --wait --collect --working-directory=$HOME/Send-docs /usr/libexec/xora/convert-as pdfpng save deck.pdf'
-Running as unit: run-p7184-i14167.service
+             CPU time consumed: 171ms
+                   Memory peak: 4.7M (swap: 0B)
+== docpdf deck.pptx
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --wait --collect --working-directory=$HOME/Send-docs /usr/libexec/xora/convert-as docpdf save deck.pptx'
+Running as unit: run-p7092-i1709.service
           Finished with result: success
 Main processes terminated with: code=exited, status=0/SUCCESS
-               Service runtime: 669ms
-             CPU time consumed: 559ms
-                   Memory peak: 23.6M (swap: 0B)
+               Service runtime: 1.186s
+             CPU time consumed: 147ms
+                   Memory peak: 4.1M (swap: 0B)
+== pdfpng deck.pdf
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --wait --collect --working-directory=$HOME/Send-docs /usr/libexec/xora/convert-as pdfpng save deck.pdf'
+Running as unit: run-p7196-i5796.service; invocation ID: 2ae7035e9a8a4ccfa04bf409a6a5b4c5
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 627ms
+             CPU time consumed: 498ms
+                   Memory peak: 24.2M (swap: 0B)
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'cd ~/Send-docs && for f in letter sales deck; do echo "$f: $(pdftotext $f.pdf - | tr '\''\n'\'' '\'' '\'')"; done; echo pictures: $(ls '\''deck Pages'\'' | wc -l); du -sh ~/.cache/xora/office'
 letter: XORA test letter Hello from XORA. Accents: café, naïve, São Paulo. Item Hoodie Water  Price $60 $2  Second page here.  
 sales: Month Jan Feb Mar Total  Units  120 180 240 540  Units  300 250 200 150  U  100 50 0  Jan  Feb  Mar  Units  Mar  
