@@ -22,32 +22,36 @@ make_disk localhost/$NAME:one; power_on; wait_up 300 || { echo "FAIL  first star
 running() { vm cat /usr/share/xora/steady-test; }
 last() { vm 'cat /run/xora-last.json 2>/dev/null'; }
 tries() { vm 'grub2-editenv /boot/grub2/xora.env list 2>/dev/null'; }
+ONLY="$(cat "$(dirname "$0")/only" 2>/dev/null)"; want() { [[ -z "$ONLY" || " $ONLY " == *" $1 "* ]]; }   # parts to run; empty means all
 settle() { sleep $((25 * SLOW)); }
 again() { local b; b="$(boot_id)"; vm "$1" > /dev/null 2>&1; wait_new_boot "$b" "${2:-$((60 * SLOW))}"; }
 [[ "$(running)" == one ]] && ok "starts" || bad "starts"; vm 'cat /proc/cmdline; sysctl kernel.panic kernel.softlockup_panic kernel.watchdog_thresh; systemctl show -p RuntimeWatchdogUSec; systemctl --failed --no-legend; df -m /boot | tail -1'
-settle; [[ -z "$(last)" ]] && ok "nothing to say after a normal first start" || bad "said: $(last)"
+if want stops; then settle; [[ -z "$(last)" ]] && ok "nothing to say after a normal first start" || bad "said: $(last)"
 again 'systemctl reboot' && settle && [[ -z "$(last)" ]] && ok "nothing to say after a normal restart" || bad "after a normal restart: $(last)"
 echo "=== crash"; T=$SECONDS; again 'sync; echo 1 > /proc/sys/kernel/sysrq; echo c > /proc/sysrq-trigger' && ok "a crashed system restarts by itself ($((SECONDS - T)) s until it answers)" || { bad "still down after a crash"; shot crash; mon system_reset; wait_up; }
 settle; last | grep -qE 'froze|sudden' && ok "and says so: $(last)" || bad "said nothing after a crash"
 echo "=== hang"; T=$SECONDS; again 'sync; systemctl reboot --help > /dev/null; kill -SEGV 1' $((90 * SLOW)) && ok "a hung system is restarted by the watchdog ($((SECONDS - T)) s until it answers)" || { bad "still hung"; shot hang; mon system_reset; wait_up 200; }
 settle; last | grep -qE 'froze|sudden' && ok "and says so" || bad "said nothing after a hang"
 echo "=== power cut"; b="$(boot_id)"; mon system_reset; wait_new_boot "$b" $((60 * SLOW)); settle; last | grep -q sudden && ok "a power cut is noticed" || bad "power cut not noticed: $(last)"
+fi
 update() { publish "$1"; vm 'systemctl start xora-update.service' ; vm 'cat /run/xora-update.json; bootc status --json' | grep -oE '"phase":"[a-z]+"|"staged":(null|.)' | tr '\n' ' '; }
 echo "=== keep"; vm '/usr/libexec/xora/update-root keep; /usr/libexec/xora/update status' | grep -oE '"kept": \{[^}]*\}' | grep -q '"booted": true' && ok "keeps the running version" || bad "keep"
-echo "=== a good update"; update two; echo "tries: $(tries)"; [[ "$(tries)" == xora_tries=3 ]] && ok "an update gets three tries" || bad "not armed"
+if want updates; then echo "=== a good update"; update two; echo "tries: $(tries)"; [[ "$(tries)" == xora_tries=3 ]] && ok "an update gets three tries" || bad "not armed"
 again 'systemctl reboot' $((90 * SLOW)); [[ "$(running)" == two ]] && ok "the update is running, tries left: $(tries)" || bad "running $(running)"
 for _ in $(seq 40); do [[ -z "$(tries)" ]] && break; sleep $((5 * SLOW)); done; [[ -z "$(tries)" ]] && vm '! test -e /var/lib/xora/steady/trial.json' && ok "and is accepted once the screen is up" || { bad "never accepted"; vm 'journalctl -b -u xora-trial -u xora-steady --no-pager | tail -20; systemctl is-active graphical.target; ps -eo uid,comm | grep -E "kwin|plasma"'; }
+fi; GOOD="$(running)"
 bad_update() { # version, what
   echo "=== $2"; update "$1"; vm 'systemctl enable xora-update-auto.timer' 2> /dev/null; T=$SECONDS; vm 'systemctl reboot'; sleep 20
-  local i r=""; for i in $(seq $((240 * SLOW))); do r="$(running)"; [[ "$r" == two ]] && last | grep -q went-back && break; [[ $i == 40 ]] && shot "$1"; sleep 5; done
-  [[ "$r" == two ]] && ok "$2: went back by itself in $((SECONDS - T)) s" || { bad "$2: running '${r}'"; shot "$1-stuck"; tail -5 "$OUT/serial.log"; return; }
+  local i r=""; for i in $(seq $(( (${ONLY:+100} + 0 ? 100 : 240) * SLOW))); do r="$(running)"; [[ "$r" == "$GOOD" ]] && last | grep -q went-back && break; [[ $i == 40 ]] && shot "$1"; sleep 5; done
+  [[ "$r" == "$GOOD" ]] && ok "$2: went back by itself in $((SECONDS - T)) s" || { bad "$2: running '${r}'"; shot "$1-stuck"; vm 'journalctl -b -u xora-trial -u xora-steady --no-pager | tail -20; systemctl status xora-trial --no-pager; cat /var/lib/xora/steady/trial.json; systemctl is-active graphical.target; ps -eo pid,uid,etimes,comm,args | grep -iE "kwin|plasma|login" | cut -c1-150; systemctl list-jobs'; return; }
   echo "   says: $(last)"; settle; [[ "$(vm 'rpm-ostree status --json | python3 -c "import json,sys;print(json.load(sys.stdin)[\"deployments\"][0][\"booted\"])"')" == True && -z "$(tries)" ]] && ok "and stays there" || { bad "not settled: $(tries)"; vm 'ostree admin status; journalctl -b -u xora-steady --no-pager | tail'; }
   [[ "$(vm 'systemctl is-enabled xora-update-auto.timer')" == disabled ]] && ok "automatic updates are off" || bad "automatic updates still on"
   vm '/usr/libexec/xora/update check' | grep -q "didn't start properly" && ok "the same bad version isn't offered again" || bad "offered again: $(vm '/usr/libexec/xora/update status' | cut -c1-400)"; }
 vm 'mkdir -p /var/home/me; echo mine > /var/home/me/song'
-bad_update nodesktop "an update without a working screen"
-bad_update nostart "an update that can't start at all"
-echo "=== kept version"; update three; again 'systemctl reboot' $((90 * SLOW)); [[ "$(running)" == three ]] && ok "the next good update still installs" || bad "running $(running)"
+want nodesktop && bad_update nodesktop "an update without a working screen"
+want nostart && bad_update nostart "an update that can't start at all"
+if want kept; then echo "=== kept version"; update three; again 'systemctl reboot' $((90 * SLOW)); [[ "$(running)" == three ]] && ok "the next good update still installs" || bad "running $(running)"
 vm 'ostree admin status; df -m /boot | tail -1; /usr/libexec/xora/update-root use-kept'; again 'systemctl reboot' $((90 * SLOW)); [[ "$(running)" == one ]] && ok "back to the kept version, two updates later" || bad "running $(running)"
+fi
 [[ "$(vm cat /var/home/me/song)" == mine ]] && ok "files are as they were" || bad files; vm 'cat /var/lib/xora/steady/history.json'; echo
 exit $BAD
