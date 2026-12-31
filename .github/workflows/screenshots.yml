@@ -80,7 +80,15 @@ jobs:
           else
             TEST_IMAGE="ghcr.io/hazemanx/xora-os-pc:test-${GITHUB_REF_NAME//\//-}"
             sudo podman build --pull=newer --build-arg HARDWARE=pc -t "${TEST_IMAGE}" .
-            sudo podman push "${TEST_IMAGE}"
+            sudo podman push --digestfile /tmp/digest "${TEST_IMAGE}"; NEW="$(cat /tmp/digest)"
+            # The registry can hand out the previous one for a while (run 103 tested
+            # the day before's system because of it): wait until it's the new one.
+            for i in $(seq 40); do
+              NOW="$(sudo skopeo inspect --format '{{.Digest}}' "docker://${TEST_IMAGE}" || true)"
+              [[ "${NOW}" == "${NEW}" ]] && break; echo "still ${NOW}"; sleep 15
+            done
+            [[ "${NOW}" == "${NEW}" ]] || { echo "::error::the registry never got the new image"; exit 1; }
+            echo "NEW_DIGEST=${NEW}" >> "${GITHUB_ENV}"
             echo "IMAGE=${TEST_IMAGE}" >> "${GITHUB_ENV}"
           fi
 

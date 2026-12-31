@@ -39,7 +39,7 @@ case "${1:-}" in
         /usr/libexec/xora/steady disarm
         touch "${BACK}" ;;                  # so the screen can say "go back"
     keep)       # the running version stays on this computer until another one is kept
-        [[ "$(df --output=avail -m /boot | tail -1)" -gt 700 ]] || { echo "There isn't enough room to keep a version." >&2; exit 1; }
+        [[ "$(df --output=size -m /boot | tail -1)" -gt 900 ]] || { echo "There isn't enough room to keep a version." >&2; exit 1; }
         /usr/libexec/xora/update kept-indexes | while read -r i; do ostree admin pin --unpin "$i"; done
         ostree admin pin booted ;;
     let-go)     /usr/libexec/xora/update kept-indexes | while read -r i; do ostree admin pin --unpin "$i"; done ;;

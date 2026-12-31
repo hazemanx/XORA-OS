@@ -421,6 +421,8 @@ check"), which breaks a throwaway computer; `chips` and `only` pick what runs.
 - **Keep This Version:** one pinned version that updates don't push out.
 - PC: all checks pass (run 52993845698): crash back in 32 s, hang in 83 s.
 - Protection starts with the first update installed FROM a version that has this.
+- PC run 103 tested the day before's system: GHCR handed out the old image right
+  after the push. The PC test now waits for the new one and checks what's running.
 - Not tried: Secure Boot with the counter, a real computer, sleep and the watchdog.
 
 ## One translator on ARM (2026-12-30)

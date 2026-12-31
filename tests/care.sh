@@ -27,6 +27,7 @@ care_tests() {
     ok "finds its own version" '"current": {"version": "4' "$(cat shots/update-check.json)"
     hub update 20; shot "30-software-update"
     # Automatic updates: cancel at the password, then give it.
+    [[ -n "${NEW_DIGEST:-}" ]] && ok "this is the system that was just built" "${NEW_DIGEST}" "$(vm "rpm-ostree status --json")"
     keys tab tab spc; sleep 4; shot "31-automatic-asks-password"
     keys esc; sleep 3
     ok "cancelled password changes nothing" "disabled" "$(vm "systemctl is-enabled xora-update-auto.timer 2>&1")"
@@ -226,6 +227,9 @@ update_tests() {
     wait_vm; ok "new version is running" "yes" "$(vm 'test -e /usr/share/xora/update-test && echo yes || echo no')"
     ok "files are still there" "ruined it" "$(vm 'cat "$HOME/Documents/School [2026]/essay.txt"')"
     sign_in; hub update 20; shot "43-updated"
+    keys tab tab tab tab ret; sleep 8; shot "43b-kept"
+    ok "Keep This Version keeps it" "true" "$(vm "rpm-ostree status --json" | python3 -c 'import json,sys; print(str(any(d.get("pinned") and d.get("booted") for d in json.load(sys.stdin)["deployments"])).lower())')"
+    hub update 12
     keys tab tab tab ret; sleep 4; shot "44-go-back-asks-password"
     keys x o r a ret; sleep 12; shot "45-restart-to-go-back"
     ok "going back is set" '"goingBack": true' "$(u "${H}/update status" 2>&1)"
