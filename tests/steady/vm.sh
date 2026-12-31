@@ -3,7 +3,7 @@
 A=$(uname -m); mkdir -p "$OUT" test; [[ -f test/key ]] || ssh-keygen -q -t ed25519 -N "" -f test/key
 make_disk() {   # laid out like the installer does it: start-up files on their own small partition
   local L; truncate -s 30G disk.raw; sudo apt-get install -yq gdisk btrfs-progs dosfstools > /dev/null
-  sgdisk -n1:0:+600M -t1:ef00 -n2:0:+2G -t2:8300 -n3:0:0 -t3:8305 disk.raw > /dev/null; L="$(sudo losetup -Pf --show disk.raw)"; sleep 2
+  sgdisk -n1:0:+600M -t1:ef00 -n2:0:+2G -t2:8300 -n4:0:+1M -t4:ef02 -n3:0:0 -t3:8305 disk.raw > /dev/null; L="$(sudo losetup -Pf --show disk.raw)"; sleep 2
   sudo mkfs.vfat -F32 "${L}p1" > /dev/null; sudo mkfs.ext4 -q "${L}p2"; sudo mkfs.btrfs -q -f "${L}p3"
   sudo mkdir -p /mnt/x; sudo mount -o compress=zstd:1 "${L}p3" /mnt/x; sudo mkdir /mnt/x/boot; sudo mount "${L}p2" /mnt/x/boot; sudo mkdir /mnt/x/boot/efi; sudo mount "${L}p1" /mnt/x/boot/efi
   sudo podman run --rm --privileged --pid=host --security-opt label=type:unconfined_t -v /dev:/dev -v /var/lib/containers:/var/lib/containers -v "$PWD:/out" -v /mnt/x:/target "$1" \

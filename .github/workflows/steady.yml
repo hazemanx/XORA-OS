@@ -7,7 +7,6 @@ on:
     branches: [recipes]
     paths: ['.github/workflows/steady.yml', 'tests/steady/**']
 permissions: {contents: write, packages: read}
-concurrency: {group: steady, cancel-in-progress: true}
 jobs:
   steady:
     strategy:
@@ -21,12 +20,16 @@ jobs:
     timeout-minutes: 240
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - run: |
+      - id: want    # tests/steady/chips says which ones to run
+        run: grep -qw ${{ matrix.chip }} tests/steady/chips && echo go=yes >> "$GITHUB_OUTPUT" || true
+      - if: steps.want.outputs.go
+        run: |
           sudo apt-get update -q && sudo apt-get install -yq qemu-system-arm qemu-system-x86 qemu-efi-aarch64 ovmf qemu-utils socat imagemagick
           sudo rm -rf /usr/local/lib/android /usr/share/dotnet
-      - run: bash "tests/steady/$(cat tests/steady/run)" out "ghcr.io/hazemanx/xora-os-${{ matrix.chip }}:preview" 2>&1 | tee out.txt; mkdir -p out; cp out.txt out/result.txt; exit "${PIPESTATUS[0]}"
+      - if: steps.want.outputs.go
+        run: bash "tests/steady/$(cat tests/steady/run)" out "ghcr.io/hazemanx/xora-os-${{ matrix.chip }}:preview" 2>&1 | tee out.txt; mkdir -p out; cp out.txt out/result.txt; exit "${PIPESTATUS[0]}"
         shell: bash
-      - if: always()
+      - if: always() && steps.want.outputs.go
         run: |
           for n in 1 2 3 4 5; do
             B=$(mktemp -d); git clone -q --depth 1 --branch ci-logs "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" "$B"
