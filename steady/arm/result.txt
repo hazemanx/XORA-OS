@@ -1,0 +1,67 @@
+ac36a14e573a464e430e8fc1ba4c56e71a56a4d2b72e7e4a96a2f2a347975564
+Trying to pull docker.io/library/registry:2...
+Getting image source signatures
+Copying blob sha256:ddcb6d98388d2ab9e73e34a33bc0795566eefbdc2be62c3d8e63f8d44d21d6ec
+Copying blob sha256:95459497489f07b9d71d294c852a09f9bbf1af51bb35db752a31f6f48935e293
+Copying blob sha256:9a6b3f59ebc2e050b970e37757f7a57120b76c52798fcf5aaf1dc6eb8d8e8b47
+Copying blob sha256:8bbaad1488a8714e2cc69c2d60095bc20bf1b00df2cbd398f4dc6a36e1abf207
+Copying blob sha256:bd39ca3613a666408241996cb540196c3a89d30375c8f12b33b9cd4fd7530e6f
+Copying config sha256:33eeff39e0aaabe61ca826fd7502396183462451be0783133e1a8fa944fc7350
+Writing manifest to image destination
+Created symlink '/etc/systemd/system/multi-user.target.wants/xora-steady.service' → '/usr/lib/systemd/system/xora-steady.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/xora-trial.service' → '/usr/lib/systemd/system/xora-trial.service'.
+Created symlink '/etc/systemd/user/graphical-session.target.wants/xora-steady-notice.service' → '/usr/lib/systemd/user/xora-steady-notice.service'.
+enabled
+enabled
+20-xora-steady.toml
+-rwxr-xr-x 1 root root 8420 Dec 31 15:51 /usr/libexec/xora/steady
+ok    starts
+BOOT_IMAGE=(hd0,gpt2)/boot/ostree/default-22212d309e40efb471521abf27e2188edb8600e66c813ed499e7ba2d448833f1/vmlinuz-7.3.10-200.fc44.aarch64 root=UUID=db66360d-f513-493d-9eba-061889a117a9 rootflags=subvol=/ rw boot=UUID=599b68de-c0f4-47fd-a7a4-29135bbba33d panic=10 rd.shell=0 rd.emergency=reboot systemd.wants=sshd.service systemd.mask=xora-first-boot-apps.timer console=tty0 console=ttyAMA0 ostree=/ostree/boot.1/default/22212d309e40efb471521abf27e2188edb8600e66c813ed499e7ba2d448833f1/0
+kernel.panic = 10
+kernel.softlockup_panic = 1
+kernel.watchdog_thresh = 20
+RuntimeWatchdogUSec=1min
+/dev/vda2           1946   153      1676   9% /boot
+ok    nothing to say after a normal first start
+ok    nothing to say after a normal restart
+=== crash
+ok    a crashed system restarts by itself (119 s until it answers)
+ok    and says so: {"what": "sudden", "at": 1798733492}
+=== hang
+ok    a hung system is restarted by the watchdog (166 s until it answers)
+ok    and says so
+=== power cut
+ok    a power cut is noticed
+=== keep
+ok    keeps the running version
+=== a good update
+"phase":"done" "staged":{ tries: xora_tries=3
+ok    an update gets three tries
+ok    the update is running, tries left: xora_tries=2
+ok    and is accepted once the screen is up
+=== an update without a working screen
+"phase":"done" "staged":{ ok    an update without a working screen: went back by itself in 2358 s
+   says: {"what": "went-back", "at": 1798738842, "version": "nodesktop", "now": "two"}
+ok    and stays there
+ok    automatic updates are off
+ok    the same bad version isn't offered again
+=== an update that can't start at all
+"phase":"done" "staged":{ ok    an update that can't start at all: went back by itself in 345 s
+   says: {"what": "went-back", "at": 1798740321, "version": "nostart", "now": "two"}
+ok    and stays there
+ok    automatic updates are off
+ok    the same bad version isn't offered again
+=== kept version
+"phase":"done" "staged":{ ok    the next good update still installs
+* default a38ebc749d906304bd49852cd46146ec6394babd00f7e77af6dd045c7e1cf600.0
+    origin: <unknown origin type>
+  default bc231d6a052d55327abd7aa0f28b499e98907cc475330ee24f9619b8c8dff19c.0 (rollback)
+    origin: <unknown origin type>
+  default c828e4964b0fde5ddbdac95bd5fb0e2a4541b128580d4647e2035560f8327705.0
+    Pinned: yes
+    origin: <unknown origin type>
+/dev/vda2           1946   153      1676   9% /boot
+Transaction complete; bootconfig swap: no; bootversion: boot.0.0, deployment count change: 0
+ok    back to the kept version, two updates later
+ok    files are as they were
+[{"what": "sudden", "at": 1798733492}, {"what": "sudden", "at": 1798733837}, {"what": "sudden", "at": 1798734085}, {"what": "went-back", "at": 1798738842, "version": "nodesktop", "now": "two"}, {"what": "went-back", "at": 1798740321, "version": "nostart", "now": "two"}]
