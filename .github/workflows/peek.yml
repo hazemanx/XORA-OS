@@ -1,0 +1,22 @@
+# Which window is really inside the built system?
+name: Peek
+on: {push: {branches: [recipes], paths: ['.github/workflows/peek.yml']}}
+permissions: {contents: read}
+jobs:
+  peek:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          cat > p.py <<'P'
+          import zlib
+          from compression import zstd
+          b=open("/usr/libexec/xora/xora-hub","rb").read(); n=0
+          for i in range(len(b)):
+              for magic,f in ((b"\x78\x9c",lambda d: zlib.decompressobj().decompress(d)),(b"\x28\xb5\x2f\xfd",lambda d: zstd.ZstdDecompressor().decompress(d))):
+                  if b.startswith(magic,i):
+                      try: t=f(b[i:i+400000]).decode("utf8","ignore")
+                      except Exception: continue
+                      if "Install updates automatically" in t: n+=1; print("found page,",len(t),"keep panel:", "Keep a version" in t)
+          print(n,"plain:", b"Keep a version" in b, "Keep a version".encode("utf-16-le") in b)
+          P
+          sudo podman run --rm -v $PWD:/w ghcr.io/hazemanx/xora-os-pc:test-screenshots bash -c 'grep -c kept /usr/libexec/xora/update; ls -l --time-style=full-iso /usr/libexec/xora/xora-hub /usr/libexec/xora/steady; python3 /w/p.py; grep -rn "" /usr/share/xora/build-* 2>/dev/null | head'
