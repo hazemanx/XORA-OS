@@ -1,0 +1,19 @@
+NEXT                            LEFT LAST                         PASSED UNIT                         ACTIVATES
+Thu 2026-12-31 20:53:12 UTC 1min 29s -                                 - systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
+Thu 2026-12-31 21:00:06 UTC     8min -                                 - xora-phone-sync.timer        xora-phone-sync.service
+Thu 2026-12-31 21:33:12 UTC    41min -                                 - xora-update-check.timer      xora-update-check.service
+-                                  - Thu 2026-12-31 20:50:45 UTC 57s ago grub-boot-success.timer      grub-boot-success.service
+-                                  - -                                 - xora-backup.timer            xora-backup.service
+
+5 timers listed.
+NEXT                            LEFT LAST PASSED UNIT                         ACTIVATES
+Thu 2026-12-31 20:56:12 UTC 4min 26s -         - systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
+Fri 2027-01-01 00:00:00 UTC  3h 8min -         - unbound-anchor.timer         unbound-anchor.service
+Fri 2027-01-01 00:09:11 UTC 3h 17min -         - logrotate.timer              logrotate.service
+Fri 2027-01-01 19:48:38 UTC      22h -         - rpm-ostree-countme.timer     rpm-ostree-countme.service
+Sun 2027-01-03 01:00:00 UTC   2 days -         - raid-check.timer             raid-check.service
+Mon 2027-01-04 01:09:42 UTC   3 days -         - fstrim.timer                 fstrim.service
+-                                  - -         - dnf-makecache.timer          dnf-makecache.service
+-                                  - -         - xora-first-boot-apps.timer   -
+
+8 timers listed.

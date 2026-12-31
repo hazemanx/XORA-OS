@@ -1,0 +1,117 @@
+== Nothing installs by itself ==
+PASS  every compiled piece is in the system
+PASS  rpm-ostreed-automatic.timer is off
+PASS  flatpak-system-update.timer is off
+PASS  bootc-fetch-apply-updates.timer is off
+PASS  automatic updates start off
+PASS  the daily look is on
+== Software Update ==
+PASS  finds its own version
+PASS  cancelled password changes nothing
+FAIL  password turns automatic on (wanted: enabled; got: disabled)
+PASS  turning it off is one click
+== Backups ==
+PASS  sees the drive
+FAIL  uses the chosen drive (wanted: "name": "My Passport", "present": true; got: {"set": false, "name": "", "present": false, "size": 0, "free": 0, "auto": true, "locked": false, "needsKey": false, "running": false, "last": 0, "added": 0, "files": 0, "error": "", "phones": false, "job": "", "jobDone": "", "jobOk": true, "jobAt": 0, "jobFolder": "", "peak": 0})
+FAIL  first backup finished (wanted: "last": 17; got: {"set": false, "name": "", "present": false, "size": 0, "free": 0, "auto": true, "locked": false, "needsKey": false, "running": false, "last": 0, "added": 0, "files": 0, "error": "", "phones": false, "job": "", "jobDone": "", "jobOk": true, "jobAt": 0, "jobFolder": "", "peak": 0})
+FAIL  second backup (wanted: "ok": true; got: {"ok": false, "message": "Choose a drive first."})
+FAIL  keeps every date (wanted: yes; got: )
+FAIL  old backup still lists the deleted photo (wanted: big.jpg; got: XORA Backups: your files, on a drive you choose, with a history.
+
+  backup status                 one line of JSON
+  backup drives                 drives that could hold the backup
+  backup found UUID             backups on it that other computers made
+  backup choose UUID            use this drive, backups open to anyone who has it
+  backup lock [UUID]            lock the backups (and use this dr)
+FAIL  brings back a deleted photo (wanted: "ok": true; got: XORA Backups: your files, on a drive you choose, with a history.
+
+  backup status                 one line of JSON
+  backup drives                 drives that could hold the backup
+  backup found UUID             backups on it that other computers made
+  backup choose UUID            use this drive, backups open to anyone who has it
+  backup lock [UUID]            lock the backups (and use this dr)
+FAIL  brings back an old version (wanted: "ok": true; got: XORA Backups: your files, on a drive you choose, with a history.
+
+  backup status                 one line of JSON
+  backup drives                 drives that could hold the backup
+  backup found UUID             backups on it that other computers made
+  backup choose UUID            use this drive, backups open to anyone who has it
+  backup lock [UUID]            lock the backups (and use this dr)
+FAIL  the old version is right (wanted: first draft; got: )
+FAIL  the photo is whole (wanted: 5000000; got: )
+PASS  today's file wasn't touched
+PASS  nothing stays running after a backup
+== Phone files straight to the drive ==
+PASS  tools are in
+PASS  no phone, no surprise
+FAIL  copies new photos (wanted: "copied":2; got: {"ok":false,"message":"Choose a backup drive in Backups first.","copied":0})
+PASS  copies only new ones
+FAIL  then the next one (wanted: "copied":1; got: {"ok":false,"message":"Choose a backup drive in Backups first.","copied":0})
+PASS  nothing kept on this computer
+FAIL  Android goes there too (wanted: Test Phone: 3 new; got: Test Phone: no drive)
+== Free up space on the phone ==
+FAIL  says how much (wanted: "count": 2, "size": 5000000; got: {"ok": true, "count": 0, "size": 0})
+FAIL  moves only old photos (wanted: 2 photos and videos are now only on your drive; got: {"ok":false,"message":"Plug in your backup drive first."})
+FAIL  new photos and other files stay (wanted: IMG_1.jpg IMG_2.jpg notes-old.txt; got: )
+FAIL  they're on the drive (wanted: OLD_1.mp4; got: XORA Backups: your files, on a drive you choose, with a history.
+
+  backup status                 one line of JSON
+  backup drives                 drives that could hold the backup
+  backup found UUID             backups on it that other computers made
+  backup choose UUID            use this drive, backups open to anyone who has it
+  backup lock [UUID]            lock the backups (and use this dr)
+== Archive ==
+FAIL  moved off this computer (wanted: gone; got: )
+FAIL  it's on the drive (wanted: "name": "Road Trip"; got: {"ok": true, "message": "", "items": []})
+INFO  room on this computer: 21916 MB before, 21916 MB after
+FAIL  the space really is free (wanted: yes; got: no)
+== Locked backups ==
+PASS  open before
+FAIL  recovery key saved to print (wanted: -; got: )
+FAIL  screen says locked (wanted: "locked": true, "needsKey": false; got: {"set": true, "name": "My Passport", "present": true, "size": 3221225472, "free": 2312372224, "auto": false, "locked": false, "needsKey": false, "running": true, "last": 0, "added": 0, "files": 0, "error": "", "phones": false, "job": "", "jobDone": "", "jobOk": true, "jobAt": 0, "jobFolder": "", "peak": 0})
+FAIL  nobody gets in without a password (wanted: rong password; got: {
+  "version": 2,
+  "id": "2ace582f978fc08ba50b185cdb0a98681943ae942d34be7d0a4ec722d0cf9f44",
+  "chunker_polynomial": "2651d306b37def"
+})
+FAIL  the password opens it (wanted: "ok": true; got: {"ok": false, "message": "No, that doesn't open your backups."})
+FAIL  the recovery key opens it (wanted: "ok": true; got: {"ok": false, "message": "No, that doesn't open your backups."})
+PASS  a wrong password doesn't
+PASS  still backs up by itself, no password asked
+PASS  older backups are still there
+FAIL  set a new password (wanted: "ok": true; got: {"ok": false, "message": "Plug in your backup drive, and unlock it first."})
+PASS  the old password stops working
+PASS  a new computer sees the old backups
+FAIL  and is asked for the password (wanted: "needsKey": true; got: {"ok": true, "message": "", "dates": [{"id": "bfdbe40f", "time": 1798753188, "home": "/var/home/xora", "kind": "home", "name": "Home"}]})
+PASS  the recovery key alone lets it in
+FAIL  and brings a file back (wanted: "ok": true; got: {"ok": false, "message": "Couldn't bring that back.", "folder": ""})
+FAIL  the file is right (wanted: after locking; got: )
+== After locking, a month of thinning out, and a clean-up ==
+PASS  back up and clean up
+FAIL  the archive is still there and comes back (wanted: "ok": true; got: XORA Backups: your files, on a drive you choose, with a history.
+
+  backup status                 one line of JSON
+  backup drives                 drives that could hold the backup
+  backup found UUID             backups on it that other computers made
+  backup choose UUID            use this drive, backups open to anyone who has it
+  backup lock [UUID]            lock the backups (and use this dr)
+PASS  every file is identical
+FAIL  a photo deleted from the phone is still on the drive (wanted: IMG_0001.HEIC; got: XORA Backups: your files, on a drive you choose, with a history.
+
+  backup status                 one line of JSON
+  backup drives                 drives that could hold the backup
+  backup found UUID             backups on it that other computers made
+  backup choose UUID            use this drive, backups open to anyone who has it
+  backup lock [UUID]            lock the backups (and use this dr)
+FAIL  delete an archive (wanted: "ok": true; got: XORA Backups: your files, on a drive you choose, with a history.
+
+  backup status                 one line of JSON
+  backup drives                 drives that could hold the backup
+  backup found UUID             backups on it that other computers made
+  backup choose UUID            use this drive, backups open to anyone who has it
+  backup lock [UUID]            lock the backups (and use this dr)
+INFO  most memory a backup used: 60 MB (ceiling 250)
+PASS  backups stay light on memory
+PASS  no index kept on this computer
+PASS  says the drive is gone
+PASS  asks for the drive
