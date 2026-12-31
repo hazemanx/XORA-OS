@@ -1,0 +1,68 @@
+51df406bc34f92ba1fd00f8c96f44a165110426f48bdacd009d5e3f1d910a614
+Trying to pull docker.io/library/registry:2...
+Getting image source signatures
+Copying blob sha256:6d464ea18732475d5c3591f1eba3ee96a974808791a5fe103ea1c33199f2eb74
+Copying blob sha256:44cf07d57ee4424189f012074a59110ee2065adfdde9c7d9826bebdffce0a885
+Copying blob sha256:bbbdd6c6894b7d41bab22098e3a0fff77de4a231f5b407224ead5b3f26cc4ff3
+Copying blob sha256:8e82f80af0de06ae95429a79d00ae7e98c0f5ded5555a06c024757d81371a742
+Copying blob sha256:3493bf46cdec3b8ecbb96c0b1cd7fc5f90964306b7c55a0136dac0beeaa627f9
+Copying config sha256:26b2eb03618e749084668eaff68cff8f81dda12d06ac641be7a6398b82a6f25b
+Writing manifest to image destination
+Created symlink '/etc/systemd/system/multi-user.target.wants/xora-steady.service' → '/usr/lib/systemd/system/xora-steady.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/xora-trial.service' → '/usr/lib/systemd/system/xora-trial.service'.
+Created symlink '/etc/systemd/user/graphical-session.target.wants/xora-steady-notice.service' → '/usr/lib/systemd/user/xora-steady-notice.service'.
+enabled
+enabled
+20-xora-steady.toml
+-rwxr-xr-x 1 root root 8420 Dec 31 15:53 /usr/libexec/xora/steady
+ok    starts
+BOOT_IMAGE=(hd0,gpt2)/boot/ostree/default-b12e1cfb1766e22ed8b25b1ff3ba00d16646d3879d930b6579c257ed51b747f3/vmlinuz-7.3.6-200.fc44.x86_64 root=UUID=85d333e5-b93e-4752-b29e-6f34946373a1 rootflags=subvol=/ rw boot=UUID=9061b294-3fc0-490a-b642-5129811215f1 panic=10 rd.shell=0 rd.emergency=reboot systemd.wants=sshd.service systemd.mask=xora-first-boot-apps.timer console=tty0 console=ttyS0 ostree=/ostree/boot.1/default/b12e1cfb1766e22ed8b25b1ff3ba00d16646d3879d930b6579c257ed51b747f3/0
+kernel.panic = 10
+kernel.softlockup_panic = 1
+kernel.watchdog_thresh = 20
+RuntimeWatchdogUSec=1min
+/dev/vda2           1946   263      1566  15% /boot
+ok    nothing to say after a normal first start
+ok    nothing to say after a normal restart
+=== crash
+ok    a crashed system restarts by itself (32 s until it answers)
+ok    and says so: {"what": "sudden", "at": 1798732620}
+=== hang
+Connection to localhost closed by remote host.
+ok    a hung system is restarted by the watchdog (83 s until it answers)
+ok    and says so
+=== power cut
+ok    a power cut is noticed
+=== keep
+ok    keeps the running version
+=== a good update
+"phase":"done" "staged":{ tries: xora_tries=3
+ok    an update gets three tries
+ok    the update is running, tries left: xora_tries=2
+ok    and is accepted once the screen is up
+=== an update without a working screen
+"phase":"done" "staged":{ ok    an update without a working screen: went back by itself in 439 s
+   says: {"what": "went-back", "at": 1798733421, "version": "nodesktop", "now": "two"}
+ok    and stays there
+ok    automatic updates are off
+ok    the same bad version isn't offered again
+=== an update that can't start at all
+"phase":"done" "staged":{ ok    an update that can't start at all: went back by itself in 80 s
+   says: {"what": "went-back", "at": 1798733558, "version": "nostart", "now": "two"}
+ok    and stays there
+ok    automatic updates are off
+ok    the same bad version isn't offered again
+=== kept version
+"phase":"done" "staged":{ ok    the next good update still installs
+* default 15f2eb3428f7ed49683fcf54229051ef614bd199679b14e6d0c5edadebc8f612.0
+    origin: <unknown origin type>
+  default c7bc2ff559882427c3e09c8f50ac298c403446c16630eb69c3e5ebbff91f9fe8.0 (rollback)
+    origin: <unknown origin type>
+  default dc1184ffcda753f6eb9bfb08c2395f1e355def717dc107fc0275d79894573be9.0
+    Pinned: yes
+    origin: <unknown origin type>
+/dev/vda2           1946   263      1566  15% /boot
+Transaction complete; bootconfig swap: no; bootversion: boot.0.0, deployment count change: 0
+ok    back to the kept version, two updates later
+ok    files are as they were
+[{"what": "sudden", "at": 1798732620}, {"what": "sudden", "at": 1798732728}, {"what": "sudden", "at": 1798732772}, {"what": "went-back", "at": 1798733421, "version": "nodesktop", "now": "two"}, {"what": "went-back", "at": 1798733558, "version": "nostart", "now": "two"}]
