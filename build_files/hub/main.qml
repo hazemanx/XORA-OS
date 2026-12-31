@@ -5,7 +5,7 @@ import org.xora.ui
 
 Window {
     id: win
-    width: 820; height: 600
+    width: 820; height: 660
     minimumWidth: 680; minimumHeight: 460
     visible: true
     color: "#17161c"
