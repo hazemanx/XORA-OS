@@ -404,6 +404,25 @@ real AirDrop study (OpenDrop) with a lawyer's check.
 - FL Studio export on the rented PC: 429 s and 422 s for the same song.
 - Not tried yet: a real battery, real sleep, real heat, any real computer.
 
+## Steady: freezes, bad updates, a kept version (2026-12-31)
+Code: `/usr/libexec/xora/steady` (its header explains it), `steady-notice`,
+`update-root keep|let-go|use-kept`. Test: `tests/steady/break.sh` ("Steady
+check"), which breaks a throwaway computer; `chips` and `only` pick what runs.
+- **Freeze:** kernel lockups count as a crash after 40 s and restart after 10 s;
+  the chip's watchdog restarts a system that can't answer for 60 s. A frozen
+  screen with a working system underneath isn't covered yet.
+- **Updates get three tries.** Installing one arms a counter the start-up menu
+  itself counts down (`/boot/grub2/custom.cfg` + `xora.env`, needs /boot on ext4,
+  as the installer makes it). Accepted once the screen has been up 40 s. Otherwise
+  the version before starts, stays, turns automatic updates off, tells the user,
+  and that version isn't offered again (`/var/lib/xora/steady/skip.json`).
+- Only one side may switch back: menu and system both doing it lands on the bad
+  version again (found by the test).
+- **Keep This Version:** one pinned version that updates don't push out.
+- PC: all checks pass (run 52993845698): crash back in 32 s, hang in 83 s.
+- Protection starts with the first update installed FROM a version that has this.
+- Not tried: Secure Boot with the counter, a real computer, sleep and the watchdog.
+
 ## One translator on ARM (2026-12-30)
 - T's call: the translator FL Studio was proven on (Hangover 12.0-rc3) runs every
   Windows app on ARM. A finished blank box is copied for each new app.

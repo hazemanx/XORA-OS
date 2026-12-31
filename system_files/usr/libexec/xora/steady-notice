@@ -17,7 +17,7 @@ title, text = {
                   "Your files are as you left them. Automatic updates are off for now."),
     "froze": ("XORA restarted after a freeze", "The computer stopped answering, so it restarted by itself. "
               "Anything you hadn't saved may be missing."),
-    "sudden": ("XORA didn't shut down properly last time", "It lost power or was switched off while running. "
+    "sudden": ("XORA didn't shut down properly last time", "It stopped while running: a freeze, a power cut or the power button. "
                "Anything you hadn't saved may be missing."),
 }.get(n.get("what"), (None, None))
 if title:
