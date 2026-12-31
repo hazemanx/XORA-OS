@@ -1,0 +1,36 @@
+# XORA keeps itself running: a freeze, a bad update, going back, a kept version.
+# Breaks a throwaway computer on purpose.
+name: Steady check
+on:
+  workflow_dispatch:
+  push:
+    branches: [recipes]
+    paths: ['.github/workflows/steady.yml', 'tests/steady/**']
+permissions: {contents: write, packages: read}
+concurrency: {group: steady, cancel-in-progress: true}
+jobs:
+  steady:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04, chip: pc}
+          - {os: ubuntu-24.04-arm, chip: arm}
+    name: ${{ matrix.chip }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -yq qemu-system-arm qemu-system-x86 qemu-efi-aarch64 ovmf qemu-utils socat imagemagick
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet
+      - run: bash "tests/steady/$(cat tests/steady/run)" out "ghcr.io/hazemanx/xora-os-${{ matrix.chip }}:preview" 2>&1 | tee out.txt; mkdir -p out; cp out.txt out/result.txt; exit "${PIPESTATUS[0]}"
+        shell: bash
+      - if: always()
+        run: |
+          for n in 1 2 3 4 5; do
+            B=$(mktemp -d); git clone -q --depth 1 --branch ci-logs "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" "$B"
+            rm -rf "$B/steady/${{ matrix.chip }}"; mkdir -p "$B/steady"; cp -r out "$B/steady/${{ matrix.chip }}"
+            git -C "$B" add -A; git -C "$B" -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "steady ${{ matrix.chip }}" || true
+            git -C "$B" push -q origin ci-logs && exit 0; sleep $((n * 5))
+          done
