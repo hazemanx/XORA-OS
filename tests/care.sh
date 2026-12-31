@@ -28,7 +28,8 @@ care_tests() {
     hub update 20; shot "30-software-update"
     # Automatic updates: cancel at the password, then give it.
     [[ -n "${NEW_DIGEST:-}" ]] && ok "this is the system that was just built" "${NEW_DIGEST}" "$(vm "rpm-ostree status --json")"
-    keys tab tab spc; sleep 4; shot "31-automatic-asks-password"
+    local more=; grep -q '"system": null' shots/update-check.json || more=tab    # an update is waiting: one button more
+    keys tab tab ${more} spc; sleep 4; shot "31-automatic-asks-password"
     keys esc; sleep 3
     ok "cancelled password changes nothing" "disabled" "$(vm "systemctl is-enabled xora-update-auto.timer 2>&1")"
     keys spc; sleep 4; keys x o r a ret; sleep 5; shot "32-automatic-on"

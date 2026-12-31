@@ -68,7 +68,7 @@ Column {
             visible: page.ready && !page.s.running && !page.restart && page.something
             width: parent.width; spacing: 6
             Repeater {
-                model: page.s.system ? page.s.system.notes : []
+                model: page.s.system ? page.s.system.notes.slice(0, 6) : []     // the newest ones; a longer list pushes the button away
                 Body { required property string modelData; width: parent.width; text: "•  " + modelData }
             }
             Body {

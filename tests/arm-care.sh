@@ -15,6 +15,11 @@ sleep() { command sleep "$(python3 -c "print($1*$SLOW)")"; }
 vm() { ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=20 -o ServerAliveCountMax=9 -o ConnectTimeout=40 xora@localhost "$@"; }
 for _ in $(seq 60); do vm true && break; sleep 2; done; vm true || { shot no-answer; tail -40 "$OUT/serial.log"; exit 1; }
 source tests/care.sh; source tests/more.sh
+# This computer needs a minute and a half before a new window has its buttons.
+hub() { vm "pkill -x xora-hub"; sleep 1; local i
+  [[ "$1" == backups ]] && for i in $(seq 40); do vm "systemd-run --user --quiet --wait --pipe --collect $H/backup status" 2> /dev/null | grep -q '"running": true' || break; command sleep 15; done
+  vm "systemd-run --user --quiet --collect /usr/libexec/xora/xora-hub $1"; command sleep $((SLOW > 1 ? (${2:-6} * SLOW > 100 ? ${2:-6} * SLOW : 100) : ${2:-6})); }
+eval "$(declare -f shot | sed '1s/shot/picture/')"; shot() { [[ $SLOW == 1 ]] || command sleep 20; picture "$1"; }
 signed() { vm 'pgrep -u xora -x plasmashell' > /dev/null; }
 bid() { vm cat /proc/sys/kernel/random/boot_id; }
 wait_vm() { local i b; for i in $(seq 90); do b="$(bid)"; [[ -n "$b" && "$b" != "$LAST" ]] && { LAST="$b"; return 0; }; sleep 3; done; return 1; }
