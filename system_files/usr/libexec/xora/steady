@@ -213,12 +213,18 @@ def trial():
             return
         time.sleep(5)
     print("no working screen after", GIVE_UP // 60, "minutes, try", t["starts"])
-    if t["starts"] >= TRIES:
+    if t["starts"] >= TRIES and tries_left() != "0":
+        # The start-up menu couldn't count here, so switch from this side. Never
+        # both: two switches end up back at the version that doesn't work.
+        try:
+            if os.path.exists(ENV):
+                open_boot()
+                gone(ENV)
+        except (OSError, subprocess.CalledProcessError):
+            pass
         v = versions()
-        if len(v) > 1 and v[0]["booted"] and sh("bootc", "rollback")[0] == 0:
-            save(SKIP, {"digest": t["digest"], "version": t["version"]})
-            t["starts"] = TRIES
-            save(TRIAL, t)
+        if len(v) > 1 and v[0]["booted"] and tries_left() is None:
+            sh("bootc", "rollback")
     end()
     sh("systemctl", "reboot")
 
