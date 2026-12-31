@@ -1,0 +1,24 @@
+# Reads how XORA is set up to survive crashes, hangs and heat. Changes nothing.
+name: Resilience look
+on:
+  workflow_dispatch:
+  push:
+    branches: [recipes]
+    paths: ['.github/workflows/resilience.yml', 'tests/checks/resilience.sh']
+permissions:
+  contents: read
+jobs:
+  look:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04-arm, image: arm}
+          - {os: ubuntu-24.04, image: pc}
+    name: ${{ matrix.image }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: sudo podman pull -q ghcr.io/hazemanx/xora-os-${{ matrix.image }}:preview
+      - run: sudo podman run --rm -v $PWD/tests/checks:/c:ro ghcr.io/hazemanx/xora-os-${{ matrix.image }}:preview bash /c/resilience.sh

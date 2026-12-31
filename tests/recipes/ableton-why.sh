@@ -64,21 +64,41 @@ try() { # name song env...
 }
 DR="$(find "$C" -name 'Drums Lesson.als' | head -1)"; SU="$(ls "$(find "$C" -type d -path '*Lessons/Demo Songs' | head -1)"/*Suite*.als | head -1)"
 V=(WINE_D3D_CONFIG=renderer=vulkan); G=("${V[@]}" "WINEDLLOVERRIDES=$CPP")
-if [[ "$(uname -m)" == aarch64 ]]; then
-  export TRY=14; look() { :; }
-  echo "=== web viewer before"; find "$C" -iname '*webview2*' | head; ls "$C/Program Files (x86)/Microsoft" "$C/Program Files/Microsoft" 2>&1 | head
-  cpp; try before "$DR" "${G[@]}"
-  curl -fsSLo /tmp/wv.exe 'https://go.microsoft.com/fwlink/p/?LinkId=2124703'; ls -l /tmp/wv.exe
-  WINEDLLOVERRIDES="$CPP" T=500 w /tmp/wv.exe /silent /install; echo "web viewer setup said $?"
-  find "$C" -iname 'msedgewebview2.exe' -exec ls -l {} \; | cut -c1-200; du -sh "$C/Program Files (x86)/Microsoft" 2>/dev/null
-  try after "$DR" "${G[@]}"; ps -eo args | grep -i webview | grep -v grep | head -3 | cut -c1-120
-  try after-suite "$SU" "${G[@]}"
-  exit 0
-fi
+export TRY=14; look() { :; }
 cpp
-[[ "$(uname -m)" == aarch64 ]] && G+=(FEX_SMCCHECKS=full)
-env "${G[@]}" $W run "$B" 0 > /dev/null 2>&1 & j=$!; sleep 40; xdotool mousemove 661 687 click 1; sleep 150; shot warm; kill $j; sleep 8   # first run: the library
-try good "" "${G[@]}"
-LOOK=1 try drums "$DR" "${G[@]}"
-try suite "$SU" "${G[@]}"
+steps() { # what each thread did, in order, without addresses or times
+  python3 - "$HERE/apps/$B/last-run.log" "$OUT/steps-$1" <<'X'
+import re,sys
+main=[];names=[];files=[]
+for l in open(sys.argv[1],errors="replace"):
+    m=re.match(r"([\d.]+):([0-9a-f]{4}):(\w+):(\w+):(\S+) ?(.*)",l)
+    if not m: continue
+    t,th,lvl,ch,fn,rest=m.groups()
+    if ch=="loaddll" and "Loaded" in rest: files.append(f"{th} load "+re.sub(r'.*L"(.*)" at.*',r"\1",rest).replace("\\\\","\\").split("\\")[-1])
+    elif ch=="threadname": names.append(f"{t} {th} {rest.strip()[:110]}"); files.append(f"{th} name "+re.sub(r"[0-9a-f]{4}","",rest.strip())[-50:])
+    elif ch in("file","ntdll") and "NtCreateFile" in fn: files.append(f"{th} open "+rest[-150:].strip())
+    elif ch=="process" or ch=="thread": files.append(f"{th} {fn} {rest.strip()[:120]}")
+    elif ch=="seh" and "code=" in rest: files.append(f"{th} exception "+re.sub(r".*code=(\S+) .*\((\S+)\+.*",r"\1 \2",rest.strip())[:80])
+    elif ch in("module","winsock","ntoskrnl","rpc","ole") and lvl in("err","fixme","warn"): files.append(f"{th} {lvl} {fn} {rest.strip()[:140]}")
+open(sys.argv[2]+".txt","w").write("\n".join(files)); open(sys.argv[2]+"-names.txt","w").write("\n".join(names)); print(len(files),"steps"); import lzma; lzma.open(sys.argv[2]+".xz","wt").write("\n".join(files))
+X
+}
+ls "$C/windows/Fonts" | head -80 | tr '\n' ' '; echo; fc-match Arial; fc-match "Arial:bold"
+try fontlog "$DR" "${G[@]}" WINEDEBUG=+timestamp,+file,+font,+dwrite,+d2d,+dxgi,+d3d10,+sync,+loaddll,+gdi,+heap+err
+L="$HERE/apps/$B/last-run.log"; ls -l "$L"
+python3 - "$L" "$OUT/font-$(uname -m)" <<'X'
+import sys,re,lzma
+L=[l.rstrip() for l in open(sys.argv[1],errors="replace")]
+hits=[i for i,l in enumerate(L) if "live.banks.mxe64" in l and "Loaded" in l]; i=hits[-1] if hits else max(0,len(L)-60000)
+main=[l[:330] for l in L[i:i+400000] if re.match(r"[\d.]+:0024:",l)]
+lzma.open(sys.argv[2]+".xz","wt").write("\n".join(main[:60000])); print(len(main),"main-thread lines after the last part; font files:")
+for l in L:
+    if ("NtCreateFile" in l or "NtOpenFile" in l) and re.search(r"\.(ttf|otf|ttc|fon)",l,re.I) and ":0024:" in l[:30]: print("  ",re.sub(r'.*name=L"([^"]*)".*',r"\1",l)[:200])
+X
+if [[ "$(uname -m)" == aarch64 ]]; then
+  F="$C/windows/Fonts"; for x in "arial:Liberation Sans" "arialbd:Liberation Sans:bold" "ariali:Liberation Sans:italic" "tahoma:Liberation Sans" "tahomabd:Liberation Sans:bold" "verdana:Liberation Sans" "segoeui:Liberation Sans" "segoeuib:Liberation Sans:bold"; do n="${x%%:*}"; [[ -e "$F/$n.ttf" ]] && echo "have $n"; cp -n "$(fc-match -f '%{file}' "${x#*:}")" "$F/$n.ttf"; done
+  try fonts "$DR" "${G[@]}"
+  try nodwritebold "$DR" "${V[@]}" "WINEDLLOVERRIDES=$CPP;d2d1=d"
+  try fastfp "$DR" "${G[@]}" FEX_X87REDUCEDPRECISION=1 FEX_DISKCACHE=0
+fi
 exit 0

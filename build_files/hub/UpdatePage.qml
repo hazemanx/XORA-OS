@@ -104,4 +104,20 @@ Column {
         Body { width: parent.width; text: page.s.previous ? "Version " + page.s.previous.version + " is still on this computer. Going back keeps your files and apps." : "" }
         XButton { text: "Go Back to the Previous Version"; onClicked: page.act(["rollback"]) }
     }
+    Panel {
+        visible: page.ready && !page.restart && !page.s.running
+        Title { width: parent.width; font.pixelSize: 15; text: page.s.kept ? "Kept: version " + page.s.kept.version : "Keep a version you trust" }
+        Body {
+            width: parent.width
+            text: !page.s.kept ? "Updates normally leave only the last version to go back to. A kept version stays until you say otherwise."
+                : page.s.kept.booted ? "This is the version you're using. It stays on this computer no matter how many updates come after it."
+                : "Still on this computer, ready to go back to. Going back keeps your files and apps."
+        }
+        Row {
+            spacing: 10
+            XButton { visible: !!page.s.kept && !page.s.kept.booted; text: page.s.kept ? "Go Back to " + page.s.kept.version : ""; onClicked: page.act(["use-kept"]) }
+            XButton { visible: !page.s.kept || !page.s.kept.booted; text: "Keep This Version"; onClicked: page.act(["keep"]) }
+            XButton { visible: !!page.s.kept; text: "Stop Keeping It"; onClicked: page.act(["let-go"]) }
+        }
+    }
 }

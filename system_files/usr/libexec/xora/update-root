@@ -26,6 +26,7 @@ case "${1:-}" in
             exit 1
         fi
         rm -f "${BACK}"
+        /usr/libexec/xora/steady arm        # three tries to start, or it goes back by itself
         say apps "Updating your apps"
         if ! flatpak update --system --assumeyes --noninteractive; then
             say failed "The system is updated, but some apps couldn't be. Try again later."
@@ -35,8 +36,20 @@ case "${1:-}" in
     rollback)   # or automatic updates would put the unwanted version straight back
         systemctl disable --now xora-update-auto.timer 2> /dev/null
         bootc rollback || exit 1
+        /usr/libexec/xora/steady disarm
         touch "${BACK}" ;;                  # so the screen can say "go back"
+    keep)       # the running version stays on this computer until another one is kept
+        [[ "$(df --output=size -m /boot | tail -1)" -gt 900 ]] || { echo "There isn't enough room to keep a version." >&2; exit 1; }
+        /usr/libexec/xora/update kept-indexes | while read -r i; do ostree admin pin --unpin "$i"; done
+        ostree admin pin booted ;;
+    let-go)     /usr/libexec/xora/update kept-indexes | while read -r i; do ostree admin pin --unpin "$i"; done ;;
+    use-kept)
+        i="$(/usr/libexec/xora/update kept-indexes | tail -1)"; [[ -n "$i" ]] || exit 1
+        systemctl disable --now xora-update-auto.timer 2> /dev/null
+        ostree admin set-default "$i" || exit 1
+        /usr/libexec/xora/steady disarm
+        touch "${BACK}" ;;
     auto-on)    exec systemctl enable --now xora-update-auto.timer ;;
     auto-off)   exec systemctl disable --now xora-update-auto.timer ;;
-    *)          echo "install, rollback, auto-on or auto-off" >&2; exit 2 ;;
+    *)          echo "install, rollback, keep, let-go, use-kept, auto-on or auto-off" >&2; exit 2 ;;
 esac

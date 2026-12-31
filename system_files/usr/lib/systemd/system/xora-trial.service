@@ -1,0 +1,10 @@
+[Unit]
+Description=First start of a new XORA version: is the screen up?
+After=xora-steady.service
+ConditionPathExists=/var/lib/xora/steady/trial.json
+
+[Service]
+ExecStart=/usr/libexec/xora/steady trial
+
+[Install]
+WantedBy=multi-user.target

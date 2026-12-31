@@ -37,4 +37,28 @@
     <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/xora/update-root</annotate>
     <annotate key="org.freedesktop.policykit.exec.argv1">auto-off</annotate>
   </action>
+  <action id="os.xora.update.keep">
+    <description>Keep this version</description>
+    <message>XORA needs your permission to keep this version</message>
+    <icon_name>system-software-update</icon_name>
+    <defaults><allow_any>auth_admin</allow_any><allow_inactive>auth_admin</allow_inactive><allow_active>yes</allow_active></defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/xora/update-root</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">keep</annotate>
+  </action>
+  <action id="os.xora.update.let-go">
+    <description>Stop keeping a version</description>
+    <message>Enter your password to stop keeping this version of XORA</message>
+    <icon_name>system-software-update</icon_name>
+    <defaults><allow_any>auth_admin</allow_any><allow_inactive>auth_admin</allow_inactive><allow_active>auth_admin</allow_active></defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/xora/update-root</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">let-go</annotate>
+  </action>
+  <action id="os.xora.update.use-kept">
+    <description>Go back to the kept version</description>
+    <message>Enter your password to go back to the version you kept</message>
+    <icon_name>system-software-update</icon_name>
+    <defaults><allow_any>auth_admin</allow_any><allow_inactive>auth_admin</allow_inactive><allow_active>auth_admin</allow_active></defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/xora/update-root</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">use-kept</annotate>
+  </action>
 </policyconfig>

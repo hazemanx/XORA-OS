@@ -6,6 +6,9 @@
                          something new (what the daily timer runs)
   update install         download and install everything found (system + apps)
   update rollback        go back to the previous XORA version at next restart
+  update keep            keep the running version until another one is kept
+  update let-go          stop keeping it
+  update use-kept        start the kept version at next restart
   update auto on|off     automatic updates (on asks for the password)
   update restart         restart the computer
 
@@ -16,6 +19,7 @@ at the next restart; the old one stays, which is what "go back" uses.
 import json, os, subprocess, sys, time
 
 CACHE = os.path.join(os.environ.get("XDG_CACHE_HOME", os.path.expanduser("~/.cache")), "xora", "update.json")
+SKIP = "/var/lib/xora/steady/skip.json"     # an update that didn't start here
 RUN = os.environ.get("XORA_UPDATE_RUN", "/run/xora-update.json")
 HELPER = "/usr/libexec/xora/update-root"
 
@@ -62,6 +66,13 @@ def system():
     return booted, waiting, previous
 
 
+def kept():
+    """Versions held on to, with their place in the list."""
+    rc, out, _ = sh("rpm-ostree", "status", "--json")
+    deps = json.loads(out).get("deployments", []) if rc == 0 else []
+    return [(i, {**deployment(d), "booted": bool(d.get("booted"))}) for i, d in enumerate(deps) if d.get("pinned")]
+
+
 def size_text(n):
     return f"{n / 1e9:.1f} GB" if n >= 1e9 else f"{max(1, round(n / 1e6))} MB" if n else ""
 
@@ -76,6 +87,8 @@ def look_for_system(booted):
     info = json.loads(out)
     if not info.get("Digest") or info["Digest"] == booted["digest"]:
         return None, ""
+    if info["Digest"] == load(SKIP, {}).get("digest"):
+        return None, "The newest version didn't start properly on this computer. XORA will offer the next one."
     labels = info.get("Labels") or {}
     have = set()
     try:
@@ -117,10 +130,12 @@ def status():
     apps = seen.get("apps", [])
     if run.get("phase") == "done" and run.get("finished", 0) > seen.get("checked", 0):
         upd, apps = None, []
+    held = next((d for _, d in kept()), None)
     strip = lambda d: d and {k: d[k] for k in ("version", "timestamp")}
     going_back = bool(waiting) and os.path.exists("/run/xora-going-back")
     return {"current": strip(booted), "waiting": strip(waiting), "goingBack": going_back,
-            "previous": strip(previous), "system": upd, "apps": apps,
+            "previous": strip(previous), "kept": held and {**strip(held), "booted": held["booted"]},
+            "system": upd, "apps": apps,
             "checked": seen.get("checked", 0), "error": seen.get("error", ""),
             "running": run.get("phase") in ("system", "apps", "starting"),
             "phase": run.get("phase", ""), "message": run.get("message", ""), "auto": auto_on()}
@@ -165,6 +180,12 @@ def main(a):
         r = helper("install")
     elif cmd == "rollback":
         r = helper("rollback")
+    elif cmd in ("keep", "let-go", "use-kept"):
+        r = helper(cmd)
+    elif cmd == "kept-indexes":
+        for i, _ in kept():
+            print(i)
+        return 0
     elif cmd == "auto" and len(a) > 1 and a[1] in ("on", "off"):
         r = helper("auto-" + a[1])
     elif cmd == "restart":

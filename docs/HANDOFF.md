@@ -404,6 +404,27 @@ real AirDrop study (OpenDrop) with a lawyer's check.
 - FL Studio export on the rented PC: 429 s and 422 s for the same song.
 - Not tried yet: a real battery, real sleep, real heat, any real computer.
 
+## Steady: freezes, bad updates, a kept version (2026-12-31)
+Code: `/usr/libexec/xora/steady` (its header explains it), `steady-notice`,
+`update-root keep|let-go|use-kept`. Test: `tests/steady/break.sh` ("Steady
+check"), which breaks a throwaway computer; `chips` and `only` pick what runs.
+- **Freeze:** kernel lockups count as a crash after 40 s and restart after 10 s;
+  the chip's watchdog restarts a system that can't answer for 60 s. A frozen
+  screen with a working system underneath isn't covered yet.
+- **Updates get three tries.** Installing one arms a counter the start-up menu
+  itself counts down (`/boot/grub2/custom.cfg` + `xora.env`, needs /boot on ext4,
+  as the installer makes it). Accepted once the screen has been up 40 s. Otherwise
+  the version before starts, stays, turns automatic updates off, tells the user,
+  and that version isn't offered again (`/var/lib/xora/steady/skip.json`).
+- Only one side may switch back: menu and system both doing it lands on the bad
+  version again (found by the test).
+- **Keep This Version:** one pinned version that updates don't push out.
+- PC: all checks pass (run 52993845698): crash back in 32 s, hang in 83 s.
+- Protection starts with the first update installed FROM a version that has this.
+- PC run 103 tested the day before's system: GHCR handed out the old image right
+  after the push. The PC test now waits for the new one and checks what's running.
+- Not tried: Secure Boot with the counter, a real computer, sleep and the watchdog.
+
 ## One translator on ARM (2026-12-30)
 - T's call: the translator FL Studio was proven on (Hangover 12.0-rc3) runs every
   Windows app on ARM. A finished blank box is copied for each new app.
@@ -438,6 +459,16 @@ real AirDrop study (OpenDrop) with a lawyer's check.
     half minute 43 s, now 28 to 32 s. Long export unchanged. 308 MB for FL.
     Tests: `tests/recipes/fl-safe.sh`, `fl-cache.sh`, one line in windows.sh.
   - Later: storage. Ideas: a total limit, oldest first, compress when idle.
+- **Where Ableton splits (2026-12-30 evening).** PC and ARM recordings of the same
+  song (`ableton-why.sh`, plain Wine both) match up to Max's `Lato-Bold.ttf`. PC
+  then measures text and opens arial.ttf. ARM finishes a font lookup ("Bitstream
+  Vera Sans", not found) and the main thread goes into a 100 ms timed wait on a
+  condition variable that nobody signals. Taking out v8, maxclang, jsrepl, sqlite,
+  maxurl, cefaudio, live.guilib, gl2/sketch, max~, patcherdriver one at a time, or
+  adding Arial and friends, changes nothing. Next: which thread signals that
+  address on PC, and what it does on ARM (0x1FF08408 in the ARM run).
+- ARM build 52828911983 (saved translation) failed only on size: 4,711 MB against
+  4,700; no part grew by 1 MB, so look at what the running system wrote.
 - Ableton's Max freeze isn't the missing WebView2 either (installed on ARM with
   its own setup, still freezes).
 - ARM build 52764089351 and the PC test 52772380013 passed with this.

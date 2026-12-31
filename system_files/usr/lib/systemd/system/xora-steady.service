@@ -1,0 +1,14 @@
+[Unit]
+Description=Notice when XORA stopped suddenly
+RequiresMountsFor=/var/lib/xora
+After=local-fs.target
+Before=display-manager.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/libexec/xora/steady begin
+ExecStop=/usr/libexec/xora/steady end
+
+[Install]
+WantedBy=multi-user.target
