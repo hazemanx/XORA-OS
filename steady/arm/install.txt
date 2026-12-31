@@ -1,0 +1,58 @@
+Installing image: docker://ghcr.io/hazemanx/xora-os-arm:preview
+Digest: sha256:7a774201c054c06083ad73547a85b2dc9e014c0dab56ba0fe9ddca9b71c50d21
+Wiping /dev/loop0
+Wiping device /dev/loop0
+Block setup: direct
+       Size: 25769803776
+     Serial: <unknown>
+      Model: <unknown>
+ Partitions: UUID
+Checking that no-one is using this disk right now ... OK
+
+Disk /dev/loop0: 24 GiB, 25769803776 bytes, 50331648 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+>>> Script header accepted.
+>>> Script header accepted.
+>>> Created a new GPT disklabel (GUID: A313876C-591C-4348-A043-316FE7BCA095).
+/dev/loop0p1: Created a new partition 1 of type 'EFI System' and of size 512 MiB.
+/dev/loop0p2: Created a new partition 2 of type 'Linux root (ARM-64)' and of size 23.5 GiB.
+/dev/loop0p3: Done.
+
+New situation:
+Disklabel type: gpt
+Disk identifier: A313876C-591C-4348-A043-316FE7BCA095
+
+Device         Start      End  Sectors  Size Type
+/dev/loop0p1    2048  1050623  1048576  512M EFI System
+/dev/loop0p2 1050624 50329599 49278976 23.5G Linux root (ARM-64)
+
+The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Syncing disks.
+Creating root filesystem (btrfs) on device /dev/loop0p2 (size=25.2 GB)
+> mkfs.btrfs -U 572de430-3682-4a2f-9403-3018d0ee6b10 -L root /dev/loop0p2
+Creating ESP filesystem
+> mkfs.fat /dev/loop0p1 -n EFI-SYSTEM
+Initializing ostree layout
+layers already present: 0; layers needed: 128 (2.7 GB)
+Deploying container image...done (31 seconds)
+Injected: etc/tmpfiles.d/bootc-root-ssh.conf
+Bootloader: grub
+Installing bootloader via bootupd
+Added 01_users.cfg
+Added 10_blscfg.cfg
+Added 14_menu_show_once.cfg
+Added 30_uefi-firmware.cfg
+Added 41_custom.cfg
+Installed: grub.cfg
+Installed: bootuuid.cfg
+Installed: "EFI/fedora/grub.cfg"
+Installed: "EFI/fedora/bootuuid.cfg"
+Trimming root
+.: 17.1 GiB (18413277184 bytes) trimmed
+Finalizing filesystem root
+Unmounting filesystems
+Installation complete!
