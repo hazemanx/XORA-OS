@@ -1,31 +1,31 @@
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'journalctl --user -b --no-pager | grep -iE '\''xora-hub|qrc:'\'' | tail -30'
-Dec 31 17:24:46 fedora xora-hub[22750]: MESA: error: vdrm_device_connect failed
-Dec 31 17:24:46 fedora xora-hub[22750]: radv/amdgpu: failed to initialize device.
-Dec 31 17:24:46 fedora xora-hub[22750]: MESA: error: ZINK: failed to choose pdev
-Dec 31 17:24:46 fedora xora-hub[22750]: MESA-EGL: warning: egl: failed to create dri2 screen
-Dec 31 17:27:02 fedora systemd[3432]: Started run-p23708-i26263.service - [systemd-run] /usr/libexec/xora/xora-hub backups.
-Dec 31 17:27:02 fedora xora-hub[23739]: MESA-EGL: warning: failed to get driver name for fd -1
-Dec 31 17:27:02 fedora xora-hub[23739]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
-Dec 31 17:27:02 fedora xora-hub[23739]: MESA-EGL: warning: failed to get driver name for fd -1
-Dec 31 17:27:02 fedora xora-hub[23739]: MESA: info: could not get caps: Function not implemented
-Dec 31 17:27:02 fedora xora-hub[23739]: MESA: error: vdrm_device_connect failed
-Dec 31 17:27:02 fedora xora-hub[23739]: radv/amdgpu: failed to initialize device.
-Dec 31 17:27:02 fedora xora-hub[23739]: MESA: info: could not get caps: Function not implemented
-Dec 31 17:27:02 fedora xora-hub[23739]: MESA: info: could not get caps: Function not implemented
-Dec 31 17:27:02 fedora xora-hub[23739]: MESA: error: vdrm_device_connect failed
-Dec 31 17:27:02 fedora xora-hub[23739]: radv/amdgpu: failed to initialize device.
-Dec 31 17:27:02 fedora xora-hub[23739]: MESA: error: ZINK: failed to choose pdev
-Dec 31 17:27:02 fedora xora-hub[23739]: MESA-EGL: warning: egl: failed to create dri2 screen
-Dec 31 17:28:35 fedora systemd[3432]: Started run-p24748-i26540.service - [systemd-run] /usr/libexec/xora/xora-hub phone.
-Dec 31 17:28:36 fedora xora-hub[24779]: MESA-EGL: warning: failed to get driver name for fd -1
-Dec 31 17:28:36 fedora xora-hub[24779]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
-Dec 31 17:28:36 fedora xora-hub[24779]: MESA-EGL: warning: failed to get driver name for fd -1
-Dec 31 17:28:36 fedora xora-hub[24779]: MESA: info: could not get caps: Function not implemented
-Dec 31 17:28:36 fedora xora-hub[24779]: MESA: error: vdrm_device_connect failed
-Dec 31 17:28:36 fedora xora-hub[24779]: radv/amdgpu: failed to initialize device.
-Dec 31 17:28:36 fedora xora-hub[24779]: MESA: info: could not get caps: Function not implemented
-Dec 31 17:28:36 fedora xora-hub[24779]: MESA: info: could not get caps: Function not implemented
-Dec 31 17:28:36 fedora xora-hub[24779]: MESA: error: vdrm_device_connect failed
-Dec 31 17:28:36 fedora xora-hub[24779]: radv/amdgpu: failed to initialize device.
-Dec 31 17:28:36 fedora xora-hub[24779]: MESA: error: ZINK: failed to choose pdev
-Dec 31 17:28:36 fedora xora-hub[24779]: MESA-EGL: warning: egl: failed to create dri2 screen
+Dec 31 19:16:17 ip-10-0-2-15.ec2.internal xora-hub[22922]: MESA: error: vdrm_device_connect failed
+Dec 31 19:16:17 ip-10-0-2-15.ec2.internal xora-hub[22922]: radv/amdgpu: failed to initialize device.
+Dec 31 19:16:17 ip-10-0-2-15.ec2.internal xora-hub[22922]: MESA: error: ZINK: failed to choose pdev
+Dec 31 19:16:17 ip-10-0-2-15.ec2.internal xora-hub[22922]: MESA-EGL: warning: egl: failed to create dri2 screen
+Dec 31 19:18:31 ip-10-0-2-15.ec2.internal systemd[3435]: Started run-p23863-i18577.service - [systemd-run] /usr/libexec/xora/xora-hub backups.
+Dec 31 19:18:32 ip-10-0-2-15.ec2.internal xora-hub[23894]: MESA-EGL: warning: failed to get driver name for fd -1
+Dec 31 19:18:32 ip-10-0-2-15.ec2.internal xora-hub[23894]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+Dec 31 19:18:32 ip-10-0-2-15.ec2.internal xora-hub[23894]: MESA-EGL: warning: failed to get driver name for fd -1
+Dec 31 19:18:32 ip-10-0-2-15.ec2.internal xora-hub[23894]: MESA: info: could not get caps: Function not implemented
+Dec 31 19:18:32 ip-10-0-2-15.ec2.internal xora-hub[23894]: MESA: error: vdrm_device_connect failed
+Dec 31 19:18:32 ip-10-0-2-15.ec2.internal xora-hub[23894]: radv/amdgpu: failed to initialize device.
+Dec 31 19:18:32 ip-10-0-2-15.ec2.internal xora-hub[23894]: MESA: info: could not get caps: Function not implemented
+Dec 31 19:18:32 ip-10-0-2-15.ec2.internal xora-hub[23894]: MESA: info: could not get caps: Function not implemented
+Dec 31 19:18:32 ip-10-0-2-15.ec2.internal xora-hub[23894]: MESA: error: vdrm_device_connect failed
+Dec 31 19:18:32 ip-10-0-2-15.ec2.internal xora-hub[23894]: radv/amdgpu: failed to initialize device.
+Dec 31 19:18:32 ip-10-0-2-15.ec2.internal xora-hub[23894]: MESA: error: ZINK: failed to choose pdev
+Dec 31 19:18:32 ip-10-0-2-15.ec2.internal xora-hub[23894]: MESA-EGL: warning: egl: failed to create dri2 screen
+Dec 31 19:20:00 ip-10-0-2-15.ec2.internal systemd[3435]: Started run-p24906-i26463.service - [systemd-run] /usr/libexec/xora/xora-hub phone.
+Dec 31 19:20:00 ip-10-0-2-15.ec2.internal xora-hub[24937]: MESA-EGL: warning: failed to get driver name for fd -1
+Dec 31 19:20:00 ip-10-0-2-15.ec2.internal xora-hub[24937]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+Dec 31 19:20:00 ip-10-0-2-15.ec2.internal xora-hub[24937]: MESA-EGL: warning: failed to get driver name for fd -1
+Dec 31 19:20:00 ip-10-0-2-15.ec2.internal xora-hub[24937]: MESA: info: could not get caps: Function not implemented
+Dec 31 19:20:00 ip-10-0-2-15.ec2.internal xora-hub[24937]: MESA: error: vdrm_device_connect failed
+Dec 31 19:20:00 ip-10-0-2-15.ec2.internal xora-hub[24937]: radv/amdgpu: failed to initialize device.
+Dec 31 19:20:00 ip-10-0-2-15.ec2.internal xora-hub[24937]: MESA: info: could not get caps: Function not implemented
+Dec 31 19:20:00 ip-10-0-2-15.ec2.internal xora-hub[24937]: MESA: info: could not get caps: Function not implemented
+Dec 31 19:20:00 ip-10-0-2-15.ec2.internal xora-hub[24937]: MESA: error: vdrm_device_connect failed
+Dec 31 19:20:00 ip-10-0-2-15.ec2.internal xora-hub[24937]: radv/amdgpu: failed to initialize device.
+Dec 31 19:20:00 ip-10-0-2-15.ec2.internal xora-hub[24937]: MESA: error: ZINK: failed to choose pdev
+Dec 31 19:20:00 ip-10-0-2-15.ec2.internal xora-hub[24937]: MESA-EGL: warning: egl: failed to create dri2 screen

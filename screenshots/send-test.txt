@@ -32,36 +32,36 @@ stream,aac
 menu entries: 26
 == docpdf letter.docx
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --wait --collect --working-directory=$HOME/Send-docs /usr/libexec/xora/convert-as docpdf save letter.docx'
-Running as unit: run-p6819-i13981.service; invocation ID: 8e4a17f838a445168b49dbcada058752
+Running as unit: run-p6829-i9785.service; invocation ID: c317550f08754b06a5adad7b8e65a462
           Finished with result: success
 Main processes terminated with: code=exited, status=0/SUCCESS
-               Service runtime: 7.569s
-             CPU time consumed: 744ms
-                   Memory peak: 343.2M (swap: 0B)
+               Service runtime: 4.353s
+             CPU time consumed: 296ms
+                   Memory peak: 343.8M (swap: 0B)
 == docpdf sales.xlsx
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --wait --collect --working-directory=$HOME/Send-docs /usr/libexec/xora/convert-as docpdf save sales.xlsx'
-Running as unit: run-p6943-i14004.service; invocation ID: 19adfd19ce0c414ab07c795a0d86f999
+Running as unit: run-p6953-i1740.service; invocation ID: 875918fb94d042a68c786a7f5a647684
           Finished with result: success
 Main processes terminated with: code=exited, status=0/SUCCESS
-               Service runtime: 1.045s
-             CPU time consumed: 165ms
+               Service runtime: 660ms
+             CPU time consumed: 112ms
                    Memory peak: 4.5M (swap: 0B)
 == docpdf deck.pptx
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --wait --collect --working-directory=$HOME/Send-docs /usr/libexec/xora/convert-as docpdf save deck.pptx'
-Running as unit: run-p7047-i5749.service
+Running as unit: run-p7057-i1756.service; invocation ID: e2e149c417814e189397a663e1249230
           Finished with result: success
 Main processes terminated with: code=exited, status=0/SUCCESS
-               Service runtime: 1.150s
-             CPU time consumed: 150ms
-                   Memory peak: 4.6M (swap: 0B)
+               Service runtime: 732ms
+             CPU time consumed: 108ms
+                   Memory peak: 4.1M (swap: 0B)
 == pdfpng deck.pdf
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --wait --collect --working-directory=$HOME/Send-docs /usr/libexec/xora/convert-as pdfpng save deck.pdf'
-Running as unit: run-p7152-i1829.service; invocation ID: 55310977682746c0af718db5afd4740a
+Running as unit: run-p7162-i9850.service; invocation ID: d72565999ff9460883bb53631a2d5db5
           Finished with result: success
 Main processes terminated with: code=exited, status=0/SUCCESS
-               Service runtime: 648ms
-             CPU time consumed: 483ms
-                   Memory peak: 24.3M (swap: 0B)
+               Service runtime: 421ms
+             CPU time consumed: 321ms
+                   Memory peak: 23.1M (swap: 0B)
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'cd ~/Send-docs && for f in letter sales deck; do echo "$f: $(pdftotext $f.pdf - | tr '\''\n'\'' '\'' '\'')"; done; echo pictures: $(ls '\''deck Pages'\'' | wc -l); du -sh ~/.cache/xora/office'
 letter: XORA test letter Hello from XORA. Accents: café, naïve, São Paulo. Item Hoodie Water  Price $60 $2  Second page here.  
 sales: Month Jan Feb Mar Total  Units  120 180 240 540  Units  300 250 200 150  U  100 50 0  Jan  Feb  Mar  Units  Mar  
