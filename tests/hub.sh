@@ -30,4 +30,15 @@ d.update(boot_seconds=12.0, launch={"Files": 0.62, "Text Edit": 1.24}, memory_gb
 PY
 page speed "Speed Test"; shot 5-speed
 for p in windows:Windows nearby:Nearby backups:Backups; do page "${p%:*}" "${p#*:}"; done
+# Software Update with pretend answers: nothing kept, this version kept, an older one kept.
+sed -n '/^def status/,/^def /p' /usr/libexec/xora/update | head -40
+cat > /usr/libexec/xora/update <<'PY'
+#!/usr/bin/python3
+import json, os
+v = lambda n: {"version": n, "digest": "x" + n, "built": ""}
+kept = {"none": None, "this": {**v("44.2"), "booted": True}, "older": {**v("44.1"), "booted": False}}[open("/tmp/kept").read().strip()]
+print(json.dumps({"current": v("44.2"), "previous": v("44.1"), "waiting": None, "system": None, "apps": [], "running": False,
+                  "auto": False, "error": "", "checked": 0, "goingBack": False, "kept": kept}))
+PY
+for k in none this older; do echo $k > /tmp/kept; page update "Software Update"; shot "6-update-$k" 820x760; done
 pkill -x xora-hub; cat hub/errors.txt; ! grep -vE "propagateSizeHints|XDG|dbus|portal|^$" hub/errors.txt | grep -q "qrc:"
