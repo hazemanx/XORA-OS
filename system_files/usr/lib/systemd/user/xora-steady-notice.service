@@ -1,0 +1,12 @@
+[Unit]
+Description=Say so if XORA stopped suddenly or went back a version
+After=plasma-plasmashell.service
+ConditionPathExists=/run/xora-last.json
+
+[Service]
+Type=oneshot
+ExecStartPre=/usr/bin/sleep 5
+ExecStart=/usr/libexec/xora/steady-notice
+
+[Install]
+WantedBy=graphical-session.target

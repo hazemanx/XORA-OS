@@ -57,3 +57,7 @@ systemctl disable xora-update-auto.timer 2>/dev/null || true
 # Once a day: look for updates and say so. Hourly: is the backup drive here?
 # Both finish in seconds and leave nothing running.
 systemctl --global enable xora-update-check.timer xora-backup.timer
+# After a freeze or a bad update (see /usr/libexec/xora/steady): a moment at
+# start-up and shutdown, nothing in between.
+systemctl enable xora-steady.service xora-trial.service
+systemctl --global enable xora-steady-notice.service

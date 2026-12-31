@@ -1,12 +1,15 @@
 # Installs a XORA image on a throwaway disk and starts it. Sourced.
 #   start_disk IMAGE   then vm CMD, shot NAME, mon CMD, wait_up, wait_down
 A=$(uname -m); mkdir -p "$OUT" test; [[ -f test/key ]] || ssh-keygen -q -t ed25519 -N "" -f test/key
-make_disk() {
-  truncate -s 24G disk.raw
-  sudo podman run --rm --privileged --pid=host --security-opt label=type:unconfined_t -v /dev:/dev -v /var/lib/containers:/var/lib/containers -v "$PWD:/out" "$1" \
-    bootc install to-disk --via-loopback --filesystem btrfs --wipe --generic-image ${REF:+--target-imgref "$REF"} --skip-fetch-check --root-ssh-authorized-keys /out/test/key.pub \
-    --karg systemd.wants=sshd.service --karg systemd.mask=xora-first-boot-apps.timer --karg console=tty0 --karg "console=$([[ $A == aarch64 ]] && echo ttyAMA0 || echo ttyS0)" /out/disk.raw > "$OUT/install.txt" 2>&1 || { tail -30 "$OUT/install.txt"; exit 1; }
-  sudo chown "$(id -u)" disk.raw
+make_disk() {   # laid out like the installer does it: start-up files on their own small partition
+  local L; truncate -s 30G disk.raw; sudo apt-get install -yq gdisk btrfs-progs dosfstools > /dev/null
+  sgdisk -n1:0:+600M -t1:ef00 -n2:0:+2G -t2:8300 -n3:0:0 -t3:8305 disk.raw > /dev/null; L="$(sudo losetup -Pf --show disk.raw)"; sleep 2
+  sudo mkfs.vfat -F32 "${L}p1" > /dev/null; sudo mkfs.ext4 -q "${L}p2"; sudo mkfs.btrfs -q -f "${L}p3"
+  sudo mkdir -p /mnt/x; sudo mount -o compress=zstd:1 "${L}p3" /mnt/x; sudo mkdir /mnt/x/boot; sudo mount "${L}p2" /mnt/x/boot; sudo mkdir /mnt/x/boot/efi; sudo mount "${L}p1" /mnt/x/boot/efi
+  sudo podman run --rm --privileged --pid=host --security-opt label=type:unconfined_t -v /dev:/dev -v /var/lib/containers:/var/lib/containers -v "$PWD:/out" -v /mnt/x:/target "$1" \
+    bootc install to-filesystem --generic-image ${REF:+--target-imgref "$REF"} --skip-fetch-check --root-ssh-authorized-keys /out/test/key.pub \
+    --karg systemd.wants=sshd.service --karg systemd.mask=xora-first-boot-apps.timer --karg console=tty0 --karg "console=$([[ $A == aarch64 ]] && echo ttyAMA0 || echo ttyS0)" /target > "$OUT/install.txt" 2>&1; local ok=$?
+  sudo umount -R /mnt/x; sudo losetup -d "$L"; sudo chown "$(id -u)" disk.raw; [[ $ok == 0 ]] || { tail -30 "$OUT/install.txt"; exit 1; }
 }
 power_on() {
   local fw; sudo chmod 666 /dev/kvm 2> /dev/null

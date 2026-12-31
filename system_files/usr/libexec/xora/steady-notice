@@ -1,0 +1,24 @@
+#!/usr/bin/python3
+"""After signing in: one plain notice if the computer stopped suddenly or went
+back to an older version. Then it's gone; nothing stays running."""
+import json, os, subprocess
+NOTE, SEEN = "/run/xora-last.json", os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "xora-last-seen")
+try:
+    with open(NOTE) as f:
+        n = json.load(f)
+except (OSError, ValueError):
+    raise SystemExit
+if os.path.exists(SEEN):
+    raise SystemExit
+open(SEEN, "w").close()
+title, text = {
+    "went-back": ("XORA went back to the version that works",
+                  f"Version {n.get('version', '')} didn't start properly, so this is version {n.get('now', '')} again. "
+                  "Your files are as you left them. Automatic updates are off for now."),
+    "froze": ("XORA restarted after a freeze", "The computer stopped answering, so it restarted by itself. "
+              "Anything you hadn't saved may be missing."),
+    "sudden": ("XORA didn't shut down properly last time", "It lost power or was switched off while running. "
+               "Anything you hadn't saved may be missing."),
+}.get(n.get("what"), (None, None))
+if title:
+    subprocess.run(["notify-send", "--app-name=XORA", "--icon=dialog-information", "--urgency=critical", title, text])

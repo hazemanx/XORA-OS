@@ -1,0 +1,230 @@
+#!/usr/bin/python3
+"""Keeps XORA going after a freeze or a bad update. Runs as root, for a moment
+at start-up and shutdown; nothing stays running.
+
+  steady begin    at start-up: did the computer stop suddenly last time?
+  steady end      at shutdown: this one was on purpose
+  steady arm      an update was just installed: it gets three tries to start
+  steady trial    the first start of an update: is the screen really up?
+  steady disarm   the user chose a version: no trial
+
+An update that doesn't get as far as a working screen in three tries is left
+behind: XORA starts the version before it again, and says so. The tries are
+counted by the start-up menu itself (/boot/grub2/custom.cfg), so this works
+even if the new version can't start at all.
+"""
+import ctypes, glob, json, os, subprocess, sys, time
+
+VAR, RUN = "/var/lib/xora/steady", "/run/xora-last.json"
+RUNNING, TRIAL, SKIP, HISTORY = (os.path.join(VAR, n) for n in ("running", "trial.json", "skip.json", "history.json"))
+GRUB = "/boot/grub2"
+ENV, CUSTOM = os.path.join(GRUB, "xora.env"), os.path.join(GRUB, "custom.cfg")
+TRIES, STEADY_FOR, GIVE_UP = 3, 40, int(os.environ.get("XORA_GIVE_UP", 15 * 60))
+MENU = """# XORA: a new version gets three tries to start, then the one before it does.
+# Written by /usr/libexec/xora/steady.
+if [ -f $prefix/xora.env ]; then
+  load_env -f $prefix/xora.env xora_tries
+  if [ "${xora_tries}" = "3" ]; then
+    set xora_tries=2
+    save_env -f $prefix/xora.env xora_tries
+  elif [ "${xora_tries}" = "2" ]; then
+    set xora_tries=1
+    save_env -f $prefix/xora.env xora_tries
+  elif [ "${xora_tries}" = "1" ]; then
+    set xora_tries=0
+    save_env -f $prefix/xora.env xora_tries
+  elif [ "${xora_tries}" = "0" ]; then
+    set default=1
+  fi
+fi
+"""
+
+
+def sh(*cmd):
+    p = subprocess.run(cmd, capture_output=True, text=True)
+    return p.returncode, p.stdout
+
+
+def load(path, default=None):
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+
+def save(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path + ".new", "w") as f:
+        json.dump(data, f)
+        f.flush()
+        os.fsync(f.fileno())
+    os.chmod(path + ".new", 0o644)
+    os.replace(path + ".new", path)
+
+
+def gone(*paths):
+    for p in paths:
+        try:
+            os.unlink(p)
+        except OSError:
+            pass
+
+
+def tell(what, **more):
+    """For the notice after signing in, and the record of what happened."""
+    note = {"what": what, "at": int(time.time()), **more}
+    save(HISTORY, (load(HISTORY, []) + [note])[-50:])
+    save(RUN, note)
+
+
+def open_boot():
+    """/boot is read-only for everyone; open it for this process alone."""
+    os.listdir(GRUB)                            # it's mounted on first use
+    if os.access(GRUB, os.W_OK):
+        return
+    libc = ctypes.CDLL(None, use_errno=True)
+    if libc.unshare(0x00020000) != 0:           # our own view of the mounts
+        raise OSError(ctypes.get_errno(), "unshare")
+    subprocess.run(["mount", "--make-rprivate", "/"], check=True)
+    if subprocess.run(["mount", "-o", "remount,rw,bind", "/boot"]).returncode or not os.access(GRUB, os.W_OK):
+        subprocess.run(["mount", "-o", "remount,rw", "/boot"], check=True)
+
+
+def versions():
+    """What's installed, first the one that starts by default."""
+    rc, out = sh("rpm-ostree", "status", "--json")
+    deps = json.loads(out).get("deployments", []) if rc == 0 else []
+    return [{"digest": d.get("container-image-reference-digest", ""), "version": d.get("version") or "",
+             "booted": bool(d.get("booted")), "staged": bool(d.get("staged"))} for d in deps]
+
+
+def tries_left():
+    rc, out = sh("grub2-editenv", ENV, "list")
+    for line in out.splitlines() if rc == 0 else []:
+        if line.startswith("xora_tries="):
+            return line.split("=", 1)[1].strip()
+    return None
+
+
+def disarm():
+    gone(TRIAL)
+    try:
+        if os.path.exists(ENV):
+            open_boot()
+            gone(ENV)
+    except (OSError, subprocess.CalledProcessError) as e:
+        print("couldn't clear the start-up counter:", e, file=sys.stderr)
+
+
+def arm():
+    v = versions()
+    if not v or v[0]["booted"] or not any(d["booted"] for d in v):
+        return
+    save(TRIAL, {"digest": v[0]["digest"], "version": v[0]["version"], "starts": 0,
+                 "from": next(d["version"] for d in v if d["booted"])})
+    try:
+        open_boot()
+        with open(CUSTOM + ".new", "w") as f:
+            f.write(MENU)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(CUSTOM + ".new", CUSTOM)
+        gone(ENV)
+        for a in (("create",), ("set", f"xora_tries={TRIES}")):
+            subprocess.run(["grub2-editenv", ENV, *a], check=True)
+        fd = os.open(GRUB, os.O_RDONLY)
+        os.fsync(fd)
+        os.close(fd)
+    except (OSError, subprocess.CalledProcessError) as e:
+        print("no counting in the start-up menu:", e, file=sys.stderr)      # the trial itself still works
+
+
+def went_back(t):
+    """Running the older version because the new one didn't start: make it stay."""
+    save(SKIP, {"digest": t["digest"], "version": t["version"]})
+    sh("systemctl", "disable", "--now", "xora-update-auto.timer")
+    v = versions()
+    if v and not v[0]["booted"] and sh("bootc", "rollback")[0] != 0:
+        return                                  # the menu keeps choosing this one; try again next start
+    disarm()
+    tell("went-back", version=t["version"], now=t["from"])
+
+
+def begin():
+    os.makedirs(VAR, exist_ok=True)
+    sudden = os.path.exists(RUNNING)
+    save(RUNNING, {"since": int(time.time())})
+    froze = bool(glob.glob("/sys/fs/pstore/dmesg-*") or
+                 [d for d in glob.glob("/var/lib/systemd/pstore/*") if os.path.getmtime(d) > time.time() - 600])
+    t = load(TRIAL)
+    if t:
+        v = versions()
+        now = next((d for d in v if d["booted"]), None)
+        if now and now["digest"] == t["digest"]:
+            t["starts"] += 1
+            save(TRIAL, t)
+            return                              # xora-trial.service takes it from here
+        if tries_left() == "0" or t["starts"] >= TRIES:
+            went_back(t)
+            return
+        if v and v[0]["booted"]:                # the update never made it in
+            disarm()
+    if sudden:
+        tell("froze" if froze else "sudden")
+
+
+def end():
+    gone(RUNNING)
+
+
+def screen():
+    """The programs that draw the screen, or nothing if one is missing."""
+    if sh("systemctl", "is-active", "graphical.target")[0] != 0:
+        return None
+    found = {}
+    for p in glob.glob("/proc/[0-9]*"):
+        try:
+            with open(p + "/comm") as f:
+                name = f.read().strip()
+            uid = os.stat(p).st_uid
+        except OSError:
+            continue
+        if name in ("kwin_wayland", "plasmashell"):
+            found.setdefault(name, set()).add((os.path.basename(p), uid))
+    if "kwin_wayland" not in found:
+        return None
+    return found
+
+
+def trial():
+    t = load(TRIAL)
+    if not t:
+        return
+    start, since, last = time.monotonic(), None, None
+    while time.monotonic() - start < GIVE_UP:
+        now = screen()
+        if now is None or now != last:          # not there yet, or one of them just restarted
+            since, last = (time.monotonic() if now else None), now
+        elif time.monotonic() - since >= STEADY_FOR:
+            disarm()
+            gone(SKIP)
+            print("version", t["version"], "is up")
+            return
+        time.sleep(5)
+    print("no working screen after", GIVE_UP // 60, "minutes, try", t["starts"])
+    if t["starts"] >= TRIES:
+        v = versions()
+        if len(v) > 1 and v[0]["booted"] and sh("bootc", "rollback")[0] == 0:
+            save(SKIP, {"digest": t["digest"], "version": t["version"]})
+            t["starts"] = TRIES
+            save(TRIAL, t)
+    end()
+    sh("systemctl", "reboot")
+
+
+if __name__ == "__main__":
+    what = {"begin": begin, "end": end, "arm": arm, "trial": trial, "disarm": disarm}
+    if len(sys.argv) != 2 or sys.argv[1] not in what:
+        sys.exit(__doc__)
+    what[sys.argv[1]]()
