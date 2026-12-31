@@ -1,60 +1,34 @@
-Installing image: docker://ghcr.io/hazemanx/xora-os-pc:preview
-Digest: sha256:a590ce140859ac74d452e06c6ff3e7e1589b19b84c154aa5fa5825357f48c535
-Wiping /dev/loop2
-Wiping device /dev/loop2
-Block setup: direct
-       Size: 25769803776
-     Serial: <unknown>
-      Model: <unknown>
- Partitions: UUID
-Checking that no-one is using this disk right now ... OK
-
-Disk /dev/loop2: 24 GiB, 25769803776 bytes, 50331648 sectors
-Units: sectors of 1 * 512 = 512 bytes
-Sector size (logical/physical): 512 bytes / 512 bytes
-I/O size (minimum/optimal): 512 bytes / 512 bytes
-
->>> Script header accepted.
->>> Script header accepted.
->>> Created a new GPT disklabel (GUID: B41A59DD-CC55-471E-9FF4-4B01049E4C62).
-/dev/loop2p1: Created a new partition 1 of type 'BIOS boot' and of size 1 MiB.
-/dev/loop2p2: Created a new partition 2 of type 'EFI System' and of size 512 MiB.
-/dev/loop2p3: Created a new partition 3 of type 'Linux root (x86-64)' and of size 23.5 GiB.
-/dev/loop2p4: Done.
-
-New situation:
-Disklabel type: gpt
-Disk identifier: B41A59DD-CC55-471E-9FF4-4B01049E4C62
-
-Device         Start      End  Sectors  Size Type
-/dev/loop2p1    2048     4095     2048    1M BIOS boot
-/dev/loop2p2    4096  1052671  1048576  512M EFI System
-/dev/loop2p3 1052672 50329599 49276928 23.5G Linux root (x86-64)
-
-The partition table has been altered.
-Calling ioctl() to re-read partition table.
-Syncing disks.
-Creating root filesystem (btrfs) on device /dev/loop2p3 (size=25.2 GB)
-> mkfs.btrfs -U c5ce0450-2f13-429c-a5df-565d96bb0807 -L root /dev/loop2p3
-Creating ESP filesystem
-> mkfs.fat /dev/loop2p2 -n EFI-SYSTEM
+Installing image: docker://ghcr.io/hazemanx/xora-steady:preview
+Digest: sha256:81af9faef422fc029c7c21d4fd71909f1e55bf837c534034cf9058010e35cd69
 Initializing ostree layout
-layers already present: 0; layers needed: 128 (3.7 GB)
-Deploying container image...done (23 seconds)
+layers already present: 0; layers needed: 133 (8.0 GB)
+Deploying container image...done (43 seconds)
 Injected: etc/tmpfiles.d/bootc-root-ssh.conf
 Bootloader: grub
 Installing bootloader via bootupd
-Added 01_users.cfg
-Added 10_blscfg.cfg
-Added 14_menu_show_once.cfg
-Added 30_uefi-firmware.cfg
-Added 41_custom.cfg
-Installed: grub.cfg
-Installed: bootuuid.cfg
-Installed: "EFI/fedora/grub.cfg"
-Installed: "EFI/fedora/bootuuid.cfg"
-Trimming root
-.: 15.6 GiB (16755912704 bytes) trimmed
-Finalizing filesystem root
-Unmounting filesystems
-Installation complete!
+Installing for i386-pc platform.
+/usr/sbin/grub2-install: warning: ../grub-core/partmap/gpt.c:gpt_partition_map_embed:194:this GPT partition label contains no BIOS Boot Partition; embedding won't be possible.
+/usr/sbin/grub2-install: warning: Embedding is not possible.  GRUB can only be installed in this setup by using blocklists.  However, blocklists are UNRELIABLE and their use is discouraged..
+/usr/sbin/grub2-install: error: will not proceed with blocklists.
+error: boot data installation failed: installing component BIOS to device /dev/loop0: installing GRUB on /dev/loop0: Failed to run "/usr/sbin/grub2-install" "--target" "i386-pc" "--boot-directory" "/boot" "--modules" "mdraid1x part_gpt" "/dev/loop0"
+error: Installing to filesystem: Installing bootloader: Failed to run command: Command {
+    program: "bootupctl",
+    args: [
+        "bootupctl",
+        "backend",
+        "install",
+        "--write-uuid",
+        "--filesystem",
+        "/sysroot",
+        "/",
+    ],
+    env: CommandEnv {
+        clear: true,
+        vars: {
+            "PATH": Some(
+                "/bin:/usr/bin:/sbin:/usr/sbin:/usr/local/bin:/usr/local/sbin",
+            ),
+        },
+    },
+    create_pidfd: false,
+}
