@@ -56,9 +56,9 @@ say xora-test-1; wait_new_boot "$B" $((40 * SLOW)) && ok "the sign-in password o
 vm systemd-analyze
 echo "== 4. Password changed in Settings, caught at the sign-in screen"
 U="$(vm 'id -nu 1000')"; vm "usermod -p '$(openssl passwd -6 changed-one-2)' $U"; state
-vm "ls -Z $H; getenforce"; sleep $((20 * SLOW)); shot 4-sign-in; say changed-one-2; sleep $((25 * SLOW)); shot 4-signed-in
+vm 'ls -Z '$H'; getenforce; systemctl show plasmalogin -p NoNewPrivileges,ProtectSystem,ProtectHome,PrivateDevices,PrivateTmp,RestrictSUIDSGID,ReadOnlyPaths,DevicePolicy; for p in $(pgrep -f plasmalogin); do echo "$(tr "\0" " " < /proc/$p/cmdline | cut -c1-90) $(cat /proc/$p/attr/current | tr -d "\0") $(grep NoNewPrivs /proc/$p/status) uid $(awk "/^Uid/{print \$2,\$3}" /proc/$p/status)"; done; semodule -DB'; T4="$(vm date +%T)"; sleep $((20 * SLOW)); shot 4-sign-in; say changed-one-2; sleep $((25 * SLOW)); shot 4-signed-in
 state | grep -q '"behind": \[\]' && ok "the drive caught up at sign-in" || bad "the drive didn't catch up"
-vm 'loginctl list-sessions --no-legend; journalctl -b --no-pager | grep -iE "avc.*denied|drive-lock|xora-drive|pam_exec" | grep -v bootupctl | tail -30'
+vm 'loginctl list-sessions --no-legend; journalctl -b --no-pager | grep -iE "avc.*denied|SELINUX_ERR|drive-lock|xora-drive|pam_exec|plasmalogin.*pam" | grep -vE "bootupctl|rlimitinh|siginh|noatsecure" | tail -60; semodule -B'
 vm "su - $U -c 'true'; printf 'In-Terminal-77\\nIn-Terminal-77\\n' | runcon -t passwd_t passwd --stdin $U"; vm "printf %s In-Terminal-77 | cryptsetup open --test-passphrase --key-file - /dev/disk/by-uuid/\$(cryptsetup luksUUID /dev/vda3)" && ok "a change in Terminal reaches the drive" || bad "a change in Terminal never reached the drive"
 vm "echo '$U:changed-one-2' | xorapass"; sleep 8
 echo "== 5. The recovery key"
