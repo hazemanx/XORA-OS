@@ -1,35 +1,35 @@
-Jan 01 08:15:29 fedora systemd[1]: Starting xora-update.service - XORA Software Update (started by the user, or by automatic updates when turned on)...
-Jan 01 08:15:30 fedora podman[3326]: 2027-01-01 08:15:30.453536798 +0000 UTC m=+0.187308773 system refresh
-Jan 01 08:15:30 fedora bootc[3302]: Fetching ostree-unverified-registry:ghcr.io/hazemanx/xora-os-pc:test-screenshots
-Jan 01 08:15:30 fedora update-root[3302]: layers already present: 263; layers needed: 1 (183 bytes)
-Jan 01 08:15:30 fedora bootc[3302]: Pulling new image: ostree-unverified-registry:ghcr.io/hazemanx/xora-os-pc:test-screenshots
-Jan 01 08:15:30 fedora bootc[3302]: layers already present: 263; layers needed: 1 (183 bytes)
-Jan 01 08:15:32 fedora ostree[3363]: Starting syncfs for system repo
-Jan 01 08:15:32 fedora ostree[3363]: Completed syncfs() for system repo in 161 ms
-Jan 01 08:16:13 fedora bootc[3302]: Starting syncfs for system repo
-Jan 01 08:16:14 fedora bootc[3302]: Completed syncfs() for system repo in 696 ms
-Jan 01 08:16:21 fedora bootc[3302]: Successfully imported image: ostree-unverified-registry:ghcr.io/hazemanx/xora-os-pc:test-screenshots
-Jan 01 08:16:21 fedora bootc[3302]: Staging image for deployment: ostree-unverified-registry:ghcr.io/hazemanx/xora-os-pc:test-screenshots (digest: sha256:3aa39b32e7f8e55db9ae1f8fff93a942da8e109da0354186f7726555fe6692fe)
-Jan 01 08:17:04 fedora bootc[3302]: Created deployment; subtasks: checkout=9.5s composefs=13.7s etc=656ms
-Jan 01 08:17:04 fedora bootc[3302]: Starting syncfs for system repo
-Jan 01 08:17:05 fedora bootc[3302]: Completed syncfs() for system repo in 491 ms
-Jan 01 08:17:05 fedora bootc[3302]: completed task in 25 seconds: Deploying
-Jan 01 08:17:05 fedora update-root[3302]: Deploying...done (25 seconds)
-Jan 01 08:17:05 fedora bootc[3302]: Starting cleanup of old images and deployments
-Jan 01 08:17:09 fedora update-root[3302]: Pruned images: 0 (layers: 0, objsize: 529 bytes)
-Jan 01 08:17:09 fedora update-root[3302]: Queued for next boot: ghcr.io/hazemanx/xora-os-pc:test-screenshots
-Jan 01 08:17:09 fedora update-root[3302]:   Version: 99.test
-Jan 01 08:17:09 fedora update-root[3302]:   Digest: sha256:3aa39b32e7f8e55db9ae1f8fff93a942da8e109da0354186f7726555fe6692fe
-Jan 01 08:17:09 fedora update-root[3302]: Total new layers: 263   Size: 4.3 GB
-Jan 01 08:17:09 fedora update-root[3302]: Removed layers:   0     Size: 0 bytes
-Jan 01 08:17:09 fedora update-root[3302]: Added layers:     1     Size: 183 bytes
-Jan 01 08:17:10 fedora update-root[4420]: Nothing to update.
-Jan 01 08:17:13 fedora flatpak[4420]: libostree pull from 'flathub' for appstream2/x86_64 complete
-                                      security: GPG: summary+commit 
-                                      security: SIGN: disabled http: TLS
-                                      delta: parts: 2 loose: 4
-                                      transfer: secs: 3 size: 51.9 MB
-Jan 01 08:17:18 fedora flatpak[4420]: system: Pulled appstream2/x86_64 from flathub
-Jan 01 08:17:19 fedora systemd[1]: xora-update.service: Deactivated successfully.
-Jan 01 08:17:19 fedora systemd[1]: Finished xora-update.service - XORA Software Update (started by the user, or by automatic updates when turned on).
-Jan 01 08:17:19 fedora systemd[1]: xora-update.service: Consumed 1min 10.384s CPU time over 1min 49.678s wall clock time, 1G memory peak.
+Jan 01 17:36:59 ip-10-0-2-15.us-west-2.compute.internal systemd[1]: Starting xora-update.service - XORA Software Update (started by the user, or by automatic updates when turned on)...
+Jan 01 17:37:00 ip-10-0-2-15.us-west-2.compute.internal podman[3296]: 2027-01-01 17:37:00.386341909 +0000 UTC m=+0.094920589 system refresh
+Jan 01 17:37:00 ip-10-0-2-15.us-west-2.compute.internal bootc[3274]: Fetching ostree-unverified-registry:ghcr.io/hazemanx/xora-os-pc:test-screenshots
+Jan 01 17:37:00 ip-10-0-2-15.us-west-2.compute.internal update-root[3274]: layers already present: 263; layers needed: 1 (197 bytes)
+Jan 01 17:37:00 ip-10-0-2-15.us-west-2.compute.internal bootc[3274]: Pulling new image: ostree-unverified-registry:ghcr.io/hazemanx/xora-os-pc:test-screenshots
+Jan 01 17:37:00 ip-10-0-2-15.us-west-2.compute.internal bootc[3274]: layers already present: 263; layers needed: 1 (197 bytes)
+Jan 01 17:37:01 ip-10-0-2-15.us-west-2.compute.internal ostree[3320]: Starting syncfs for system repo
+Jan 01 17:37:01 ip-10-0-2-15.us-west-2.compute.internal ostree[3320]: Completed syncfs() for system repo in 55 ms
+Jan 01 17:37:23 ip-10-0-2-15.us-west-2.compute.internal bootc[3274]: Starting syncfs for system repo
+Jan 01 17:37:24 ip-10-0-2-15.us-west-2.compute.internal bootc[3274]: Completed syncfs() for system repo in 294 ms
+Jan 01 17:37:28 ip-10-0-2-15.us-west-2.compute.internal bootc[3274]: Successfully imported image: ostree-unverified-registry:ghcr.io/hazemanx/xora-os-pc:test-screenshots
+Jan 01 17:37:28 ip-10-0-2-15.us-west-2.compute.internal bootc[3274]: Staging image for deployment: ostree-unverified-registry:ghcr.io/hazemanx/xora-os-pc:test-screenshots (digest: sha256:46c192d6991829935a808a28b25f60df5c0ebd3277b501896bf7d37c891ffea5)
+Jan 01 17:37:48 ip-10-0-2-15.us-west-2.compute.internal bootc[3274]: Created deployment; subtasks: checkout=5.0s composefs=5.8s etc=330ms
+Jan 01 17:37:48 ip-10-0-2-15.us-west-2.compute.internal bootc[3274]: Starting syncfs for system repo
+Jan 01 17:37:48 ip-10-0-2-15.us-west-2.compute.internal bootc[3274]: Completed syncfs() for system repo in 49 ms
+Jan 01 17:37:48 ip-10-0-2-15.us-west-2.compute.internal bootc[3274]: completed task in 12 seconds: Deploying
+Jan 01 17:37:48 ip-10-0-2-15.us-west-2.compute.internal update-root[3274]: Deploying...done (12 seconds)
+Jan 01 17:37:48 ip-10-0-2-15.us-west-2.compute.internal bootc[3274]: Starting cleanup of old images and deployments
+Jan 01 17:37:51 ip-10-0-2-15.us-west-2.compute.internal update-root[3274]: Pruned images: 0 (layers: 0, objsize: 529 bytes)
+Jan 01 17:37:51 ip-10-0-2-15.us-west-2.compute.internal update-root[3274]: Queued for next boot: ghcr.io/hazemanx/xora-os-pc:test-screenshots
+Jan 01 17:37:51 ip-10-0-2-15.us-west-2.compute.internal update-root[3274]:   Version: 99.test
+Jan 01 17:37:51 ip-10-0-2-15.us-west-2.compute.internal update-root[3274]:   Digest: sha256:46c192d6991829935a808a28b25f60df5c0ebd3277b501896bf7d37c891ffea5
+Jan 01 17:37:51 ip-10-0-2-15.us-west-2.compute.internal update-root[3274]: Total new layers: 264   Size: 4.3 GB
+Jan 01 17:37:51 ip-10-0-2-15.us-west-2.compute.internal update-root[3274]: Removed layers:   0     Size: 0 bytes
+Jan 01 17:37:51 ip-10-0-2-15.us-west-2.compute.internal update-root[3274]: Added layers:     1     Size: 197 bytes
+Jan 01 17:37:52 ip-10-0-2-15.us-west-2.compute.internal update-root[3895]: Nothing to update.
+Jan 01 17:37:54 ip-10-0-2-15.us-west-2.compute.internal flatpak[3895]: libostree pull from 'flathub' for appstream2/x86_64 complete
+                                                                       security: GPG: summary+commit 
+                                                                       security: SIGN: disabled http: TLS
+                                                                       delta: parts: 2 loose: 4
+                                                                       transfer: secs: 2 size: 51.9 MB
+Jan 01 17:37:55 ip-10-0-2-15.us-west-2.compute.internal flatpak[3895]: system: Pulled appstream2/x86_64 from flathub
+Jan 01 17:37:56 ip-10-0-2-15.us-west-2.compute.internal systemd[1]: xora-update.service: Deactivated successfully.
+Jan 01 17:37:56 ip-10-0-2-15.us-west-2.compute.internal systemd[1]: Finished xora-update.service - XORA Software Update (started by the user, or by automatic updates when turned on).
+Jan 01 17:37:56 ip-10-0-2-15.us-west-2.compute.internal systemd[1]: xora-update.service: Consumed 40.348s CPU time over 56.362s wall clock time, 1G memory peak.

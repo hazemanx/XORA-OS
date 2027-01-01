@@ -1,31 +1,31 @@
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'journalctl --user -b --no-pager | grep -iE '\''xora-hub|qrc:'\'' | tail -30'
-Jan 01 07:58:47 fedora xora-hub[23057]: MESA: error: vdrm_device_connect failed
-Jan 01 07:58:47 fedora xora-hub[23057]: radv/amdgpu: failed to initialize device.
-Jan 01 07:58:47 fedora xora-hub[23057]: MESA: error: ZINK: failed to choose pdev
-Jan 01 07:58:47 fedora xora-hub[23057]: MESA-EGL: warning: egl: failed to create dri2 screen
-Jan 01 08:01:02 fedora systemd[3436]: Started run-p24020-i26440.service - [systemd-run] /usr/libexec/xora/xora-hub backups.
-Jan 01 08:01:02 fedora xora-hub[24051]: MESA-EGL: warning: failed to get driver name for fd -1
-Jan 01 08:01:02 fedora xora-hub[24051]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
-Jan 01 08:01:02 fedora xora-hub[24051]: MESA-EGL: warning: failed to get driver name for fd -1
-Jan 01 08:01:02 fedora xora-hub[24051]: MESA: info: could not get caps: Function not implemented
-Jan 01 08:01:02 fedora xora-hub[24051]: MESA: error: vdrm_device_connect failed
-Jan 01 08:01:02 fedora xora-hub[24051]: radv/amdgpu: failed to initialize device.
-Jan 01 08:01:02 fedora xora-hub[24051]: MESA: info: could not get caps: Function not implemented
-Jan 01 08:01:02 fedora xora-hub[24051]: MESA: info: could not get caps: Function not implemented
-Jan 01 08:01:02 fedora xora-hub[24051]: MESA: error: vdrm_device_connect failed
-Jan 01 08:01:02 fedora xora-hub[24051]: radv/amdgpu: failed to initialize device.
-Jan 01 08:01:02 fedora xora-hub[24051]: MESA: error: ZINK: failed to choose pdev
-Jan 01 08:01:02 fedora xora-hub[24051]: MESA-EGL: warning: egl: failed to create dri2 screen
-Jan 01 08:02:31 fedora systemd[3436]: Started run-p25054-i22829.service - [systemd-run] /usr/libexec/xora/xora-hub phone.
-Jan 01 08:02:31 fedora xora-hub[25085]: MESA-EGL: warning: failed to get driver name for fd -1
-Jan 01 08:02:31 fedora xora-hub[25085]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
-Jan 01 08:02:31 fedora xora-hub[25085]: MESA-EGL: warning: failed to get driver name for fd -1
-Jan 01 08:02:32 fedora xora-hub[25085]: MESA: info: could not get caps: Function not implemented
-Jan 01 08:02:32 fedora xora-hub[25085]: MESA: error: vdrm_device_connect failed
-Jan 01 08:02:32 fedora xora-hub[25085]: radv/amdgpu: failed to initialize device.
-Jan 01 08:02:32 fedora xora-hub[25085]: MESA: info: could not get caps: Function not implemented
-Jan 01 08:02:32 fedora xora-hub[25085]: MESA: info: could not get caps: Function not implemented
-Jan 01 08:02:32 fedora xora-hub[25085]: MESA: error: vdrm_device_connect failed
-Jan 01 08:02:32 fedora xora-hub[25085]: radv/amdgpu: failed to initialize device.
-Jan 01 08:02:32 fedora xora-hub[25085]: MESA: error: ZINK: failed to choose pdev
-Jan 01 08:02:32 fedora xora-hub[25085]: MESA-EGL: warning: egl: failed to create dri2 screen
+Jan 01 17:23:08 ip-10-0-2-15.us-west-2.compute.internal xora-hub[23007]: MESA: error: vdrm_device_connect failed
+Jan 01 17:23:08 ip-10-0-2-15.us-west-2.compute.internal xora-hub[23007]: radv/amdgpu: failed to initialize device.
+Jan 01 17:23:08 ip-10-0-2-15.us-west-2.compute.internal xora-hub[23007]: MESA: error: ZINK: failed to choose pdev
+Jan 01 17:23:08 ip-10-0-2-15.us-west-2.compute.internal xora-hub[23007]: MESA-EGL: warning: egl: failed to create dri2 screen
+Jan 01 17:25:24 ip-10-0-2-15.us-west-2.compute.internal systemd[3440]: Started run-p23952-i18486.service - [systemd-run] /usr/libexec/xora/xora-hub backups.
+Jan 01 17:25:24 ip-10-0-2-15.us-west-2.compute.internal xora-hub[23983]: MESA-EGL: warning: failed to get driver name for fd -1
+Jan 01 17:25:24 ip-10-0-2-15.us-west-2.compute.internal xora-hub[23983]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+Jan 01 17:25:24 ip-10-0-2-15.us-west-2.compute.internal xora-hub[23983]: MESA-EGL: warning: failed to get driver name for fd -1
+Jan 01 17:25:24 ip-10-0-2-15.us-west-2.compute.internal xora-hub[23983]: MESA: info: could not get caps: Function not implemented
+Jan 01 17:25:24 ip-10-0-2-15.us-west-2.compute.internal xora-hub[23983]: MESA: error: vdrm_device_connect failed
+Jan 01 17:25:24 ip-10-0-2-15.us-west-2.compute.internal xora-hub[23983]: radv/amdgpu: failed to initialize device.
+Jan 01 17:25:24 ip-10-0-2-15.us-west-2.compute.internal xora-hub[23983]: MESA: info: could not get caps: Function not implemented
+Jan 01 17:25:24 ip-10-0-2-15.us-west-2.compute.internal xora-hub[23983]: MESA: info: could not get caps: Function not implemented
+Jan 01 17:25:24 ip-10-0-2-15.us-west-2.compute.internal xora-hub[23983]: MESA: error: vdrm_device_connect failed
+Jan 01 17:25:24 ip-10-0-2-15.us-west-2.compute.internal xora-hub[23983]: radv/amdgpu: failed to initialize device.
+Jan 01 17:25:24 ip-10-0-2-15.us-west-2.compute.internal xora-hub[23983]: MESA: error: ZINK: failed to choose pdev
+Jan 01 17:25:24 ip-10-0-2-15.us-west-2.compute.internal xora-hub[23983]: MESA-EGL: warning: egl: failed to create dri2 screen
+Jan 01 17:26:54 ip-10-0-2-15.us-west-2.compute.internal systemd[3440]: Started run-p24992-i22716.service - [systemd-run] /usr/libexec/xora/xora-hub phone.
+Jan 01 17:26:54 ip-10-0-2-15.us-west-2.compute.internal xora-hub[25023]: MESA-EGL: warning: failed to get driver name for fd -1
+Jan 01 17:26:54 ip-10-0-2-15.us-west-2.compute.internal xora-hub[25023]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+Jan 01 17:26:54 ip-10-0-2-15.us-west-2.compute.internal xora-hub[25023]: MESA-EGL: warning: failed to get driver name for fd -1
+Jan 01 17:26:54 ip-10-0-2-15.us-west-2.compute.internal xora-hub[25023]: MESA: info: could not get caps: Function not implemented
+Jan 01 17:26:54 ip-10-0-2-15.us-west-2.compute.internal xora-hub[25023]: MESA: error: vdrm_device_connect failed
+Jan 01 17:26:54 ip-10-0-2-15.us-west-2.compute.internal xora-hub[25023]: radv/amdgpu: failed to initialize device.
+Jan 01 17:26:54 ip-10-0-2-15.us-west-2.compute.internal xora-hub[25023]: MESA: info: could not get caps: Function not implemented
+Jan 01 17:26:54 ip-10-0-2-15.us-west-2.compute.internal xora-hub[25023]: MESA: info: could not get caps: Function not implemented
+Jan 01 17:26:54 ip-10-0-2-15.us-west-2.compute.internal xora-hub[25023]: MESA: error: vdrm_device_connect failed
+Jan 01 17:26:54 ip-10-0-2-15.us-west-2.compute.internal xora-hub[25023]: radv/amdgpu: failed to initialize device.
+Jan 01 17:26:54 ip-10-0-2-15.us-west-2.compute.internal xora-hub[25023]: MESA: error: ZINK: failed to choose pdev
+Jan 01 17:26:54 ip-10-0-2-15.us-west-2.compute.internal xora-hub[25023]: MESA-EGL: warning: egl: failed to create dri2 screen
