@@ -13,8 +13,13 @@
   stalled after almost four hours, restarted without a word (fits the three-minute watchdog) and
   sat at the sign-in screen, so everything after it failed.
 - Still unproven: sending a Word file as a PDF on ARM (it said the file couldn't be converted).
-- Freeze test on ARM: two green "hang" results were false. First the part was skipped, then a
-  dropped connection counted as a restart. It now needs a stamp on the console and three minutes.
+- **Real fault, fixed:** on ARM, when the system's core process (PID 1) crashed, the chip's timer was
+  switched off too and the computer stayed frozen for good. `CrashAction=reboot` in
+  50-xora-steady.conf restarts it instead. PC kept its timer, but gets the same setting.
+- Freeze protection with the three-minute wait, run 53154323595: ARM passes everything (crash,
+  core crash, total freeze, power cut). PC the same; its one "FAIL" was a limit 4 s too strict
+  (half the wait can already be gone). Earlier green ARM "hang" results were false. Each real
+  computer has its own timer chip, so this has to be proven again on the one we pick.
 - ARM build 43: 4,639 MB after the first trim (25 MB smaller).
 - Sign-in failures were the test: it restarted only the sign-in screen. It restarts the computer now.
 - Before a beta: a real computer, new ISOs, an update channel apart from `:preview` (every passing
