@@ -1,8 +1,8 @@
 Installing image: docker://ghcr.io/hazemanx/xora-steady:preview
-Digest: sha256:5dfaf4194b9991ed741b52b94bd85beef80a973d0b17a9d81afe2905936eccc7
+Digest: sha256:bc287bea377436c2ee5709573c665dd79260ff660f72d678ac04c5d81444117f
 Initializing ostree layout
 layers already present: 0; layers needed: 133 (8.0 GB)
-Deploying container image...done (45 seconds)
+Deploying container image...done (36 seconds)
 Injected: etc/tmpfiles.d/bootc-root-ssh.conf
 Bootloader: grub
 Installing bootloader via bootupd
@@ -16,9 +16,9 @@ Installed: bootuuid.cfg
 Installed: "EFI/fedora/grub.cfg"
 Installed: "EFI/fedora/bootuuid.cfg"
 Trimming root
-.: 22.1 GiB (23682232320 bytes) trimmed
+.: 22 GiB (23607607296 bytes) trimmed
 Finalizing filesystem root
 Trimming boot
-boot: 1.6 GiB (1760288768 bytes) trimmed
+boot: 1.6 GiB (1762381824 bytes) trimmed
 Finalizing filesystem boot
 Installation complete!
