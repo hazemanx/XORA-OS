@@ -506,3 +506,11 @@ check"), which breaks a throwaway computer; `chips` and `only` pick what runs.
   of versions of the bass, three of them seen on both, equal to 0.01 dB; one
   export in 14 on ARM was a version not seen in 16 on PC.
 - Rented 4-core ARM: load 28 to 31 (PC 21 to 27), export 667 s (PC 384 to 453).
+
+## Drive locking (branch `drive-lock`, January 1, evening)
+On for everyone, new installs only. T decided this, and the Dell Latitude 7455 as the beta computer.
+- Passed on a pretend PC (run 53210453520): first start opens by itself, the welcome screens' password becomes the drive's, the one-time key goes, a wrong password is refused, a change in Settings is caught at the next sign-in, a change in Terminal at once, the recovery key opens it.
+- How: `xorapass` stands in for chpasswd in the welcome screens; PAM lines in `plasmalogin`, `login` and `passwd` (NOT in `postlogin`: authselect writes that again on the computer); `build_files/parts/xora-drive.cil` lets only this helper near the keys; `cryptsetup-pre.target` is never reached unless asked for, so the first-start step hangs on `sysinit.target`; bootc leaves the disk read-only after installing.
+- Not done: ARM run; a real install from a USB stick (`installer/lock-drive.py` and the %post in `installer/xora.ks` are written, never run); update and go back on a locked computer; the prompt's words, logo and keyboard layout; the recovery key page's second and third steps haven't been looked at.
+- After a change in Settings, the old password still opens the drive until the next sign-in, and unlocking the screen doesn't count as one.
+- Never push this to `arm`, `screenshots` or `main` until all of that passes.
