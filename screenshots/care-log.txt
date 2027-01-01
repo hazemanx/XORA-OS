@@ -1,0 +1,11 @@
++ vm 'systemd-run --user --quiet --wait --pipe --collect /usr/libexec/xora/backup dates'
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --quiet --wait --pipe --collect /usr/libexec/xora/backup dates'
+{"ok": true, "message": "", "dates": [{"id": "c46f6616", "time": 1798784110, "home": "/tmp/fake-phone/Internal/DCIM", "kind": "phone", "name": "Test Phone"}, {"id": "29df18ee", "time": 1798784107, "home": "/tmp/fake-phone/Internal", "kind": "phone", "name": "Test Phone"}, {"id": "a0b60a11", "time": 1798784104, "home": "/tmp/iph/DCIM", "kind": "phone", "name": "Test iPhone"}, {"id": "1ec42a10", "time": 1798784099, "home": "/tmp/iph/DCIM", "kind": "phone", "name": "Test iPhone"}, {"id": "a9117fbf", "time": 1798784073, "home": "/var/home/xora", "kind": "home", "name": "Home"}, {"id": "3e33079c", "time": 1798784045, "home": "/var/home/xora", "kind": "home", "name": "Home"}, {"id": "aab5d394", "time": 1798784040, "home": "/var/home/xora", "kind": "home", "name": "Home"}]}
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'udisksctl unmount --no-user-interaction -b $(findmnt -rno SOURCE -T '\''/run/media/xora/My Passport'\'') 2>&1; sync'
+Unmounted /dev/sda.
++ vm 'systemd-run --user --quiet --wait --pipe --collect /usr/libexec/xora/windows-apps open $HOME/Downloads/npp.8.9.9.Installer.x64.exe /S'
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --quiet --wait --pipe --collect /usr/libexec/xora/windows-apps open $HOME/Downloads/npp.8.9.9.Installer.x64.exe /S'
+{"ok": true, "kind": "installed", "id": "notepad", "apps": ["Notepad++"]}
++ vm 'systemd-run --user --quiet --wait --pipe --collect env XORA_SPEED_SECONDS=1 /usr/libexec/xora/speed run'
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemd-run --user --quiet --wait --pipe --collect env XORA_SPEED_SECONDS=1 /usr/libexec/xora/speed run'
+{"ok": true}

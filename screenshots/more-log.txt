@@ -1,0 +1,61 @@
++ ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'journalctl --user -b --no-pager | grep -iE '\''xora-hub|qrc:|org.xora|nearby'\'' | tail -60'
+Jan 01 06:22:07 fedora xora-hub[26094]: MESA-EGL: warning: egl: failed to create dri2 screen
+Jan 01 06:22:07 fedora systemd[3441]: Started xora-nearby.service - [systemd-run] /usr/libexec/xora/nearby serve.
+Jan 01 06:22:12 fedora systemd[3441]: Started run-p26201-i22883.service - [systemd-run] /usr/libexec/xora/nearby status.
+Jan 01 06:22:17 fedora systemd[3441]: Started run-p26261-i31093.service - [systemd-run] /usr/libexec/xora/nearby status.
+Jan 01 06:22:17 fedora systemd[3441]: Started run-p26304-i26905.service - [systemd-run] /usr/libexec/xora/nearby send ls:D476F266588B9B0EDB5B818EE1234125B5D8747C444BF34A8D7F18BBAA2CBC66 docpdf /var/home/xora/Send-docs/letter.docx.
+Jan 01 06:23:17 fedora systemd[3441]: xora-nearby.service: Consumed 2.878s CPU time over 1min 9.592s wall clock time, 124M memory peak.
+Jan 01 06:23:37 fedora systemd[3441]: Started run-p27108-i23093.service - [systemd-run] /usr/libexec/xora/xora-hub apps.
+Jan 01 06:23:37 fedora xora-hub[27139]: MESA-EGL: warning: failed to get driver name for fd -1
+Jan 01 06:23:37 fedora xora-hub[27139]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+Jan 01 06:23:37 fedora xora-hub[27139]: MESA-EGL: warning: failed to get driver name for fd -1
+Jan 01 06:23:37 fedora xora-hub[27139]: MESA: info: could not get caps: Function not implemented
+Jan 01 06:23:37 fedora xora-hub[27139]: MESA: error: vdrm_device_connect failed
+Jan 01 06:23:37 fedora xora-hub[27139]: radv/amdgpu: failed to initialize device.
+Jan 01 06:23:37 fedora xora-hub[27139]: MESA: info: could not get caps: Function not implemented
+Jan 01 06:23:37 fedora xora-hub[27139]: MESA: info: could not get caps: Function not implemented
+Jan 01 06:23:37 fedora xora-hub[27139]: MESA: error: vdrm_device_connect failed
+Jan 01 06:23:37 fedora xora-hub[27139]: radv/amdgpu: failed to initialize device.
+Jan 01 06:23:37 fedora xora-hub[27139]: MESA: error: ZINK: failed to choose pdev
+Jan 01 06:23:37 fedora xora-hub[27139]: MESA-EGL: warning: egl: failed to create dri2 screen
+Jan 01 06:23:56 fedora systemd[3441]: Started run-p27514-i19422.service - [systemd-run] /usr/libexec/xora/xora-hub migration.
+Jan 01 06:23:56 fedora xora-hub[27545]: MESA-EGL: warning: failed to get driver name for fd -1
+Jan 01 06:23:56 fedora xora-hub[27545]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+Jan 01 06:23:56 fedora xora-hub[27545]: MESA-EGL: warning: failed to get driver name for fd -1
+Jan 01 06:23:56 fedora xora-hub[27545]: MESA: info: could not get caps: Function not implemented
+Jan 01 06:23:56 fedora xora-hub[27545]: MESA: error: vdrm_device_connect failed
+Jan 01 06:23:56 fedora xora-hub[27545]: radv/amdgpu: failed to initialize device.
+Jan 01 06:23:56 fedora xora-hub[27545]: MESA: info: could not get caps: Function not implemented
+Jan 01 06:23:56 fedora xora-hub[27545]: MESA: info: could not get caps: Function not implemented
+Jan 01 06:23:56 fedora xora-hub[27545]: MESA: error: vdrm_device_connect failed
+Jan 01 06:23:56 fedora xora-hub[27545]: radv/amdgpu: failed to initialize device.
+Jan 01 06:23:56 fedora xora-hub[27545]: MESA: error: ZINK: failed to choose pdev
+Jan 01 06:23:56 fedora xora-hub[27545]: MESA-EGL: warning: egl: failed to create dri2 screen
+Jan 01 06:25:12 fedora systemd[3441]: Starting xora-phone-sync.service - XORA Phone Sync (back up a nearby paired phone)...
+Jan 01 06:25:12 fedora systemd[3441]: Finished xora-phone-sync.service - XORA Phone Sync (back up a nearby paired phone).
+Jan 01 06:27:03 fedora systemd[3441]: Started run-p29542-i27673.service - [systemd-run] /usr/libexec/xora/xora-hub windows.
+Jan 01 06:27:03 fedora xora-hub[29573]: MESA-EGL: warning: failed to get driver name for fd -1
+Jan 01 06:27:03 fedora xora-hub[29573]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+Jan 01 06:27:03 fedora xora-hub[29573]: MESA-EGL: warning: failed to get driver name for fd -1
+Jan 01 06:27:03 fedora xora-hub[29573]: MESA: info: could not get caps: Function not implemented
+Jan 01 06:27:03 fedora xora-hub[29573]: MESA: error: vdrm_device_connect failed
+Jan 01 06:27:03 fedora xora-hub[29573]: radv/amdgpu: failed to initialize device.
+Jan 01 06:27:03 fedora xora-hub[29573]: MESA: info: could not get caps: Function not implemented
+Jan 01 06:27:03 fedora xora-hub[29573]: MESA: info: could not get caps: Function not implemented
+Jan 01 06:27:03 fedora xora-hub[29573]: MESA: error: vdrm_device_connect failed
+Jan 01 06:27:03 fedora xora-hub[29573]: radv/amdgpu: failed to initialize device.
+Jan 01 06:27:03 fedora xora-hub[29573]: MESA: error: ZINK: failed to choose pdev
+Jan 01 06:27:03 fedora xora-hub[29573]: MESA-EGL: warning: egl: failed to create dri2 screen
+Jan 01 06:27:44 fedora systemd[3441]: Started run-p30093-i20047.service - [systemd-run] /usr/libexec/xora/xora-hub speed.
+Jan 01 06:27:45 fedora xora-hub[30124]: MESA-EGL: warning: failed to get driver name for fd -1
+Jan 01 06:27:45 fedora xora-hub[30124]: MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+Jan 01 06:27:45 fedora xora-hub[30124]: MESA-EGL: warning: failed to get driver name for fd -1
+Jan 01 06:27:45 fedora xora-hub[30124]: MESA: info: could not get caps: Function not implemented
+Jan 01 06:27:45 fedora xora-hub[30124]: MESA: error: vdrm_device_connect failed
+Jan 01 06:27:45 fedora xora-hub[30124]: radv/amdgpu: failed to initialize device.
+Jan 01 06:27:45 fedora xora-hub[30124]: MESA: info: could not get caps: Function not implemented
+Jan 01 06:27:45 fedora xora-hub[30124]: MESA: info: could not get caps: Function not implemented
+Jan 01 06:27:45 fedora xora-hub[30124]: MESA: error: vdrm_device_connect failed
+Jan 01 06:27:45 fedora xora-hub[30124]: radv/amdgpu: failed to initialize device.
+Jan 01 06:27:45 fedora xora-hub[30124]: MESA: error: ZINK: failed to choose pdev
+Jan 01 06:27:45 fedora xora-hub[30124]: MESA-EGL: warning: egl: failed to create dri2 screen
