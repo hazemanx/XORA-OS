@@ -34,13 +34,16 @@ if want stops; then settle; [[ -z "$(last)" ]] && ok "nothing to say after a nor
 again 'systemctl reboot' && settle && [[ -z "$(last)" ]] && ok "nothing to say after a normal restart" || bad "after a normal restart: $(last)"
 echo "=== crash"; T=$SECONDS; again 'sync; echo 1 > /proc/sys/kernel/sysrq; echo c > /proc/sysrq-trigger' && ok "a crashed system restarts by itself ($((SECONDS - T)) s until it answers)" || { bad "still down after a crash"; shot crash; mon system_reset; wait_up; }
 settle; last | grep -qE 'froze|sudden' && ok "and says so: $(last)" || bad "said nothing after a crash"
-echo "=== hang"; froze() { tr -d '\r' < "$OUT/serial.log" | grep -ca 'xora-test: freezing now'; }; F="$(froze)"; T=$SECONDS
-vm 'wdctl 2>&1; grep . /sys/class/watchdog/watchdog0/{identity,timeout,state,nowayout,timeleft} 2>/dev/null'
-# While the system is frozen, something that still runs says how the chip's timer is doing.
-B="$(now_id)"; vm 'sync; setsid bash -c "for i in \$(seq 40); do echo \"<4>xora-test: watchdog \$(cat /sys/class/watchdog/watchdog0/{state,timeout,timeleft} 2>/dev/null | tr \"\\n\" \" \") open by: \$(ls -l /proc/[0-9]*/fd 2>/dev/null | grep -c watchdog)\" > /dev/kmsg; sleep 20; done" > /dev/null 2>&1 < /dev/null & sleep 2; echo "<0>xora-test: freezing now" > /dev/kmsg; kill -SEGV 1' > /dev/null 2>&1
-R=1; while (( SECONDS - T < 1200 )); do N="$(boot_id)"; [[ -n "$N" && "$N" != "$B" ]] && { R=0; break; }; sleep 5; done; tr -d '\r' < "$OUT/serial.log" | grep -a 'xora-test:' | tail -45; T=$((SECONDS - T)); echo "froze: $F -> $(froze)"
-# It counts only if the console shows the freeze was ordered and the restart took at least the watchdog's three minutes.
-[[ $R == 0 && "$(froze)" -gt "$F" && $T -ge $LEAST ]] && ok "a hung system is restarted by the watchdog ($T s until it answers)" || { bad "not frozen and restarted by the watchdog (result $R, $T s)"; shot hang; mon system_reset; wait_up 200; }
+froze() { tr -d '\r' < "$OUT/serial.log" | grep -ca "xora-test: $1"; }
+freeze() { # stamp, what to do, least seconds, name: counts only if the console has the stamp and the restart wasn't too quick
+  local f b n r=1 t=$SECONDS; f="$(froze "$1")"; b="$(now_id)"; vm "sync; echo '<0>xora-test: $1' > /dev/kmsg; $2" > /dev/null 2>&1
+  while (( SECONDS - t < 1200 )); do n="$(boot_id)"; [[ -n "$n" && "$n" != "$b" ]] && { r=0; break; }; sleep 5; done; t=$((SECONDS - t)); echo "$1: $f -> $(froze "$1")"
+  [[ $r == 0 && "$b" != unknown && "$(froze "$1")" -gt "$f" && $t -ge $3 ]] && ok "$4 ($t s until it answers)" || { bad "$4 (result $r, $t s)"; shot hang; mon system_reset; wait_up 200; }; }
+echo "=== the core of the system crashes"; freeze "core crash" 'kill -SEGV 1' 10 "it restarts by itself"
+settle; last | grep -qE 'froze|sudden' && ok "and says so" || bad "said nothing after a core crash"
+# Every processor kept busy above everything else: the system can't say "still here", so the chip has to act.
+echo "=== hang"; vm 'wdctl 2>&1 | head -3'
+freeze "total freeze" 'sysctl -qw kernel.sched_rt_runtime_us=-1; for f in /sys/kernel/debug/sched/fair_server/cpu*/runtime; do echo 0 > $f; done; for i in $(seq $(nproc)); do setsid chrt -f 99 sh -c "while :; do :; done" > /dev/null 2>&1 < /dev/null & done; sleep 1' "$LEAST" "a hung system is restarted by the watchdog"
 settle; last | grep -qE 'froze|sudden' && ok "and says so" || bad "said nothing after a hang"
 echo "=== power cut"; b="$(now_id)"; mon system_reset; wait_new_boot "$b" $((60 * SLOW)); settle; last | grep -q sudden && ok "a power cut is noticed" || bad "power cut not noticed: $(last)"
 fi
