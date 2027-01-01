@@ -1,2 +1,124 @@
-tests/drive/start.sh: line 7: syntax error near unexpected token `\&\&'
-tests/drive/start.sh: line 7: `sed "s/-device virtio-gpu-pci,xres/-device $([[ $(uname -m) == aarch64 ]] \&\& echo virtio-gpu-pci || echo virtio-vga),xres/" tests/steady/vm.sh > /tmp/vm.sh; . /tmp/vm.sh'
+systemd-cryptsetup
+lrwxrwxrwx   1 root     root           48 Jan  1  1970 etc/systemd/system/sysinit.target.wants/xora-first-start.service -> /usr/lib/systemd/system/xora-first-start.service
+-rwxr-xr-x   1 root     root        94952 Jan  1  1970 usr/bin/systemd-cryptsetup
+-rw-r--r--   1 root     root          380 Jan  1  1970 usr/lib/systemd/system/xora-first-start.service
+lrwxrwxrwx   1 root     root           28 Jan  1  1970 usr/lib/systemd/systemd-cryptsetup -> ../../bin/systemd-cryptsetup
+-rwxr-xr-x   1 root     root          802 Jan  1  1970 usr/libexec/xora-first-start
+-rw------- 1 root root 246354233 Jan  1 20:45 /usr/lib/modules/7.3.6-200.fc44.x86_64/initramfs.img
+drive locked: 6a69f50b-5731-44ab-826a-c53a50772ee5
+options root=UUID=cebc35a2-c348-41ac-a5ea-0570e5189436 rootflags=subvol=/ rw boot=UUID=d7b4fa5c-8105-4209-9822-6c20b03807b0 panic=10 rd.shell=0 rd.emergency=reboot systemd.wants=sshd.service systemd.mask=xora-first-boot-apps.timer quiet rhgb rd.luks.uuid=luks-6a69f50b-5731-44ab-826a-c53a50772ee5 ostree=/ostree/boot.1/default/d4df210cadf04d28d26a1bfc4c4b382db292df663839129f20fa2d110179fdad/0
+== 1. The very first start
+ok    opens by itself the first time
+BOOT_IMAGE=(hd0,gpt2)/boot/ostree/default-d4df210cadf04d28d26a1bfc4c4b382db292df663839129f20fa2d110179fdad/vmlinuz-7.3.6-200.fc44.x86_64 root=UUID=cebc35a2-c348-41ac-a5ea-0570e5189436 rootflags=subvol=/ rw boot=UUID=d7b4fa5c-8105-4209-9822-6c20b03807b0 panic=10 rd.shell=0 rd.emergency=reboot systemd.wants=sshd.service systemd.mask=xora-first-boot-apps.timer quiet rhgb rd.luks.uuid=luks-6a69f50b-5731-44ab-826a-c53a50772ee5 ostree=/ostree/boot.1/default/d4df210cadf04d28d26a1bfc4c4b382db292df663839129f20fa2d110179fdad/0
+Enforcing
+NAME                                          FSTYPE      MOUNTPOINTS
+sr0                                                       
+zram0                                         swap        [SWAP]
+vda                                                       
+├─vda1                                        vfat        
+├─vda2                                        ext4        /boot
+├─vda3                                        crypto_LUKS 
+│ └─luks-6a69f50b-5731-44ab-826a-c53a50772ee5 btrfs       /var
+│                                                         /sysroot/ostree/deploy/default/var
+│                                                         /sysroot
+│                                                         /etc
+└─vda4                                                    
+-rw------- 1 root root ? 44 Jan  1 20:50 /boot/xora-first-start.key
+
+/var/lib/xora/drive:
+total 8
+-rw------- 1 root root ?  64 Jan  1 20:50 key
+-rw------- 1 root root ? 113 Jan  1 20:50 state.json
+Startup finished in 1.153s (kernel) + 3.639s (initrd) + 6.046s (userspace) = 10.839s 
+graphical.target reached after 6.043s in userspace.
+{"ok": true, "locked": true, "firstStart": true, "recovery": false, "behind": []}
+ok    waiting for the first password
+== 2. The welcome screens
+> key ret
+> wait 3
+> shot 8a-language
+> click 954 735
+> wait 3
+> shot 8b-keyboard
+> click 954 735
+> wait 3
+> click 783 500
+> type Test Person
+> click 783 572
+> type xora-test-1
+> click 783 608
+> type xora-test-1
+> wait 2
+> shot 8c-about-you
+> click 954 735
+> wait 3
+> shot 8d-time
+> click 954 735
+> wait 4
+> shot 8e-completed
+> click 954 735
+> wait 20
+> shot 8f-sign-in
+> type xora-test-1
+> key ret
+> wait 45
+> shot 8g-desktop
+{"ok": true, "locked": true, "firstStart": false, "recovery": false, "behind": []}
+testperson:x:1000:1000:Test Person:/var/home/testperson:/bin/bash
+ls: cannot access '/boot/*.key': No such file or directory
+Jan 01 20:50:47 xora audit[2429]: AVC avc:  denied  { getattr } for  pid=2429 comm="bootupctl" path="/sysroot/.bootc-aleph.json" dev="dm-0" ino=211066 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:default_t:s0 tclass=file permissive=1
+Jan 01 20:50:47 xora audit[2429]: AVC avc:  denied  { read } for  pid=2429 comm="bootupctl" name=".bootc-aleph.json" dev="dm-0" ino=211066 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:default_t:s0 tclass=file permissive=1
+Jan 01 20:50:47 xora audit[2429]: AVC avc:  denied  { open } for  pid=2429 comm="bootupctl" path="/sysroot/.bootc-aleph.json" dev="dm-0" ino=211066 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:default_t:s0 tclass=file permissive=1
+Jan 01 20:50:47 xora audit[2429]: AVC avc:  denied  { read } for  pid=2429 comm="bootupctl" name="bootupd-state.json" dev="vda2" ino=362 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=file permissive=1
+Jan 01 20:50:47 xora audit[2429]: AVC avc:  denied  { open } for  pid=2429 comm="bootupctl" path="/boot/bootupd-state.json" dev="vda2" ino=362 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=file permissive=1
+Jan 01 20:50:47 xora audit[2429]: AVC avc:  denied  { getattr } for  pid=2429 comm="bootupctl" path="/boot/bootupd-state.json" dev="vda2" ino=362 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=file permissive=1
+Jan 01 20:50:47 xora audit[2480]: AVC avc:  denied  { getattr } for  pid=2480 comm="systemd-logind" path="/boot/efi" dev="vda2" ino=12 scontext=system_u:system_r:systemd_logind_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=dir permissive=0
+Jan 01 20:52:02 xora systemd[1]: Started run-p3582-i13132.scope - [systemd-run] /usr/bin/env PAM_USER=testperson /usr/libexec/xora/drive-lock follow.
+ok    the drive has the password from the welcome screens
+ok    the one-time key is gone
+== 3. Every start after that
+ok    asks for the password at start-up
+> wait 1
+> type wrong-one
+> wait 1
+> key ret
+ok    a wrong password doesn't open it
+> wait 1
+> type xora-test-1
+> wait 1
+> key ret
+ok    the sign-in password opens it
+Startup finished in 953ms (kernel) + 1min 22.496s (initrd) + 5.254s (userspace) = 1min 28.704s 
+graphical.target reached after 5.161s in userspace.
+== 4. Password changed in Settings, caught at the sign-in screen
+{"ok": true, "locked": true, "firstStart": false, "recovery": false, "behind": ["testperson"]}
+> wait 1
+> type changed-one-2
+> wait 1
+> key ret
+FAIL  the drive didn't catch up
+11    0 root       -     3174 manager-early -    no -
+12    0 root       -     3230 user          -    no -
+ 8 1000 testperson seat0 2559 user          tty2 no -
+ 9 1000 testperson -     2565 manager       -    no -
+Jan 01 20:54:51 xora audit[1931]: AVC avc:  denied  { getattr } for  pid=1931 comm="bootupctl" path="/sysroot/.bootc-aleph.json" dev="dm-0" ino=211066 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:default_t:s0 tclass=file permissive=1
+Jan 01 20:54:51 xora audit[1931]: AVC avc:  denied  { read } for  pid=1931 comm="bootupctl" name=".bootc-aleph.json" dev="dm-0" ino=211066 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:default_t:s0 tclass=file permissive=1
+Jan 01 20:54:51 xora audit[1931]: AVC avc:  denied  { open } for  pid=1931 comm="bootupctl" path="/sysroot/.bootc-aleph.json" dev="dm-0" ino=211066 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:default_t:s0 tclass=file permissive=1
+Jan 01 20:54:51 xora audit[1931]: AVC avc:  denied  { read } for  pid=1931 comm="bootupctl" name="bootupd-state.json" dev="vda2" ino=362 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=file permissive=1
+Jan 01 20:54:51 xora audit[1931]: AVC avc:  denied  { open } for  pid=1931 comm="bootupctl" path="/boot/bootupd-state.json" dev="vda2" ino=362 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=file permissive=1
+Jan 01 20:54:51 xora audit[1931]: AVC avc:  denied  { getattr } for  pid=1931 comm="bootupctl" path="/boot/bootupd-state.json" dev="vda2" ino=362 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=file permissive=1
+Jan 01 20:54:51 xora audit[1942]: AVC avc:  denied  { getattr } for  pid=1942 comm="systemd-logind" path="/boot/efi" dev="vda2" ino=12 scontext=system_u:system_r:systemd_logind_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=dir permissive=0
+== 5. The recovery key
+{"ok": true, "message": "Your recovery key is ready. Keep it somewhere safe, away from this computer."}
+ok    asks for the password at start-up
+> wait 1
+> type PNAP-7MVE-WWFK-AHZW-3AY4-AHB8
+> wait 1
+> key ret
+ok    the recovery key opens it
+ok    asks for the password at start-up
+> wait 1
+> type changed-one-2
+> wait 1
+> key ret
+FAIL  the changed password didn't open it
