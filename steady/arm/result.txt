@@ -1,0 +1,44 @@
+e0cf74659b0c4986cee416ef7197d99f321c92a248b33659f474856433445f1c
+Trying to pull docker.io/library/registry:2...
+Getting image source signatures
+Copying blob sha256:ddcb6d98388d2ab9e73e34a33bc0795566eefbdc2be62c3d8e63f8d44d21d6ec
+Copying blob sha256:95459497489f07b9d71d294c852a09f9bbf1af51bb35db752a31f6f48935e293
+Copying blob sha256:9a6b3f59ebc2e050b970e37757f7a57120b76c52798fcf5aaf1dc6eb8d8e8b47
+Copying blob sha256:bd39ca3613a666408241996cb540196c3a89d30375c8f12b33b9cd4fd7530e6f
+Copying blob sha256:8bbaad1488a8714e2cc69c2d60095bc20bf1b00df2cbd398f4dc6a36e1abf207
+Copying config sha256:33eeff39e0aaabe61ca826fd7502396183462451be0783133e1a8fa944fc7350
+Writing manifest to image destination
+watchdog wait: 3min
+enabled
+enabled
+20-xora-steady.toml
+-rwxr-xr-x 1 root root 8420 Jan  1 14:51 /usr/libexec/xora/steady
+ok    starts
+BOOT_IMAGE=(hd0,gpt2)/boot/ostree/default-328eb1bc491b3e6ae40d19083f435e24ee45bff1ed783af8c1a81a6b23463d2b/vmlinuz-7.3.10-200.fc44.aarch64 root=UUID=acb187d8-f24e-40e8-8d39-57450a26cb74 rootflags=subvol=/ rw boot=UUID=1584b8bc-5b5c-4117-afdd-f3b993db65e2 panic=10 rd.shell=0 rd.emergency=reboot systemd.wants=sshd.service systemd.mask=xora-first-boot-apps.timer console=tty0 console=ttyAMA0 ostree=/ostree/boot.1/default/328eb1bc491b3e6ae40d19083f435e24ee45bff1ed783af8c1a81a6b23463d2b/0
+kernel.panic = 10
+kernel.softlockup_panic = 1
+kernel.watchdog_thresh = 20
+RuntimeWatchdogUSec=3min
+/dev/vda2           1946   153      1676   9% /boot
+ok    nothing to say after a normal first start
+ok    nothing to say after a normal restart
+=== crash
+ok    a crashed system restarts by itself (212 s until it answers)
+ok    and says so: {"what": "sudden", "at": 1798816996}
+=== the core of the system crashes
+core crash: 0 -> 1
+ok    it restarts by itself (249 s until it answers)
+ok    and says so
+=== hang
+Device:        /dev/watchdog0
+Identity:      i6300ESB timer [version 0]
+Timeout:       180 seconds
+total freeze: 0 -> 1
+ok    a hung system is restarted by the watchdog (544 s until it answers)
+ok    and says so
+=== power cut
+ok    a power cut is noticed
+=== keep
+ok    keeps the running version
+ok    files are as they were
+[{"what": "sudden", "at": 1798816996}, {"what": "sudden", "at": 1798817472}, {"what": "sudden", "at": 1798818241}, {"what": "sudden", "at": 1798818668}]
