@@ -1,0 +1,31 @@
+c974b8cdd3788776dde207bece914f38d11c03f1e95d318825b213985a9d2fa7
+Removed '/etc/systemd/system/multi-user.target.wants/plasma-setup.service'.
+5a3469bf56b1e5b4d21ae56e784cb6200c680989beb6047597462e9c9905c145
+Created symlink '/etc/systemd/system/plasma-setup.service' → '/dev/null'.
+xora:x:1000:1000::/var/home/xora:/bin/bash
+signed in after 733 s
+Trying to pull docker.io/library/registry:2...
+Getting image source signatures
+Copying blob sha256:ddcb6d98388d2ab9e73e34a33bc0795566eefbdc2be62c3d8e63f8d44d21d6ec
+Copying blob sha256:95459497489f07b9d71d294c852a09f9bbf1af51bb35db752a31f6f48935e293
+Copying blob sha256:8bbaad1488a8714e2cc69c2d60095bc20bf1b00df2cbd398f4dc6a36e1abf207
+Copying blob sha256:9a6b3f59ebc2e050b970e37757f7a57120b76c52798fcf5aaf1dc6eb8d8e8b47
+Copying blob sha256:bd39ca3613a666408241996cb540196c3a89d30375c8f12b33b9cd4fd7530e6f
+Copying config sha256:33eeff39e0aaabe61ca826fd7502396183462451be0783133e1a8fa944fc7350
+Writing manifest to image destination
+da9db60902d109c85feaab5dcfc6a544825438c5a09d335291f8dbb8b55800b2
+Connection to localhost closed by remote host.
+               total        used        free      shared  buff/cache   available
+Mem:            5888        1319        3895          22         844        4568
+== A real update, and going back ==
+INFO  the published image is public (real computers can update)
+PASS  finds the new version
+PASS  installed, waiting for a restart
+PASS  not swapped in under the user
+PASS  new version is running
+PASS  files are still there
+PASS  Keep This Version keeps it
+PASS  going back is set
+PASS  previous version is running again
+PASS  files survived going back
+9 passed, 0 failed, 48 min

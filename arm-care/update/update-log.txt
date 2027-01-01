@@ -1,0 +1,27 @@
+Jan 01 04:03:14 xora systemd[1]: Starting xora-update.service - XORA Software Update (started by the user, or by automatic updates when turned on)...
+Jan 01 04:03:20 xora bootc[2806]: Fetching ostree-unverified-registry:ghcr.io/hazemanx/xora-os-arm:preview
+Jan 01 04:03:21 xora update-root[2806]: layers already present: 128; layers needed: 1 (174 bytes)
+Jan 01 04:03:21 xora bootc[2806]: Pulling new image: ostree-unverified-registry:ghcr.io/hazemanx/xora-os-arm:preview
+Jan 01 04:03:21 xora bootc[2806]: layers already present: 128; layers needed: 1 (174 bytes)
+Jan 01 04:03:30 xora ostree[2836]: Starting syncfs for system repo
+Jan 01 04:03:30 xora ostree[2836]: Completed syncfs() for system repo in 407 ms
+Jan 01 04:10:57 xora bootc[2806]: Starting syncfs for system repo
+Jan 01 04:10:57 xora bootc[2806]: Completed syncfs() for system repo in 321 ms
+Jan 01 04:11:56 xora bootc[2806]: Successfully imported image: ostree-unverified-registry:ghcr.io/hazemanx/xora-os-arm:preview
+Jan 01 04:11:56 xora bootc[2806]: Staging image for deployment: ostree-unverified-registry:ghcr.io/hazemanx/xora-os-arm:preview (digest: sha256:7a138284b71003685dc8bba62fa02db1240fded19cd95810d6de8b5df39eeb82)
+Jan 01 04:21:35 xora bootc[2806]: Created deployment; subtasks: checkout=162.5s composefs=174.1s etc=14.3s
+Jan 01 04:21:35 xora bootc[2806]: Starting syncfs for system repo
+Jan 01 04:21:36 xora bootc[2806]: Completed syncfs() for system repo in 413 ms
+Jan 01 04:21:36 xora bootc[2806]: completed task in 6 minutes: Deploying
+Jan 01 04:21:36 xora update-root[2806]: Deploying...done (6 minutes)
+Jan 01 04:21:36 xora bootc[2806]: Starting cleanup of old images and deployments
+Jan 01 04:22:43 xora update-root[2806]: Queued for next boot: ghcr.io/hazemanx/xora-os-arm:preview
+Jan 01 04:22:43 xora update-root[2806]:   Version: 99.test
+Jan 01 04:22:43 xora update-root[2806]:   Digest: sha256:7a138284b71003685dc8bba62fa02db1240fded19cd95810d6de8b5df39eeb82
+Jan 01 04:22:43 xora update-root[2806]: Total new layers: 129   Size: 2.7 GB
+Jan 01 04:22:43 xora update-root[2806]: Removed layers:   130   Size: 6.5 GB
+Jan 01 04:22:43 xora update-root[2806]: Added layers:     129   Size: 2.7 GB
+Jan 01 04:22:46 xora update-root[4385]: Nothing to update.
+Jan 01 04:23:35 xora systemd[1]: xora-update.service: Deactivated successfully.
+Jan 01 04:23:35 xora systemd[1]: Finished xora-update.service - XORA Software Update (started by the user, or by automatic updates when turned on).
+Jan 01 04:23:35 xora systemd[1]: xora-update.service: Consumed 13min 24.707s CPU time over 20min 20.387s wall clock time, 782.1M memory peak.
