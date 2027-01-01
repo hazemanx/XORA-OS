@@ -65,7 +65,10 @@ why_not() { root 'loginctl list-sessions --no-pager; systemctl status display-ma
 eval "$(declare -f real_shot | sed "1s/real_shot/picture/")"; sign_in && echo "signed in after $SECONDS s" || { picture not-signed-in; why_not > "$OUT/sign-in-log.txt" 2>&1; echo "FAIL  sign in"; tail -60 "$OUT/sign-in-log.txt"; exit 1; }; picture 2-desktop; LAST="$(bid)"
 vm "kwriteconfig6 --file kscreenlockerrc --group Daemon --key Autolock false; kwriteconfig6 --file kscreenlockerrc --group Daemon --key Timeout 0; for g in Display; do kwriteconfig6 --file powerdevilrc --group AC --group \$g --key DimDisplayWhenIdle false; kwriteconfig6 --file powerdevilrc --group AC --group \$g --key TurnOffDisplayWhenIdle false; done; kwriteconfig6 --file powerdevilrc --group AC --group SuspendAndShutdown --key AutoSuspendAction 0; systemctl --user restart plasma-powerdevil.service; dbus-send --session --dest=org.freedesktop.ScreenSaver --type=method_call /ScreenSaver org.kde.screensaver.configure" > /dev/null 2>&1
 case "$PART" in
-  care) root 'systemctl mask --now xora-first-boot-apps.timer'; care_tests ;;
+  care) root 'systemctl mask --now xora-first-boot-apps.timer'
+    # The pretend Android phone, as screenshots.yml makes it for the PC.
+    vm 'set -e; P=/tmp/fake-phone/Internal; mkdir -p $P/DCIM/Camera $P/Download $P/Music $P/DCIM/.thumbnails; echo a > $P/DCIM/Camera/IMG_1.jpg; echo b > $P/DCIM/Camera/IMG_2.jpg; echo c > $P/Download/report.pdf; echo d > $P/Music/song.flac; echo t > $P/DCIM/.thumbnails/x'
+    care_tests ;;
   store) root 'flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo'; root 'flatpak remotes; cat /var/lib/xora/first-boot-apps.done; systemctl list-units "xora-first*" --all --no-legend'
     echo "== Get Apps ==" >> "$OUT/care.txt"
     ok "the list is there" '"name": "GIMP"' "$(u "$H/get-apps status" 2>&1)"
