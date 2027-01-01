@@ -1,0 +1,36 @@
+== Notification Center ==
+PASS  the clock is XORA's
+== Nearby ==
+PASS  sees someone nearby
+FAIL  Quick Share is on too (wanted: "quickshare": true; got: {"ok": false, "message": "Nearby isn't running."})
+FAIL  a Word file arrives as a PDF (wanted: PDF document; got: /tmp/ben/in/*: cannot open `/tmp/ben/in/*' (No such file or directory))
+FAIL  accepting puts it in Downloads (wanted: from ben; got: cat: /var/home/xora/Downloads/photo.txt: No such file or directory)
+FAIL  nothing runs once Nearby is closed (wanted: none; got: 9937
+12583
+12589)
+== Settings and Get Apps ==
+PASS  the list is there
+FAIL  gets an app (wanted: "ok": true; got: F: An error was encountered searching remote ‘fedora’ for ‘flathub’: 'flathub' is not a valid name: Names must contain at least 2 periods
+error: No remote refs found for ‘flathub’
+
+{"ok": false, "message": "Couldn't get HandBrake. Check your internet connection and try again."})
+FAIL  it's installed (wanted: fr.handbrake.ghb; got: )
+FAIL  removes it (wanted: was removed; got: {"ok": false, "message": "That couldn't be removed."})
+== Migration ==
+PASS  looks at a Mac folder
+PASS  saves the report in Documents
+PASS  says what a file is without opening it
+== Windows Apps ==
+PASS  nothing of it is here until added
+PASS  an .exe opens with it
+FAIL  double-clicking an .exe in Files offers Windows Apps (wanted: windows; got: )
+FAIL  the button adds it (wanted: "busy": true; got: {"ok": true, "supported": true, "installed": false, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 0, "cost": "400 MB to download and 2.5 GB", "apps": []})
+FAIL  what was double-clicked then opens (wanted: npp; got: )
+FAIL  the installed app runs (wanted: notepad++; got: )
+PASS  nothing runs when no Windows app is open
+PASS  removes cleanly
+PASS  leaves nothing behind
+PASS  Speed Test scores this computer
+PASS  Speed Test times start-up
+FAIL  Speed Test times opening Files (wanted: "name": "Opening Files"; got: {"ok": true, "busy": false, "step": "", "error": "", "computer": {"name": "QEMU Virtual Machine", "chip": "aarch64", "cores": 4, "memory_gb": 6}, "battery": false, "song": false, "waiting": false, "goals": [{"name": "One core", "value": "30", "good": false, "goal": "1,000, like an M1"}, {"name": "All cores", "value": "44", "good": null, "goal": "1,000 is one M1 core"}, {"name": "Start-up", "value")
+PASS  Speed Test leaves nothing running
