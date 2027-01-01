@@ -44,12 +44,13 @@ power_on; wait_up $((20 * SLOW)) && ok "opens by itself the first time" || { sho
 vm 'cat /proc/cmdline; getenforce; lsblk -o NAME,FSTYPE,MOUNTPOINTS; ls -lZ /boot/xora-first-start.key /var/lib/xora/drive; systemd-analyze'; state
 state | grep -q '"firstStart": true' && ok "waiting for the first password" || bad "state at first start"
 echo "== 2. The welcome screens"
-tour tests/iso/wizard-slow.txt && ok "through the welcome screens" || bad "the welcome screens"
+W=tests/iso/wizard.txt; (( SLOW > 1 )) && W=tests/iso/wizard-slow.txt; sleep 20
+tour $W || bad "the welcome screens"
 sleep $((30 * SLOW)); state; vm 'getent passwd 1000; ls /boot/*.key; journalctl -b --no-pager | grep -iE "avc.*(denied)|drive-lock|xorapass" | tail -20'
-state | grep -q '"firstStart": false' && ok "the drive has the password from the welcome screens" || bad "the drive never got the password"
+state | grep -q '"firstStart": false' && ok "the drive has the password from the welcome screens" || { shot 2-stuck; bad "the drive never got the password"; exit 1; }
 vm '! test -e /boot/xora-first-start.key' && ok "the one-time key is gone" || bad "the one-time key is still there"
 echo "== 3. Every start after that"
-B="$(boot_id)"; vm systemctl reboot; asks 3-asks && { say wrong-one; sleep $((12 * SLOW)); shot 3-wrong; vm true && bad "a wrong password let it start" || ok "a wrong password doesn't open it"; }
+B="$(boot_id)"; vm systemctl reboot; asks 3-asks || exit 1; { say wrong-one; sleep $((12 * SLOW)); shot 3-wrong; vm true && bad "a wrong password let it start" || ok "a wrong password doesn't open it"; }
 say xora-test-1; wait_new_boot "$B" $((40 * SLOW)) && ok "the sign-in password opens it" || { shot 3-stuck; bad "the right password didn't start it"; exit 1; }
 vm systemd-analyze
 echo "== 4. Password changed in Settings, caught at the sign-in screen"
@@ -59,6 +60,6 @@ state | grep -q '"behind": \[\]' && ok "the drive caught up at sign-in" || bad "
 vm 'loginctl list-sessions --no-legend; journalctl -b --no-pager | grep -iE "avc.*denied|drive-lock|pam_exec" | tail -20'
 echo "== 5. The recovery key"
 K="$(vm "$H newkey" | python3 -c 'import json,sys;print(json.load(sys.stdin)["key"])')"; printf '%s\n%s\n' "$K" "${K: -9}" | vm "$H recovery"
-B="$(boot_id)"; vm systemctl reboot; asks 5-asks; say "$K"; wait_new_boot "$B" $((40 * SLOW)) && ok "the recovery key opens it" || { shot 5-stuck; bad "the recovery key didn't open it"; exit 1; }
-B="$(boot_id)"; vm systemctl reboot; asks 6-asks; say changed-one-2; wait_new_boot "$B" $((40 * SLOW)) && ok "the changed password opens it" || { shot 6-stuck; bad "the changed password didn't open it"; }
+B="$(boot_id)"; vm systemctl reboot; asks 5-asks || exit 1; say "$K"; wait_new_boot "$B" $((40 * SLOW)) && ok "the recovery key opens it" || { shot 5-stuck; bad "the recovery key didn't open it"; exit 1; }
+B="$(boot_id)"; vm systemctl reboot; asks 6-asks || exit 1; say changed-one-2; wait_new_boot "$B" $((40 * SLOW)) && ok "the changed password opens it" || { shot 6-stuck; bad "the changed password didn't open it"; }
 exit $BAD

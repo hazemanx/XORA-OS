@@ -1,6 +1,6 @@
 # The welcome screens on a slow, emulated computer: read the screen before every step.
 key shift
-reach 3000 Begin Setup | key shift
+reach 3000 Beg.{0,5}Setup | key shift
 shot 8a-welcome
 reach 1500 preferred language | key ret
 shot 8b-language
