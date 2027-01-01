@@ -56,9 +56,23 @@ say xora-test-1; wait_new_boot "$B" $((40 * SLOW)) && ok "the sign-in password o
 vm systemd-analyze
 echo "== 4. Password changed in Settings, caught at the sign-in screen"
 U="$(vm 'id -nu 1000')"; vm "usermod -p '$(openssl passwd -6 changed-one-2)' $U"; state
-vm 'ls -Z '$H'; getenforce; systemctl show plasmalogin -p NoNewPrivileges,ProtectSystem,ProtectHome,PrivateDevices,PrivateTmp,RestrictSUIDSGID,ReadOnlyPaths,DevicePolicy; for p in $(pgrep -f plasmalogin); do echo "$(tr "\0" " " < /proc/$p/cmdline | cut -c1-90) $(cat /proc/$p/attr/current | tr -d "\0") $(grep NoNewPrivs /proc/$p/status) uid $(awk "/^Uid/{print \$2,\$3}" /proc/$p/status)"; done; semodule -DB'; T4="$(vm date +%T)"; sleep $((20 * SLOW)); shot 4-sign-in; say changed-one-2; sleep $((25 * SLOW)); shot 4-signed-in
+vm 'ls -Z '$H'; getenforce; systemctl show plasmalogin -p NoNewPrivileges,ProtectSystem,ProtectHome,PrivateDevices,PrivateTmp,RestrictSUIDSGID,ReadOnlyPaths,DevicePolicy; for p in $(pgrep -f plasmalogin); do echo "$(tr "\0" " " < /proc/$p/cmdline | cut -c1-90) $(cat /proc/$p/attr/current | tr -d "\0") $(grep NoNewPrivs /proc/$p/status) uid $(awk "/^Uid/{print \$2,\$3}" /proc/$p/status)"; done; semodule -DB'; vm 'cat > /root/wrap; mkdir -p /root/real; cp '$H' /root/real/drive-lock; chmod 755 /root/wrap; chcon -t xora_drive_exec_t /root/wrap; mount --bind /root/wrap '$H'; ls -Z '$H <<'W'
+#!/usr/bin/python3
+# For this test only: what the sign-in screen hands over (sizes, never the password).
+import os, subprocess, sys, syslog
+b = sys.stdin.buffer.read(4096); g = lambda f: open(f).read().strip("\0\n ")
+syslog.openlog("xora-drive")
+try: here = os.listdir("/var/lib/xora/drive")
+except OSError as e: here = repr(e)
+syslog.syslog(f"called {sys.argv[1:]} user={os.environ.get('PAM_USER')} service={os.environ.get('PAM_SERVICE')} uid={os.getuid()},{os.geteuid()} domain={g('/proc/self/attr/current')} got={len(b)} sees={here}")
+r = subprocess.run(["/usr/bin/python3", "/root/real/drive-lock", *sys.argv[1:]], input=b, capture_output=True)
+syslog.syslog(f"ended {r.returncode} {r.stdout[-300:]} {r.stderr[-600:]}"); sys.exit(r.returncode)
+W
+ sleep $((20 * SLOW)); shot 4-sign-in; say changed-one-2; sleep $((25 * SLOW)); shot 4-signed-in
 state | grep -q '"behind": \[\]' && ok "the drive caught up at sign-in" || bad "the drive didn't catch up"
 vm 'loginctl list-sessions --no-legend; journalctl -b --no-pager | grep -iE "avc.*denied|SELINUX_ERR|drive-lock|xora-drive|pam_exec|plasmalogin.*pam" | grep -vE "bootupctl|rlimitinh|siginh|noatsecure" | tail -60; semodule -B'
+vm 'cat > /root/signin.py' < tests/drive/signin.py
+vm "runcon system_u:system_r:xdm_t:s0-s0:c0.c1023 python3 /root/signin.py plasmalogin $U changed-one-2; sleep 3; journalctl -t xora-drive --no-pager | tail; ls -lZ /etc/pam.d/postlogin /etc/authselect/postlogin; tail -3 /etc/authselect/postlogin; cat /usr/lib/pam.d/plasmalogin /etc/pam.d/plasmalogin 2>/dev/null | head -12; umount $H"
 vm "su - $U -c 'true'; printf 'In-Terminal-77\\nIn-Terminal-77\\n' | runcon -t passwd_t passwd --stdin $U"; vm "printf %s In-Terminal-77 | cryptsetup open --test-passphrase --key-file - /dev/disk/by-uuid/\$(cryptsetup luksUUID /dev/vda3)" && ok "a change in Terminal reaches the drive" || bad "a change in Terminal never reached the drive"
 vm "echo '$U:changed-one-2' | xorapass"; sleep 8
 echo "== 5. The recovery key"

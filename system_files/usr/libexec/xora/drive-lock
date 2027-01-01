@@ -186,6 +186,8 @@ def follow(only_if_changed=False):
         return 0
     password = from_pam()
     if not password:
+        if s["people"].get(name, {}).get("mark") != mark(name):
+            say(f"{name} signed in without typing a password, so the drive keeps the old one for now")
         return 0
     # "follow" can run a moment before the new password is stored, so its mark is checked at the next sign-in.
     if only_if_changed:
