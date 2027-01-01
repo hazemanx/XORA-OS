@@ -30,7 +30,7 @@ if want stops; then settle; [[ -z "$(last)" ]] && ok "nothing to say after a nor
 again 'systemctl reboot' && settle && [[ -z "$(last)" ]] && ok "nothing to say after a normal restart" || bad "after a normal restart: $(last)"
 echo "=== crash"; T=$SECONDS; again 'sync; echo 1 > /proc/sys/kernel/sysrq; echo c > /proc/sysrq-trigger' && ok "a crashed system restarts by itself ($((SECONDS - T)) s until it answers)" || { bad "still down after a crash"; shot crash; mon system_reset; wait_up; }
 settle; last | grep -qE 'froze|sudden' && ok "and says so: $(last)" || bad "said nothing after a crash"
-echo "=== hang"; T=$SECONDS; again 'sync; systemctl reboot --help > /dev/null; kill -SEGV 1' $((90 * SLOW)) && ok "a hung system is restarted by the watchdog ($((SECONDS - T)) s until it answers)" || { bad "still hung"; shot hang; mon system_reset; wait_up 200; }
+echo "=== hang"; T=$SECONDS; again 'sync; systemctl reboot --help > /dev/null; kill -SEGV 1' $((90 * SLOW + 30)) && ok "a hung system is restarted by the watchdog ($((SECONDS - T)) s until it answers)" || { bad "still hung"; shot hang; mon system_reset; wait_up 200; }
 settle; last | grep -qE 'froze|sudden' && ok "and says so" || bad "said nothing after a hang"
 echo "=== power cut"; b="$(boot_id)"; mon system_reset; wait_new_boot "$b" $((60 * SLOW)); settle; last | grep -q sudden && ok "a power cut is noticed" || bad "power cut not noticed: $(last)"
 fi

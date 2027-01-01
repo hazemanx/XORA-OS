@@ -8,7 +8,7 @@ on:
 permissions: {contents: write, packages: read}
 jobs:
   care:
-    strategy: {fail-fast: false, matrix: {part: [care, more, update]}}
+    strategy: {fail-fast: false, matrix: {part: [care, store, more, update]}}
     name: ${{ matrix.part }}
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 350
