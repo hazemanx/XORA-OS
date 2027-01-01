@@ -1,0 +1,24 @@
+# Drive locking: its keys, tried with the real password tools inside XORA.
+name: Drive lock check
+on:
+  workflow_dispatch:
+  push:
+    branches: [drive-lock]
+    paths: ['.github/workflows/drive.yml', 'tests/drive/**', 'build_files/85-drive-lock.sh', 'system_files/usr/libexec/xora/drive-lock', 'system_files/usr/lib/dracut/**']
+permissions:
+  contents: read
+jobs:
+  keys:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04-arm, image: arm}
+          - {os: ubuntu-24.04, image: pc}
+    name: keys ${{ matrix.image }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: sudo podman pull -q ghcr.io/hazemanx/xora-os-${{ matrix.image }}:preview
+      - run: sudo podman run --rm --privileged --tmpfs /run -v $PWD:/w:ro ghcr.io/hazemanx/xora-os-${{ matrix.image }}:preview bash /w/tests/drive/keys.sh

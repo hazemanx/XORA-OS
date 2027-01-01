@@ -1,0 +1,14 @@
+[Unit]
+Description=Open the drive by itself on the very first start
+DefaultDependencies=no
+ConditionKernelCommandLine=rd.luks.uuid
+ConditionKernelCommandLine=boot
+After=systemd-udevd.service systemd-modules-load.service
+Before=cryptsetup-pre.target
+Wants=cryptsetup-pre.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+TimeoutStartSec=20
+ExecStart=/usr/libexec/xora-first-start
