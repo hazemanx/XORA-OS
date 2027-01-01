@@ -1,8 +1,8 @@
 Installing image: docker://ghcr.io/hazemanx/xora-os-arm:preview
-Digest: sha256:1cab0101783ed6e5e59c7d6559993954830262c97b46562198d50df281ba597b
+Digest: sha256:7eb3a64fa22dd907512b6c56df1169f9283289b0c95289b0ff340c6251ca1573
 Initializing ostree layout
 layers already present: 0; layers needed: 130 (6.5 GB)
-Deploying container image...done (32 seconds)
+Deploying container image...done (31 seconds)
 Injected: etc/tmpfiles.d/bootc-root-ssh.conf
 Bootloader: grub
 Installing bootloader via bootupd
@@ -16,9 +16,9 @@ Installed: bootuuid.cfg
 Installed: "EFI/fedora/grub.cfg"
 Installed: "EFI/fedora/bootuuid.cfg"
 Trimming root
-.: 22.9 GiB (24629293056 bytes) trimmed
+.: 22.9 GiB (24630611968 bytes) trimmed
 Finalizing filesystem root
 Trimming boot
-boot: 1.7 GiB (1875898368 bytes) trimmed
+boot: 1.7 GiB (1873797120 bytes) trimmed
 Finalizing filesystem boot
 Installation complete!
