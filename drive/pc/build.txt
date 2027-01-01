@@ -18,7 +18,7 @@
 + dracut --force --no-hostonly --reproducible --add ostree --zstd --kver 7.3.6-200.fc44.x86_64 /usr/lib/modules/7.3.6-200.fc44.x86_64/initramfs.img
 dracut[E]: No '/dev/log' or 'logger' included for syslog logging
 dracut-install: ERROR: installing '/root'
-dracut[E]: FAILED: /usr/lib/dracut/dracut-install -D /var/tmp/dracut.dQtYlb5/initramfs -f /root
+dracut[E]: FAILED: /usr/lib/dracut/dracut-install -D /var/tmp/dracut.duamPdm/initramfs -f /root
 + chmod 0600 /usr/lib/modules/7.3.6-200.fc44.x86_64/initramfs.img
 ++ lsinitrd /usr/lib/modules/7.3.6-200.fc44.x86_64/initramfs.img
 + [[ Image: /usr/lib/modules/7.3.6-200.fc44.x86_64/initramfs.img: 235M
@@ -5093,4 +5093,4 @@ dracut cmdline:
  rd.driver.pre=btrfs == *xora-first-start.service* ]]
 ++ stat -c %s /usr/lib/modules/7.3.6-200.fc44.x86_64/initramfs.img
 + echo 'start-up files: 244 MB -> 246 MB'
-18c66186515dfbcaeef814a1ed779d14c0788bbfe3942f21bffae40460e67f0e
+7030781af9b9f3d6e94935a8e875ec4b55ff62d03636331d1feb3218d57e39a2
