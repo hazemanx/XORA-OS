@@ -14,6 +14,9 @@ more_tests() {
     # A second pretend person on this computer, with their own identity.
     vm "mkdir -p /tmp/ben/r /tmp/ben/in; printf '%s\n' '#!/bin/bash' 'exec env XDG_CONFIG_HOME=/tmp/ben/c XDG_RUNTIME_DIR=/tmp/ben/r XORA_NEARBY_INBOX=/tmp/ben/in XORA_NEARBY_PORT=53319 XORA_QUICKSHARE=/none ${H}/nearby \"\$@\"' > /tmp/ben/n; chmod +x /tmp/ben/n; /tmp/ben/n name \"Ben's phone\""
     vm "echo hello > \$HOME/Documents/notes.txt"
+    # Nearby stops 25 s after nobody looks. Emulated ARM needs longer than that
+    # for one step, so there both stay on until the last check.
+    [[ "${A:-}" == aarch64 ]] && { u "${H}/nearby always on"; vm "/tmp/ben/n always on"; } >> shots/care-log.txt 2>&1
     vm "pkill -x xora-hub"; vm "systemd-run --user --quiet --collect ${H}/xora-hub nearby \$HOME/Send-docs/letter.docx"; sleep 4
     local i P J; for i in $(seq "${PATIENCE:-20}"); do vm "/tmp/ben/n status" > /dev/null; P="$(u "${H}/nearby status" 2> /dev/null | python3 -c "import json,sys;print(next((p['id'] for p in json.load(sys.stdin)['people'] if p['name']==\"Ben's phone\"),''))" 2> /dev/null)"; [[ -n "${P}" ]] && break; sleep 1; done
     ok "sees someone nearby" "ls:" "${P}"; sleep 3; shot "63-nearby"; behind quickshare
@@ -21,12 +24,15 @@ more_tests() {
     u "${H}/nearby send ${P} docpdf \$HOME/Send-docs/letter.docx" > /dev/null 2>&1
     for i in $(seq "${PATIENCE:-30}"); do J="$(vm "/tmp/ben/n status" | python3 -c "import json,sys;print(next((j['id'] for j in json.load(sys.stdin)['jobs'] if j['state']=='asking'),''))" 2> /dev/null)"; [[ -n "${J}" ]] && break; sleep 1; done
     shot "64-nearby-waiting"; vm "/tmp/ben/n answer ${J} accept" > /dev/null; sleep 4; shot "65-nearby-sent"
+    [[ "${A:-}" == aarch64 ]] && { for i in $(seq 40); do vm 'ls /tmp/ben/in/*.pdf' > /dev/null 2>&1 && break; sleep 3; done; echo "asked: ${J:-nobody}"; u "${H}/nearby status"; vm "/tmp/ben/n status"; } >> shots/care-log.txt 2>&1
     ok "a Word file arrives as a PDF" "PDF document" "$(vm 'file /tmp/ben/in/*')"
     # Ben sends something back while the window is closed: it opens and asks.
     vm "pkill -x xora-hub"; local M; M="$(vm "/tmp/ben/n status" | python3 -c "import json,sys;print(json.load(sys.stdin)['people'][0]['id'])" 2> /dev/null)"
     sleep 6; vm "echo from ben > /tmp/ben/photo.txt; /tmp/ben/n send ${M} original /tmp/ben/photo.txt" > /dev/null; sleep 7; shot "66-someone-sends"
     keys tab ret; behind accept; sleep 4; shot "67-accepted"
+    [[ "${A:-}" == aarch64 ]] && { for i in $(seq 40); do vm 'test -s $HOME/Downloads/photo.txt' && break; sleep 3; done; echo "back to: ${M:-nobody}"; u "${H}/nearby status"; vm "/tmp/ben/n status"; } >> shots/care-log.txt 2>&1
     ok "accepting puts it in Downloads" "from ben" "$(vm 'cat $HOME/Downloads/photo.txt 2>&1')"
+    [[ "${A:-}" == aarch64 ]] && u "${H}/nearby always off" >> shots/care-log.txt 2>&1
     vm "/tmp/ben/n stop; pkill -x xora-hub"; sleep 32
     ok "nothing runs once Nearby is closed" "none" "$(vm 'pgrep -f "[x]ora/nearby serve|[x]ora-quickshare" || echo none')"
 
@@ -35,9 +41,10 @@ more_tests() {
     u "${H}/get-apps status" > shots/get-apps.json 2>&1
     ok "the list is there" '"name": "GIMP"' "$(cat shots/get-apps.json)"
     hub apps 9; shot "69-get-apps"
-    ok "gets an app" '"ok": true' "$(u "${H}/get-apps get handbrake" 2>&1)"
-    ok "it's installed" "fr.handbrake.ghb" "$(vm 'flatpak list --app --columns=application')"
-    ok "removes it" "was removed" "$(u "${H}/get-apps remove handbrake" 2>&1)"
+    local app=handbrake ref=fr.handbrake.ghb; [[ "${A:-}" == aarch64 ]] && { app=gimp; ref=org.gimp.GIMP; }   # HandBrake isn't made for ARM
+    ok "gets an app" '"ok": true' "$(u "${H}/get-apps get ${app}" 2>&1)"
+    ok "it's installed" "${ref}" "$(vm 'flatpak list --app --columns=application')"
+    ok "removes it" "was removed" "$(u "${H}/get-apps remove ${app}" 2>&1)"
 
     echo "== Migration ==" >> "${R}"
     # A folder copied from a Mac, chosen the way the page does it.
@@ -67,6 +74,8 @@ more_tests() {
     grep -q '"installed": true' <<< "${W}" || u "${H}/windows-apps install" >> shots/care-log.txt 2>&1
     u "${H}/windows-apps open \$HOME/Downloads/npp.8.9.9.Installer.x64.exe /S" >> shots/care-log.txt 2>&1
     vm "systemd-run --user --quiet --collect ${H}/windows-apps run notepad 0 \$HOME/Documents/notes.txt"; sleep 30; shot "73-notepadpp"
+    [[ "${A:-}" == aarch64 ]] && { for i in $(seq 60); do vm 'pgrep -f "[n]otepad\+\+.exe"' > /dev/null && break; sleep 3; done
+        u "${H}/windows-apps status"; vm "journalctl --user -b --no-pager | grep -iE 'windows-apps|wine|hangover|notepad' | tail -60"; } >> shots/care-log.txt 2>&1
     ok "the installed app runs" "notepad++" "$(vm 'pgrep -af "[n]otepad\+\+.exe" | head -2')"
     vm "ps -eo rss,comm --sort=-rss | head -14; free -m" > shots/windows-memory.txt 2>&1
     vm "pkill -f '[n]otepad[+][+][.]exe'"; sleep 12; hub windows 6; shot "74-windows-apps"

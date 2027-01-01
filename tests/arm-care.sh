@@ -18,7 +18,11 @@ wait_up 300 || { shot no-answer; tail -40 "$OUT/serial.log"; exit 1; }
 vm 'useradd -m -G wheel xora && echo xora:xora | chpasswd; echo done > /etc/plasma-setup-done; systemctl mask plasma-setup.service
     mkdir -p /etc/systemd/system.conf.d; cp /usr/lib/systemd/system.conf.d/50-xora-steady.conf /etc/systemd/system.conf.d/
     install -d -m 700 -o xora -g xora /var/home/xora/.ssh; cat > /var/home/xora/.ssh/authorized_keys; chown xora:xora /var/home/xora/.ssh/authorized_keys; chmod 600 /var/home/xora/.ssh/authorized_keys; restorecon -R /var/home/xora
-    systemctl restart display-manager; getent passwd xora' < test/key.pub
+    getent passwd xora; sync' < test/key.pub
+# Restart the whole computer, as a real one starts with its account already made.
+# Restarting only the sign-in screen left it black (2026-12-31).
+FIRST="$(boot_id)"; vm 'systemctl reboot' || true
+wait_new_boot "$FIRST" 300 || { shot no-restart; tail -40 "$OUT/serial.log"; exit 1; }
 vm() { ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=20 -o ServerAliveCountMax=9 -o ConnectTimeout=40 xora@localhost "$@"; }
 for _ in $(seq 60); do vm true && break; sleep 2; done; vm true || { shot no-answer; tail -40 "$OUT/serial.log"; exit 1; }
 source tests/care.sh; source tests/more.sh
@@ -55,16 +59,23 @@ bid() { vm cat /proc/sys/kernel/random/boot_id; }
 wait_vm() { local i b; for i in $(seq 90); do b="$(bid)"; [[ -n "$b" && "$b" != "$LAST" ]] && { LAST="$b"; return 0; }; sleep 3; done; return 1; }
 sign_in() { local i j; for i in $(seq 60); do vm 'pgrep -x kwin_wayland' > /dev/null && break; sleep 2; done; sleep 15
   for i in 1 2 3 4; do signed && break; press x o r a ret; for j in $(seq 30); do signed && break; sleep 2; done; done; sleep 15; signed; }
-eval "$(declare -f real_shot | sed "1s/real_shot/picture/")"; sign_in && echo "signed in after $SECONDS s" || { picture not-signed-in; echo "FAIL  sign in"; exit 1; }; picture 2-desktop; LAST="$(bid)"
+why_not() { root 'loginctl list-sessions --no-pager; systemctl status display-manager --no-pager -l | head -40
+  ps -eo user,pid,etimes,comm | grep -E "kwin|plasma|ksmserver|startplasma"; coredumpctl list --no-pager | tail; ausearch -m avc -ts boot 2>/dev/null | tail -20
+  journalctl -b --no-pager -o short-monotonic | grep -iE "plasmalogin|kwin|plasma|pam_|logind|drm|avc|segfault|timed out|failed" | tail -250'; }
+eval "$(declare -f real_shot | sed "1s/real_shot/picture/")"; sign_in && echo "signed in after $SECONDS s" || { picture not-signed-in; why_not > "$OUT/sign-in-log.txt" 2>&1; echo "FAIL  sign in"; tail -60 "$OUT/sign-in-log.txt"; exit 1; }; picture 2-desktop; LAST="$(bid)"
 vm "kwriteconfig6 --file kscreenlockerrc --group Daemon --key Autolock false; kwriteconfig6 --file kscreenlockerrc --group Daemon --key Timeout 0; for g in Display; do kwriteconfig6 --file powerdevilrc --group AC --group \$g --key DimDisplayWhenIdle false; kwriteconfig6 --file powerdevilrc --group AC --group \$g --key TurnOffDisplayWhenIdle false; done; kwriteconfig6 --file powerdevilrc --group AC --group SuspendAndShutdown --key AutoSuspendAction 0; systemctl --user restart plasma-powerdevil.service; dbus-send --session --dest=org.freedesktop.ScreenSaver --type=method_call /ScreenSaver org.kde.screensaver.configure" > /dev/null 2>&1
 case "$PART" in
-  care) root 'systemctl mask --now xora-first-boot-apps.timer'; care_tests ;;
+  care) root 'systemctl mask --now xora-first-boot-apps.timer'
+    # The pretend Android phone, as screenshots.yml makes it for the PC.
+    vm 'set -e; P=/tmp/fake-phone/Internal; mkdir -p $P/DCIM/Camera $P/Download $P/Music $P/DCIM/.thumbnails; echo a > $P/DCIM/Camera/IMG_1.jpg; echo b > $P/DCIM/Camera/IMG_2.jpg; echo c > $P/Download/report.pdf; echo d > $P/Music/song.flac; echo t > $P/DCIM/.thumbnails/x'
+    care_tests ;;
   store) root 'flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo'; root 'flatpak remotes; cat /var/lib/xora/first-boot-apps.done; systemctl list-units "xora-first*" --all --no-legend'
     echo "== Get Apps ==" >> "$OUT/care.txt"
     ok "the list is there" '"name": "GIMP"' "$(u "$H/get-apps status" 2>&1)"
-    ok "gets an app" '"ok": true' "$(u "$H/get-apps get handbrake" 2>&1)"
-    ok "it's installed" "fr.handbrake.ghb" "$(vm 'flatpak list --app --columns=application')"
-    ok "removes it" "was removed" "$(u "$H/get-apps remove handbrake" 2>&1)" ;;
+    # GIMP: HandBrake isn't made for ARM.
+    ok "gets an app" '"ok": true' "$(u "$H/get-apps get gimp" 2>&1)"
+    ok "it's installed" "org.gimp.GIMP" "$(vm 'flatpak list --app --columns=application')"
+    ok "removes it" "was removed" "$(u "$H/get-apps remove gimp" 2>&1)" ;;
   update) vm 'echo xora | sudo -S systemctl mask xora-first-boot-apps.timer' 2> /dev/null
     vm 'mkdir -p "$HOME/Documents/School [2026]"; echo "ruined it" > "$HOME/Documents/School [2026]/essay.txt"'; update_tests ;;
   more) # the Office app is needed first; it installs itself two minutes after the first start
