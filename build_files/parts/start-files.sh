@@ -7,5 +7,5 @@ OLD="$(stat -c %s "$F")"
 DRACUT_NO_XATTR=1 dracut --force --no-hostonly --reproducible --add ostree --zstd \
     ${XORA_LEAVE_OUT:+--omit-drivers "${XORA_LEAVE_OUT}"} --kver "${KVER}" "$F"
 chmod 0600 "$F"
-lsinitrd "$F" | grep -q xora-first-start
+[[ "$(lsinitrd "$F")" == *xora-first-start.service* ]]
 echo "start-up files: $((OLD/1000000)) MB -> $(($(stat -c %s "$F")/1000000)) MB"
