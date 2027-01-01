@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [drive-lock]
-    paths: ['.github/workflows/drive.yml', 'tests/drive/**', 'build_files/85-drive-lock.sh', 'system_files/usr/libexec/xora/drive-lock', 'system_files/usr/lib/dracut/**']
+    paths: ['.github/workflows/drive.yml', 'tests/drive/**', 'build_files/85-drive-lock.sh', 'system_files/usr/libexec/xora/drive-lock', 'system_files/usr/bin/xorapass', 'system_files/usr/lib/dracut/**']
 permissions:
   contents: read
 jobs:

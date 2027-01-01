@@ -1,0 +1,17 @@
+#!/bin/bash
+# What the welcome screens run instead of chpasswd (build_files/85-drive-lock.sh
+# changes the name in them): sets the password, then gives the drive the same one.
+# Takes "name:password" lines, like chpasswd.
+IFS= read -r -d '' all
+printf '%s' "$all" | /usr/sbin/chpasswd "$@" || exit
+[[ -d /var/lib/xora/drive ]] || exit 0
+while IFS= read -r line; do
+    [[ "$line" == *:* ]] || continue
+    # On its own, so the welcome screens don't wait for it or take it down with them.
+    # If it's cut short, the next sign-in catches up.
+    run=(env PAM_USER="${line%%:*}" /usr/libexec/xora/drive-lock follow)
+    [[ -d /run/systemd/system ]] && run=(systemd-run --scope --quiet -- "${run[@]}")
+    if [[ -n "${XORA_TEST:-}" ]]; then printf '%s\0' "${line#*:}" | "${run[@]}"
+    else printf '%s\0' "${line#*:}" | "${run[@]}" > /dev/null 2>&1 & fi
+done <<< "$all"
+exit 0
