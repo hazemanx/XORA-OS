@@ -35,13 +35,13 @@ auth() { printf '%s\0' "$2" | PAM_USER="$1" PAM_TYPE=auth $H signed-in; }
 auth ana 'from settings 3'; yes_ "catches up at the next sign-in" opens 'from settings 3'; no_ "and drops the old one" opens 'typed in terminal 9'
 auth ana 'from settings 3'; [[ "$(slots)" == 2 ]] && ok "signing in again changes nothing" || bad "$(slots) keys"
 K="$($H newkey | python3 -c 'import json,sys;print(json.load(sys.stdin)["key"])')"; echo "key looks like $(sed 's/[0-9A-Z]/#/g' <<< "$K")"
-printf '%s\n%s\n' "$K" WRONGEND | $H recovery | grep -q "doesn't match" && ok "the end has to match" || bad "recovery check"; no_ "nothing was added yet" opens "$K"
+printf '%s\n%s\n' "$K" WRONGEND | { $H recovery || true; } | grep -q "doesn't match" && ok "the end has to match" || bad "recovery check"; no_ "nothing was added yet" opens "$K"
 E8="$(tail -c 10 <<< "$K")"; printf '%s\n%s\n' "$K" "${E8,,}" | $H recovery; yes_ "the recovery key opens it" opens "$K"
 K2="$($H newkey | python3 -c 'import json,sys;print(json.load(sys.stdin)["key"])')"; printf '%s\n%s\n' "$K2" "$(tail -c 10 <<< "$K2")" | $H recovery > /dev/null; yes_ "a new recovery key works" opens "$K2"; no_ "and replaces the old one" opens "$K"
 echo 'other:someone else 4' | xorapass; yes_ "a second person's password opens it too" opens 'someone else 4'; $H forget other; no_ "until their account is gone" opens 'someone else 4'
 $H forget ana; yes_ "the last person is never locked out" opens 'from settings 3'
 echo 'root:rootpass99' | xorapass; no_ "the system's own accounts aren't a way in" opens 'rootpass99'
-su ana -c "$H recovery < /dev/null" | grep -q "Only the system" && ok "a normal program can't touch it" || bad "ran as a person"
+{ su ana -c "$H recovery < /dev/null" || true; } | grep -q "Only the system" && ok "a normal program can't touch it" || bad "ran as a person"
 su ana -c 'cat /var/lib/xora/drive/key' 2> /dev/null && bad "a person can read the key" || ok "or read its key"
 su ana -c 'ps axww' > /dev/null; grep -rqF 'from settings 3' /var/lib/xora /run/xora-* 2> /dev/null && bad "the password is written down somewhere" || ok "no password is written down"
 [[ -z "$(ls /run/xora-?* 2> /dev/null | grep -v drive-key)" ]] && ok "nothing left in memory" || bad "left: $(ls /run/xora-*)"
