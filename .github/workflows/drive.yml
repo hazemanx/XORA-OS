@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - run: sudo podman pull -q ghcr.io/hazemanx/xora-os-${{ matrix.image }}:preview
-      - run: sudo podman run --rm --privileged --tmpfs /run -v $PWD:/w:ro ghcr.io/hazemanx/xora-os-${{ matrix.image }}:preview bash /w/tests/drive/keys.sh
+      - run: sudo podman run --rm --privileged --tmpfs /run -v $PWD:/w:ro ghcr.io/hazemanx/xora-os-${{ matrix.image }}:preview bash -c "bash /w/tests/drive/look.sh; bash /w/tests/drive/keys.sh"
   start:
     strategy:
       fail-fast: false
