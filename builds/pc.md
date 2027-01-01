@@ -1,17 +1,19 @@
-# PC build 104: passed
+# PC build 105: passed
 
-2026-12-31 19:34 UTC, version `1a23669`, compared with build 102 (`79a312f`), the last one that passed.
+2027-01-01 06:40 UTC, version `a1b1bed`, compared with build 104 (`1a23669`), the last one that passed.
 
-Nothing unusual.
+## Look at this
+
+- **Boot time went up by 3.16 s** since the last good build.
 
 | | Now | Last good | Change | Usual (middle of the last 5) |
 |---|---|---|---|---|
 | Installed size | 6.4 GB | 6.4 GB | same | 6.4 GB |
-| Idle memory | 1,234 MB | 1,266 MB | -32 MB | 1,259 MB |
-| Background CPU | 0.16% | 0.36% | -0.2% | 0.34% |
-| Boot time | 8.66 s | 12.45 s | -3.79 s ⬇ | 9.9 s |
+| Idle memory | 1,254 MB | 1,234 MB | +20 MB | 1,259 MB |
+| Background CPU | 0.31% | 0.16% | +0.15% | 0.34% |
+| Boot time | 11.81 s | 8.66 s | +3.16 s ⬆ | 9.9 s |
 | Background services | 23 | 23 | same | 23 |
-| Wake-ups a second | 155 | 155 | same | 152 |
+| Wake-ups a second | 142 | 155 | -13 | 154 |
 
 Power use isn't measured: that needs a real computer. Changes without an arrow are normal wobble of the test computer.
 
