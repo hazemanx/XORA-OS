@@ -48,6 +48,12 @@ def save(s):
         f.flush()
         os.fsync(f.fileno())
     os.replace(path, STATE)
+    # What XORA's own window may show without asking for a password. Nothing secret.
+    fd, path = tempfile.mkstemp(dir=os.path.dirname(VAR))
+    with os.fdopen(fd, "w") as f:
+        json.dump({"ok": True, "locked": True, "firstStart": s.get("once") is not None, "recovery": s.get("recovery") is not None}, f)
+    os.chmod(path, 0o644)
+    os.replace(path, VAR + ".json")
     d = os.open(VAR, os.O_RDONLY)
     os.fsync(d)
     os.close(d)

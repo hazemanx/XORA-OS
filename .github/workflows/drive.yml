@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [drive-lock]
-    paths: ['.github/workflows/drive.yml', 'tests/drive/**', 'build_files/parts/start-files.sh', 'build_files/85-drive-lock.sh', 'system_files/usr/libexec/xora/drive-lock', 'system_files/usr/bin/xorapass', 'system_files/usr/lib/dracut/**']
+    paths: ['.github/workflows/drive.yml', 'tests/drive/**', 'tests/hub.sh', 'build_files/hub/**', 'build_files/parts/start-files.sh', 'build_files/85-drive-lock.sh', 'system_files/usr/libexec/xora/drive-lock', 'system_files/usr/bin/xorapass', 'system_files/usr/lib/dracut/**']
 permissions:
   contents: write
   packages: read
@@ -42,7 +42,7 @@ jobs:
           sudo apt-get update -q && sudo apt-get install -yq qemu-system-arm qemu-system-x86 qemu-efi-aarch64 ovmf qemu-utils socat imagemagick tesseract-ocr cryptsetup-bin gdisk btrfs-progs dosfstools
           sudo rm -rf /usr/local/lib/android /usr/share/dotnet
       - if: steps.want.outputs.go
-        run: bash tests/drive/start.sh out "ghcr.io/hazemanx/xora-os-${{ matrix.image }}:preview" 2>&1 | tee out.txt; R="${PIPESTATUS[0]}"; mkdir -p out; cp out.txt out/result.txt; exit "$R"
+        run: set +e; bash tests/drive/start.sh out "ghcr.io/hazemanx/xora-os-${{ matrix.image }}:preview" 2>&1 | tee out.txt; R="${PIPESTATUS[0]}"; mkdir -p out; cp out.txt out/result.txt; exit "$R"
         shell: bash
       - if: always() && steps.want.outputs.go
         run: |

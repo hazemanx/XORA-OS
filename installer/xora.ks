@@ -19,3 +19,16 @@ systemctl disable flatpak-add-fedora-repos.service || :
 systemctl get-default || :
 ln -sfn /usr/lib/systemd/system/graphical.target /etc/systemd/system/default.target
 %end
+
+# The lock's last step, from outside the new system: it gets its own key, and the
+# start-up partition a one-time one for the very first start. Only when XORA
+# locked the drive itself; a disk someone divided up by hand is left as they made it.
+%post --nochroot --erroronfail --log=/tmp/xora-drive.log
+[ -s /run/xora-drive-key ] || exit 0
+up="$(findmnt -nro SOURCE --target /mnt/sysimage | sed 's/\[.*//' | head -n1)"
+dev="/dev/$(lsblk -nrso NAME,FSTYPE "$up" | awk '$2=="crypto_LUKS"{print $1; exit}')"
+var="$(find /mnt/sysimage/ostree/deploy -mindepth 2 -maxdepth 2 -name var -type d | head -n1)"
+[ -b "$dev" ] && [ -n "$var" ] || { echo "drive: $up $dev $var"; exit 1; }
+/usr/libexec/xora/drive-lock install "$dev" "$(dirname "$var")" /mnt/sysimage/boot || exit 1
+rm -f /run/xora-drive-key
+%end

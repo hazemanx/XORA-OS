@@ -1,0 +1,15 @@
+#!/bin/bash
+# For XORA's own window: the lock on this computer's drive.
+#   drive status | newkey | recovery (key and its last 8 on the input) | remind
+L=/usr/libexec/xora/drive-lock; S=/var/lib/xora/drive.json
+case "$1" in
+    status) cat "$S" 2> /dev/null || echo '{"ok": true, "locked": false}' ;;
+    newkey) exec "$L" newkey ;;
+    recovery) pkexec "$L" recovery; R=$?
+        (( R == 126 || R == 127 )) && echo '{"ok": false, "message": "Nothing was changed. XORA needs your password for this."}'; exit 0 ;;
+    remind)     # at sign-in: a locked drive without a recovery key
+        grep -q '"recovery": false' "$S" 2> /dev/null && id -nG | grep -qw wheel || exit 0
+        D="${XDG_STATE_HOME:-$HOME/.local/state}/xora"; mkdir -p "$D"; sleep 20
+        if [[ -e "$D/recovery-asked" ]]; then notify-send -a XORA -i security-medium "Write down your recovery key" "It opens this computer if you forget your password. Open Drive Lock to get it."
+        else touch "$D/recovery-asked"; exec /usr/libexec/xora/xora-hub drive; fi ;;
+esac

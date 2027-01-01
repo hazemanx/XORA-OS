@@ -26,9 +26,9 @@ sudo mkfs.vfat -F32 "${L}p1" > /dev/null; sudo mkfs.ext4 -q "${L}p2"; sudo mkfs.
 sudo mkdir -p /mnt/x; sudo mount -o compress=zstd:1 "$P" /mnt/x; sudo mkdir /mnt/x/boot; sudo mount "${L}p2" /mnt/x/boot; sudo mkdir /mnt/x/boot/efi; sudo mount "${L}p1" /mnt/x/boot/efi
 sudo podman run --rm --privileged --pid=host --security-opt label=type:unconfined_t -v /dev:/dev -v /run/udev:/run/udev -v /var/lib/containers:/var/lib/containers -v "$PWD:/out" -v /mnt/x:/target localhost/xora-locked \
     bootc install to-filesystem --generic-image --skip-fetch-check --root-ssh-authorized-keys /out/test/key.pub \
-    --karg systemd.wants=sshd.service --karg systemd.mask=xora-first-boot-apps.timer --karg quiet --karg rhgb /target > "$OUT/install.txt" 2>&1 || { tail -30 "$OUT/install.txt"; bad "the install failed"; exit 1; }
+    --karg systemd.wants=sshd.service --karg systemd.mask=xora-first-boot-apps.timer --karg quiet --karg rhgb --karg "rd.luks.uuid=luks-$LU" /target > "$OUT/install.txt" 2>&1 || { tail -30 "$OUT/install.txt"; bad "the install failed"; exit 1; }
 V="$(sudo find /mnt/x/ostree/deploy -maxdepth 2 -name var -type d | head -1)"
-sudo podman run --rm --privileged -v /dev:/dev -v /run/xora-drive-key:/run/xora-drive-key -v /mnt/x:/mnt/x localhost/xora-locked $H install "${L}p3" "/mnt/x${V#/mnt/x}/.." /mnt/x/boot || bad "drive-lock install"
+sudo podman run --rm --privileged -v /dev:/dev -v /run/xora-drive-key:/run/xora-drive-key -v /mnt/x:/target localhost/xora-locked $H install "${L}p3" "/target$(dirname "${V#/mnt/x}")" /target/boot || { bad "drive-lock install"; exit 1; }
 sudo cat /mnt/x/boot/loader/entries/*.conf | grep options
 sudo umount -R /mnt/x; sudo cryptsetup close "luks-$LU"; sudo losetup -d "$L"; sudo chown "$(id -u)" disk.raw
 
@@ -39,7 +39,7 @@ asks() {    # $1 name: the computer waits for a password instead of starting
   sleep $((35 * SLOW)); shot "$1"; if vm true; then bad "it started without asking"; return 1; fi; ok "asks for the password at start-up"; }
 
 echo "== 1. The very first start"
-power_on; wait_up $((60 * SLOW)) && ok "opens by itself the first time" || { shot 1-stuck; bad "the first start never finished"; exit 1; }
+power_on; wait_up $((40 * SLOW)) && ok "opens by itself the first time" || { shot 1-stuck; bad "the first start never finished"; exit 1; }
 vm 'cat /proc/cmdline; getenforce; lsblk -o NAME,FSTYPE,MOUNTPOINTS; ls -lZ /boot/xora-first-start.key /var/lib/xora/drive; systemd-analyze'; state
 state | grep -q '"firstStart": true' && ok "waiting for the first password" || bad "state at first start"
 echo "== 2. The welcome screens"

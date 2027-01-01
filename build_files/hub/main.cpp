@@ -35,7 +35,7 @@ public:
     Q_INVOKABLE void run(const QString &tag, const QString &helper, const QStringList &args,
                          const QString &secret = QString())
     {
-        static const QStringList allowed{QStringLiteral("update"), QStringLiteral("backup"),
+        static const QStringList allowed{QStringLiteral("update"), QStringLiteral("backup"), QStringLiteral("drive"),
                                          QStringLiteral("phone"), QStringLiteral("phone-sync"),
                                          QStringLiteral("iphone-cable"), QStringLiteral("nearby"),
                                          QStringLiteral("windows-apps"), QStringLiteral("get-apps"),

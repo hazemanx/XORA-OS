@@ -1,7 +1,7 @@
 #!/bin/bash
 # The drive's password follows the sign-in password (see /usr/libexec/xora/drive-lock).
 set -ouex pipefail
-chmod 0755 /usr/bin/xorapass /usr/libexec/xora/drive-lock /usr/lib/dracut/modules.d/95xora-drive/{module-setup.sh,xora-first-start}
+chmod 0755 /usr/bin/xorapass /usr/libexec/xora/drive{,-lock} /usr/lib/dracut/modules.d/95xora-drive/{module-setup.sh,xora-first-start}
 install -d -m 0755 /usr/lib/dracut/dracut.conf.d
 echo 'add_dracutmodules+=" xora-drive "' > /usr/lib/dracut/dracut.conf.d/50-xora-drive.conf
 python3 - <<'PY'

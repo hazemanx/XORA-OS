@@ -49,6 +49,9 @@ magick -background none -density 600 /usr/share/xora/xora-mark.svg -resize 256x2
     /usr/share/cockpit/branding/fedora-xora/logo.png
 cp /usr/share/cockpit/branding/fedora-xora/logo.png /usr/share/cockpit/branding/fedora-xora/apple-touch-icon.png
 
+# The computer's drive is always locked.
+python3 /src/lock-drive.py
+
 # What gets installed, shared by the installer and the automatic test.
 mkdir -p /usr/share/xora/installer
 sed "s|@TRACK@|${TRACK}|g" /src/xora.ks > /usr/share/xora/installer/xora.ks

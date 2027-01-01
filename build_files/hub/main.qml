@@ -16,6 +16,7 @@ Window {
     readonly property var pages: [
         { id: "update", name: "Software Update", file: "UpdatePage.qml" },
         { id: "backups", name: "Backups", file: "BackupPage.qml" },
+        { id: "drive", name: "Drive Lock", file: "DrivePage.qml" },
         { id: "phone", name: "Phone", file: "PhonePage.qml" },
         { id: "nearby", name: "Nearby", file: "NearbyPage.qml" },
         { id: "apps", name: "Get Apps", file: "AppsPage.qml" },

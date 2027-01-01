@@ -4,7 +4,7 @@ name: XORA window
 on:
   workflow_dispatch:
   push:
-    branches: [screenshots, recipes]
+    branches: [screenshots, recipes, drive-lock]
     paths: ['.github/workflows/hub.yml', 'build_files/hub/**', 'tests/hub.sh']
 permissions: {contents: write}
 jobs:
