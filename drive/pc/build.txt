@@ -1,0 +1,19 @@
++ chmod 0755 /usr/bin/xorapass /usr/libexec/xora/drive-lock /usr/lib/dracut/modules.d/95xora-drive/module-setup.sh /usr/lib/dracut/modules.d/95xora-drive/xora-first-start
++ install -d -m 0755 /usr/lib/dracut/dracut.conf.d
++ echo 'add_dracutmodules+=" xora-drive "'
++ python3 -
+++ ls /usr/lib/modules
+++ head -1
++ KVER=7.3.6-200.fc44.x86_64
++ F=/usr/lib/modules/7.3.6-200.fc44.x86_64/initramfs.img
+++ stat -c %s /usr/lib/modules/7.3.6-200.fc44.x86_64/initramfs.img
++ OLD=244152193
++ DRACUT_NO_XATTR=1
++ dracut --force --no-hostonly --reproducible --add ostree --zstd --kver 7.3.6-200.fc44.x86_64 /usr/lib/modules/7.3.6-200.fc44.x86_64/initramfs.img
+dracut[E]: No '/dev/log' or 'logger' included for syslog logging
+dracut-install: ERROR: installing '/root'
+dracut[E]: FAILED: /usr/lib/dracut/dracut-install -D /var/tmp/dracut.d2WroqH/initramfs -f /root
++ chmod 0600 /usr/lib/modules/7.3.6-200.fc44.x86_64/initramfs.img
++ lsinitrd /usr/lib/modules/7.3.6-200.fc44.x86_64/initramfs.img
++ grep -q xora-first-start
+Error: building at STEP "RUN bash /tmp/w/85-drive-lock.sh && bash /tmp/w/start-files.sh && rm -rf /tmp/w": while running runtime: exit status 141
