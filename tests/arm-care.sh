@@ -69,9 +69,10 @@ case "$PART" in
   store) root 'flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo'; root 'flatpak remotes; cat /var/lib/xora/first-boot-apps.done; systemctl list-units "xora-first*" --all --no-legend'
     echo "== Get Apps ==" >> "$OUT/care.txt"
     ok "the list is there" '"name": "GIMP"' "$(u "$H/get-apps status" 2>&1)"
-    ok "gets an app" '"ok": true' "$(u "$H/get-apps get handbrake" 2>&1)"
-    ok "it's installed" "fr.handbrake.ghb" "$(vm 'flatpak list --app --columns=application')"
-    ok "removes it" "was removed" "$(u "$H/get-apps remove handbrake" 2>&1)" ;;
+    # GIMP: HandBrake isn't made for ARM.
+    ok "gets an app" '"ok": true' "$(u "$H/get-apps get gimp" 2>&1)"
+    ok "it's installed" "org.gimp.GIMP" "$(vm 'flatpak list --app --columns=application')"
+    ok "removes it" "was removed" "$(u "$H/get-apps remove gimp" 2>&1)" ;;
   update) vm 'echo xora | sudo -S systemctl mask xora-first-boot-apps.timer' 2> /dev/null
     vm 'mkdir -p "$HOME/Documents/School [2026]"; echo "ruined it" > "$HOME/Documents/School [2026]/essay.txt"'; update_tests ;;
   more) # the Office app is needed first; it installs itself two minutes after the first start

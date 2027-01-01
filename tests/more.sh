@@ -35,9 +35,10 @@ more_tests() {
     u "${H}/get-apps status" > shots/get-apps.json 2>&1
     ok "the list is there" '"name": "GIMP"' "$(cat shots/get-apps.json)"
     hub apps 9; shot "69-get-apps"
-    ok "gets an app" '"ok": true' "$(u "${H}/get-apps get handbrake" 2>&1)"
-    ok "it's installed" "fr.handbrake.ghb" "$(vm 'flatpak list --app --columns=application')"
-    ok "removes it" "was removed" "$(u "${H}/get-apps remove handbrake" 2>&1)"
+    local app=handbrake ref=fr.handbrake.ghb; [[ "${A:-}" == aarch64 ]] && { app=gimp; ref=org.gimp.GIMP; }   # HandBrake isn't made for ARM
+    ok "gets an app" '"ok": true' "$(u "${H}/get-apps get ${app}" 2>&1)"
+    ok "it's installed" "${ref}" "$(vm 'flatpak list --app --columns=application')"
+    ok "removes it" "was removed" "$(u "${H}/get-apps remove ${app}" 2>&1)"
 
     echo "== Migration ==" >> "${R}"
     # A folder copied from a Mac, chosen the way the page does it.
