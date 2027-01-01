@@ -31,3 +31,7 @@ p = path("postlogin"); p = os.path.realpath(p); s = open(p).read()
 s += f"auth        optional                   pam_exec.so quiet expose_authtok {H} signed-in\n"
 open(p, "w").write(s); print(f"== {p}\n{s}")
 PY
+# One narrow permission, see the file. -n: nothing is running here to load it into.
+semodule -n -i "$(dirname "$0")/parts/xora-drive.cil"
+semodule -l | grep -x xora-drive
+matchpathcon /usr/libexec/xora/drive-lock | grep xora_drive_exec_t

@@ -11,6 +11,7 @@ cat > /tmp/Lock <<F
 FROM $BASE
 COPY system_files/usr /usr
 COPY build_files/85-drive-lock.sh build_files/parts/start-files.sh /tmp/w/
+COPY build_files/parts /tmp/w/parts
 RUN bash /tmp/w/85-drive-lock.sh && bash /tmp/w/start-files.sh && rm -rf /tmp/w
 F
 sudo podman build -q -t localhost/xora-locked -f /tmp/Lock . > "$OUT/build.txt" 2>&1 || { tail -40 "$OUT/build.txt"; bad "the image didn't build"; exit 1; }
@@ -55,9 +56,11 @@ say xora-test-1; wait_new_boot "$B" $((40 * SLOW)) && ok "the sign-in password o
 vm systemd-analyze
 echo "== 4. Password changed in Settings, caught at the sign-in screen"
 U="$(vm 'id -nu 1000')"; vm "usermod -p '$(openssl passwd -6 changed-one-2)' $U"; state
-sleep $((20 * SLOW)); shot 4-sign-in; say changed-one-2; sleep $((25 * SLOW)); shot 4-signed-in
+vm "ls -Z $H; getenforce"; sleep $((20 * SLOW)); shot 4-sign-in; say changed-one-2; sleep $((25 * SLOW)); shot 4-signed-in
 state | grep -q '"behind": \[\]' && ok "the drive caught up at sign-in" || bad "the drive didn't catch up"
-vm 'loginctl list-sessions --no-legend; journalctl -b --no-pager | grep -iE "avc.*denied|drive-lock|pam_exec" | tail -20'
+vm 'loginctl list-sessions --no-legend; journalctl -b --no-pager | grep -iE "avc.*denied|drive-lock|xora-drive|pam_exec" | grep -v bootupctl | tail -30'
+vm "su - $U -c 'true'; printf 'In-Terminal-77\\nIn-Terminal-77\\n' | runcon -t passwd_t passwd --stdin $U"; vm "printf %s In-Terminal-77 | cryptsetup open --test-passphrase --key-file - /dev/disk/by-uuid/\$(cryptsetup luksUUID /dev/vda3)" && ok "a change in Terminal reaches the drive" || bad "a change in Terminal never reached the drive"
+vm "echo '$U:changed-one-2' | xorapass"; sleep 8
 echo "== 5. The recovery key"
 K="$(vm "$H newkey" | python3 -c 'import json,sys;print(json.load(sys.stdin)["key"])')"; printf '%s\n%s\n' "$K" "${K: -9}" | vm "$H recovery"
 B="$(boot_id)"; vm systemctl reboot; asks 5-asks || exit 1; say "$K"; wait_new_boot "$B" $((40 * SLOW)) && ok "the recovery key opens it" || { shot 5-stuck; bad "the recovery key didn't open it"; exit 1; }

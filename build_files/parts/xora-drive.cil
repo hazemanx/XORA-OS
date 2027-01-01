@@ -1,0 +1,22 @@
+; The sign-in screen and "passwd" aren't allowed near the drive's keys, and
+; that's right. Only this one helper is, when they start it.
+(type xora_drive_exec_t)
+(roletype object_r xora_drive_exec_t)
+(typeattributeset file_type (xora_drive_exec_t))
+(typeattributeset non_security_file_type (xora_drive_exec_t))
+(typeattributeset exec_type (xora_drive_exec_t))
+(filecon "/usr/libexec/xora/drive-lock" file (system_u object_r xora_drive_exec_t ((s0) (s0))))
+
+(allow xdm_t xora_drive_exec_t (file (getattr open read execute map)))
+(allow xdm_t unconfined_service_t (process (transition siginh rlimitinh)))
+(allow unconfined_service_t xora_drive_exec_t (file (entrypoint getattr open read execute map ioctl lock)))
+(typetransition xdm_t xora_drive_exec_t process unconfined_service_t)
+
+(allow local_login_t xora_drive_exec_t (file (getattr open read execute map)))
+(allow local_login_t unconfined_service_t (process (transition siginh rlimitinh)))
+(typetransition local_login_t xora_drive_exec_t process unconfined_service_t)
+
+(allow passwd_t xora_drive_exec_t (file (getattr open read execute map)))
+(allow passwd_t unconfined_t (process (transition siginh rlimitinh)))
+(allow unconfined_t xora_drive_exec_t (file (entrypoint getattr open read execute map ioctl lock)))
+(typetransition passwd_t xora_drive_exec_t process unconfined_t)

@@ -20,7 +20,7 @@ is anything of the person's to protect.
 
 Lose the password and the recovery key, and the files are gone. XORA can't help.
 """
-import fcntl, hashlib, json, os, pwd, re, secrets, stat, subprocess, sys, tempfile
+import fcntl, hashlib, json, os, pwd, re, secrets, stat, subprocess, sys, syslog, tempfile
 
 VAR = "/var/lib/xora/drive"
 MINE, STATE = os.path.join(VAR, "key"), os.path.join(VAR, "state.json")
@@ -31,6 +31,12 @@ TMP = "/run"                                # memory, never the drive
 # Our own random keys can't be guessed, so they don't need the slow protection
 # a password needs.
 RANDOM = ["--pbkdf", "pbkdf2", "--pbkdf-force-iterations", "1000"]
+
+
+def say(text):
+    """Into the system's log: what happened, never a password."""
+    syslog.openlog("xora-drive")
+    syslog.syslog(text)
 
 
 def load():
@@ -150,6 +156,7 @@ def take(s, name, password):
     slot = add(dev, MINE, password)
     if slot is None:
         print("the drive didn't take the new password", file=sys.stderr)
+        say(f"the drive didn't take {name}'s new password")
         return False
     # Written down before the old one goes, so a power cut leaves one too many, never none.
     s.setdefault("extra", []).extend([old["slot"]] if old.get("slot") is not None else [])
@@ -157,6 +164,7 @@ def take(s, name, password):
     save(s)
     tidy(s)
     first_start_over(s)
+    say(f"the drive has {name}'s password")
     return True
 
 
@@ -279,6 +287,7 @@ def main(a):
             return follow(what == "signed-in")
         except Exception as e:                  # a fault here must never stop someone signing in
             print("drive-lock:", repr(e), file=sys.stderr)
+            say(f"fault: {type(e).__name__}")
             return 0
     if what == "recovery":
         r = recovery()
