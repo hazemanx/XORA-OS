@@ -27,6 +27,7 @@ sudo mkdir -p /mnt/x; sudo mount -o compress=zstd:1 "$P" /mnt/x; sudo mkdir /mnt
 sudo podman run --rm --privileged --pid=host --security-opt label=type:unconfined_t -v /dev:/dev -v /run/udev:/run/udev -v /var/lib/containers:/var/lib/containers -v "$PWD:/out" -v /mnt/x:/target localhost/xora-locked \
     bootc install to-filesystem --generic-image --skip-fetch-check --root-ssh-authorized-keys /out/test/key.pub \
     --karg systemd.wants=sshd.service --karg systemd.mask=xora-first-boot-apps.timer --karg quiet --karg rhgb --karg "rd.luks.uuid=luks-$LU" /target > "$OUT/install.txt" 2>&1 || { tail -30 "$OUT/install.txt"; bad "the install failed"; exit 1; }
+sudo mount -o remount,rw /mnt/x; sudo mount -o remount,rw /mnt/x/boot     # bootc leaves them read-only
 V="$(sudo find /mnt/x/ostree/deploy -maxdepth 2 -name var -type d | head -1)"
 sudo podman run --rm --privileged -v /dev:/dev -v /run/xora-drive-key:/run/xora-drive-key -v /mnt/x:/target localhost/xora-locked $H install "${L}p3" "/target$(dirname "${V#/mnt/x}")" /target/boot || { bad "drive-lock install"; exit 1; }
 sudo cat /mnt/x/boot/loader/entries/*.conf | grep options

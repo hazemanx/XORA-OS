@@ -29,6 +29,7 @@ up="$(findmnt -nro SOURCE --target /mnt/sysimage | sed 's/\[.*//' | head -n1)"
 dev="/dev/$(lsblk -nrso NAME,FSTYPE "$up" | awk '$2=="crypto_LUKS"{print $1; exit}')"
 var="$(find /mnt/sysimage/ostree/deploy -mindepth 2 -maxdepth 2 -name var -type d | head -n1)"
 [ -b "$dev" ] && [ -n "$var" ] || { echo "drive: $up $dev $var"; exit 1; }
+mount -o remount,rw /mnt/sysimage; mount -o remount,rw /mnt/sysimage/boot
 /usr/libexec/xora/drive-lock install "$dev" "$(dirname "$var")" /mnt/sysimage/boot || exit 1
 rm -f /run/xora-drive-key
 %end

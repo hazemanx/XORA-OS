@@ -104,6 +104,7 @@ int main(int argc, char **argv)
     app.setApplicationDisplayName(QStringLiteral("XORA"));
     static const QHash<QString, QString> launcher{
         {QStringLiteral("backups"), QStringLiteral("xora-backups")},
+        {QStringLiteral("drive"), QStringLiteral("xora-drive")},
         {QStringLiteral("phone"), QStringLiteral("xora-phone-backup")},
         {QStringLiteral("nearby"), QStringLiteral("xora-nearby")},
         {QStringLiteral("windows"), QStringLiteral("xora-windows-apps")},
