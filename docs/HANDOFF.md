@@ -8,15 +8,18 @@
   three-minute freeze wait, app store address, taller window and the Get Apps fix.
 - Proven on emulated ARM: updates and going back 9 of 9; backups, locking, recovery key and
   Android copies 60 passed, 1 skipped; app store 4 of 4.
-- Not proven on ARM: Nearby sending and receiving, and Notepad++ in the emulated check: its
-  installer ended with code 5, "Nothing was installed". Run 53102200836 repeats both with logs.
-- The freeze test with the three-minute wait: run 53102200832 was green but skipped the freeze
-  (`tests/steady/only` must say `stops`, not `hang`). Rerun started 2027-01-01 5 am. PC needs a
-  new preview image first, which only a passing PC ISO publishes.
+- Nearby and Windows apps pass on a real ARM machine (runs 53139183167, 53139185704, 2027-01-01).
+  Use `nearby.yml` and `windows-apps.yml` for these, not the emulated `more` part: that computer
+  stalled after almost four hours, restarted without a word (fits the three-minute watchdog) and
+  sat at the sign-in screen, so everything after it failed.
+- Still unproven: sending a Word file as a PDF on ARM (it said the file couldn't be converted).
+- Freeze test on ARM: two green "hang" results were false. First the part was skipped, then a
+  dropped connection counted as a restart. It now needs a stamp on the console and three minutes.
+- ARM build 43: 4,639 MB after the first trim (25 MB smaller).
 - Sign-in failures were the test: it restarted only the sign-in screen. It restarts the computer now.
 - Before a beta: a real computer, new ISOs, an update channel apart from `:preview` (every passing
   ARM build goes there), signed updates, a way to report problems.
-- Next: trim ARM (started), then drive locking with a recovery key.
+- Next: drive locking with a recovery key (plan shown to T first; he hasn't answered yet).
 
 ## Where the work lives
 - Repo: `hazemanx/xora-os`. All current work is on the branch **`screenshots`**
