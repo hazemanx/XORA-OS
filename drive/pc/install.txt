@@ -1,8 +1,8 @@
 Installing image: docker://localhost/xora-locked:latest
-Digest: sha256:370793579e259c3b5c258aea42914dca580dfe057b0301788536e694536dd4c6
+Digest: sha256:774480c35f4174fccd1e55b24338d3c55b309a11ce3f640bce7bbc061fa50c56
 Initializing ostree layout
 layers already present: 0; layers needed: 131 (8.3 GB)
-Deploying container image...done (55 seconds)
+Deploying container image...done (24 seconds)
 Injected: etc/tmpfiles.d/bootc-root-ssh.conf
 Bootloader: grub
 Installing bootloader via bootupd
@@ -18,6 +18,6 @@ Installed: "EFI/fedora/bootuuid.cfg"
 Trimming root
 Finalizing filesystem root
 Trimming boot
-boot: 1.6 GiB (1758085120 bytes) trimmed
+boot: 1.6 GiB (1755987968 bytes) trimmed
 Finalizing filesystem boot
 Installation complete!
