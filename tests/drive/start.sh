@@ -40,7 +40,7 @@ asks() {    # $1 name: the computer waits for a password instead of starting
   sleep $((35 * SLOW)); shot "$1"; if vm true; then bad "it started without asking"; return 1; fi; ok "asks for the password at start-up"; }
 
 echo "== 1. The very first start"
-power_on; wait_up $((40 * SLOW)) && ok "opens by itself the first time" || { shot 1-stuck; bad "the first start never finished"; exit 1; }
+power_on; wait_up $((20 * SLOW)) && ok "opens by itself the first time" || { shot 1-stuck; bad "the first start never finished"; exit 1; }
 vm 'cat /proc/cmdline; getenforce; lsblk -o NAME,FSTYPE,MOUNTPOINTS; ls -lZ /boot/xora-first-start.key /var/lib/xora/drive; systemd-analyze'; state
 state | grep -q '"firstStart": true' && ok "waiting for the first password" || bad "state at first start"
 echo "== 2. The welcome screens"

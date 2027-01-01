@@ -10,5 +10,5 @@ Wants=cryptsetup-pre.target
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-TimeoutStartSec=20
+TimeoutStartSec=30
 ExecStart=/usr/libexec/xora-first-start

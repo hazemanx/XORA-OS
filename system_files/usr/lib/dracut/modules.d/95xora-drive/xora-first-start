@@ -6,7 +6,7 @@ for a in $(cat /proc/cmdline); do
     case "$a" in boot=UUID=*) boot="${a#boot=UUID=}" ;; rd.luks.uuid=*) luks="${a#rd.luks.uuid=}"; luks="${luks#luks-}" ;; esac
 done
 [[ -n "$boot" && -n "$luks" ]] || exit 0
-for _ in {1..50}; do [[ -e "/dev/disk/by-uuid/$boot" ]] && break; sleep 0.1; done
+for _ in {1..150}; do [[ -e "/dev/disk/by-uuid/$boot" ]] && break; sleep 0.1; done
 mkdir -p /run/xora-boot
 mount -o ro "/dev/disk/by-uuid/$boot" /run/xora-boot || exit 0
 if [[ -s /run/xora-boot/xora-first-start.key ]]; then
