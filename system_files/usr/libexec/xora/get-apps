@@ -74,6 +74,12 @@ def main(a):
         fcntl.flock(lock, fcntl.LOCK_EX)            # one after another
         can = offered()
         todo = [x for x in catalog() if (x["id"] in a or "@" + x["category"] in a) and (not can or x["install"]["id"] in can)]
+        if not todo:                                # never say yes when nothing was installed
+            names = [x["name"] for x in catalog() if x["id"] in a]
+            msg = f"{', '.join(names)} isn't made for this kind of computer yet." if names else "There's nothing to get."
+            note(message=msg)
+            print(json.dumps({"ok": False, "message": msg}))
+            return 1
         bad = []
         for n, x in enumerate(todo):
             note(now=x["id"], queue=[y["id"] for y in todo[n + 1:]])
