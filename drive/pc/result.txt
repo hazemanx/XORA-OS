@@ -4,12 +4,12 @@ lrwxrwxrwx   1 root     root           48 Jan  1  1970 etc/systemd/system/sysini
 -rw-r--r--   1 root     root          380 Jan  1  1970 usr/lib/systemd/system/xora-first-start.service
 lrwxrwxrwx   1 root     root           28 Jan  1  1970 usr/lib/systemd/systemd-cryptsetup -> ../../bin/systemd-cryptsetup
 -rwxr-xr-x   1 root     root          802 Jan  1  1970 usr/libexec/xora-first-start
--rw------- 1 root root 246354233 Jan  1 21:24 /usr/lib/modules/7.3.6-200.fc44.x86_64/initramfs.img
-drive locked: 4584040f-165a-4467-8440-39eddfad8cf2
-options root=UUID=727fc834-947e-438b-9489-84b0df5da0f5 rootflags=subvol=/ rw boot=UUID=c5ee4cfa-9e09-4ce0-b3cd-03456ec8792c panic=10 rd.shell=0 rd.emergency=reboot systemd.wants=sshd.service systemd.mask=xora-first-boot-apps.timer quiet rhgb rd.luks.uuid=luks-4584040f-165a-4467-8440-39eddfad8cf2 ostree=/ostree/boot.1/default/d4df210cadf04d28d26a1bfc4c4b382db292df663839129f20fa2d110179fdad/0
+-rw------- 1 root root 246354233 Jan  1 21:57 /usr/lib/modules/7.3.6-200.fc44.x86_64/initramfs.img
+drive locked: fe606419-2886-4f09-8b0a-11628f2216b2
+options root=UUID=c8555a1e-9662-49b9-9057-0e84268ad93b rootflags=subvol=/ rw boot=UUID=4e0c93bc-1aad-4298-9871-92dbc6664edc panic=10 rd.shell=0 rd.emergency=reboot systemd.wants=sshd.service systemd.mask=xora-first-boot-apps.timer quiet rhgb rd.luks.uuid=luks-fe606419-2886-4f09-8b0a-11628f2216b2 ostree=/ostree/boot.1/default/d4df210cadf04d28d26a1bfc4c4b382db292df663839129f20fa2d110179fdad/0
 == 1. The very first start
 ok    opens by itself the first time
-BOOT_IMAGE=(hd0,gpt2)/boot/ostree/default-d4df210cadf04d28d26a1bfc4c4b382db292df663839129f20fa2d110179fdad/vmlinuz-7.3.6-200.fc44.x86_64 root=UUID=727fc834-947e-438b-9489-84b0df5da0f5 rootflags=subvol=/ rw boot=UUID=c5ee4cfa-9e09-4ce0-b3cd-03456ec8792c panic=10 rd.shell=0 rd.emergency=reboot systemd.wants=sshd.service systemd.mask=xora-first-boot-apps.timer quiet rhgb rd.luks.uuid=luks-4584040f-165a-4467-8440-39eddfad8cf2 ostree=/ostree/boot.1/default/d4df210cadf04d28d26a1bfc4c4b382db292df663839129f20fa2d110179fdad/0
+BOOT_IMAGE=(hd0,gpt2)/boot/ostree/default-d4df210cadf04d28d26a1bfc4c4b382db292df663839129f20fa2d110179fdad/vmlinuz-7.3.6-200.fc44.x86_64 root=UUID=c8555a1e-9662-49b9-9057-0e84268ad93b rootflags=subvol=/ rw boot=UUID=4e0c93bc-1aad-4298-9871-92dbc6664edc panic=10 rd.shell=0 rd.emergency=reboot systemd.wants=sshd.service systemd.mask=xora-first-boot-apps.timer quiet rhgb rd.luks.uuid=luks-fe606419-2886-4f09-8b0a-11628f2216b2 ostree=/ostree/boot.1/default/d4df210cadf04d28d26a1bfc4c4b382db292df663839129f20fa2d110179fdad/0
 Enforcing
 NAME                                          FSTYPE      MOUNTPOINTS
 sr0                                                       
@@ -18,19 +18,19 @@ vda
 ├─vda1                                        vfat        
 ├─vda2                                        ext4        /boot
 ├─vda3                                        crypto_LUKS 
-│ └─luks-4584040f-165a-4467-8440-39eddfad8cf2 btrfs       /var
+│ └─luks-fe606419-2886-4f09-8b0a-11628f2216b2 btrfs       /var
 │                                                         /sysroot/ostree/deploy/default/var
 │                                                         /sysroot
 │                                                         /etc
 └─vda4                                                    
--rw------- 1 root root ? 44 Jan  1 21:30 /boot/xora-first-start.key
+-rw------- 1 root root ? 44 Jan  1 22:02 /boot/xora-first-start.key
 
 /var/lib/xora/drive:
 total 8
--rw------- 1 root root ?  64 Jan  1 21:30 key
--rw------- 1 root root ? 113 Jan  1 21:30 state.json
-Startup finished in 794ms (kernel) + 4.174s (initrd) + 7.984s (userspace) = 12.953s 
-graphical.target reached after 7.984s in userspace.
+-rw------- 1 root root ?  64 Jan  1 22:02 key
+-rw------- 1 root root ? 113 Jan  1 22:02 state.json
+Startup finished in 1.148s (kernel) + 4.393s (initrd) + 11.006s (userspace) = 16.548s 
+graphical.target reached after 11.006s in userspace.
 {"ok": true, "locked": true, "firstStart": true, "recovery": false, "behind": []}
 ok    waiting for the first password
 == 2. The welcome screens
@@ -66,14 +66,14 @@ ok    waiting for the first password
 {"ok": true, "locked": true, "firstStart": false, "recovery": false, "behind": []}
 testperson:x:1000:1000:Test Person:/var/home/testperson:/bin/bash
 ls: cannot access '/boot/*.key': No such file or directory
-Jan 01 21:30:45 xora audit[2428]: AVC avc:  denied  { getattr } for  pid=2428 comm="bootupctl" path="/sysroot/.bootc-aleph.json" dev="dm-0" ino=213369 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:default_t:s0 tclass=file permissive=1
-Jan 01 21:30:45 xora audit[2428]: AVC avc:  denied  { read } for  pid=2428 comm="bootupctl" name=".bootc-aleph.json" dev="dm-0" ino=213369 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:default_t:s0 tclass=file permissive=1
-Jan 01 21:30:45 xora audit[2428]: AVC avc:  denied  { open } for  pid=2428 comm="bootupctl" path="/sysroot/.bootc-aleph.json" dev="dm-0" ino=213369 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:default_t:s0 tclass=file permissive=1
-Jan 01 21:30:45 xora audit[2428]: AVC avc:  denied  { read } for  pid=2428 comm="bootupctl" name="bootupd-state.json" dev="vda2" ino=362 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=file permissive=1
-Jan 01 21:30:45 xora audit[2428]: AVC avc:  denied  { open } for  pid=2428 comm="bootupctl" path="/boot/bootupd-state.json" dev="vda2" ino=362 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=file permissive=1
-Jan 01 21:30:45 xora audit[2428]: AVC avc:  denied  { getattr } for  pid=2428 comm="bootupctl" path="/boot/bootupd-state.json" dev="vda2" ino=362 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=file permissive=1
-Jan 01 21:30:45 xora audit[2470]: AVC avc:  denied  { getattr } for  pid=2470 comm="systemd-logind" path="/boot/efi" dev="vda2" ino=12 scontext=system_u:system_r:systemd_logind_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=dir permissive=0
-Jan 01 21:31:55 xora systemd[1]: Started run-p3605-i855.scope - [systemd-run] /usr/bin/env PAM_USER=testperson /usr/libexec/xora/drive-lock follow.
+Jan 01 22:02:52 xora audit[2416]: AVC avc:  denied  { getattr } for  pid=2416 comm="bootupctl" path="/sysroot/.bootc-aleph.json" dev="dm-0" ino=213369 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:default_t:s0 tclass=file permissive=1
+Jan 01 22:02:52 xora audit[2416]: AVC avc:  denied  { read } for  pid=2416 comm="bootupctl" name=".bootc-aleph.json" dev="dm-0" ino=213369 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:default_t:s0 tclass=file permissive=1
+Jan 01 22:02:52 xora audit[2416]: AVC avc:  denied  { open } for  pid=2416 comm="bootupctl" path="/sysroot/.bootc-aleph.json" dev="dm-0" ino=213369 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:default_t:s0 tclass=file permissive=1
+Jan 01 22:02:52 xora audit[2416]: AVC avc:  denied  { read } for  pid=2416 comm="bootupctl" name="bootupd-state.json" dev="vda2" ino=362 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=file permissive=1
+Jan 01 22:02:52 xora audit[2416]: AVC avc:  denied  { open } for  pid=2416 comm="bootupctl" path="/boot/bootupd-state.json" dev="vda2" ino=362 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=file permissive=1
+Jan 01 22:02:52 xora audit[2416]: AVC avc:  denied  { getattr } for  pid=2416 comm="bootupctl" path="/boot/bootupd-state.json" dev="vda2" ino=362 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=file permissive=1
+Jan 01 22:02:52 xora audit[2448]: AVC avc:  denied  { getattr } for  pid=2448 comm="systemd-logind" path="/boot/efi" dev="vda2" ino=12 scontext=system_u:system_r:systemd_logind_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=dir permissive=0
+Jan 01 22:04:10 xora systemd[1]: Started run-p3577-i13173.scope - [systemd-run] /usr/bin/env PAM_USER=testperson /usr/libexec/xora/drive-lock follow.
 ok    the drive has the password from the welcome screens
 ok    the one-time key is gone
 == 3. Every start after that
@@ -88,28 +88,64 @@ ok    a wrong password doesn't open it
 > wait 1
 > key ret
 ok    the sign-in password opens it
-Startup finished in 838ms (kernel) + 1min 22.908s (initrd) + 5.616s (userspace) = 1min 29.363s 
-graphical.target reached after 5.587s in userspace.
+Startup finished in 860ms (kernel) + 1min 22.046s (initrd) + 5.650s (userspace) = 1min 28.558s 
+graphical.target reached after 5.649s in userspace.
 == 4. Password changed in Settings, caught at the sign-in screen
 {"ok": true, "locked": true, "firstStart": false, "recovery": false, "behind": ["testperson"]}
 system_u:object_r:xora_drive_exec_t:s0 /usr/libexec/xora/drive-lock
 Enforcing
+DevicePolicy=auto
+ReadOnlyPaths=
+PrivateTmp=no
+PrivateDevices=no
+ProtectHome=no
+ProtectSystem=no
+NoNewPrivileges=no
+RestrictSUIDSGID=no
+/usr/bin/plasmalogin  system_u:system_r:xdm_t:s0-s0:c0.c1023 NoNewPrivs:	0 uid 0 0
+/usr/libexec/plasmalogin-helper --socket /tmp/plasmalogin-auth-453e9b27-3304-4358-9400-0ca system_u:system_r:xdm_t:s0-s0:c0.c1023 NoNewPrivs:	0 uid 0 0
+bash -c ls -Z /usr/libexec/xora/drive-lock; getenforce; systemctl show plasmalogin -p NoNe unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 NoNewPrivs:	0 uid 0 0
 > wait 1
 > type changed-one-2
 > wait 1
 > key ret
 FAIL  the drive didn't catch up
-10 1000 testperson -     2613 manager       -    no -
-12    0 root       -     3223 manager-early -    no -
-13    0 root       -     3279 user          -    no -
- 9 1000 testperson seat0 2607 user          tty2 no -
-Jan 01 21:34:48 xora audit[1959]: AVC avc:  denied  { getattr } for  pid=1959 comm="systemd-logind" path="/boot/efi" dev="vda2" ino=12 scontext=system_u:system_r:systemd_logind_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=dir permissive=0
+10 1000 testperson seat0 2661 user          tty2 no -
+11 1000 testperson -     2667 manager       -    no -
+13    0 root       -     3279 manager-early -    no -
+14    0 root       -     3335 user          -    no -
+Jan 01 22:07:01 xora audit[1932]: AVC avc:  denied  { getattr } for  pid=1932 comm="systemd-logind" path="/boot/efi" dev="vda2" ino=12 scontext=system_u:system_r:systemd_logind_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=dir permissive=0
+Jan 01 22:07:01 xora plasmalogin-helper[2085]: pam_unix(plasmalogin-greeter:session): session opened for user plasmalogin(uid=967) by (uid=0)
+Jan 01 22:07:34 xora audit[2659]: AVC avc:  denied  { net_admin } for  pid=2659 comm="systemd-user-ru" capability=12  scontext=system_u:system_r:systemd_user_runtimedir_t:s0 tcontext=system_u:system_r:systemd_user_runtimedir_t:s0 tclass=capability permissive=1
+Jan 01 22:07:49 xora plasmalogin-helper[2661]: pam_kwallet5(plasmalogin:auth): pam_kwallet5: pam_sm_authenticate
+Jan 01 22:07:49 xora plasmalogin-helper[2661]: pam_kwallet5(plasmalogin:setcred): pam_kwallet5: pam_sm_setcred
+Jan 01 22:07:49 xora audit[2665]: AVC avc:  denied  { net_admin } for  pid=2665 comm="systemd-user-ru" capability=12  scontext=system_u:system_r:systemd_user_runtimedir_t:s0 tcontext=system_u:system_r:systemd_user_runtimedir_t:s0 tclass=capability permissive=1
+Jan 01 22:07:49 xora plasmalogin-helper[2661]: pam_unix(plasmalogin:session): session opened for user testperson(uid=1000) by testperson(uid=0)
+Jan 01 22:07:49 xora plasmalogin-helper[2661]: pam_kwallet5(plasmalogin:session): pam_kwallet5: pam_sm_open_session
+Jan 01 22:07:49 xora plasmalogin-helper[2690]: pam_kwallet5: final socket path: /run/user/1000/kwallet5.socket
+Jan 01 22:07:49 xora audit[2694]: AVC avc:  denied  { write } for  pid=2694 comm="plasmalogin-hel" name="plasmalogin.conf" dev="dm-0" ino=208721 scontext=system_u:system_r:xdm_t:s0-s0:c0.c1023 tcontext=system_u:object_r:etc_t:s0 tclass=file permissive=0
+Jan 01 22:07:51 xora audit[2923]: AVC avc:  denied  { net_admin } for  pid=2923 comm="(sd-worker)" capability=12  scontext=system_u:system_r:systemd_nsresourced_t:s0 tcontext=system_u:system_r:systemd_nsresourced_t:s0 tclass=capability permissive=0
+Jan 01 22:07:51 xora audit[2923]: AVC avc:  denied  { net_admin } for  pid=2923 comm="systemd-nsresou" capability=12  scontext=system_u:system_r:systemd_nsresourced_t:s0 tcontext=system_u:system_r:systemd_nsresourced_t:s0 tclass=capability permissive=0
+Jan 01 22:07:51 xora audit[2926]: AVC avc:  denied  { net_admin } for  pid=2926 comm="(sd-worker)" capability=12  scontext=system_u:system_r:systemd_nsresourced_t:s0 tcontext=system_u:system_r:systemd_nsresourced_t:s0 tclass=capability permissive=0
+Jan 01 22:07:51 xora audit[2926]: AVC avc:  denied  { net_admin } for  pid=2926 comm="systemd-nsresou" capability=12  scontext=system_u:system_r:systemd_nsresourced_t:s0 tcontext=system_u:system_r:systemd_nsresourced_t:s0 tclass=capability permissive=0
+Jan 01 22:07:51 xora audit[2942]: AVC avc:  denied  { net_admin } for  pid=2942 comm="(sd-worker)" capability=12  scontext=system_u:system_r:systemd_nsresourced_t:s0 tcontext=system_u:system_r:systemd_nsresourced_t:s0 tclass=capability permissive=0
+Jan 01 22:07:51 xora audit[2942]: AVC avc:  denied  { net_admin } for  pid=2942 comm="systemd-nsresou" capability=12  scontext=system_u:system_r:systemd_nsresourced_t:s0 tcontext=system_u:system_r:systemd_nsresourced_t:s0 tclass=capability permissive=0
+Jan 01 22:07:51 xora audit[2948]: AVC avc:  denied  { net_admin } for  pid=2948 comm="(sd-worker)" capability=12  scontext=system_u:system_r:systemd_nsresourced_t:s0 tcontext=system_u:system_r:systemd_nsresourced_t:s0 tclass=capability permissive=0
+Jan 01 22:07:51 xora audit[2948]: AVC avc:  denied  { net_admin } for  pid=2948 comm="systemd-nsresou" capability=12  scontext=system_u:system_r:systemd_nsresourced_t:s0 tcontext=system_u:system_r:systemd_nsresourced_t:s0 tclass=capability permissive=0
+Jan 01 22:07:51 xora audit[2970]: AVC avc:  denied  { net_admin } for  pid=2970 comm="(sd-worker)" capability=12  scontext=system_u:system_r:systemd_nsresourced_t:s0 tcontext=system_u:system_r:systemd_nsresourced_t:s0 tclass=capability permissive=0
+Jan 01 22:07:51 xora audit[2970]: AVC avc:  denied  { net_admin } for  pid=2970 comm="systemd-nsresou" capability=12  scontext=system_u:system_r:systemd_nsresourced_t:s0 tcontext=system_u:system_r:systemd_nsresourced_t:s0 tclass=capability permissive=0
+Jan 01 22:07:53 xora audit[3156]: AVC avc:  denied  { net_admin } for  pid=3156 comm="cupsd" capability=12  scontext=system_u:system_r:cupsd_t:s0-s0:c0.c1023 tcontext=system_u:system_r:cupsd_t:s0-s0:c0.c1023 tclass=capability permissive=0
+Jan 01 22:07:53 xora audit[3156]: AVC avc:  denied  { net_admin } for  pid=3156 comm="cupsd" capability=12  scontext=system_u:system_r:cupsd_t:s0-s0:c0.c1023 tcontext=system_u:system_r:cupsd_t:s0-s0:c0.c1023 tclass=capability permissive=0
+Jan 01 22:07:54 xora plasmalogin-helper[2085]: pam_unix(plasmalogin-greeter:session): session closed for user plasmalogin
+Jan 01 22:08:04 xora audit[3262]: AVC avc:  denied  { net_admin } for  pid=3262 comm="systemd-user-ru" capability=12  scontext=system_u:system_r:systemd_user_runtimedir_t:s0 tcontext=system_u:system_r:systemd_user_runtimedir_t:s0 tclass=capability permissive=1
+Jan 01 22:08:16 xora audit[3277]: AVC avc:  denied  { net_admin } for  pid=3277 comm="systemd-user-ru" capability=12  scontext=system_u:system_r:systemd_user_runtimedir_t:s0 tcontext=system_u:system_r:systemd_user_runtimedir_t:s0 tclass=capability permissive=1
 ok    a change in Terminal reaches the drive
 == 5. The recovery key
 {"ok": true, "message": "Your recovery key is ready. Keep it somewhere safe, away from this computer."}
+Connection to localhost closed by remote host.
 ok    asks for the password at start-up
 > wait 1
-> type T1P6-J17A-FSV4-MYET-KFZY-CADG
+> type 8F8X-NG04-H1YC-WY5T-TQA7-KCJJ
 > wait 1
 > key ret
 ok    the recovery key opens it
