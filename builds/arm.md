@@ -1,12 +1,12 @@
-# ARM build 41: passed
+# ARM build 42: passed
 
-2027-01-01 06:25 UTC, version `ab78e25`, compared with build 40 (`6a4a8c0`), the last one that passed.
+2027-01-01 08:28 UTC, version `ff81098`, compared with build 41 (`ab78e25`), the last one that passed.
 
 Nothing unusual.
 
 | | Now | Last good | Change | Usual (middle of the last 5) |
 |---|---|---|---|---|
-| Installed size | 4,665 MB | 4,676 MB | -11 MB | 4,650 MB |
+| Installed size | 4,664 MB | 4,665 MB | -1 MB | 4,660 MB |
 
 Power use isn't measured: that needs a real computer. Changes without an arrow are normal wobble of the test computer.
 
