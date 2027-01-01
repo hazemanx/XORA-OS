@@ -20,19 +20,23 @@ image nodesktop 'RUN rm /usr/bin/kwin_wayland /usr/bin/kwin_wayland_wrapper'
 image nostart 'RUN K=$(ls /usr/lib/modules | tail -1) && head -c 4000000 /dev/urandom > /usr/lib/modules/$K/initramfs.img'
 make_disk localhost/$NAME:one; power_on; wait_up 300 || { echo "FAIL  first start"; tail -50 "$OUT/serial.log"; shot stuck; exit 1; }
 running() { vm cat /usr/share/xora/steady-test; }
-last() { vm 'cat /run/xora-last.json 2>/dev/null'; }
+last() { local i o; for i in $(seq 20); do o="$(vm 'cat /run/xora-last.json 2>/dev/null; echo read')"; [[ "$o" == *read ]] && { echo "${o%read}" | grep . ; return; }; sleep 5; done; echo "no answer"; }   # a dropped connection isn't "nothing"
 tries() { vm 'grub2-editenv /boot/grub2/xora.env list 2>/dev/null'; }
 ONLY="$(cat "$(dirname "$0")/only" 2>/dev/null)"; want() { [[ -z "$ONLY" || " $ONLY " == *" $1 "* ]]; }   # parts to run; empty means all
 settle() { sleep $((25 * SLOW)); }
-again() { local b; b="$(boot_id)"; vm "$1" > /dev/null 2>&1; wait_new_boot "$b" "${2:-$((60 * SLOW))}"; }
+now_id() { local i b; for i in $(seq 30); do b="$(boot_id)"; [[ -n "$b" ]] && { echo "$b"; return; }; sleep 5; done; echo unknown; }   # never empty: empty looks like a new start
+again() { local b; b="$(now_id)"; [[ "$b" == unknown ]] && return 1; vm "$1" > /dev/null 2>&1; wait_new_boot "$b" "${2:-$((60 * SLOW))}"; }
 [[ "$(running)" == one ]] && ok "starts" || bad "starts"; vm 'cat /proc/cmdline; sysctl kernel.panic kernel.softlockup_panic kernel.watchdog_thresh; systemctl show -p RuntimeWatchdogUSec; systemctl --failed --no-legend; df -m /boot | tail -1'
 if want stops; then settle; [[ -z "$(last)" ]] && ok "nothing to say after a normal first start" || bad "said: $(last)"
 again 'systemctl reboot' && settle && [[ -z "$(last)" ]] && ok "nothing to say after a normal restart" || bad "after a normal restart: $(last)"
 echo "=== crash"; T=$SECONDS; again 'sync; echo 1 > /proc/sys/kernel/sysrq; echo c > /proc/sysrq-trigger' && ok "a crashed system restarts by itself ($((SECONDS - T)) s until it answers)" || { bad "still down after a crash"; shot crash; mon system_reset; wait_up; }
 settle; last | grep -qE 'froze|sudden' && ok "and says so: $(last)" || bad "said nothing after a crash"
-echo "=== hang"; T=$SECONDS; again 'sync; systemctl reboot --help > /dev/null; kill -SEGV 1' $((90 * SLOW + 30)) && ok "a hung system is restarted by the watchdog ($((SECONDS - T)) s until it answers)" || { bad "still hung"; shot hang; mon system_reset; wait_up 200; }
+echo "=== hang"; froze() { tr -d '\r' < "$OUT/serial.log" | grep -ca 'xora-test: freezing now'; }; F="$(froze)"; T=$SECONDS
+again 'sync; echo "<0>xora-test: freezing now" > /dev/kmsg; kill -SEGV 1' $((90 * SLOW + 60)); R=$?; T=$((SECONDS - T)); echo "froze: $F -> $(froze)"
+# It counts only if the console shows the freeze was ordered and the restart took at least the watchdog's three minutes.
+[[ $R == 0 && "$(froze)" -gt "$F" && $T -ge 170 ]] && ok "a hung system is restarted by the watchdog ($T s until it answers)" || { bad "not frozen and restarted by the watchdog (result $R, $T s)"; shot hang; mon system_reset; wait_up 200; }
 settle; last | grep -qE 'froze|sudden' && ok "and says so" || bad "said nothing after a hang"
-echo "=== power cut"; b="$(boot_id)"; mon system_reset; wait_new_boot "$b" $((60 * SLOW)); settle; last | grep -q sudden && ok "a power cut is noticed" || bad "power cut not noticed: $(last)"
+echo "=== power cut"; b="$(now_id)"; mon system_reset; wait_new_boot "$b" $((60 * SLOW)); settle; last | grep -q sudden && ok "a power cut is noticed" || bad "power cut not noticed: $(last)"
 fi
 update() { publish "$1"; vm 'systemctl start xora-update.service' ; vm 'cat /run/xora-update.json; bootc status --json' | grep -oE '"phase":"[a-z]+"|"staged":(null|.)' | tr '\n' ' '; }
 echo "=== keep"; vm '/usr/libexec/xora/update-root keep; /usr/libexec/xora/update status' | grep -oE '"kept": \{[^}]*\}' | grep -q '"booted": true' && ok "keeps the running version" || bad "keep"
