@@ -23,7 +23,7 @@ power_on() {
 }
 mon() { echo "$*" | socat -t 5 - UNIX-CONNECT:/tmp/mon.sock > /dev/null; }
 shot() { mon "screendump /tmp/s.ppm"; sleep 2; convert /tmp/s.ppm "$OUT/$1.png"; }
-vm() { ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=5 -o ServerAliveCountMax=4 -o ConnectTimeout=15 root@localhost "$@"; }
+vm() { ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval="$([[ $A == aarch64 ]] && echo 20 || echo 5)" -o ServerAliveCountMax=4 -o ConnectTimeout="$([[ $A == aarch64 ]] && echo 60 || echo 15)" root@localhost "$@"; }
 boot_id() { vm cat /proc/sys/kernel/random/boot_id; }
 wait_up() { local i; for i in $(seq "${1:-120}"); do vm true && return 0; sleep 5; done; return 1; }          # tries, 5 s apart
 wait_new_boot() { local i b; for i in $(seq "${2:-120}"); do b="$(boot_id)"; [[ -n "$b" && "$b" != "$1" ]] && return 0; sleep 5; done; return 1; }
