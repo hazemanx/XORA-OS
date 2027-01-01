@@ -3,6 +3,21 @@
 > Read this first in a new session, together with the full plan (Tech Wave
 > project doc `claude/xora-os-plan.md`). Last updated: 2026-12-28.
 
+## Night of 2026-12-31 to 2027-01-01 (new chat)
+- ARM build 42 (4,664 MB) and PC build 106 (1,265 MB, 0.29% CPU, 10.8 s boot) passed with the
+  three-minute freeze wait, app store address, taller window and the Get Apps fix.
+- Proven on emulated ARM: updates and going back 9 of 9; backups, locking, recovery key and
+  Android copies 60 passed, 1 skipped; app store 4 of 4.
+- Not proven on ARM: Nearby sending and receiving, and Notepad++ in the emulated check: its
+  installer ended with code 5, "Nothing was installed". Run 53102200836 repeats both with logs.
+- The freeze test with the three-minute wait: run 53102200832 was green but skipped the freeze
+  (`tests/steady/only` must say `stops`, not `hang`). Rerun started 2027-01-01 5 am. PC needs a
+  new preview image first, which only a passing PC ISO publishes.
+- Sign-in failures were the test: it restarted only the sign-in screen. It restarts the computer now.
+- Before a beta: a real computer, new ISOs, an update channel apart from `:preview` (every passing
+  ARM build goes there), signed updates, a way to report problems.
+- Next: trim ARM (started), then drive locking with a recovery key.
+
 ## Where the work lives
 - Repo: `hazemanx/xora-os`. All current work is on the branch **`screenshots`**
   (latest commit 2f400d7). `main` does not have it yet; a pull request to main

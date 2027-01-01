@@ -17,6 +17,12 @@ drop akonadi-server-mysql mariadb-server mariadb-backup mariadb-cracklib-passwor
 drop akonadi-server                                      # (XORA's Mail is Thunderbird)
 drop gdb gdb-headless                                    # in Developer Tools, on demand
 drop cpp
+# One at a time, so one that's needed doesn't keep the rest.
+for p in mariadb mariadb-common git-core-doc f44-backgrounds-base docbook-style-xsl \
+         netronome-firmware mrvlprestera-firmware mlxsw_spectrum-firmware qed-firmware \
+         dpaa2-firmware liquidio-firmware; do       # database client, manuals, Fedora's wallpaper,
+    rpm -q "$p" > /dev/null && drop "$p"             # and chips only found in server racks
+done
 
 # Package manuals for developers. Licenses stay, as they must.
 find /usr/share/doc -type f ! -iname '*licen*' ! -iname '*copying*' ! -iname '*copyright*' \
