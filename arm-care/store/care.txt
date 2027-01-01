@@ -1,0 +1,5 @@
+== Get Apps ==
+PASS  the list is there
+PASS  gets an app
+FAIL  it's installed (wanted: fr.handbrake.ghb; got: )
+FAIL  removes it (wanted: was removed; got: {"ok": false, "message": "That couldn't be removed."})
