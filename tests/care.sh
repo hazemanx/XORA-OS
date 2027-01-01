@@ -8,6 +8,8 @@ ok() { # what expected-text actual-text
     if grep -qF -- "$2" <<< "$3"; then echo "PASS  $1" >> "${R}"
     else echo "FAIL  $1 (wanted: $2; got: $(head -c 400 <<< "$3"))" >> "${R}"; BUDGET_FAILED=1; fi
 }
+# What a button does, for computers too slow to click on (arm-care.sh replaces it).
+behind() { :; }
 keys() { local k; for k in "$@"; do mon "sendkey ${k}"; sleep 0.4; done; }
 hub() { vm "pkill -x xora-hub"; sleep 1; vm "systemd-run --user --quiet --collect /usr/libexec/xora/xora-hub $1"; sleep "${2:-6}"; }
 H=/usr/libexec/xora
@@ -28,12 +30,13 @@ care_tests() {
     hub update 20; shot "30-software-update"
     # Automatic updates: cancel at the password, then give it.
     [[ -n "${NEW_DIGEST:-}" ]] && ok "this is the system that was just built" "${NEW_DIGEST}" "$(vm "rpm-ostree status --json")"
-    keys tab tab spc; sleep 4; shot "31-automatic-asks-password"
+    local more=; grep -q '"system": null' shots/update-check.json || more=tab    # an update is waiting: one button more
+    keys tab tab ${more} spc; sleep 4; shot "31-automatic-asks-password"
     keys esc; sleep 3
     ok "cancelled password changes nothing" "disabled" "$(vm "systemctl is-enabled xora-update-auto.timer 2>&1")"
-    keys spc; sleep 4; keys x o r a ret; sleep 5; shot "32-automatic-on"
+    keys spc; sleep 4; keys x o r a ret; behind auto-on; sleep 5; shot "32-automatic-on"
     ok "password turns automatic on" "enabled" "$(vm "systemctl is-enabled xora-update-auto.timer 2>&1")"
-    keys spc; sleep 5
+    keys spc; behind auto-off; sleep 5
     ok "turning it off is one click" "disabled" "$(vm "systemctl is-enabled xora-update-auto.timer 2>&1")"
 
     echo "== Backups ==" >> "${R}"
@@ -46,9 +49,9 @@ care_tests() {
     ok "sees the drive" '"name": "My Passport"' "$(u "${H}/backup drives" 2>&1)"
     # The desktop's own Disks panel pops up and takes the keyboard; close it.
     keys esc; hub backups; keys tab ret; sleep 5; shot "35a-start-or-lock"
-    keys tab ret; sleep 5; shot "35-backups-ready"    # Start
+    keys tab ret; behind choose; sleep 5; shot "35-backups-ready"    # Start
     ok "uses the chosen drive" '"name": "My Passport", "present": true' "$(u "${H}/backup status" 2>&1)"
-    keys tab ret; sleep 25; shot "36-backed-up"
+    keys tab ret; behind first-backup; sleep 25; shot "36-backed-up"
     ok "first backup finished" '"last": 17' "$(u "${H}/backup status" 2>&1)"
     vm 'echo "ruined it" > "$HOME/Documents/School [2026]/essay.txt"; rm $HOME/Pictures/big.jpg'
     ok "second backup" '"ok": true' "$(u "${H}/backup now" 2>&1)"
@@ -114,7 +117,7 @@ archive_tests() {
     free1="$(vm 'sync; df --output=avail -B1M $HOME | tail -1')"
     hub backups; shot "56-free-up-space"
     keys tab tab tab tab tab tab ret; sleep 12; shot "57-big-files"
-    keys tab ret; sleep 1; shot "58-are-you-sure"; keys ret; sleep 4; shot "59-archiving"
+    keys tab ret; sleep 1; shot "58-are-you-sure"; keys ret; behind archive; sleep 4; shot "59-archiving"
     local i; for i in $(seq 1 40); do grep -q '"job": ""' <<< "$(u "${H}/backup status" 2> /dev/null)" && break; sleep 5; done
     sleep 4; shot "60-archived"
     ok "moved off this computer" "gone" "$(vm 'test -e "$HOME/Videos/Road Trip" || echo gone')"
@@ -158,13 +161,13 @@ lock_tests() {
     keys tab tab tab tab tab tab tab tab tab ret; sleep 2; shot "47-lock-disclaimer"
     keys tab spc; sleep 1; shot "48-lock-understood"; keys tab ret; sleep 1
     words testlock1; keys tab; words testlock1; sleep 1; shot "49-lock-password"; keys ret; sleep 4; shot "50-recovery-key"
-    keys tab ret; sleep 6                    # Save a File to Print
+    keys tab ret; behind save-key; sleep 6   # Save a File to Print
     key="$(vm "grep -oE '([0-9A-Z]{4}-){5}[0-9A-Z]{4}' '/var/home/xora/Documents/XORA Recovery Key.txt'")"
     ok "recovery key saved to print" "-" "${key}"
     vm "pkill -x dolphin"; sleep 3; mon "sendkey esc"; sleep 1
     shot "50b-after-save"
     keys tab ret; sleep 2                    # I Wrote It Down
-    words "$(tail -c 10 <<< "${key}" | tr -d '-')"; sleep 1; shot "51-check-key"; keys ret; sleep 40; shot "52-locked"
+    words "$(tail -c 10 <<< "${key}" | tr -d '-')"; sleep 1; shot "51-check-key"; keys ret; behind lock "${key}"; sleep 40; shot "52-locked"
     ok "screen says locked" '"locked": true, "needsKey": false' "$(u "${H}/backup status" 2>&1)"
     ok "nobody gets in without a password" "rong password" "$(raw --insecure-no-password)"
     ok "the password opens it" '"ok": true' "$(as testlock1 check)"
@@ -181,7 +184,7 @@ lock_tests() {
     ok "and is asked for the password" '"needsKey": true' "$(u "${H}/backup dates --from ${name}" 2>&1)"
     hub backups 8; keys tab ret; sleep 6; shot "53-new-computer"
     keys tab tab tab tab ret; sleep 6; shot "54-asks-for-key"  # Look in the old backups
-    keys tab; words "$(tr -d '-' <<< "${key}")"; keys ret; sleep 15; shot "55-old-files-on-new-computer"
+    keys tab; words "$(tr -d '-' <<< "${key}")"; keys ret; behind unlock "${key}" "${name}"; sleep 15; shot "55-old-files-on-new-computer"
     ok "the recovery key alone lets it in" '"home"' "$(u "${H}/backup dates --from ${name}" 2>&1)"
     local id; id="$(u "${H}/backup dates --from ${name}" 2> /dev/null | python3 -c 'import json,sys;print(json.load(sys.stdin)["dates"][0]["id"])')"
     ok "and brings a file back" '"ok": true' "$(u "${H}/backup restore ${id} ${HOMEDIR}/Documents/later.txt --from ${name}" 2>&1)"
@@ -215,7 +218,7 @@ update_tests() {
     u "${H}/update check" > shots/update-found.json 2>&1
     ok "finds the new version" '"version": "99.test"' "$(cat shots/update-found.json)"
     hub update 25; shot "40-update-ready"
-    keys tab ret; sleep 12; shot "41-updating"
+    keys tab ret; behind update; sleep 12; shot "41-updating"
     local i s; for i in $(seq 1 60); do
         s="$(u "${H}/update status" 2>&1)"; grep -q '"running": true' <<< "${s}" || break; sleep 10
     done
@@ -223,15 +226,15 @@ update_tests() {
     vm "echo xora | sudo -S journalctl -u xora-update.service --no-pager 2>/dev/null | tail -40" > shots/update-log.txt
     ok "installed, waiting for a restart" '"waiting": {"version": "99.test"' "${s}"
     ok "not swapped in under the user" "no" "$(vm 'test -e /usr/share/xora/update-test && echo yes || echo no')"
-    hub update 12; keys tab ret            # Restart Now
+    hub update 12; keys tab ret; behind restart   # Restart Now
     wait_vm; ok "new version is running" "yes" "$(vm 'test -e /usr/share/xora/update-test && echo yes || echo no')"
     ok "files are still there" "ruined it" "$(vm 'cat "$HOME/Documents/School [2026]/essay.txt"')"
     sign_in; hub update 20; shot "43-updated"
-    keys tab tab tab tab ret; sleep 8; shot "43b-kept"
+    keys tab tab tab tab ret; behind keep; sleep 8; shot "43b-kept"
     ok "Keep This Version keeps it" "true" "$(vm "rpm-ostree status --json" | python3 -c 'import json,sys; print(str(any(d.get("pinned") and d.get("booted") for d in json.load(sys.stdin)["deployments"])).lower())')"
     hub update 12
     keys tab tab tab ret; sleep 4; shot "44-go-back-asks-password"
-    keys x o r a ret; sleep 12; shot "45-restart-to-go-back"
+    keys x o r a ret; behind go-back; sleep 12; shot "45-restart-to-go-back"
     ok "going back is set" '"goingBack": true' "$(u "${H}/update status" 2>&1)"
     vm "echo xora | sudo -S systemctl reboot" > /dev/null 2>&1
     wait_vm; ok "previous version is running again" "no" "$(vm 'test -e /usr/share/xora/update-test && echo yes || echo no')"

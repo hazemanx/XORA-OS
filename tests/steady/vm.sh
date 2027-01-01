@@ -19,7 +19,7 @@ power_on() {
     set -- qemu-system-x86_64 -machine q35 -enable-kvm -cpu host -drive if=pflash,format=raw,readonly=on,file=${fw}_CODE_4M.fd; fi
   "$@" -smp 4 -m 6144 -drive if=pflash,format=raw,file=vars.fd -drive file=disk.raw,format=raw,if=virtio,cache=unsafe \
     -device virtio-gpu-pci,xres=1440,yres=900 -device qemu-xhci -device usb-tablet -device usb-kbd -device "$([[ $A == aarch64 ]] && echo i6300esb || echo i6300esb)" -action watchdog=reset \
-    -nic user,model=virtio-net-pci,hostfwd=tcp::2222-:22 -monitor unix:/tmp/mon.sock,server,nowait -display none -serial "file:$OUT/serial.log" -daemonize
+    -nic user,model=virtio-net-pci,hostfwd=tcp::2222-:22 -monitor unix:/tmp/mon.sock,server,nowait -qmp unix:/tmp/qmp.sock,server,nowait -display none -serial "file:$OUT/serial.log" -daemonize
 }
 mon() { echo "$*" | socat -t 5 - UNIX-CONNECT:/tmp/mon.sock > /dev/null; }
 shot() { mon "screendump /tmp/s.ppm"; sleep 2; convert /tmp/s.ppm "$OUT/$1.png"; }

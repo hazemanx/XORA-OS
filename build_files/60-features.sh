@@ -12,3 +12,8 @@ cp = "/usr/share/xora/features.json"
 json.dump(c, open(cp, "w"), indent=2)
 PY
 systemctl enable xora-first-boot-apps.timer
+# The app store's address is part of the system, so a first start without
+# internet can't leave Get Apps with nowhere to look.
+mkdir -p /etc/flatpak/remotes.d
+curl -fsSL --retry 5 https://dl.flathub.org/repo/flathub.flatpakrepo -o /etc/flatpak/remotes.d/flathub.flatpakrepo
+grep -q '^GPGKey=' /etc/flatpak/remotes.d/flathub.flatpakrepo

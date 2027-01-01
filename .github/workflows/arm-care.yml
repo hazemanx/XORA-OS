@@ -1,0 +1,33 @@
+# The PC's feature checks, one by one, on ARM.
+name: ARM feature checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [recipes]
+    paths: ['.github/workflows/arm-care.yml', 'tests/arm-care.sh', 'tests/arm-care-parts']
+permissions: {contents: write, packages: read}
+jobs:
+  care:
+    strategy: {fail-fast: false, matrix: {part: [care, store, more, update]}}
+    name: ${{ matrix.part }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - id: want    # tests/arm-care-parts says which ones to run
+        run: grep -qw ${{ matrix.part }} tests/arm-care-parts && echo go=yes >> "$GITHUB_OUTPUT" || true
+      - if: steps.want.outputs.go
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq qemu-system-arm qemu-efi-aarch64 qemu-utils socat imagemagick exfatprogs skopeo tesseract-ocr
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet
+      - if: steps.want.outputs.go
+        run: bash tests/arm-care.sh ${{ matrix.part }} out ghcr.io/hazemanx/xora-os-arm:preview 2>&1 | tee out.txt; mkdir -p out; cp out.txt out/result.txt; exit "${PIPESTATUS[0]}"
+        shell: bash
+      - if: always() && steps.want.outputs.go
+        run: |
+          for n in 1 2 3 4 5; do
+            B=$(mktemp -d); git clone -q --depth 1 --branch ci-logs "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" "$B"
+            rm -rf "$B/arm-care/${{ matrix.part }}"; mkdir -p "$B/arm-care"; rm -f out/*.ppm; cp -r out "$B/arm-care/${{ matrix.part }}"
+            git -C "$B" add -A; git -C "$B" -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "arm-care ${{ matrix.part }}" || true
+            git -C "$B" push -q origin ci-logs && exit 0; sleep $((n * 5))
+          done

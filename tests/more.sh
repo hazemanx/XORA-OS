@@ -15,17 +15,17 @@ more_tests() {
     vm "mkdir -p /tmp/ben/r /tmp/ben/in; printf '%s\n' '#!/bin/bash' 'exec env XDG_CONFIG_HOME=/tmp/ben/c XDG_RUNTIME_DIR=/tmp/ben/r XORA_NEARBY_INBOX=/tmp/ben/in XORA_NEARBY_PORT=53319 XORA_QUICKSHARE=/none ${H}/nearby \"\$@\"' > /tmp/ben/n; chmod +x /tmp/ben/n; /tmp/ben/n name \"Ben's phone\""
     vm "echo hello > \$HOME/Documents/notes.txt"
     vm "pkill -x xora-hub"; vm "systemd-run --user --quiet --collect ${H}/xora-hub nearby \$HOME/Send-docs/letter.docx"; sleep 4
-    local i P J; for i in $(seq 20); do vm "/tmp/ben/n status" > /dev/null; P="$(u "${H}/nearby status" 2> /dev/null | python3 -c "import json,sys;print(next((p['id'] for p in json.load(sys.stdin)['people'] if p['name']==\"Ben's phone\"),''))" 2> /dev/null)"; [[ -n "${P}" ]] && break; sleep 1; done
-    ok "sees someone nearby" "ls:" "${P}"; sleep 3; shot "63-nearby"
+    local i P J; for i in $(seq "${PATIENCE:-20}"); do vm "/tmp/ben/n status" > /dev/null; P="$(u "${H}/nearby status" 2> /dev/null | python3 -c "import json,sys;print(next((p['id'] for p in json.load(sys.stdin)['people'] if p['name']==\"Ben's phone\"),''))" 2> /dev/null)"; [[ -n "${P}" ]] && break; sleep 1; done
+    ok "sees someone nearby" "ls:" "${P}"; sleep 3; shot "63-nearby"; behind quickshare
     ok "Quick Share is on too" '"quickshare": true' "$(u "${H}/nearby status" 2>&1)"
     u "${H}/nearby send ${P} docpdf \$HOME/Send-docs/letter.docx" > /dev/null 2>&1
-    for i in $(seq 30); do J="$(vm "/tmp/ben/n status" | python3 -c "import json,sys;print(next((j['id'] for j in json.load(sys.stdin)['jobs'] if j['state']=='asking'),''))" 2> /dev/null)"; [[ -n "${J}" ]] && break; sleep 1; done
+    for i in $(seq "${PATIENCE:-30}"); do J="$(vm "/tmp/ben/n status" | python3 -c "import json,sys;print(next((j['id'] for j in json.load(sys.stdin)['jobs'] if j['state']=='asking'),''))" 2> /dev/null)"; [[ -n "${J}" ]] && break; sleep 1; done
     shot "64-nearby-waiting"; vm "/tmp/ben/n answer ${J} accept" > /dev/null; sleep 4; shot "65-nearby-sent"
     ok "a Word file arrives as a PDF" "PDF document" "$(vm 'file /tmp/ben/in/*')"
     # Ben sends something back while the window is closed: it opens and asks.
     vm "pkill -x xora-hub"; local M; M="$(vm "/tmp/ben/n status" | python3 -c "import json,sys;print(json.load(sys.stdin)['people'][0]['id'])" 2> /dev/null)"
     sleep 6; vm "echo from ben > /tmp/ben/photo.txt; /tmp/ben/n send ${M} original /tmp/ben/photo.txt" > /dev/null; sleep 7; shot "66-someone-sends"
-    keys tab ret; sleep 4; shot "67-accepted"
+    keys tab ret; behind accept; sleep 4; shot "67-accepted"
     ok "accepting puts it in Downloads" "from ben" "$(vm 'cat $HOME/Downloads/photo.txt 2>&1')"
     vm "/tmp/ben/n stop; pkill -x xora-hub"; sleep 32
     ok "nothing runs once Nearby is closed" "none" "$(vm 'pgrep -f "[x]ora/nearby serve|[x]ora-quickshare" || echo none')"
@@ -58,7 +58,7 @@ more_tests() {
     point "dclick 582 170"; sleep 5; shot "70-windows-app-asks"   # Files asks before starting any app
     point "click 720 491"; sleep 10; shot "70-windows-apps-offer"
     ok "double-clicking an .exe in Files offers Windows Apps" "windows" "$(vm 'pgrep -af "[x]ora-hub windows"')"
-    vm "pkill dolphin"; sleep 2; point "click 619 290"; sleep 15; shot "71-windows-apps-adding"
+    vm "pkill dolphin"; sleep 2; point "click 619 260"; behind windows; sleep 15; shot "71-windows-apps-adding"
     ok "the button adds it" '"busy": true' "$(u "${H}/windows-apps status" 2> /dev/null)"
     for i in $(seq 90); do W="$(u "${H}/windows-apps status" 2> /dev/null)"; grep -q '"busy": true' <<< "${W}" || break; sleep 5; done
     sleep 25; shot "72-windows-installer"           # what was double-clicked opens by itself
