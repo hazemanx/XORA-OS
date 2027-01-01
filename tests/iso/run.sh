@@ -122,11 +122,18 @@ stop
 
 echo "== 4. What's on the disk now"
 sudo modprobe nbd max_part=16; sudo qemu-nbd -r -c /dev/nbd0 "${W}/disk.qcow2"; sleep 3
+if [[ -n "${LOCKED:-}" ]]; then    # only readable with the one-time key the installer left
+  P="$(lsblk -nrpo NAME,FSTYPE /dev/nbd0 | awk '$2=="crypto_LUKS"{print $1; exit}')"
+  [[ -n "$P" ]] && ok "the installer locked the drive" || bad "the drive isn't locked"
+  mkdir -p "${W}/b"; for p in /dev/nbd0p*; do sudo mount -o ro,noload "$p" "${W}/b" 2> /dev/null || continue; sudo test -s "${W}/b/xora-first-start.key" && sudo cp "${W}/b/xora-first-start.key" "${W}/once"; sudo cat "${W}"/b/loader/entries/*.conf 2> /dev/null | grep ^options; sudo umount "${W}/b"; done
+  sudo cryptsetup open --readonly --key-file "${W}/once" "$P" xl && ok "the one-time key opens it" || bad "no working one-time key"
+fi
 { sudo lsblk -o NAME,SIZE,FSTYPE,LABEL /dev/nbd0
-  mkdir -p "${W}/m"; for p in /dev/nbd0p*; do
+  mkdir -p "${W}/m"; for p in /dev/nbd0p* /dev/mapper/xl; do
+    [[ -b "$p" ]] || continue
     if sudo mount -o ro "$p" "${W}/m" 2>/dev/null; then echo "== $p"; sudo find "${W}/m" -maxdepth 4 \( -name '*.origin' -o -name '*.efi' -o -path '*loader/entries*' \) ; sudo find "${W}/m" -maxdepth 6 -name '*.origin' -exec cat {} +; sudo du -sh "${W}/m"; sudo umount "${W}/m"; fi; done
 } > "${OUT}/disk.txt" 2>&1
-sudo qemu-nbd -d /dev/nbd0 > /dev/null; sleep 2
+sudo cryptsetup close xl 2> /dev/null; sudo qemu-nbd -d /dev/nbd0 > /dev/null; sleep 2
 cat "${OUT}/disk.txt"
 grep -qE 'xora-os-(pc|arm):preview' "${OUT}/disk.txt" && ok "XORA is on the disk and gets updates from its own source" || bad "no XORA install found on the disk"
 
@@ -146,6 +153,17 @@ if [[ -f "${HERE}/wizard.txt" ]]; then
     # whether that account is signed in at the screen; the picture shows the rest.)
     vm 60 'loginctl list-sessions --no-legend | grep -E "^ *[0-9a-z]+ +1000 +[a-z]+ +seat0 .*user"' && ok "account made in the welcome screens, and the desktop is up" || bad "didn't reach the desktop on the installed computer"
     nap 60; shot 9-installed-desktop
+fi
+if [[ -n "${LOCKED:-}" ]]; then
+    echo "== 6. The lock, from now on"
+    vm 60 '/usr/libexec/xora/drive-lock status; ls -lZ /var/lib/xora/drive /boot/*.key; cat /proc/cmdline; journalctl -b --no-pager | grep -E "xora-drive|avc.*denied" | tail -20' | tee "${OUT}/lock.txt"
+    grep -q '"firstStart": false' "${OUT}/lock.txt" && ok "the drive has the password from the welcome screens" || bad "the drive never got the password"
+    B="$(vm 30 'cat /proc/sys/kernel/random/boot_id')"; vm 30 'systemctl reboot' || true; sleep 50; shot 10-asks
+    vm 15 true && bad "it started without asking" || ok "asks for the password at start-up"
+    printf 'type not-this-one\nwait 1\nkey ret\nwait 12\nshot 10a-wrong\n' > "${W}/t"; drive "${W}/t"; vm 15 true && bad "a wrong password opened it" || ok "a wrong password is refused"
+    printf 'type xora-test-1\nwait 1\nkey ret\n' > "${W}/t"; drive "${W}/t"
+    answer 240 && [[ "$(vm 30 'cat /proc/sys/kernel/random/boot_id')" != "$B" ]] && ok "the right password opens it" || bad "the right password didn't open it"
+    nap 30; shot 11-after
 fi
 stop
 [[ "$(sha256sum < "${W}/old.img")" == "${OLD}" ]] && ok "the old drive is byte for byte the same, after all of this" || bad "something changed on the old drive"

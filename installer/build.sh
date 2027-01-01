@@ -19,7 +19,7 @@ podman images
 
 # Booting from a stick, the signed-in "try it" session, and the installer.
 dnf5 -y install dracut-live livesys-scripts anaconda-live firefox \
-    libblockdev-btrfs libblockdev-lvm libblockdev-dm \
+    libblockdev-btrfs libblockdev-crypto libblockdev-lvm libblockdev-dm \
     "${CD}" qemu-guest-agent
 kernel="$(find /usr/lib/modules -mindepth 1 -maxdepth 1 -type d -printf '%f\n')"
 test "$(wc -l <<< "${kernel}")" = 1
