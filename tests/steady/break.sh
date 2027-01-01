@@ -6,7 +6,7 @@ sudo podman pull -q "$BASE"; sudo podman run -d --name reg --network host docker
 SLOW=1; GIVE=120; [[ $A == aarch64 ]] && { SLOW=6; GIVE=600; }
 D=$(mktemp -d); cp -r system_files "$D/files"
 WAIT="$(sed -n "s/^$A //p" "$(dirname "$0")/wait" 2>/dev/null)"; WAIT="${WAIT:-3min}"; sed -i "s/^RuntimeWatchdogSec=.*/RuntimeWatchdogSec=$WAIT/" "$D/files/usr/lib/systemd/system.conf.d/50-xora-steady.conf"; echo "watchdog wait: $WAIT"   # compare waits
-LEAST=170; [[ "$WAIT" == 1min ]] && LEAST=55
+LEAST=90; [[ "$WAIT" == 1min ]] && LEAST=30   # "still here" goes out at half the wait, so half can already be gone
 printf '[Service]\nEnvironment=XORA_GIVE_UP=%s\n' $GIVE > "$D/t.conf"
 printf '[[registry]]\nprefix = "ghcr.io/hazemanx/%s"\nlocation = "10.0.2.2:5000/%s"\ninsecure = true\n' $NAME $NAME > "$D/reg.conf"
 image() { # version, extra line for the build
@@ -38,6 +38,8 @@ froze() { tr -d '\r' < "$OUT/serial.log" | grep -ca "xora-test: $1"; }
 freeze() { # stamp, what to do, least seconds, name: counts only if the console has the stamp and the restart wasn't too quick
   local f b n r=1 t=$SECONDS; f="$(froze "$1")"; b="$(now_id)"; vm "sync; echo '<0>xora-test: $1' > /dev/kmsg; $2" > /dev/null 2>&1
   while (( SECONDS - t < 1200 )); do n="$(boot_id)"; [[ -n "$n" && "$n" != "$b" ]] && { r=0; break; }; sleep 5; done; t=$((SECONDS - t)); echo "$1: $f -> $(froze "$1")"
+  # After a total freeze the chip must have done it, not a panic.
+  [[ "$1" == "total freeze" ]] && tr -d '\r' < "$OUT/serial.log" | sed -n '/xora-test: total freeze/,$p' | grep -aqE 'Kernel panic|soft lockup' && { bad "a panic restarted it, not the watchdog"; return; }
   [[ $r == 0 && "$b" != unknown && "$(froze "$1")" -gt "$f" && $t -ge $3 ]] && ok "$4 ($t s until it answers)" || { bad "$4 (result $r, $t s)"; shot hang; mon system_reset; wait_up 200; }; }
 echo "=== the core of the system crashes"; freeze "core crash" 'kill -SEGV 1' 10 "it restarts by itself"
 settle; last | grep -qE 'froze|sudden' && ok "and says so" || bad "said nothing after a core crash"
