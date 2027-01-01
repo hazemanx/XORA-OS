@@ -61,8 +61,8 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x5,0x0)
 [    0.000000] CPU features: detected: Spectre-v4
 [    0.000000] CPU features: detected: Spectre-BHB
 [    0.000000] alternatives: applying boot alternatives
-[    0.000000] Kernel command line: BOOT_IMAGE=(hd0,gpt2)/boot/ostree/default-22212d309e40efb471521abf27e2188edb8600e66c813ed499e7ba2d448833f1/vmlinuz-7.3.10-200.fc44.aarch64 root=UUID=4751a7d0-47e9-4517-b559-22a7ecc3e9c8 rootflags=subvol=/ rw boot=UUID=b09d4984-9d2b-4953-8d9d-426d7d464e6e systemd.wants=sshd.service systemd.mask=xora-first-boot-apps.timer console=tty0 console=ttyAMA0 ostree=/ostree/boot.1/default/22212d309e40efb471521abf27e2188edb8600e66c813ed499e7ba2d448833f1/0
-[    0.000000] Unknown kernel command line parameters "boot=UUID=b09d4984-9d2b-4953-8d9d-426d7d464e6e ostree=/ostree/boot.1/default/22212d309e40efb471521abf27e2188edb8600e66c813ed499e7ba2d448833f1/0", will be passed to user space.
+[    0.000000] Kernel command line: BOOT_IMAGE=(hd0,gpt2)/boot/ostree/default-acabd76bef2302306587f4ef3fed3ee16b4d826feb642ca035929b5ef5fa7d71/vmlinuz-7.3.10-200.fc44.aarch64 root=UUID=d6736081-4914-40da-998e-5374bd631c7d rootflags=subvol=/ rw boot=UUID=394dd614-56a9-430e-b60b-b18d252b533a panic=10 rd.shell=0 rd.emergency=reboot systemd.wants=sshd.service systemd.mask=xora-first-boot-apps.timer console=tty0 console=ttyAMA0 ostree=/ostree/boot.1/default/acabd76bef2302306587f4ef3fed3ee16b4d826feb642ca035929b5ef5fa7d71/0
+[    0.000000] Unknown kernel command line parameters "boot=UUID=394dd614-56a9-430e-b60b-b18d252b533a ostree=/ostree/boot.1/default/acabd76bef2302306587f4ef3fed3ee16b4d826feb642ca035929b5ef5fa7d71/0", will be passed to user space.
 [    0.000000] random: crng init done
 [    0.000000] printk: log buffer data + meta data: 262144 + 1114112 = 1376256 bytes
 [    0.000000] Dentry cache hash table entries: 1048576 (order: 11, 8388608 bytes, linear)
@@ -95,475 +95,464 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x5,0x0)
 [    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
 [    0.000000] arch_timer: cp15 timer running at 62.50MHz (virt).
 [    0.000000] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
-[    0.000081] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
-[    0.011372] kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
-[    0.034256] Console: colour dummy device 80x25
-[    0.036517] printk: legacy console [tty0] enabled
-[    0.045599] ACPI: Core revision 20260408
-[    0.053453] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=62500)
-[    0.054453] pid_max: default: 32768 minimum: 301
-[    0.061320] Yama: becoming mindful.
-[    0.061933] SELinux:  Initializing.
-[    0.077955] LSM support for eBPF active
-[    0.080125] landlock: Up and running.
-[    0.088596] VFS: Disk quotas dquot_6.6.0
-[    0.089582] VFS: Dquot-cache hash table entries: 512 (4096 bytes)
-[    0.091137] Mount-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
-[    0.091391] Mountpoint-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
-[    0.105466] VFS: Finished mounting rootfs on nullfs
-[    0.168558] rcu: Hierarchical SRCU implementation.
-[    0.168867] rcu: 	Max phase no-delay instances is 400.
-[    0.171466] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
-[    0.182840] Remapping and enabling EFI services.
-[    0.190387] smp: Bringing up secondary CPUs ...
-[    0.201472] Detected PIPT I-cache on CPU1
-[    0.205098] CPU1: Booted secondary processor 0x0000000001 [0x000f0510]
-[    0.214358] Detected PIPT I-cache on CPU2
-[    0.214879] CPU2: Booted secondary processor 0x0000000002 [0x000f0510]
-[    0.220619] Detected PIPT I-cache on CPU3
-[    0.221146] CPU3: Booted secondary processor 0x0000000003 [0x000f0510]
-[    0.222707] smp: Brought up 1 node, 4 CPUs
-[    0.223213] SMP: Total of 4 processors activated.
-[    0.223293] CPU: All CPU(s) started at EL1
-[    0.223644] CPU features: detected: Branch Target Identification
-[    0.223751] CPU features: detected: 32-bit EL0 Support
-[    0.223805] CPU features: detected: 32-bit EL1 Support
-[    0.224071] CPU features: detected: ARMv8.4 Translation Table Level
-[    0.224179] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
-[    0.224274] CPU features: detected: Common not Private translations
-[    0.224323] CPU features: detected: CRC32 instructions
-[    0.224365] CPU features: detected: Data cache clean to Point of Deep Persistence
-[    0.224419] CPU features: detected: Data cache clean to Point of Persistence
-[    0.224467] CPU features: detected: Data independent timing control (DIT)
-[    0.224515] CPU features: detected: E0PD
-[    0.224555] CPU features: detected: Enhanced Privileged Access Never
-[    0.224601] CPU features: detected: Enhanced Virtualization Traps
-[    0.224648] CPU features: detected: Fine Grained Traps
-[    0.224788] CPU features: detected: Generic authentication (IMP DEF algorithm)
-[    0.224942] CPU features: detected: RCpc load-acquire (LDAPR)
-[    0.225211] CPU features: detected: 52-bit Virtual Addressing for KVM (LPA2)
-[    0.225278] CPU features: detected: LSE atomic instructions
-[    0.225324] CPU features: detected: Memory Copy and Memory Set instructions
-[    0.225375] CPU features: detected: Privileged Access Never
-[    0.225449] CPU features: detected: PMUv3
-[    0.225490] CPU features: detected: RAS Extension Support
-[    0.225581] CPU features: detected: RASv1p1 Extension Support
-[    0.225626] CPU features: detected: Random Number Generator
-[    0.225670] CPU features: detected: Speculation barrier (SB)
-[    0.225713] CPU features: detected: Stage-2 Force Write-Back
-[    0.225758] CPU features: detected: Trap EL0 IMPLEMENTATION DEFINED functionality
-[    0.225837] CPU features: detected: TLB range maintenance instructions
-[    0.225906] CPU features: detected: XNX
-[    0.226020] CPU features: detected: Scalable Matrix Extension
-[    0.226087] CPU features: detected: FA64
-[    0.226437] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
-[    0.226518] CPU features: detected: Scalable Vector Extension
-[    0.240540] alternatives: applying system-wide alternatives
-[    0.266965] CPU features: detected: Hardware dirty bit management on CPU0-3
-[    0.268396] SVE: maximum available vector length 256 bytes per vector
-[    0.268537] SVE: default vector length 64 bytes per vector
-[    0.268654] SME: minimum available vector length 16 bytes per vector
-[    0.268709] SME: maximum available vector length 256 bytes per vector
-[    0.268760] SME: default vector length 32 bytes per vector
-[    0.300240] Memory: 5865488K/6291456K available (24576K kernel code, 6522K rwdata, 21084K rodata, 15552K init, 10280K bss, 352040K reserved, 65536K cma-reserved)
-[    0.345435] devtmpfs: initialized
-[    0.388532] posixtimers hash table entries: 2048 (order: 3, 32768 bytes, linear)
-[    0.390310] futex hash table entries: 1024 (65536 bytes on 1 NUMA nodes, total 64 KiB, linear).
-[    0.395530] 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
-[    0.395697] 0 pages in range for non-PLT usage
-[    0.395774] 504688 pages in range for PLT usage
-[    0.419973] DMI: SMBIOS 3.0.0 present.
-[    0.420367] DMI: QEMU QEMU Virtual Machine, BIOS 2024.02-2ubuntu0.10 09/23/2026
-[    0.420804] DMI: Memory slots populated: 1/1
-[    0.461311] NET: Registered PF_NETLINK/PF_ROUTE protocol family
-[    0.482291] DMA: preallocated 1024 KiB GFP_KERNEL pool for atomic allocations
-[    0.484029] DMA: preallocated 1024 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
-[    0.484903] audit: initializing netlink subsys (disabled)
-[    0.488613] audit: type=2000 audit(0.371:1): state=initialized audit_enabled=0 res=1
-[    0.662569] thermal_sys: Registered thermal governor 'fair_share'
-[    0.662694] thermal_sys: Registered thermal governor 'step_wise'
-[    0.662800] thermal_sys: Registered thermal governor 'user_space'
-[    0.664085] cpuidle: using governor menu
-[    0.668083] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
-[    0.670333] ASID allocator initialised with 65536 entries
-[    0.676927] acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
-[    0.679517] Serial: AMBA PL011 UART driver
-[    0.701581] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
-[    0.701736] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
-[    0.701804] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
-[    0.701854] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
-[    0.701905] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
-[    0.701954] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
-[    0.702004] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
-[    0.702079] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
-[    0.731173] raid6: using neon recovery algorithm
-[    0.733902] fbcon: Taking over console
-[    0.739708] ACPI: Added _OSI(Module Device)
-[    0.740129] ACPI: Added _OSI(Processor Device)
-[    0.740195] ACPI: Added _OSI(Processor Aggregator Device)
-[    0.779748] ACPI: 1 ACPI AML tables successfully acquired and loaded
-[    0.793851] ACPI: \_SB_: platform _OSC: OS support mask [006e6efe]
-[    0.801366] ACPI: Interpreter enabled
-[    0.801515] ACPI: Using GIC for interrupt routing
-[    0.804578] ACPI: MCFG table detected, 1 entries
-[    0.875795] ACPI: CPU0 has been hot-added
-[    0.877327] ACPI: CPU1 has been hot-added
-[    0.878265] ACPI: CPU2 has been hot-added
-[    0.879212] ACPI: CPU3 has been hot-added
-[    0.894220] ARMH0011:00: ttyAMA0 MMIO32:0x0000000009000000 (irq = 12, base_baud = 0) is a SBSA
-[    0.911439] printk: console [ttyAMA0] enabled
-[    0.978906] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
-[    0.981622] acpi PNP0A08:00: _OSC: OS supports [ExtendedConfig ASPM ClockPM Segments MSI EDR HPX-Type3]
-[    0.989578] acpi PNP0A08:00: _OSC: platform does not support [LTR DPC]
-[    0.992938] acpi PNP0A08:00: _OSC: OS now controls [PCIeHotplug PME AER PCIeCapability]
-[    0.999544] acpi PNP0A08:00: ECAM area [mem 0x4010000000-0x401fffffff] reserved by PNP0C02:00
-[    1.000403] acpi PNP0A08:00: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
-[    1.001936] ACPI: Remapped I/O 0x000000003eff0000 to [io  0x0000-0xffff window]
-[    1.006538] PCI host bridge to bus 0000:00
-[    1.007793] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff window]
-[    1.007949] pci_bus 0000:00: root bus resource [io  0x0000-0xffff window]
-[    1.008017] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff window]
-[    1.008279] pci_bus 0000:00: root bus resource [bus 00-ff]
-[    1.008896] acpi PNP0A08:00: OS native features: SHPCHotplug- PCIeHotplug+ PME+ AER+ DPC- LTR-
-[    1.010806] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
-[    1.017833] pci 0000:00:01.0: [1af4:1000] type 00 class 0x020000 conventional PCI endpoint
-[    1.019362] pci 0000:00:01.0: BAR 0 [io  0x0080-0x009f]
-[    1.019586] pci 0000:00:01.0: BAR 4 [mem 0x8000000000-0x8000003fff 64bit pref]
-[    1.019776] pci 0000:00:01.0: ROM [mem 0xfff80000-0xffffffff pref]
-[    1.021650] pci 0000:00:02.0: [1af4:1050] type 00 class 0x038000 conventional PCI endpoint
-[    1.022927] pci 0000:00:02.0: BAR 1 [mem 0x10082000-0x10082fff]
-[    1.023126] pci 0000:00:02.0: BAR 4 [mem 0x8000004000-0x8000007fff 64bit pref]
-[    1.025573] pci 0000:00:03.0: [1b36:000d] type 00 class 0x0c0330 PCIe Root Complex Integrated Endpoint
-[    1.025795] pci 0000:00:03.0: BAR 0 [mem 0x800000c000-0x800000ffff 64bit]
-[    1.028023] pci 0000:00:04.0: [8086:25ab] type 00 class 0x088000 conventional PCI endpoint
-[    1.028262] pci 0000:00:04.0: BAR 0 [mem 0x10081000-0x1008100f]
-[    1.029573] pci 0000:00:05.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
-[    1.030697] pci 0000:00:05.0: BAR 0 [io  0x0000-0x007f]
-[    1.030855] pci 0000:00:05.0: BAR 1 [mem 0x10080000-0x10080fff]
-[    1.030924] pci 0000:00:05.0: BAR 4 [mem 0x8000008000-0x800000bfff 64bit pref]
-[    1.035455] pci 0000:00:01.0: ROM [mem 0x10000000-0x1007ffff pref]: assigned
-[    1.036113] pci 0000:00:01.0: BAR 4 [mem 0x8000000000-0x8000003fff 64bit pref]: assigned
-[    1.036527] pci 0000:00:02.0: BAR 4 [mem 0x8000004000-0x8000007fff 64bit pref]: assigned
-[    1.037779] pci 0000:00:03.0: BAR 0 [mem 0x8000008000-0x800000bfff 64bit]: assigned
-[    1.037979] pci 0000:00:05.0: BAR 4 [mem 0x800000c000-0x800000ffff 64bit pref]: assigned
-[    1.038122] pci 0000:00:02.0: BAR 1 [mem 0x10080000-0x10080fff]: assigned
-[    1.038912] pci 0000:00:05.0: BAR 1 [mem 0x10081000-0x10081fff]: assigned
-[    1.039116] pci 0000:00:05.0: BAR 0 [io  0x1000-0x107f]: assigned
-[    1.039641] pci 0000:00:01.0: BAR 0 [io  0x1080-0x109f]: assigned
-[    1.040451] pci 0000:00:04.0: BAR 0 [mem 0x10082000-0x1008200f]: assigned
-[    1.040904] pci_bus 0000:00: resource 4 [mem 0x10000000-0x3efeffff window]
-[    1.041003] pci_bus 0000:00: resource 5 [io  0x0000-0xffff window]
-[    1.041101] pci_bus 0000:00: resource 6 [mem 0x8000000000-0xffffffffff window]
-[    1.044008] ACPI: PCI: Interrupt link GSI0 configured for IRQ 35
-[    1.044417] ACPI: PCI: Interrupt link GSI1 configured for IRQ 36
-[    1.044631] ACPI: PCI: Interrupt link GSI2 configured for IRQ 37
-[    1.045173] ACPI: PCI: Interrupt link GSI3 configured for IRQ 38
-[    1.060714] iommu: Default domain type: Translated
-[    1.060890] iommu: DMA domain TLB invalidation policy: lazy mode
-[    1.070814] SCSI subsystem initialized
-[    1.074765] ACPI: bus type USB registered
-[    1.075732] usbcore: registered new interface driver usbfs
-[    1.076380] usbcore: registered new interface driver hub
-[    1.076763] usbcore: registered new device driver usb
-[    1.078031] pps_core: LinuxPPS API ver. 1 registered
-[    1.078166] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
-[    1.078322] PTP clock support registered
-[    1.081638] EDAC MC: Ver: 3.0.0
-[    1.085178] scmi_core: SCMI protocol bus registered
-[    1.088815] efivars: Registered efivars operations
-[    1.108243] NetLabel: Initializing
-[    1.108396] NetLabel:  domain hash size = 128
-[    1.108445] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
-[    1.109780] NetLabel:  unlabeled traffic allowed by default
-[    1.110013] mctp: management component transport protocol core
-[    1.110120] NET: Registered PF_MCTP protocol family
-[    1.113822] vgaarb: loaded
-[    1.120335] clocksource: Switched to clocksource arch_sys_counter
-[    1.138658] acpi PNP0C02:00: Could not reserve [mem 0x4010000000-0x401fffffff window]
-[    1.139892] pnp: PnP ACPI init
-[    1.141416] pnp: PnP ACPI: found 0 devices
-[    1.259661] NET: Registered PF_INET protocol family
-[    1.266638] IP idents hash table entries: 131072 (order: 8, 1048576 bytes, linear)
-[    1.290506] tcp_listen_portaddr_hash hash table entries: 4096 (order: 4, 65536 bytes, linear)
-[    1.291577] TCP established hash table entries: 65536 (order: 7, 524288 bytes, linear)
-[    1.293765] TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
-[    1.295410] TCP: Hash tables configured (established 65536 bind 65536)
-[    1.301401] MPTCP token hash table entries: 8192 (order: 6, 196608 bytes, linear)
-[    1.302433] UDP hash table entries: 4096 (order: 6, 262144 bytes, linear)
-[    1.307281] NET: Registered PF_UNIX/PF_LOCAL protocol family
-[    1.308376] NET: Registered PF_XDP protocol family
-[    1.310932] pci 0000:00:03.0: enabling device (0000 -> 0002)
-[    1.313675] PCI: CLS 0 bytes, default 64
-[    1.321066] ACPI: bus type thunderbolt registered
-[    1.324497] Trying to unpack rootfs image as initramfs...
-[    1.330710] kvm [1]: HYP mode not available
-[    1.356268] Initialise system trusted keyrings
-[    1.361087] Key type blacklist registered
-[    1.364296] workingset: timestamp_bits=37 (anon: 32) max_order=21 bucket_order=0 (anon: 0)
-[    1.389476] integrity: Platform Keyring initialized
-[    1.390618] integrity: Machine keyring initialized
-[    1.396624] cryptd: max_cpu_qlen set to 1000
-[    1.474568] NET: Registered PF_ALG protocol family
-[    1.475398] Key type asymmetric registered
-[    1.475637] Asymmetric key parser 'x509' registered
-[    1.495199] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 241)
-[    1.498582] io scheduler mq-deadline registered
-[    1.499104] io scheduler kyber registered
-[    1.499805] io scheduler bfq registered
-[    1.507169] xor: measuring software checksum speed
-[    1.511501]    eor3            :  3176 MB/sec
-[    1.514754]    32regs          :  4309 MB/sec
-[    1.517753]    8regs           :  5158 MB/sec
-[    1.518208] xor: using function: 8regs (5158 MB/sec)
-[    1.518520] raid6: skipped pq benchmark and selected neonx8
-[    1.526527] atomic64_test: passed
-[    1.566563] ledtrig-cpu: registered to indicate activity on CPUs
-[    1.609647] input: Power Button as /devices/platform/PNP0C0C:00/input/input0
-[    1.612516] ACPI: button: Power Button [PWRB]
-[    1.690709] ACPI: \_SB_.PCI0.GSI1: Enabled at IRQ 36
-[    1.691709] virtio-pci 0000:00:01.0: enabling device (0005 -> 0007)
-[    1.703484] ACPI: \_SB_.PCI0.GSI2: Enabled at IRQ 37
-[    1.709661] virtio-pci 0000:00:05.0: enabling device (0005 -> 0007)
-[    1.721344] Serial: 8250/16550 driver, 32 ports, IRQ sharing enabled
-[    1.831128] msm_serial: driver initialized
-[    1.833640] SuperH (H)SCI(F) driver initialized
-[    1.847425] ACPI: bus type drm_connector registered
-[    1.863414] virtio_blk virtio2: 4/0/0 default/read/poll queues
-[    1.892149] virtio_blk virtio2: [vda] 62914560 512-byte logical blocks (32.2 GB/30.0 GiB)
-[    1.924281]  vda: vda1 vda2 vda3 vda4
-[    1.955670] CAN device driver interface
-[    1.967023] ACPI: \_SB_.PCI0.GSI3: Enabled at IRQ 38
-[    1.970194] xhci_hcd 0000:00:03.0: xHCI Host Controller
-[    1.973146] xhci_hcd 0000:00:03.0: new USB bus registered, assigned bus number 1
-[    1.978682] xhci_hcd 0000:00:03.0: hcc params 0x00087001 hci version 0x100 quirks 0x0000000000000010
-[    1.987338] xhci_hcd 0000:00:03.0: xHCI Host Controller
-[    1.989687] xhci_hcd 0000:00:03.0: new USB bus registered, assigned bus number 2
-[    1.990463] xhci_hcd 0000:00:03.0: Host supports USB 3.0 SuperSpeed
-[    1.994702] usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 7.03
-[    2.000644] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
-[    2.001337] usb usb1: Product: xHCI Host Controller
-[    2.001482] usb usb1: Manufacturer: Linux 7.3.10-200.fc44.aarch64 xhci-hcd
-[    2.001554] usb usb1: SerialNumber: 0000:00:03.0
-[    2.010452] hub 1-0:1.0: USB hub found
-[    2.012226] hub 1-0:1.0: 4 ports detected
-[    2.022696] usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
-[    2.023311] usb usb2: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 7.03
-[    2.025220] usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
-[    2.025350] usb usb2: Product: xHCI Host Controller
-[    2.025404] usb usb2: Manufacturer: Linux 7.3.10-200.fc44.aarch64 xhci-hcd
-[    2.025461] usb usb2: SerialNumber: 0000:00:03.0
-[    2.029415] hub 2-0:1.0: USB hub found
-[    2.030286] hub 2-0:1.0: 4 ports detected
-[    2.039721] usbcore: registered new interface driver usbserial_generic
-[    2.040638] usbserial: USB Serial support registered for generic
-[    2.044927] mousedev: PS/2 mouse device common for all mice
-[    2.057566] rtc-efi rtc-efi.0: registered as rtc0
-[    2.059454] rtc-efi rtc-efi.0: setting system clock to 2026-12-31T20:41:22 UTC (1798749682)
-[    2.068505] device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
-[    2.069261] device-mapper: uevent: version 1.0.3
-[    2.072227] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
-[    2.096611] hid: raw HID events driver (C) Jiri Kosina
-[    2.099486] usbcore: registered new interface driver usbhid
-[    2.099616] usbhid: USB HID core driver
-[    2.113445] hw perfevents: enabled with armv8_pmuv3_0 PMU driver, 7 (0,8000003f) counters available
-[    2.115634] watchdog: NMI not fully supported
-[    2.116112] watchdog: Hard watchdog permanently disabled
-[    2.128433] drop_monitor: Initializing network drop monitor service
-[    2.133281] Initializing XFRM netlink socket
-[    2.134690] NET: Registered PF_INET6 protocol family
-[    2.152997] Segment Routing with IPv6
-[    2.153526] RPL Segment Routing with IPv6
-[    2.154029] In-situ OAM (IOAM) with IPv6
-[    2.155542] mip6: Mobile IPv6
-[    2.156264] NET: Registered PF_PACKET protocol family
-[    2.156410] can: controller area network core
-[    2.157485] NET: Registered PF_CAN protocol family
-[    2.269629] registered taskstats version 1
-[    2.272542] usb 1-1: new high-speed USB device number 2 using xhci_hcd
-[    2.284357] Loading compiled-in X.509 certificates
-[    2.291658] alg: No test for mldsa87 (mldsa87-lib)
-[    2.300144] Loaded X.509 cert 'Fedora kernel signing key: 3dfcf9593f0f4be85c235f3480eaa45c9627c827'
-[    2.405397] usb 1-1: New USB device found, idVendor=0627, idProduct=0001, bcdDevice= 0.00
-[    2.409045] usb 1-1: New USB device strings: Mfr=1, Product=3, SerialNumber=10
-[    2.409207] usb 1-1: Product: QEMU USB Tablet
-[    2.409259] usb 1-1: Manufacturer: QEMU
-[    2.409306] usb 1-1: SerialNumber: 28754-0000:00:03.0-1
-[    2.431699] input: QEMU QEMU USB Tablet as /devices/pci0000:00/0000:00:03.0/usb1/1-1/1-1:1.0/0003:0627:0001.0001/input/input1
-[    2.437486] hid-generic 0003:0627:0001.0001: input,hidraw0: USB HID v0.01 Mouse [QEMU QEMU USB Tablet] on usb-0000:00:03.0-1/input0
-[    2.554268] usb 1-2: new high-speed USB device number 3 using xhci_hcd
-[    2.682012] usb 1-2: New USB device found, idVendor=0627, idProduct=0001, bcdDevice= 0.00
-[    2.685188] usb 1-2: New USB device strings: Mfr=1, Product=4, SerialNumber=11
-[    2.685337] usb 1-2: Product: QEMU USB Keyboard
-[    2.685390] usb 1-2: Manufacturer: QEMU
-[    2.685437] usb 1-2: SerialNumber: 68284-0000:00:03.0-2
-[    2.699766] input: QEMU QEMU USB Keyboard as /devices/pci0000:00/0000:00:03.0/usb1/1-2/1-2:1.0/0003:0627:0001.0002/input/input2
-[    2.764364] hid-generic 0003:0627:0001.0002: input,hidraw1: USB HID v1.11 Keyboard [QEMU QEMU USB Keyboard] on usb-0000:00:03.0-2/input0
-[    5.750086] Freeing initrd memory: 75024K
-[    6.208138] Loaded X.509 cert 'Fedora IMA CA: a8a00c31663f853f9c6ff2564872e378af026b28'
-[    6.357171] Demotion targets for Node 0: null
-[    6.358150] page_owner is disabled
-[    6.359269] Key type .fscrypt registered
-[    6.359380] Key type fscrypt-provisioning registered
-[    6.374254] Btrfs loaded, zoned=yes, fsverity=yes
-[    6.376252] Key type big_key registered
-[    6.384565] Key type encrypted registered
-[    6.386672] integrity: secureboot mode disabled
-[    6.387468] ima: No TPM chip found, activating TPM-bypass!
-[    6.387663] Loading compiled-in module X.509 certificates
-[    6.391530] Loaded X.509 cert 'Fedora kernel signing key: 3dfcf9593f0f4be85c235f3480eaa45c9627c827'
-[    6.396180] ima: Allocated hash algorithm: sha256
-[    6.404532] ima: No architecture policies found
-[    6.406506] evm: Initialising EVM extended attributes:
-[    6.406643] evm: security.selinux
-[    6.406714] evm: security.SMACK64 (disabled)
-[    6.406793] evm: security.SMACK64EXEC (disabled)
-[    6.407245] evm: security.SMACK64TRANSMUTE (disabled)
-[    6.407302] evm: security.SMACK64MMAP (disabled)
-[    6.407345] evm: security.apparmor (disabled)
-[    6.407455] evm: security.ima
-[    6.407514] evm: security.capability
-[    6.407583] evm: HMAC attrs: 0x1
-[    6.423737] alg: No test for 842 (842-scomp)
-[    6.494168] alg: No test for mldsa65 (mldsa65-lib)
-[    6.495245] alg: No test for mldsa44 (mldsa44-lib)
-[    6.594515] clk: Disabling unused clocks
-[    6.595439] PM: genpd: Disabling unused power domains
-[    7.163031] Freeing unused kernel memory: 15552K
-[    7.721295] Checked W+X mappings: passed, no W+X pages found
-[    7.722307] Run /init as init process
-P+q6E616D65\[    8.392722] PKCS7: Waived invalid module sig (has authattrs)
-[    8.467976] fuse: init (API version 7.46)
-[    8.744503] systemd[1]: Successfully made /usr/ read-only.
-[6n[32766;32766H[6n[!p]104\[0m[?7h[1G[0J[    9.099735] systemd[1]: systemd 259.10-1.fc44 running in system mode (+PAM +AUDIT +SELINUX -APPARMOR +IMA +IPE +SMACK +SECCOMP -GCRYPT +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF +XKBCOMMON +UTMP +SYSVINIT +LIBARCHIVE)
-[    9.101386] systemd[1]: Detected virtualization qemu.
-[    9.102544] systemd[1]: Detected architecture arm64.
-[    9.102785] systemd[1]: Running in initrd.
+[    0.000049] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+[    0.006698] kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+[    0.023321] Console: colour dummy device 80x25
+[    0.025071] printk: legacy console [tty0] enabled
+[    0.031065] ACPI: Core revision 20260408
+[    0.035919] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=62500)
+[    0.036594] pid_max: default: 32768 minimum: 301
+[    0.041397] Yama: becoming mindful.
+[    0.041773] SELinux:  Initializing.
+[    0.049670] LSM support for eBPF active
+[    0.050657] landlock: Up and running.
+[    0.054708] VFS: Disk quotas dquot_6.6.0
+[    0.054856] VFS: Dquot-cache hash table entries: 512 (4096 bytes)
+[    0.056273] Mount-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.056486] Mountpoint-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.065008] VFS: Finished mounting rootfs on nullfs
+[    0.102770] rcu: Hierarchical SRCU implementation.
+[    0.102892] rcu: 	Max phase no-delay instances is 400.
+[    0.104104] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.111221] Remapping and enabling EFI services.
+[    0.115447] smp: Bringing up secondary CPUs ...
+[    0.122049] Detected PIPT I-cache on CPU1
+[    0.124822] CPU1: Booted secondary processor 0x0000000001 [0x000f0510]
+[    0.129471] Detected PIPT I-cache on CPU2
+[    0.129753] CPU2: Booted secondary processor 0x0000000002 [0x000f0510]
+[    0.131446] Detected PIPT I-cache on CPU3
+[    0.131742] CPU3: Booted secondary processor 0x0000000003 [0x000f0510]
+[    0.132210] smp: Brought up 1 node, 4 CPUs
+[    0.132408] SMP: Total of 4 processors activated.
+[    0.132455] CPU: All CPU(s) started at EL1
+[    0.132714] CPU features: detected: Branch Target Identification
+[    0.132767] CPU features: detected: 32-bit EL0 Support
+[    0.132805] CPU features: detected: 32-bit EL1 Support
+[    0.132835] CPU features: detected: ARMv8.4 Translation Table Level
+[    0.132882] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.132944] CPU features: detected: Common not Private translations
+[    0.132977] CPU features: detected: CRC32 instructions
+[    0.133007] CPU features: detected: Data cache clean to Point of Deep Persistence
+[    0.133046] CPU features: detected: Data cache clean to Point of Persistence
+[    0.133080] CPU features: detected: Data independent timing control (DIT)
+[    0.133115] CPU features: detected: E0PD
+[    0.133144] CPU features: detected: Enhanced Privileged Access Never
+[    0.133239] CPU features: detected: Enhanced Virtualization Traps
+[    0.133276] CPU features: detected: Fine Grained Traps
+[    0.133383] CPU features: detected: Generic authentication (IMP DEF algorithm)
+[    0.133483] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.133545] CPU features: detected: 52-bit Virtual Addressing for KVM (LPA2)
+[    0.133581] CPU features: detected: LSE atomic instructions
+[    0.133614] CPU features: detected: Memory Copy and Memory Set instructions
+[    0.133650] CPU features: detected: Privileged Access Never
+[    0.133699] CPU features: detected: PMUv3
+[    0.133728] CPU features: detected: RAS Extension Support
+[    0.133795] CPU features: detected: RASv1p1 Extension Support
+[    0.133828] CPU features: detected: Random Number Generator
+[    0.133859] CPU features: detected: Speculation barrier (SB)
+[    0.133891] CPU features: detected: Stage-2 Force Write-Back
+[    0.133924] CPU features: detected: Trap EL0 IMPLEMENTATION DEFINED functionality
+[    0.133962] CPU features: detected: TLB range maintenance instructions
+[    0.133996] CPU features: detected: XNX
+[    0.134070] CPU features: detected: Scalable Matrix Extension
+[    0.134102] CPU features: detected: FA64
+[    0.134130] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+[    0.134165] CPU features: detected: Scalable Vector Extension
+[    0.147154] alternatives: applying system-wide alternatives
+[    0.168019] CPU features: detected: Hardware dirty bit management on CPU0-3
+[    0.168728] SVE: maximum available vector length 256 bytes per vector
+[    0.168810] SVE: default vector length 64 bytes per vector
+[    0.168896] SME: minimum available vector length 16 bytes per vector
+[    0.168934] SME: maximum available vector length 256 bytes per vector
+[    0.168971] SME: default vector length 32 bytes per vector
+[    0.188880] Memory: 5865484K/6291456K available (24576K kernel code, 6522K rwdata, 21084K rodata, 15552K init, 10280K bss, 352044K reserved, 65536K cma-reserved)
+[    0.214924] devtmpfs: initialized
+[    0.238680] posixtimers hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.239761] futex hash table entries: 1024 (65536 bytes on 1 NUMA nodes, total 64 KiB, linear).
+[    0.242657] 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+[    0.242733] 0 pages in range for non-PLT usage
+[    0.242769] 504688 pages in range for PLT usage
+[    0.255286] DMI: SMBIOS 3.0.0 present.
+[    0.255546] DMI: QEMU QEMU Virtual Machine, BIOS 2024.02-2ubuntu0.10 09/23/2026
+[    0.255725] DMI: Memory slots populated: 1/1
+[    0.278229] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.291187] DMA: preallocated 1024 KiB GFP_KERNEL pool for atomic allocations
+[    0.292088] DMA: preallocated 1024 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.292623] audit: initializing netlink subsys (disabled)
+[    0.294184] audit: type=2000 audit(0.236:1): state=initialized audit_enabled=0 res=1
+[    0.408218] thermal_sys: Registered thermal governor 'fair_share'
+[    0.408289] thermal_sys: Registered thermal governor 'step_wise'
+[    0.408403] thermal_sys: Registered thermal governor 'user_space'
+[    0.409193] cpuidle: using governor menu
+[    0.411673] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.412832] ASID allocator initialised with 65536 entries
+[    0.415864] acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
+[    0.417036] Serial: AMBA PL011 UART driver
+[    0.426335] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.426402] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.426450] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.426486] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.426530] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.426567] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.426603] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    0.426638] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    0.443181] raid6: using neon recovery algorithm
+[    0.444393] fbcon: Taking over console
+[    0.446895] ACPI: Added _OSI(Module Device)
+[    0.446960] ACPI: Added _OSI(Processor Device)
+[    0.446993] ACPI: Added _OSI(Processor Aggregator Device)
+[    0.470228] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    0.475982] ACPI: \_SB_: platform _OSC: OS support mask [006e6efe]
+[    0.479844] ACPI: Interpreter enabled
+[    0.479900] ACPI: Using GIC for interrupt routing
+[    0.481648] ACPI: MCFG table detected, 1 entries
+[    0.516367] ACPI: CPU0 has been hot-added
+[    0.517155] ACPI: CPU1 has been hot-added
+[    0.517488] ACPI: CPU2 has been hot-added
+[    0.517790] ACPI: CPU3 has been hot-added
+[    0.525979] ARMH0011:00: ttyAMA0 MMIO32:0x0000000009000000 (irq = 12, base_baud = 0) is a SBSA
+[    0.528069] printk: console [ttyAMA0] enabled
+[    0.555235] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+[    0.556709] acpi PNP0A08:00: _OSC: OS supports [ExtendedConfig ASPM ClockPM Segments MSI EDR HPX-Type3]
+[    0.561255] acpi PNP0A08:00: _OSC: platform does not support [LTR DPC]
+[    0.563108] acpi PNP0A08:00: _OSC: OS now controls [PCIeHotplug PME AER PCIeCapability]
+[    0.566465] acpi PNP0A08:00: ECAM area [mem 0x4010000000-0x401fffffff] reserved by PNP0C02:00
+[    0.566812] acpi PNP0A08:00: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+[    0.567712] ACPI: Remapped I/O 0x000000003eff0000 to [io  0x0000-0xffff window]
+[    0.570175] PCI host bridge to bus 0000:00
+[    0.570902] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff window]
+[    0.570979] pci_bus 0000:00: root bus resource [io  0x0000-0xffff window]
+[    0.571025] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff window]
+[    0.571149] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.571368] acpi PNP0A08:00: OS native features: SHPCHotplug- PCIeHotplug+ PME+ AER+ DPC- LTR-
+[    0.572532] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[    0.576458] pci 0000:00:01.0: [1af4:1000] type 00 class 0x020000 conventional PCI endpoint
+[    0.577295] pci 0000:00:01.0: BAR 0 [io  0x0080-0x009f]
+[    0.577416] pci 0000:00:01.0: BAR 4 [mem 0x8000000000-0x8000003fff 64bit pref]
+[    0.577540] pci 0000:00:01.0: ROM [mem 0xfff80000-0xffffffff pref]
+[    0.578477] pci 0000:00:02.0: [1af4:1050] type 00 class 0x038000 conventional PCI endpoint
+[    0.579048] pci 0000:00:02.0: BAR 1 [mem 0x10082000-0x10082fff]
+[    0.579124] pci 0000:00:02.0: BAR 4 [mem 0x8000004000-0x8000007fff 64bit pref]
+[    0.580425] pci 0000:00:03.0: [1b36:000d] type 00 class 0x0c0330 PCIe Root Complex Integrated Endpoint
+[    0.580573] pci 0000:00:03.0: BAR 0 [mem 0x800000c000-0x800000ffff 64bit]
+[    0.581493] pci 0000:00:04.0: [8086:25ab] type 00 class 0x088000 conventional PCI endpoint
+[    0.581672] pci 0000:00:04.0: BAR 0 [mem 0x10081000-0x1008100f]
+[    0.582191] pci 0000:00:05.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+[    0.582732] pci 0000:00:05.0: BAR 0 [io  0x0000-0x007f]
+[    0.582807] pci 0000:00:05.0: BAR 1 [mem 0x10080000-0x10080fff]
+[    0.582860] pci 0000:00:05.0: BAR 4 [mem 0x8000008000-0x800000bfff 64bit pref]
+[    0.584739] pci 0000:00:01.0: ROM [mem 0x10000000-0x1007ffff pref]: assigned
+[    0.584962] pci 0000:00:01.0: BAR 4 [mem 0x8000000000-0x8000003fff 64bit pref]: assigned
+[    0.585118] pci 0000:00:02.0: BAR 4 [mem 0x8000004000-0x8000007fff 64bit pref]: assigned
+[    0.585805] pci 0000:00:03.0: BAR 0 [mem 0x8000008000-0x800000bfff 64bit]: assigned
+[    0.585912] pci 0000:00:05.0: BAR 4 [mem 0x800000c000-0x800000ffff 64bit pref]: assigned
+[    0.585982] pci 0000:00:02.0: BAR 1 [mem 0x10080000-0x10080fff]: assigned
+[    0.586295] pci 0000:00:05.0: BAR 1 [mem 0x10081000-0x10081fff]: assigned
+[    0.586415] pci 0000:00:05.0: BAR 0 [io  0x1000-0x107f]: assigned
+[    0.586752] pci 0000:00:01.0: BAR 0 [io  0x1080-0x109f]: assigned
+[    0.587363] pci 0000:00:04.0: BAR 0 [mem 0x10082000-0x1008200f]: assigned
+[    0.587784] pci_bus 0000:00: resource 4 [mem 0x10000000-0x3efeffff window]
+[    0.587845] pci_bus 0000:00: resource 5 [io  0x0000-0xffff window]
+[    0.587998] pci_bus 0000:00: resource 6 [mem 0x8000000000-0xffffffffff window]
+[    0.589522] ACPI: PCI: Interrupt link GSI0 configured for IRQ 35
+[    0.589716] ACPI: PCI: Interrupt link GSI1 configured for IRQ 36
+[    0.589833] ACPI: PCI: Interrupt link GSI2 configured for IRQ 37
+[    0.589947] ACPI: PCI: Interrupt link GSI3 configured for IRQ 38
+[    0.597632] iommu: Default domain type: Translated
+[    0.597709] iommu: DMA domain TLB invalidation policy: lazy mode
+[    0.608097] SCSI subsystem initialized
+[    0.610201] ACPI: bus type USB registered
+[    0.610796] usbcore: registered new interface driver usbfs
+[    0.611035] usbcore: registered new interface driver hub
+[    0.611235] usbcore: registered new device driver usb
+[    0.612686] pps_core: LinuxPPS API ver. 1 registered
+[    0.612748] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.612837] PTP clock support registered
+[    0.614217] EDAC MC: Ver: 3.0.0
+[    0.615840] scmi_core: SCMI protocol bus registered
+[    0.617888] efivars: Registered efivars operations
+[    0.629046] NetLabel: Initializing
+[    0.629113] NetLabel:  domain hash size = 128
+[    0.629150] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    0.629974] NetLabel:  unlabeled traffic allowed by default
+[    0.630078] mctp: management component transport protocol core
+[    0.630129] NET: Registered PF_MCTP protocol family
+[    0.637904] vgaarb: loaded
+[    0.644566] clocksource: Switched to clocksource arch_sys_counter
+[    0.652552] acpi PNP0C02:00: Could not reserve [mem 0x4010000000-0x401fffffff window]
+[    0.652969] pnp: PnP ACPI init
+[    0.653960] pnp: PnP ACPI: found 0 devices
+[    0.684806] NET: Registered PF_INET protocol family
+[    0.686054] IP idents hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.696398] tcp_listen_portaddr_hash hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.696743] TCP established hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.697887] TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+[    0.698679] TCP: Hash tables configured (established 65536 bind 65536)
+[    0.700079] MPTCP token hash table entries: 8192 (order: 6, 196608 bytes, linear)
+[    0.700582] UDP hash table entries: 4096 (order: 6, 262144 bytes, linear)
+[    0.702379] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.702768] NET: Registered PF_XDP protocol family
+[    0.703431] pci 0000:00:03.0: enabling device (0000 -> 0002)
+[    0.704429] PCI: CLS 0 bytes, default 64
+[    0.705885] ACPI: bus type thunderbolt registered
+[    0.708474] Trying to unpack rootfs image as initramfs...
+[    0.710762] kvm [1]: HYP mode not available
+[    0.720554] Initialise system trusted keyrings
+[    0.722799] Key type blacklist registered
+[    0.724053] workingset: timestamp_bits=37 (anon: 32) max_order=21 bucket_order=0 (anon: 0)
+[    0.733937] integrity: Platform Keyring initialized
+[    0.734465] integrity: Machine keyring initialized
+[    0.736114] cryptd: max_cpu_qlen set to 1000
+[    0.787860] NET: Registered PF_ALG protocol family
+[    0.788122] Key type asymmetric registered
+[    0.788343] Asymmetric key parser 'x509' registered
+[    0.799512] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 241)
+[    0.800825] io scheduler mq-deadline registered
+[    0.800952] io scheduler kyber registered
+[    0.801213] io scheduler bfq registered
+[    0.804155] xor: measuring software checksum speed
+[    0.806987]    eor3            :  5455 MB/sec
+[    0.808827]    32regs          :  7528 MB/sec
+[    0.810523]    8regs           :  7916 MB/sec
+[    0.810569] xor: using function: 8regs (7916 MB/sec)
+[    0.810655] raid6: skipped pq benchmark and selected neonx8
+[    0.814898] atomic64_test: passed
+[    0.829520] ledtrig-cpu: registered to indicate activity on CPUs
+[    0.846599] input: Power Button as /devices/platform/PNP0C0C:00/input/input0
+[    0.847597] ACPI: button: Power Button [PWRB]
+[    0.876761] ACPI: \_SB_.PCI0.GSI1: Enabled at IRQ 36
+[    0.877114] virtio-pci 0000:00:01.0: enabling device (0005 -> 0007)
+[    0.881954] ACPI: \_SB_.PCI0.GSI2: Enabled at IRQ 37
+[    0.884793] virtio-pci 0000:00:05.0: enabling device (0005 -> 0007)
+[    0.889402] Serial: 8250/16550 driver, 32 ports, IRQ sharing enabled
+[    0.924501] msm_serial: driver initialized
+[    0.926525] SuperH (H)SCI(F) driver initialized
+[    0.932178] ACPI: bus type drm_connector registered
+[    0.938821] virtio_blk virtio2: 4/0/0 default/read/poll queues
+[    0.950149] virtio_blk virtio2: [vda] 62914560 512-byte logical blocks (32.2 GB/30.0 GiB)
+[    0.964350]  vda: vda1 vda2 vda3 vda4
+[    0.977746] CAN device driver interface
+[    0.982471] ACPI: \_SB_.PCI0.GSI3: Enabled at IRQ 38
+[    0.983704] xhci_hcd 0000:00:03.0: xHCI Host Controller
+[    0.985746] xhci_hcd 0000:00:03.0: new USB bus registered, assigned bus number 1
+[    0.988647] xhci_hcd 0000:00:03.0: hcc params 0x00087001 hci version 0x100 quirks 0x0000000000000010
+[    0.991801] xhci_hcd 0000:00:03.0: xHCI Host Controller
+[    0.992749] xhci_hcd 0000:00:03.0: new USB bus registered, assigned bus number 2
+[    0.992907] xhci_hcd 0000:00:03.0: Host supports USB 3.0 SuperSpeed
+[    0.994988] usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 7.03
+[    0.997186] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.997389] usb usb1: Product: xHCI Host Controller
+[    0.997440] usb usb1: Manufacturer: Linux 7.3.10-200.fc44.aarch64 xhci-hcd
+[    0.997487] usb usb1: SerialNumber: 0000:00:03.0
+[    1.001546] hub 1-0:1.0: USB hub found
+[    1.002359] hub 1-0:1.0: 4 ports detected
+[    1.006106] usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+[    1.006189] usb usb2: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 7.03
+[    1.009571] usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    1.011128] usb usb2: Product: xHCI Host Controller
+[    1.011181] usb usb2: Manufacturer: Linux 7.3.10-200.fc44.aarch64 xhci-hcd
+[    1.011422] usb usb2: SerialNumber: 0000:00:03.0
+[    1.017009] hub 2-0:1.0: USB hub found
+[    1.017696] hub 2-0:1.0: 4 ports detected
+[    1.027958] usbcore: registered new interface driver usbserial_generic
+[    1.028519] usbserial: USB Serial support registered for generic
+[    1.029851] mousedev: PS/2 mouse device common for all mice
+[    1.036776] rtc-efi rtc-efi.0: registered as rtc0
+[    1.037740] rtc-efi rtc-efi.0: setting system clock to 2027-01-01T02:54:15 UTC (1798772055)
+[    1.042047] device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+[    1.043522] device-mapper: uevent: version 1.0.3
+[    1.045039] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[    1.055027] hid: raw HID events driver (C) Jiri Kosina
+[    1.056028] usbcore: registered new interface driver usbhid
+[    1.056093] usbhid: USB HID core driver
+[    1.063458] hw perfevents: enabled with armv8_pmuv3_0 PMU driver, 7 (0,8000003f) counters available
+[    1.064441] watchdog: NMI not fully supported
+[    1.064558] watchdog: Hard watchdog permanently disabled
+[    1.068799] drop_monitor: Initializing network drop monitor service
+[    1.070458] Initializing XFRM netlink socket
+[    1.071018] NET: Registered PF_INET6 protocol family
+[    1.079164] Segment Routing with IPv6
+[    1.079247] RPL Segment Routing with IPv6
+[    1.079462] In-situ OAM (IOAM) with IPv6
+[    1.080066] mip6: Mobile IPv6
+[    1.080449] NET: Registered PF_PACKET protocol family
+[    1.080527] can: controller area network core
+[    1.080894] NET: Registered PF_CAN protocol family
+[    1.126703] registered taskstats version 1
+[    1.139311] Loading compiled-in X.509 certificates
+[    1.143744] alg: No test for mldsa87 (mldsa87-lib)
+[    1.148194] Loaded X.509 cert 'Fedora kernel signing key: 3dfcf9593f0f4be85c235f3480eaa45c9627c827'
+[    1.242603] usb 1-1: new high-speed USB device number 2 using xhci_hcd
+[    1.369545] usb 1-1: New USB device found, idVendor=0627, idProduct=0001, bcdDevice= 0.00
+[    1.371110] usb 1-1: New USB device strings: Mfr=1, Product=3, SerialNumber=10
+[    1.371215] usb 1-1: Product: QEMU USB Tablet
+[    1.371410] usb 1-1: Manufacturer: QEMU
+[    1.371451] usb 1-1: SerialNumber: 28754-0000:00:03.0-1
+[    1.384608] input: QEMU QEMU USB Tablet as /devices/pci0000:00/0000:00:03.0/usb1/1-1/1-1:1.0/0003:0627:0001.0001/input/input1
+[    1.387418] hid-generic 0003:0627:0001.0001: input,hidraw0: USB HID v0.01 Mouse [QEMU QEMU USB Tablet] on usb-0000:00:03.0-1/input0
+[    1.502509] usb 1-2: new high-speed USB device number 3 using xhci_hcd
+[    1.627624] usb 1-2: New USB device found, idVendor=0627, idProduct=0001, bcdDevice= 0.00
+[    1.628111] usb 1-2: New USB device strings: Mfr=1, Product=4, SerialNumber=11
+[    1.628166] usb 1-2: Product: QEMU USB Keyboard
+[    1.628352] usb 1-2: Manufacturer: QEMU
+[    1.628424] usb 1-2: SerialNumber: 68284-0000:00:03.0-2
+[    1.634818] input: QEMU QEMU USB Keyboard as /devices/pci0000:00/0000:00:03.0/usb1/1-2/1-2:1.0/0003:0627:0001.0002/input/input2
+[    1.691762] hid-generic 0003:0627:0001.0002: input,hidraw1: USB HID v1.11 Keyboard [QEMU QEMU USB Keyboard] on usb-0000:00:03.0-2/input0
+[    2.446550] Freeing initrd memory: 75028K
+[    2.704449] Loaded X.509 cert 'Fedora IMA CA: a8a00c31663f853f9c6ff2564872e378af026b28'
+[    2.789019] Demotion targets for Node 0: null
+[    2.790173] page_owner is disabled
+[    2.790916] Key type .fscrypt registered
+[    2.790981] Key type fscrypt-provisioning registered
+[    2.799688] Btrfs loaded, zoned=yes, fsverity=yes
+[    2.801655] Key type big_key registered
+[    2.806879] Key type encrypted registered
+[    2.808350] integrity: secureboot mode disabled
+[    2.808678] ima: No TPM chip found, activating TPM-bypass!
+[    2.808842] Loading compiled-in module X.509 certificates
+[    2.814527] Loaded X.509 cert 'Fedora kernel signing key: 3dfcf9593f0f4be85c235f3480eaa45c9627c827'
+[    2.816791] ima: Allocated hash algorithm: sha256
+[    2.820872] ima: No architecture policies found
+[    2.821841] evm: Initialising EVM extended attributes:
+[    2.821906] evm: security.selinux
+[    2.821958] evm: security.SMACK64 (disabled)
+[    2.821990] evm: security.SMACK64EXEC (disabled)
+[    2.822021] evm: security.SMACK64TRANSMUTE (disabled)
+[    2.822054] evm: security.SMACK64MMAP (disabled)
+[    2.822085] evm: security.apparmor (disabled)
+[    2.822115] evm: security.ima
+[    2.822142] evm: security.capability
+[    2.822178] evm: HMAC attrs: 0x1
+[    2.827229] alg: No test for 842 (842-scomp)
+[    2.860571] alg: No test for mldsa65 (mldsa65-lib)
+[    2.861121] alg: No test for mldsa44 (mldsa44-lib)
+[    2.918537] clk: Disabling unused clocks
+[    2.918875] PM: genpd: Disabling unused power domains
+[    3.341294] Freeing unused kernel memory: 15552K
+[    3.717793] Checked W+X mappings: passed, no W+X pages found
+[    3.718973] Run /init as init process
+P+q6E616D65\[    4.225965] PKCS7: Waived invalid module sig (has authattrs)
+[    4.267528] fuse: init (API version 7.46)
+[    4.402617] systemd[1]: Successfully made /usr/ read-only.
+[6n[32766;32766H[6n[!p]104\[0m[?7h[1G[0J[    4.745852] systemd[1]: systemd 259.10-1.fc44 running in system mode (+PAM +AUDIT +SELINUX -APPARMOR +IMA +IPE +SMACK +SECCOMP -GCRYPT +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF +XKBCOMMON +UTMP +SYSVINIT +LIBARCHIVE)
+[    4.746141] systemd[1]: Detected virtualization qemu.
+[    4.746658] systemd[1]: Detected architecture arm64.
+[    4.746738] systemd[1]: Running in initrd.
 [0;1;39mBooting initrd of [0m[0;38;2;60;110;180mXORA OS (preview) dracut-108-8.fc44 (Initramfs)[0m[0;1;39m.[0m
-[    9.125252] systemd[1]: Initializing machine ID from random generator.
-[    9.130581] systemd[1]: No hostname configured, using default hostname.
-[    9.134573] systemd[1]: Hostname set to <xora>.
-]3008;start=edf29430420f483faefc9badb35dbd06;user=root;hostname=xora;machineid=ceeac271ae7b425a8e27cedfcfb9fd3f;bootid=3c838d591dcd45b280ea9b9a193c08a2;pid=1;pidfdid=1;comm=systemd;type=boot\[   11.366710] systemd[1]: bpf-restrict-fs: LSM BPF program attached
-[   14.323317] systemd[1]: /usr/lib/systemd/system/systemd-udevd.service:56: System call bpf cannot be resolved as libseccomp is not available, ignoring: Operation not supported
-[   14.983467] systemd[1]: Queued start job for default target initrd.target.
-[   15.051992] systemd[1]: Expecting device dev-disk-by\x2duuid-4751a7d0\x2d47e9\x2d4517\x2db559\x2d22a7ecc3e9c8.device - /dev/disk/by-uuid/4751a7d0-47e9-4517-b559-22a7ecc3e9c8...
-         Expecting device [0;1;39mdev-disk-by\x2duu…[0ma7d0-47e9-4517-b559-22a7ecc3e9c8...
-[   15.060736] systemd[1]: Reached target initrd-usr-fs.target - Initrd /usr File System.
+[    4.757451] systemd[1]: Initializing machine ID from random generator.
+[    4.760929] systemd[1]: No hostname configured, using default hostname.
+[    4.762734] systemd[1]: Hostname set to <xora>.
+]3008;start=33968f1b73be4fdfa2947160e3300864;user=root;hostname=xora;machineid=9285a2e8022b48b7865f16715e51514b;bootid=a25d2e9fda0a442387f864688a2d335e;pid=1;pidfdid=1;comm=systemd;type=boot\[    5.926921] systemd[1]: bpf-restrict-fs: LSM BPF program attached
+[    7.003371] systemd[1]: /usr/lib/systemd/system/systemd-udevd.service:56: System call bpf cannot be resolved as libseccomp is not available, ignoring: Operation not supported
+[    7.308035] systemd[1]: Queued start job for default target initrd.target.
+[    7.341911] systemd[1]: Expecting device dev-disk-by\x2duuid-d6736081\x2d4914\x2d40da\x2d998e\x2d5374bd631c7d.device - /dev/disk/by-uuid/d6736081-4914-40da-998e-5374bd631c7d...
+         Expecting device [0;1;39mdev-disk-by\x2duu…[0m6081-4914-40da-998e-5374bd631c7d...
+[    7.346965] systemd[1]: Reached target initrd-usr-fs.target - Initrd /usr File System.
 [[0;32m  OK  [0m] Reached target [0;1;39minitrd-usr-fs.target[0m - Initrd /usr File System.
-[   15.065560] systemd[1]: Reached target slices.target - Slice Units.
+[    7.349139] systemd[1]: Reached target slices.target - Slice Units.
 [[0;32m  OK  [0m] Reached target [0;1;39mslices.target[0m - Slice Units.
-[   15.069251] systemd[1]: Reached target swap.target - Swaps.
 [[0;32m  OK  [0m] Reached target [0;1;39mswap.target[0m - Swaps.
-[   15.072399] systemd[1]: Reached target timers.target - Timer Units.
-[[0;32m  OK  [0m] Reached target [0;1;39mtimers.target[0m - Timer Units.
-[   15.083558] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
-[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald-dev-…socket[0m - Journal Socket (/dev/log).
-[   15.091599] systemd[1]: Listening on systemd-journald.socket - Journal Sockets.
+[    7.350590] systemd[1]: Reached target swap.target - Swaps.
+[[0;32m  OK  [0m] Reached target [0;1;39mtimers.target[0m - Timer Units.[    7.351818] systemd[1]: Reached target timers.target - Timer Units.
+
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald-dev-…socket[0m - Journal Socket (/dev/log).[    7.356743] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+
 [[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald.socket[0m - Journal Sockets.
-[   15.102161] systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+[    7.359584] systemd[1]: Listening on systemd-journald.socket - Journal Sockets.
 [[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-control.socket[0m - udev Control Socket.
-[   15.108701] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[    7.363600] systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+[    7.366126] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
 [[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-kernel.socket[0m - udev Kernel Socket.
-[   15.112476] systemd[1]: Reached target sockets.target - Socket Units.
 [[0;32m  OK  [0m] Reached target [0;1;39msockets.target[0m - Socket Units.
-[   15.178705] systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
+[    7.367681] systemd[1]: Reached target sockets.target - Socket Units.
+[    7.398064] systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
          Starting [0;1;39mkmod-static-nodes.service[0m…eate List of Static Device Nodes...
-[   15.186410] systemd[1]: memstrack.service - Memstrack Anylazing Service skipped, no trigger condition checks were met.
-[   15.273312] systemd[1]: Starting systemd-journald.service - Journal Service...
+[    7.401017] systemd[1]: memstrack.service - Memstrack Anylazing Service skipped, no trigger condition checks were met.
          Starting [0;1;39msystemd-journald.service[0m - Journal Service...
-[   15.327073] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+[    7.437463] systemd[1]: Starting systemd-journald.service - Journal Service...
+[    7.455349] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
          Starting [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules...
-[   15.336292] systemd[1]: systemd-pcrphase-initrd.service - TPM PCR Barrier (initrd) skipped, unmet condition check ConditionSecurity=measured-uki
-[   15.399776] systemd[1]: Starting systemd-vconsole-setup.service - Virtual Console Setup...
+[    7.460345] systemd[1]: systemd-pcrphase-initrd.service - TPM PCR Barrier (initrd) skipped, unmet condition check ConditionSecurity=measured-uki
+[    7.484088] systemd[1]: Starting systemd-vconsole-setup.service - Virtual Console Setup...
          Starting [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
 [[0;32m  OK  [0m] Finished [0;1;39mkmod-static-nodes.service[0m…Create List of Static Device Nodes.
-[   15.624511] systemd[1]: Finished kmod-static-nodes.service - Create List of Static Device Nodes.
-[   15.693749] systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+[    7.593817] systemd[1]: Finished kmod-static-nodes.service - Create List of Static Device Nodes.
+[    7.623013] systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
          Starting [0;1;39msystemd-tmpfiles-setup-de…[0m Device Nodes in /dev gracefully...
-[   15.931624] systemd-journald[183]: Collecting audit messages is disabled.
-[   15.959551] i2c_dev: i2c /dev entries driver
-[[0;32m  OK  [0m] Finished [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
-[   16.009160] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
-         Starting [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables...
-[   16.064074] systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
-[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mic Device Nodes in /dev gracefully.
-[   16.505554] systemd[1]: Finished systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
-         Starting [0;1;39msystemd-tmpfiles-setup-de…[0meate Static Device Nodes in /dev...
-[   16.548682] systemd[1]: Starting systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev...
-[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.[   16.622316] systemd[1]: Finished systemd-sysctl.service - Apply Kernel Variables.
+[    7.721637] systemd-journald[184]: Collecting audit messages is disabled.
+[    7.721994] i2c_dev: i2c /dev entries driver
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.[    7.741744] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
 
-[   17.045469] systemd[1]: Started systemd-journald.service - Journal Service.
-[[0;32m  OK  [0m] Started [0;1;39msystemd-journald.service[0m - Journal Service.
+         Starting [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables...
+[    7.760545] systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mic Device Nodes in /dev gracefully.
+[    8.105308] systemd[1]: Finished systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0meate Static Device Nodes in /dev...
+[    8.120598] systemd[1]: Starting systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+[    8.277551] systemd[1]: Finished systemd-sysctl.service - Apply Kernel Variables.
 [[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mCreate Static Device Nodes in /dev.
-[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs-pre.target[0m…Preparation for Local File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs-pre.target[0m…Preparation for Local File Systems.[    8.408476] systemd[1]: Finished systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev.
+
+[    8.410803] systemd[1]: Reached target local-fs-pre.target - Preparation for Local File Systems.
 [[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs.target[0m - Local File Systems.
+[    8.412849] systemd[1]: Reached target local-fs.target - Local File Systems.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-journald.service[0m - Journal Service.
+[    8.425337] systemd[1]: Started systemd-journald.service - Journal Service.
          Starting [0;1;39msystemd-tmpfiles-setup.se…[0mate System Files and Directories...
 [[0;32m  OK  [0m] Finished [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
          Starting [0;1;39mdracut-cmdline-ask.servic…[0mor additional cmdline parameters...
 [[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup.se…[0mreate System Files and Directories.
 [[0;32m  OK  [0m] Finished [0;1;39mdracut-cmdline-ask.servic…[0m for additional cmdline parameters.
          Starting [0;1;39mdracut-cmdline.service[0m - dracut cmdline hook...
-[[0m[0;31m*     [0m] (1 of 2) Job dracut-cmdline.service/start running (5s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] (1 of 2) Job dracut-cmdline.service/start running (6s / no limit)
-M[K[[0;32m  OK  [0m] Finished [0;1;39mdracut-cmdline.service[0m - dracut cmdline hook.
-[K         Starting [0;1;39mdracut-pre-udev.service[0m - dracut pre-udev hook...
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-cmdline.service[0m - dracut cmdline hook.
+         Starting [0;1;39mdracut-pre-udev.service[0m - dracut pre-udev hook...
 [[0;32m  OK  [0m] Finished [0;1;39mdracut-pre-udev.service[0m - dracut pre-udev hook.
          Starting [0;1;39msystemd-udevd.service[0m - R…ager for Device Events and Files...
 [[0;32m  OK  [0m] Started [0;1;39msystemd-udevd.service[0m - Ru…anager for Device Events and Files.
          Starting [0;1;39mdracut-pre-trigger.service[0m - dracut pre-trigger hook...
 [[0;32m  OK  [0m] Finished [0;1;39mdracut-pre-trigger.service[0m - dracut pre-trigger hook.
          Starting [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices...
-[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (1 of 2) Job systemd-udev-trigger.s…ice/start running (13s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (2 of 2) Job dev-disk-by\x2duuid-47…ice/start running (14s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (2 of 2) Job dev-disk-by\x2duuid-47…ice/start running (15s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (2 of 2) Job dev-disk-by\x2duuid-47…ice/start running (15s / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] (1 of 2) Job systemd-udev-trigger.s…ice/start running (16s / no limit)
-M[K[     [0;31m*[0m] (1 of 2) Job systemd-udev-trigger.s…ice/start running (16s / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] (1 of 2) Job systemd-udev-trigger.s…ice/start running (17s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (2 of 2) Job dev-disk-by\x2duuid-47…ice/start running (18s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (2 of 2) Job dev-disk-by\x2duuid-47…ice/start running (18s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (2 of 2) Job dev-disk-by\x2duuid-47…ice/start running (19s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (1 of 2) Job systemd-udev-trigger.s…ice/start running (19s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] (1 of 2) Job systemd-udev-trigger.s…ice/start running (20s / no limit)
-M[K[[0m[0;31m*     [0m] (1 of 2) Job systemd-udev-trigger.s…ice/start running (20s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] (2 of 2) Job dev-disk-by\x2duuid-47…ice/start running (21s / no limit)
+[[0m[0;31m*     [0m] (1 of 2) Job systemd-udev-trigger.s…vice/start running (7s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] (1 of 2) Job systemd-udev-trigger.s…vice/start running (7s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (1 of 2) Job systemd-udev-trigger.s…vice/start running (8s / no limit)
 M[K[[0;32m  OK  [0m] Created slice [0;1;39msystem-modprobe.slice[0m - Slice /system/modprobe.
 [K         Mounting [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System...
 [[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System.
-[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (2 of 2) Job dev-disk-by\x2duuid-47…ice/start running (24s / no limit)
-M[K[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices.
-[K         Starting [0;1;39mdracut-initqueue.service[0m - dracut initqueue hook...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices.
+         Starting [0;1;39mdracut-initqueue.service[0m - dracut initqueue hook...
          Starting [0;1;39mplymouth-start.service[0m - Show Plymouth Boot Screen...
-[[0;32m  OK  [0m] Finished [0;1;39mdracut-initqueue.service[0m - dracut initqueue hook.
 [[0;32m  OK  [0m] Started [0;1;39mplymouth-start.service[0m - Show Plymouth Boot Screen.
-[[0;32m  OK  [0m] Found device [0;1;39mdev-disk-by\x2duuid-4…[0m51a7d0-47e9-4517-b559-22a7ecc3e9c8.
 [[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-plymo…[0mquests to Plymouth Directory Watch.
 [[0;32m  OK  [0m] Reached target [0;1;39mcryptsetup.target[0m - Local Encrypted Volumes.
 [[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+[[0;32m  OK  [0m] Finished [0;1;39mdracut-initqueue.service[0m - dracut initqueue hook.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-disk-by\x2duuid-d…[0m736081-4914-40da-998e-5374bd631c7d.
+[[0;32m  OK  [0m] Reached target [0;1;39minitrd-root-device.target[0m - Initrd Root Device.
 [[0;32m  OK  [0m] Reached target [0;1;39mremote-fs-pre.targe…[0mreparation for Remote File Systems.
 [[0;32m  OK  [0m] Reached target [0;1;39mremote-cryptsetup.target[0m - Remote Encrypted Volumes.
 [[0;32m  OK  [0m] Reached target [0;1;39mremote-fs.target[0m - Remote File Systems.
-[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
-[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
          Starting [0;1;39mdracut-pre-mount.service[0m - dracut pre-mount hook...
-[[0;32m  OK  [0m] Reached target [0;1;39minitrd-root-device.target[0m - Initrd Root Device.
 [[0;32m  OK  [0m] Finished [0;1;39mdracut-pre-mount.service[0m - dracut pre-mount hook.
-         Starting [0;1;39msystemd-fsck-root.service[0m…a7d0-47e9-4517-b559-22a7ecc3e9c8...
-[[0;32m  OK  [0m] Finished [0;1;39msystemd-fsck-root.service[0m…51a7d0-47e9-4517-b559-22a7ecc3e9c8.
+         Starting [0;1;39msystemd-fsck-root.service[0m…6081-4914-40da-998e-5374bd631c7d...
 [0;21;39mi6300ESB timer 0000:00:04.0: enabling device (0000 -> 0002)[0m
-         Mounting [0;1;39msysroot.mount[0m - /sysroot...
 [0;21;39mi6300ESB timer 0000:00:04.0: initialized. heartbeat=30 sec (nowayout=0)[0m
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-fsck-root.service[0m…736081-4914-40da-998e-5374bd631c7d.
 [0;21;39m[drm] pci: virtio-gpu-pci detected at 0000:00:02.0[0m
+         Mounting [0;1;39msysroot.mount[0m - /sysroot...
 [0;21;39m[drm] features: -virgl +edid -resource_blob -host_visible[0m
 [0;21;39m[drm] features: -context_init -blob_alignment[0m
 [0;21;39m[drm] number of scanouts: 1[0m
 [0;21;39m[drm] number of cap sets: 0[0m
 [0;21;39mvirtio-pci 0000:00:02.0: [drm] Registered 1 planes with drm panic[0m
+[0;21;39mBTRFS: device fsid d6736081-4914-40da-998e-5374bd631c7d devid 1 transid 15 /dev/vda3 (253:3) scanned by mount (416)[0m
 [0;21;39m[drm] Initialized virtio_gpu 0.1.0 for 0000:00:02.0 on minor 0[0m
+[0;21;39mBTRFS info (device vda3): first mount of filesystem d6736081-4914-40da-998e-5374bd631c7d[0m
+[0;21;39mBTRFS info (device vda3): using crc32c checksum algorithm[0m
 [0;21;39mConsole: switching to colour frame buffer device 180x56[0m
 [0;21;39mvirtio-pci 0000:00:02.0: [drm] fb0: virtio_gpudrmfb frame buffer device[0m
-[0;21;39mBTRFS: device fsid 4751a7d0-47e9-4517-b559-22a7ecc3e9c8 devid 1 transid 17 /dev/vda3 (253:3) scanned by mount (415)[0m
-[0;21;39mBTRFS info (device vda3): first mount of filesystem 4751a7d0-47e9-4517-b559-22a7ecc3e9c8[0m
-[0;21;39mBTRFS info (device vda3): using crc32c checksum algorithm[0m
 [[0;32m  OK  [0m] Stopped [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
          Stopping [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
 [0;21;39mBTRFS info (device vda3): turning on async discard[0m
@@ -624,8 +613,8 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x5,0x0)
 [[0;32m  OK  [0m] Finished [0;1;39minitrd-udevadm-cleanup-db.service[0m - Cleanup udev Database.
 [[0;32m  OK  [0m] Reached target [0;1;39minitrd-switch-root.target[0m - Switch Root.
          Starting [0;1;39minitrd-switch-root.service[0m - Switch Root...
-[0;21;39msystemd-journald[183]: Received SIGTERM from PID 1 (systemd).[0m
-[0;21;32maudit: type=1404 audit(1798749735.921:2): enforcing=1 old_enforcing=0 auid=4294967295 ses=4294967295 enabled=1 old-enabled=1 lsm=selinux res=1[0m
+[0;21;39msystemd-journald[184]: Received SIGTERM from PID 1 (systemd).[0m
+[0;21;32maudit: type=1404 audit(1798772077.210:2): enforcing=1 old_enforcing=0 auid=4294967295 ses=4294967295 enabled=1 old-enabled=1 lsm=selinux res=1[0m
 [0;21;39mSELinux:  Permission firmware_load in class system not defined in policy.[0m
 [0;21;39mSELinux:  Permission kexec_image_load in class system not defined in policy.[0m
 [0;21;39mSELinux:  Permission kexec_initramfs_load in class system not defined in policy.[0m
@@ -651,10 +640,10 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x5,0x0)
 [0;21;39mSELinux:  policy capability functionfs_seclabel=0[0m
 [0;21;39mSELinux:  policy capability memfd_class=0[0m
 [0;21;39mSELinux:  policy capability bpf_token_perms=0[0m
-[0;21;32maudit: type=1403 audit(1798749738.723:3): auid=4294967295 ses=4294967295 lsm=selinux res=1[0m
-[0;21;39msystemd[1]: Successfully loaded SELinux policy in 2.853113s.[0m
+[0;21;32maudit: type=1403 audit(1798772078.700:3): auid=4294967295 ses=4294967295 lsm=selinux res=1[0m
+[0;21;39msystemd[1]: Successfully loaded SELinux policy in 1.511506s.[0m
 P+q6E616D65\[0;21;39mNET: Registered PF_VSOCK protocol family[0m
-[0;21;39msystemd[1]: Relabeled /dev/, /dev/shm/, /run/ in 456.040ms.[0m
+[0;21;39msystemd[1]: Relabeled /dev/, /dev/shm/, /run/ in 160.839ms.[0m
 [6n[32766;32766H[6n[!p]104\[0m[?7h[1G[0J[0;21;39msystemd[1]: systemd 259.10-1.fc44 running in system mode (+PAM +AUDIT +SELINUX -APPARMOR +IMA +IPE +SMACK +SECCOMP -GCRYPT +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF +XKBCOMMON +UTMP +SYSVINIT +LIBARCHIVE)[0m
 [0;21;39msystemd[1]: Detected virtualization qemu.[0m
 [0;21;39msystemd[1]: Detected architecture arm64.[0m
@@ -662,7 +651,9 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x5,0x0)
 [0;1;39mWelcome to [0m[0;38;2;60;110;180mXORA OS (preview)[0m[0;1;39m![0m
 
 [0;21;39msystemd[1]: Initializing machine ID from random generator.[0m
-]3008;start=a607a63130aa4858a86b036fe92646ff;user=root;hostname=xora;machineid=c2de3ddc7c804b20b0d20cb1af323f51;bootid=3c838d591dcd45b280ea9b9a193c08a2;pid=1;pidfdid=1;comm=systemd;type=boot\[0;21;39msystemd[1]: bpf-restrict-fs: LSM BPF program attached[0m
+]3008;start=6e056a89404a4a57b5e965f89b989322;user=root;hostname=xora;machineid=a29310043e194c6182b0442f34e0256f;bootid=a25d2e9fda0a442387f864688a2d335e;pid=1;pidfdid=1;comm=systemd;type=boot\[0;21;39msystemd[1]: bpf-restrict-fs: LSM BPF program attached[0m
+[0;21;39msystemd[1]: Using hardware watchdog /dev/watchdog0: 'i6300ESB timer', version 0.[0m
+[0;21;39msystemd[1]: Watchdog running with a hardware timeout of 3min.[0m
 [0;21;39mzram: Added device: zram0[0m
 [0;21;39msystemd[1]: initrd-switch-root.service: Deactivated successfully.[0m
 [0;21;39msystemd[1]: Stopped initrd-switch-root.service - Switch Root.[0m
@@ -672,57 +663,57 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x5,0x0)
 [[0;32m  OK  [0m] Created slice [0;1;39msystem-getty.slice[0m - Slice /system/getty.
 [0;21;39msystemd[1]: Created slice system-serial\x2dgetty.slice - Slice /system/serial-getty.[0m
 [[0;32m  OK  [0m] Created slice [0;1;39msystem-serial\x2dget…slice[0m - Slice /system/serial-getty.
-[0;21;39msystemd[1]: Created slice system-sshd\x2dkeygen.slice - Slice /system/sshd-keygen.[0m
 [[0;32m  OK  [0m] Created slice [0;1;39msystem-sshd\x2dkeygen.slice[0m - Slice /system/sshd-keygen.
-[0;21;39msystemd[1]: Created slice system-systemd\x2dzram\x2dsetup.slice - Slice /system/systemd-zram-setup.[0m
+[0;21;39msystemd[1]: Created slice system-sshd\x2dkeygen.slice - Slice /system/sshd-keygen.[0m
 [[0;32m  OK  [0m] Created slice [0;1;39msystem-systemd\x2dzr…[0m- Slice /system/systemd-zram-setup.
+[0;21;39msystemd[1]: Created slice system-systemd\x2dzram\x2dsetup.slice - Slice /system/systemd-zram-setup.[0m
 [0;21;39msystemd[1]: Created slice user.slice - User and Session Slice.[0m
 [0;21;39msystemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPathExists=!/run/plymouth/pid[0m
 [[0;32m  OK  [0m] Created slice [0;1;39muser.slice[0m - User and Session Slice.
 [0;21;39msystemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.[0m
 [[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-wall.…[0md Requests to Wall Directory Watch.
 [0;21;39msystemd[1]: Set up automount proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point.[0m
-[0;21;39msystemd[1]: Expecting device dev-disk-by\x2duuid-b09d4984\x2d9d2b\x2d4953\x2d8d9d\x2d426d7d464e6e.device - /dev/disk/by-uuid/b09d4984-9d2b-4953-8d9d-426d7d464e6e...[0m
+[0;21;39msystemd[1]: Expecting device dev-disk-by\x2duuid-394dd614\x2d56a9\x2d430e\x2db60b\x2db18d252b533a.device - /dev/disk/by-uuid/394dd614-56a9-430e-b60b-b18d252b533a...[0m
 [[0;32m  OK  [0m] Set up automount [0;1;39mproc-sys-fs-binfm…[0mormats File System Automount Point.
-         Expecting device [0;1;39mdev-disk-by\x2duu…[0m4984-9d2b-4953-8d9d-426d7d464e6e...
+         Expecting device [0;1;39mdev-disk-by\x2duu…[0md614-56a9-430e-b60b-b18d252b533a...
          Expecting device [0;1;39mdev-ttyAMA0.device[0m - /dev/ttyAMA0...
-[0;21;39msystemd[1]: Expecting device dev-ttyAMA0.device - /dev/ttyAMA0...[0m
          Expecting device [0;1;39mdev-zram0.device[0m - /dev/zram0...
+[0;21;39msystemd[1]: Expecting device dev-ttyAMA0.device - /dev/ttyAMA0...[0m
 [[0;32m  OK  [0m] Reached target [0;1;39mimports.target[0m - Image Downloads.
 [[0;32m  OK  [0m] Stopped target [0;1;39minitrd-switch-root.target[0m - Switch Root.
 [[0;32m  OK  [0m] Stopped target [0;1;39minitrd-fs.target[0m - Initrd File Systems.
 [[0;32m  OK  [0m] Stopped target [0;1;39minitrd-root-fs.target[0m - Initrd Root File System.
-[0;21;39msystemd[1]: Expecting device dev-zram0.device - /dev/zram0...[0m
 [[0;32m  OK  [0m] Reached target [0;1;39mintegritysetup.targ…[0m Local Integrity Protected Volumes.
 [[0;32m  OK  [0m] Reached target [0;1;39mslices.target[0m - Slice Units.
+[0;21;39msystemd[1]: Expecting device dev-zram0.device - /dev/zram0...[0m
 [[0;32m  OK  [0m] Reached target [0;1;39mveritysetup.target[0m - Local Verity Protected Volumes.
-[0;21;39msystemd[1]: Reached target imports.target - Image Downloads.[0m
 [[0;32m  OK  [0m] Listening on [0;1;39mdm-event.socket[0m - Device-mapper event daemon FIFOs.
+[0;21;39msystemd[1]: Reached target imports.target - Image Downloads.[0m
+[[0;32m  OK  [0m] Listening on [0;1;39mlvm2-lvmpolld.socket[0m - LVM2 poll daemon socket.
 [0;21;39msystemd[1]: Stopped target initrd-switch-root.target - Switch Root.[0m
 [0;21;39msystemd[1]: Stopped target initrd-fs.target - Initrd File Systems.[0m
 [0;21;39msystemd[1]: Stopped target initrd-root-fs.target - Initrd Root File System.[0m
-[[0;32m  OK  [0m] Listening on [0;1;39mlvm2-lvmpolld.socket[0m - LVM2 poll daemon socket.
 [0;21;39msystemd[1]: Reached target integritysetup.target - Local Integrity Protected Volumes.[0m
 [0;21;39msystemd[1]: Reached target slices.target - Slice Units.[0m
 [0;21;39msystemd[1]: Reached target veritysetup.target - Local Verity Protected Volumes.[0m
 [0;21;39msystemd[1]: Listening on dm-event.socket - Device-mapper event daemon FIFOs.[0m
 [0;21;39msystemd[1]: Listening on lvm2-lvmpolld.socket - LVM2 poll daemon socket.[0m
-[0;21;39msystemd[1]: Listening on systemd-ask-password.socket - Query the User Interactively for a Password.[0m
 [[0;32m  OK  [0m] Listening on [0;1;39msystemd-ask-password.…[0m User Interactively for a Password.
-[0;21;39msystemd[1]: Listening on systemd-coredump.socket - Process Core Dump Socket.[0m
+[0;21;39msystemd[1]: Listening on systemd-ask-password.socket - Query the User Interactively for a Password.[0m
 [[0;32m  OK  [0m] Listening on [0;1;39msystemd-coredump.socket[0m - Process Core Dump Socket.
-[0;21;39msystemd[1]: Listening on systemd-creds.socket - Credential Encryption/Decryption.[0m
+[0;21;39msystemd[1]: Listening on systemd-coredump.socket - Process Core Dump Socket.[0m
 [[0;32m  OK  [0m] Listening on [0;1;39msystemd-creds.socket[0m - Credential Encryption/Decryption.
-[0;21;39msystemd[1]: Listening on systemd-factory-reset.socket - Factory Reset Management.[0m
+[0;21;39msystemd[1]: Listening on systemd-creds.socket - Credential Encryption/Decryption.[0m
 [[0;32m  OK  [0m] Listening on [0;1;39msystemd-factory-reset.socket[0m - Factory Reset Management.
-[0;21;39msystemd[1]: Listening on systemd-journald-audit.socket - Journal Audit Socket.[0m
+[0;21;39msystemd[1]: Listening on systemd-factory-reset.socket - Factory Reset Management.[0m
 [[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald-audit.socket[0m - Journal Audit Socket.
+[0;21;39msystemd[1]: Listening on systemd-journald-audit.socket - Journal Audit Socket.[0m
 [0;21;39msystemd[1]: Listening on systemd-mountfsd.socket - DDI File System Mounter Socket.[0m
 [[0;32m  OK  [0m] Listening on [0;1;39msystemd-mountfsd.socket[0m - DDI File System Mounter Socket.
 [0;21;39msystemd[1]: Listening on systemd-mute-console.socket - Console Output Muting Service Socket.[0m
 [[0;32m  OK  [0m] Listening on [0;1;39msystemd-mute-console.…[0mnsole Output Muting Service Socket.
-[0;21;39msystemd[1]: Listening on systemd-nsresourced.socket - Namespace Resource Manager Socket.[0m
 [[0;32m  OK  [0m] Listening on [0;1;39msystemd-nsresourced.s…[0m Namespace Resource Manager Socket.
+[0;21;39msystemd[1]: Listening on systemd-nsresourced.socket - Namespace Resource Manager Socket.[0m
 [0;21;39msystemd[1]: Listening on systemd-oomd.socket - Userspace Out-Of-Memory (OOM) Killer Socket.[0m
 [0;21;39msystemd[1]: systemd-pcrextend.socket - TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-uki[0m
 [[0;32m  OK  [0m] Listening on [0;1;39msystemd-oomd.socket[0m -… Out-Of-Memory (OOM) Killer Socket.
@@ -735,37 +726,37 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x5,0x0)
 [[0;32m  OK  [0m] Listening on [0;1;39msystemd-resolved-varl…t[0m - Resolve Service Varlink Socket.
 [0;21;39msystemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.[0m
 [[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-control.socket[0m - udev Control Socket.
-[0;21;39msystemd[1]: Listening on systemd-udevd-varlink.socket - udev Varlink Socket.[0m
 [[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-varlink.socket[0m - udev Varlink Socket.
+[0;21;39msystemd[1]: Listening on systemd-udevd-varlink.socket - udev Varlink Socket.[0m
 [0;21;39msystemd[1]: Listening on systemd-userdbd.socket - User Database Manager Socket.[0m
 [[0;32m  OK  [0m] Listening on [0;1;39msystemd-userdbd.socket[0m - User Database Manager Socket.
 [0;21;39msystemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...[0m
          Mounting [0;1;39mdev-hugepages.mount[0m - Huge Pages File System...
-[0;21;39msystemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...[0m
          Mounting [0;1;39mdev-mqueue.mount[0m - POSIX Message Queue File System...
+[0;21;39msystemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...[0m
 [0;21;39msystemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...[0m
          Mounting [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System...
+         Mounting [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System...
 [0;21;39msystemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...[0m
 [0;21;39msystemd[1]: auth-rpcgss-module.service - Kernel Module supporting RPCSEC_GSS skipped, unmet condition check ConditionPathExists=/etc/krb5.keytab[0m
-         Mounting [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System...
 [0;21;39msystemd[1]: fips-crypto-policy-overlay.service - Bind-mount FIPS crypto-policy in FIPS mode skipped, unmet condition check ConditionKernelCommandLine=fips=1[0m
 [0;21;39msystemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...[0m
          Starting [0;1;39mkmod-static-nodes.service[0m…eate List of Static Device Nodes...
 [0;21;39msystemd[1]: Starting lvm2-monitor.service - Monitoring of LVM2 mirrors, snapshots etc. using dmeventd or progress polling...[0m
-[0;21;39msystemd[1]: modprobe@configfs.service - Load Kernel Module configfs skipped, unmet condition check ConditionKernelModuleLoaded=!configfs[0m
          Starting [0;1;39mlvm2-monitor.service[0m - Mo…ing dmeventd or progress polling...
+[0;21;39msystemd[1]: modprobe@configfs.service - Load Kernel Module configfs skipped, unmet condition check ConditionKernelModuleLoaded=!configfs[0m
 [0;21;39msystemd[1]: modprobe@drm.service - Load Kernel Module drm skipped, unmet condition check ConditionKernelModuleLoaded=!drm[0m
 [0;21;39msystemd[1]: modprobe@efi_pstore.service - Load Kernel Module efi_pstore skipped, unmet condition check ConditionKernelModuleLoaded=!efi_pstore[0m
 [0;21;39msystemd[1]: modprobe@fuse.service - Load Kernel Module fuse skipped, unmet condition check ConditionKernelModuleLoaded=!fuse[0m
 [0;21;39msystemd[1]: Mounting sys-fs-fuse-connections.mount - FUSE Control File System...[0m
+[0;21;39msystemd[1]: ostree-prepare-root.service: Deactivated successfully.[0m
          Mounting [0;1;39msys-fs-fuse-connections.mount[0m - FUSE Control File System...
 [[0;32m  OK  [0m] Stopped [0;1;39mostree-prepare-root.service[0m - OSTree Prepare OS/.
-[0;21;39msystemd[1]: ostree-prepare-root.service: Deactivated successfully.[0m
-[[0;32m  OK  [0m] Stopped [0;1;39mplymouth-switch-root.service[0m - Plymouth switch root service.
 [0;21;39msystemd[1]: Stopped ostree-prepare-root.service - OSTree Prepare OS/.[0m
+[[0;32m  OK  [0m] Stopped [0;1;39mplymouth-switch-root.service[0m - Plymouth switch root service.
 [0;21;39msystemd[1]: plymouth-switch-root.service: Deactivated successfully.[0m
-[[0;32m  OK  [0m] Stopped [0;1;39msystemd-fsck-root.service[0m - File System Check on Root Device.
 [0;21;39msystemd[1]: Stopped plymouth-switch-root.service - Plymouth switch root service.[0m
+[[0;32m  OK  [0m] Stopped [0;1;39msystemd-fsck-root.service[0m - File System Check on Root Device.
 [0;21;39msystemd[1]: systemd-boot-clear-sysfail.service - Clear SysFail Entry If The Boot Is Successful skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/LoaderEntrySysFail-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f[0m
 [0;21;39msystemd[1]: systemd-fsck-root.service: Deactivated successfully.[0m
 [0;21;39msystemd[1]: Stopped systemd-fsck-root.service - File System Check on Root Device.[0m
@@ -779,8 +770,8 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x5,0x0)
          Starting [0;1;39msystemd-network-generator…[0mk Units from Kernel Command Line...
          Starting [0;1;39msystemd-remount-fs.servic…[0munt Root and Kernel File Systems...
 [0;21;39msystemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...[0m
-[0;21;39msystemd[1]: systemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki[0m
 [[0;32m  OK  [0m] Reached target [0;1;39mcryptsetup.target[0m - Local Encrypted Volumes.
+[0;21;39msystemd[1]: systemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki[0m
 [0;21;39msystemd[1]: systemd-pcrnvdone.service - TPM PCR NvPCR Initialization Separator skipped, unmet condition check ConditionPathExists=/etc/initrd-release[0m
 [0;21;39msystemd[1]: Reached target cryptsetup.target - Local Encrypted Volumes.[0m
 [0;21;39msystemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...[0m
@@ -793,12 +784,12 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x5,0x0)
 [0;21;39msystemd[1]: Mounted dev-mqueue.mount - POSIX Message Queue File System.[0m
 [[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System.
 [0;21;39msystemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.[0m
-[0;21;39msystemd[1]: Mounted sys-kernel-tracing.mount - Kernel Trace File System.[0m
 [[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System.
-[0;21;39msystemd[1]: Finished kmod-static-nodes.service - Create List of Static Device Nodes.[0m
+[0;21;39msystemd[1]: Mounted sys-kernel-tracing.mount - Kernel Trace File System.[0m
 [[0;32m  OK  [0m] Finished [0;1;39mkmod-static-nodes.service[0m…Create List of Static Device Nodes.
-[0;21;39msystemd[1]: Mounted sys-fs-fuse-connections.mount - FUSE Control File System.[0m
+[0;21;39msystemd[1]: Finished kmod-static-nodes.service - Create List of Static Device Nodes.[0m
 [[0;32m  OK  [0m] Mounted [0;1;39msys-fs-fuse-connections.mount[0m - FUSE Control File System.
+[0;21;39msystemd[1]: Mounted sys-fs-fuse-connections.mount - FUSE Control File System.[0m
 [0;21;39msystemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...[0m
          Starting [0;1;39msystemd-tmpfiles-setup-de…[0m Device Nodes in /dev gracefully...
 [0;21;39msystemd[1]: Finished lvm2-monitor.service - Monitoring of LVM2 mirrors, snapshots etc. using dmeventd or progress polling.[0m
@@ -809,60 +800,43 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x5,0x0)
 [[0;32m  OK  [0m] Finished [0;1;39msystemd-network-generator…[0mork Units from Kernel Command Line.
 [0;21;39msystemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.[0m
 [[0;32m  OK  [0m] Finished [0;1;39msystemd-remount-fs.servic…[0mmount Root and Kernel File Systems.
-[0;21;39msystemd[1]: Starting systemd-hwdb-update.service - Rebuild Hardware Database...[0m
          Starting [0;1;39msystemd-hwdb-update.service[0m - Rebuild Hardware Database...
-         Starting [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables...
+[0;21;39msystemd[1]: Starting systemd-hwdb-update.service - Rebuild Hardware Database...[0m
+[0;21;39msystemd-journald[532]: Collecting audit messages is enabled.[0m
 [0;21;39msystemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...[0m
-[0;21;39msystemd-journald[534]: Collecting audit messages is enabled.[0m
+         Starting [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables...
 [0;21;39msystemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.[0m
-[0;21;32maudit: type=1130 audit(1798749764.779:4): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-udev-load-credentials comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
+[0;21;32maudit: type=1130 audit(1798772088.368:4): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-udev-load-credentials comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
 [[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-load-credent…[0m- Load udev Rules from Credentials.
 [0;21;39msystemd[1]: Started systemd-journald.service - Journal Service.[0m
+[0;21;32maudit: type=1130 audit(1798772088.529:5): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-journald comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
 [[0;32m  OK  [0m] Started [0;1;39msystemd-journald.service[0m - Journal Service.
-[0;21;32maudit: type=1130 audit(1798749765.354:5): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-journald comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
-[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
-[0;21;32maudit: type=1130 audit(1798749765.906:6): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-sysctl comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
-[0;21;32maudit: type=1334 audit(1798749766.149:7): prog-id=48 op=LOAD[0m
-[0;21;32maudit: type=1334 audit(1798749766.154:8): prog-id=49 op=LOAD[0m
-[0;21;32maudit: type=1334 audit(1798749766.159:9): prog-id=50 op=LOAD[0m
-         Starting [0;1;39msystemd-userdbd.service[0m - User Database Manager...
          Starting [0;1;39mmodprobe@tun.service[0m - Load Kernel Module tun...
+[0;21;32maudit: type=1334 audit(1798772088.791:6): prog-id=48 op=LOAD[0m
+[0;21;32maudit: type=1334 audit(1798772088.802:7): prog-id=49 op=LOAD[0m
+[0;21;32maudit: type=1334 audit(1798772088.806:8): prog-id=50 op=LOAD[0m
+         Starting [0;1;39msystemd-userdbd.service[0m - User Database Manager...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+[0;21;32maudit: type=1130 audit(1798772088.858:9): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-sysctl comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
 [0;21;39mtun: Universal TUN/TAP device driver, 1.6[0m
 [[0;32m  OK  [0m] Finished [0;1;39mmodprobe@tun.service[0m - Load Kernel Module tun.
-[0;21;32maudit: type=1130 audit(1798749766.908:10): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=modprobe@tun comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
-[0;21;32maudit: type=1131 audit(1798749766.908:11): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=modprobe@tun comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
-[0;21;32maudit: type=1334 audit(1798749767.012:12): prog-id=51 op=LOAD[0m
-[0;21;32maudit: type=1334 audit(1798749767.029:13): prog-id=52 op=LOAD[0m
+[0;21;32maudit: type=1130 audit(1798772089.086:10): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=modprobe@tun comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
+[0;21;32maudit: type=1131 audit(1798772089.090:11): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=modprobe@tun comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
+[0;21;32maudit: type=1334 audit(1798772089.124:12): prog-id=51 op=LOAD[0m
+[0;21;32maudit: type=1334 audit(1798772089.127:13): prog-id=52 op=LOAD[0m
          Starting [0;1;39msystemd-nsresourced.service[0m - Namespace Resource Manager...
 [[0;32m  OK  [0m] Started [0;1;39msystemd-userdbd.service[0m - User Database Manager.
 [[0;32m  OK  [0m] Started [0;1;39msystemd-nsresourced.service[0m - Namespace Resource Manager.
-[[0m[0;31m*     [0m] (1 of 6) Job systemd-tmpfiles-setup…ice/start running (11s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] (1 of 6) Job systemd-tmpfiles-setup…ice/start running (12s / no limit)
-M[K[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mic Device Nodes in /dev gracefully.
-[K[0;21;33mkauditd_printk_skb: 51 callbacks suppressed[0m
-[0;21;32maudit: type=1130 audit(1798749772.300:33): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-tmpfiles-setup-dev-early comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mic Device Nodes in /dev gracefully.
          Starting [0;1;39mbootc-sysusers-shadow-syn…[0m/gshadow before systemd-sysusers...
 [[0;32m  OK  [0m] Finished [0;1;39mbootc-sysusers-shadow-syn…[0mtc/gshadow before systemd-sysusers.
-[0;21;32maudit: type=1130 audit(1798749773.654:34): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=bootc-sysusers-shadow-sync comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
          Starting [0;1;39msystemd-sysusers.service[0m - Create System Users...
-[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (1 of 6) Job systemd-udev-trigger.s…ice/start running (15s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (2 of 6) Job systemd-sysusers.service/start running (16s / 1min 43s)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (2 of 6) Job systemd-sysusers.service/start running (16s / 1min 43s)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (2 of 6) Job systemd-sysusers.service/start running (16s / 1min 43s)
-M[K[    [0;31m*[0;1;31m*[0m] (3 of 6) Job dev-ttyAMA0.device/start running (17s / 45s)
-M[K[     [0;31m*[0m] (3 of 6) Job dev-ttyAMA0.device/start running (17s / 45s)
-M[K[    [0;31m*[0;1;31m*[0m] (3 of 6) Job dev-ttyAMA0.device/start running (17s / 45s)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (4 of 6) Job dev-zram0.device/start running (18s / 45s)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (4 of 6) Job dev-zram0.device/start running (18s / 45s)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (4 of 6) Job dev-zram0.device/start running (18s / 45s)
-M[K[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysusers.service[0m - Create System Users.
-[K[0;21;32maudit: type=1130 audit(1798749779.089:35): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-sysusers comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysusers.service[0m - Create System Users.
          Starting [0;1;39msystemd-tmpfiles-setup-de…[0meate Static Device Nodes in /dev...
-[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (5 of 6) Job systemd-hwdb-update.se…ice/start running (21s / 1min 34s)
-M[K[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices.
-[K[0;21;32maudit: type=1130 audit(1798749781.182:36): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-udev-trigger comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
 [[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mCreate Static Device Nodes in /dev.
-[0;21;32maudit: type=1130 audit(1798749781.684:37): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-tmpfiles-setup-dev comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
+[0;21;33mkauditd_printk_skb: 55 callbacks suppressed[0m
+[0;21;32maudit: type=1130 audit(1798772094.116:37): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-tmpfiles-setup-dev comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
 [[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs-pre.target[0m…Preparation for Local File Systems.
          Mounting [0;1;39mvar.mount[0m - /var...
 [[0;32m  OK  [0m] Mounted [0;1;39mvar.mount[0m - /var.
@@ -870,55 +844,50 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x5,0x0)
 [[0;32m  OK  [0m] Listening on [0;1;39msystemd-importd.socke…[0mDisk Image Download Service Socket.
          Starting [0;1;39mostree-remount.service[0m - OSTree Remount OS/ Bind Mounts...
 [[0;32m  OK  [0m] Finished [0;1;39mostree-remount.service[0m - OSTree Remount OS/ Bind Mounts.
-[0;21;32maudit: type=1130 audit(1798749782.685:38): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=ostree-remount comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
+[0;21;32maudit: type=1130 audit(1798772094.523:38): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=ostree-remount comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
          Starting [0;1;39msystemd-journal-flush.ser…[0msh Journal to Persistent Storage...
          Starting [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed...
-[0;21;39msystemd-journald[534]: Received client request to flush runtime journal.[0m
-[0;21;32msystemd-journald[534]: Creating journal file /var/log/journal/c2de3ddc7c804b20b0d20cb1af323f51/system.journal on a btrfs file system, and copy-on-write is enabled. This is likely to slow down journal access substantially, please consider turning off the copy-on-write file attribute on the journal directory, using chattr +C.[0m
+[0;21;39msystemd-journald[532]: Received client request to flush runtime journal.[0m
+[0;21;32msystemd-journald[532]: Creating journal file /var/log/journal/a29310043e194c6182b0442f34e0256f/system.journal on a btrfs file system, and copy-on-write is enabled. This is likely to slow down journal access substantially, please consider turning off the copy-on-write file attribute on the journal directory, using chattr +C.[0m
 [[0;32m  OK  [0m] Finished [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed.
-[0;21;32maudit: type=1130 audit(1798749783.370:39): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-random-seed comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
+[0;21;32maudit: type=1130 audit(1798772094.775:39): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-random-seed comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
 [[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-flush.ser…[0mlush Journal to Persistent Storage.
-[0;21;32maudit: type=1130 audit(1798749784.405:40): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-journal-flush comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
-[[0;1;31m*[0m[0;31m*    [0m] (1 of 4) Job dev-ttyAMA0.device/start running (26s / 45s)
-M[K[[0m[0;31m*     [0m] (1 of 4) Job dev-ttyAMA0.device/start running (27s / 45s)
-M[K[[0;1;31m*[0m[0;31m*    [0m] (2 of 4) Job dev-zram0.device/start running (27s / 45s)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (2 of 4) Job dev-zram0.device/start running (28s / 45s)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (2 of 4) Job dev-zram0.device/start running (28s / 45s)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (3 of 4) Job systemd-hwdb-update.se…ice/start running (29s / 1min 34s)
+[0;21;32maudit: type=1130 audit(1798772095.169:40): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-journal-flush comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
+[[0m[0;31m*     [0m] (1 of 4) Job systemd-hwdb-update.se…ice/start running (10s / 1min 31s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] (1 of 4) Job systemd-hwdb-update.se…ice/start running (11s / 1min 31s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (1 of 4) Job systemd-hwdb-update.se…ice/start running (11s / 1min 31s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (2 of 4) Job dev-ttyAMA0.device/start running (12s / 45s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (2 of 4) Job dev-ttyAMA0.device/start running (12s / 45s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (2 of 4) Job dev-ttyAMA0.device/start running (13s / 45s)
+M[K[    [0;31m*[0;1;31m*[0m] (3 of 4) Job dev-zram0.device/start running (13s / 45s)
 M[K[[0;32m  OK  [0m] Finished [0;1;39msystemd-hwdb-update.service[0m - Rebuild Hardware Database.
-[K[0;21;32maudit: type=1130 audit(1798749789.642:41): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-hwdb-update comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
-[0;21;32maudit: type=1334 audit(1798749789.669:42): prog-id=23 op=UNLOAD[0m
-[0;21;32maudit: type=1334 audit(1798749789.670:43): prog-id=22 op=UNLOAD[0m
-[0;21;32maudit: type=1334 audit(1798749789.691:44): prog-id=65 op=LOAD[0m
-[0;21;32maudit: type=1334 audit(1798749789.695:45): prog-id=66 op=LOAD[0m
+[K[0;21;32maudit: type=1130 audit(1798772100.635:41): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-hwdb-update comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
+[0;21;32maudit: type=1334 audit(1798772100.643:42): prog-id=23 op=UNLOAD[0m
+[0;21;32maudit: type=1334 audit(1798772100.643:43): prog-id=22 op=UNLOAD[0m
+[0;21;32maudit: type=1334 audit(1798772100.648:44): prog-id=65 op=LOAD[0m
+[0;21;32maudit: type=1334 audit(1798772100.650:45): prog-id=66 op=LOAD[0m
          Starting [0;1;39msystemd-udevd.service[0m - R…ager for Device Events and Files...
-[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (3 of 4) Job dev-zram0.device/start running (31s / 45s)
-M[K[    [0;31m*[0;1;31m*[0m] (3 of 4) Job dev-zram0.device/start running (32s / 45s)
-M[K[     [0;31m*[0m] (4 of 4) Job dev-disk-by\x2duuid-b0…e.device/start running (32s / 45s)
-M[K[    [0;31m*[0;1;31m*[0m] (4 of 4) Job dev-disk-by\x2duuid-b0…e.device/start running (32s / 45s)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (4 of 4) Job dev-disk-by\x2duuid-b0…e.device/start running (33s / 45s)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (1 of 4) Job systemd-udevd.service/start running (33s / 1min 14s)
-M[K[[0;32m  OK  [0m] Started [0;1;39msystemd-udevd.service[0m - Ru…anager for Device Events and Files.
-[K[0;21;32maudit: type=1130 audit(1798749793.959:46): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-udevd comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
+[[0;32m  OK  [0m] Started [0;1;39msystemd-udevd.service[0m - Ru…anager for Device Events and Files.
+[0;21;32maudit: type=1130 audit(1798772102.212:46): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-udevd comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
 [[0;32m  OK  [0m] Found device [0;1;39mdev-zram0.device[0m - /dev/zram0.
          Starting [0;1;39msystemd-zram-setup@zram0.…vice[0m - Create swap on /dev/zram0...
 [0;21;39mzram0: detected capacity change from 0 to 12058624[0m
 [[0;32m  OK  [0m] Finished [0;1;39msystemd-zram-setup@zram0.service[0m - Create swap on /dev/zram0.
-[0;21;32maudit: type=1130 audit(1798749797.829:47): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-zram-setup@zram0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
+[0;21;32maudit: type=1130 audit(1798772103.808:47): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-zram-setup@zram0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
          Activating swap [0;1;39mdev-zram0.swap[0m - Compressed Swap on /dev/zram0...
 [0;21;39mAdding 6029308k swap on /dev/zram0.  Priority:100 extents:1 across:6029308k SSDsc[0m
 [[0;32m  OK  [0m] Activated swap [0;1;39mdev-zram0.swap[0m - Compressed Swap on /dev/zram0.
 [[0;32m  OK  [0m] Reached target [0;1;39mswap.target[0m - Swaps.
          Mounting [0;1;39mtmp.mount[0m - Temporary Directory /tmp...
-[0;21;32maudit: type=1334 audit(1798749800.102:48): prog-id=67 op=LOAD[0m
-[0;21;32maudit: type=1334 audit(1798749800.145:49): prog-id=68 op=LOAD[0m
-[0;21;32maudit: type=1334 audit(1798749800.162:50): prog-id=69 op=LOAD[0m
+[0;21;32maudit: type=1334 audit(1798772105.379:48): prog-id=67 op=LOAD[0m
+[0;21;32maudit: type=1334 audit(1798772105.394:49): prog-id=68 op=LOAD[0m
+[0;21;32maudit: type=1334 audit(1798772105.402:50): prog-id=69 op=LOAD[0m
          Starting [0;1;39msystemd-oomd.service[0m - Us…space Out-Of-Memory (OOM) Killer...
 [[0;32m  OK  [0m] Mounted [0;1;39mtmp.mount[0m - Temporary Directory /tmp.
-[[0;32m  OK  [0m] Started [0;1;39msystemd-oomd.service[0m - Userspace Out-Of-Memory (OOM) Killer.
-[0;21;32maudit: type=1130 audit(1798749803.342:51): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-oomd comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
          Mounting [0;1;39mboot.mount[0m - /boot...
-[0;21;39mEXT4-fs (vda2): mounted filesystem b09d4984-9d2b-4953-8d9d-426d7d464e6e ro with ordered data mode. Quota mode: none.[0m
+[[0;32m  OK  [0m] Started [0;1;39msystemd-oomd.service[0m - Userspace Out-Of-Memory (OOM) Killer.
+[0;21;32maudit: type=1130 audit(1798772106.699:51): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-oomd comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
+[0;21;39mEXT4-fs (vda2): mounted filesystem 394dd614-56a9-430e-b60b-b18d252b533a ro with ordered data mode. Quota mode: none.[0m
 [[0;32m  OK  [0m] Mounted [0;1;39mboot.mount[0m - /boot.
 [[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs.target[0m - Local File Systems.
 [[0;32m  OK  [0m] Listening on [0;1;39msystemd-bootctl.socket[0m - Boot Entries Service Socket.
@@ -928,14 +897,67 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x5,0x0)
          Starting [0;1;39msystemd-binfmt.service[0m - Set Up Additional Binary Formats...
          Starting [0;1;39msystemd-userdb-load-crede…[0mr/group Records from Credentials...
 [[0;32m  OK  [0m] Finished [0;1;39mplymouth-read-write.servi…[0mPlymouth To Write Out Runtime Data.
-[0;21;32maudit: type=1130 audit(1798749806.181:52): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=plymouth-read-write comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
+[0;21;32maudit: type=1130 audit(1798772107.831:52): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=plymouth-read-write comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
          Mounting [0;1;39mproc-sys-fs-binfmt_misc.m…[0mcutable File Formats File System...
 [[0;32m  OK  [0m] Finished [0;1;39msystemd-userdb-load-crede…[0mser/group Records from Credentials.
-[0;21;32maudit: type=1130 audit(1798749806.625:53): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-userdb-load-credentials comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
+[0;21;32maudit: type=1130 audit(1798772108.095:53): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-userdb-load-credentials comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
 [[0;32m  OK  [0m] Mounted [0;1;39mproc-sys-fs-binfmt_misc.mo…[0mxecutable File Formats File System.
 [[0;32m  OK  [0m] Finished [0;1;39msystemd-binfmt.service[0m - Set Up Additional Binary Formats.
-[0;21;32maudit: type=1130 audit(1798749807.654:54): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-binfmt comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
-[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (50s / no limit)
+[0;21;32maudit: type=1130 audit(1798772108.583:54): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-binfmt comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
+[     [0;31m*[0m] Job atomic-update-ca-trust.service/start running (24s / no limit)
+[0;21;39mvirtio_net virtio0 enp0s1: renamed from eth0[0m
+[0;21;32maudit: type=1131 audit(1798772111.111:55): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-vconsole-setup comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
+M[K[[0;32m  OK  [0m] Stopped [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
+[K         Stopping [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
+         Starting [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
+[0;21;32maudit: type=1130 audit(1798772112.210:56): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-vconsole-setup comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
+[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (27s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (28s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (28s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (29s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (29s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (30s / no limit)
+M[K[[0m[0;31m*     [0m] Job atomic-update-ca-trust.service/start running (30s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (31s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (31s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (32s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (32s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (33s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (33s / no limit)
+M[K[     [0;31m*[0m] Job atomic-update-ca-trust.service/start running (34s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (34s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (35s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (35s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (36s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (36s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (37s / no limit)
+M[K[[0m[0;31m*     [0m] Job atomic-update-ca-trust.service/start running (37s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (38s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (38s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (39s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (39s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (40s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (40s / no limit)
+M[K[     [0;31m*[0m] Job atomic-update-ca-trust.service/start running (41s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (41s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (42s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (42s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (43s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (43s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (44s / no limit)
+M[K[[0m[0;31m*     [0m] Job atomic-update-ca-trust.service/start running (44s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (45s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (45s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (46s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (46s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (47s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (47s / no limit)
+M[K[     [0;31m*[0m] Job atomic-update-ca-trust.service/start running (48s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (48s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (49s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (49s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (50s / no limit)
 M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (50s / no limit)
 M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (51s / no limit)
 M[K[[0m[0;31m*     [0m] Job atomic-update-ca-trust.service/start running (51s / no limit)
@@ -948,234 +970,54 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x5,0x0)
 M[K[     [0;31m*[0m] Job atomic-update-ca-trust.service/start running (55s / no limit)
 M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (55s / no limit)
 M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (56s / no limit)
-[0;21;39mvirtio_net virtio0 enp0s1: renamed from eth0[0m
 M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (56s / no limit)
-M[K[[0;32m  OK  [0m] Stopped [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
-[K[0;21;32maudit: type=1131 audit(1798749816.470:55): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-vconsole-setup comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
-         Stopping [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
-         Starting [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup...
-[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (2 of 2) Job systemd-vconsole-setup…vice/start running (2s / no limit)
-M[K[[0;32m  OK  [0m] Finished [0;1;39msystemd-vconsole-setup.service[0m - Virtual Console Setup.
-[K[0;21;32maudit: type=1130 audit(1798749818.781:56): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-vconsole-setup comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
-[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (1min 1s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (1min 1s / no limit)
-M[K[[0m[0;31m*     [0m] Job atomic-update-ca-trust.service/start running (1min 2s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (1min 2s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (1min 3s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (1min 3s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (1min 4s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 4s / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 5s / no limit)
-M[K[     [0;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 5s / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 6s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 6s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (1min 7s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (57s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (57s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (58s / no limit)
+M[K[[0m[0;31m*     [0m] Job atomic-update-ca-trust.service/start running (58s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (59s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (59s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (1min / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (1min / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 1s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 1s / no limit)
+M[K[     [0;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 2s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 2s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 3s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (1min 3s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (1min 4s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (1min 4s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (1min 5s / no limit)
+M[K[[0m[0;31m*     [0m] Job atomic-update-ca-trust.service/start running (1min 5s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (1min 6s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (1min 6s / no limit)
 M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (1min 7s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (1min 8s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (1min 8s / no limit)
-M[K[[0m[0;31m*     [0m] Job atomic-update-ca-trust.service/start running (1min 9s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (1min 9s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (1min 10s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (1min 10s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (1min 11s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 11s / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 12s / no limit)
-M[K[     [0;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 12s / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 13s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 13s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (1min 14s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (1min 14s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (1min 15s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (1min 15s / no limit)
-M[K[[0m[0;31m*     [0m] Job atomic-update-ca-trust.service/start running (1min 16s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (1min 16s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (1min 17s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (1min 17s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (1min 18s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 18s / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 19s / no limit)
-M[K[     [0;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 19s / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 20s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 20s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (1min 21s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (1min 21s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (1min 22s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (1min 22s / no limit)
-M[K[[0m[0;31m*     [0m] Job atomic-update-ca-trust.service/start running (1min 23s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (1min 23s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (1min 24s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (1min 24s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (1min 25s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 25s / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 26s / no limit)
-M[K[     [0;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 26s / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 27s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 27s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (1min 28s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (1min 28s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (1min 29s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (1min 29s / no limit)
-M[K[[0m[0;31m*     [0m] Job atomic-update-ca-trust.service/start running (1min 30s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (1min 30s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (1min 31s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (1min 31s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (1min 32s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 32s / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 33s / no limit)
-M[K[     [0;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 33s / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 34s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 34s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (1min 35s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (1min 35s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (1min 36s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (1min 36s / no limit)
-M[K[[0m[0;31m*     [0m] Job atomic-update-ca-trust.service/start running (1min 37s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (1min 37s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (1min 38s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (1min 38s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (1min 39s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 39s / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 40s / no limit)
-M[K[     [0;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 40s / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 41s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 41s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (1min 42s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (1min 42s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (1min 43s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (1min 43s / no limit)
-M[K[[0m[0;31m*     [0m] Job atomic-update-ca-trust.service/start running (1min 44s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (1min 44s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (1min 45s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (1min 45s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (1min 46s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 46s / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 47s / no limit)
-M[K[     [0;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 47s / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 48s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 48s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (1min 49s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (1min 49s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (1min 50s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (1min 50s / no limit)
-M[K[[0m[0;31m*     [0m] Job atomic-update-ca-trust.service/start running (1min 51s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (1min 51s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (1min 52s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (1min 52s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (1min 53s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 53s / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 54s / no limit)
-M[K[     [0;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 54s / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 55s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 55s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (1min 56s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (1min 56s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (1min 57s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (1min 57s / no limit)
-M[K[[0m[0;31m*     [0m] Job atomic-update-ca-trust.service/start running (1min 58s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (1min 58s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (1min 59s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (1min 59s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (2min / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (2min / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (2min 1s / no limit)
-M[K[     [0;31m*[0m] Job atomic-update-ca-trust.service/start running (2min 1s / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (2min 2s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (2min 2s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (2min 3s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (2min 3s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (2min 4s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (2min 4s / no limit)
-M[K[[0m[0;31m*     [0m] Job atomic-update-ca-trust.service/start running (2min 5s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (2min 5s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (2min 6s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (2min 6s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (2min 7s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (2min 7s / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (2min 8s / no limit)
-M[K[     [0;31m*[0m] Job atomic-update-ca-trust.service/start running (2min 8s / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (2min 9s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (2min 9s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (2min 10s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (2min 10s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (2min 11s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (2min 11s / no limit)
-M[K[[0m[0;31m*     [0m] Job atomic-update-ca-trust.service/start running (2min 12s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (2min 12s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (2min 13s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (2min 13s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (2min 14s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (2min 14s / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (2min 15s / no limit)
-M[K[     [0;31m*[0m] Job atomic-update-ca-trust.service/start running (2min 15s / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (2min 16s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (2min 16s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (2min 17s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (2min 17s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (2min 18s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (2min 18s / no limit)
-M[K[[0m[0;31m*     [0m] Job atomic-update-ca-trust.service/start running (2min 19s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (2min 19s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (2min 20s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (2min 20s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (2min 21s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (2min 21s / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (2min 22s / no limit)
-M[K[     [0;31m*[0m] Job atomic-update-ca-trust.service/start running (2min 22s / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (2min 23s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (2min 23s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (2min 24s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (2min 24s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (2min 25s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (2min 25s / no limit)
-M[K[[0m[0;31m*     [0m] Job atomic-update-ca-trust.service/start running (2min 26s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (2min 26s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (2min 27s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (2min 27s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (2min 28s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (2min 28s / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (2min 29s / no limit)
-M[K[     [0;31m*[0m] Job atomic-update-ca-trust.service/start running (2min 29s / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (2min 30s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (2min 30s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (2min 31s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (2min 31s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (2min 32s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (2min 32s / no limit)
-M[K[[0m[0;31m*     [0m] Job atomic-update-ca-trust.service/start running (2min 33s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job atomic-update-ca-trust.service/start running (2min 33s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job atomic-update-ca-trust.service/start running (2min 34s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job atomic-update-ca-trust.service/start running (2min 34s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job atomic-update-ca-trust.service/start running (1min 7s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 8s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 8s / no limit)
+M[K[     [0;31m*[0m] Job atomic-update-ca-trust.service/start running (1min 9s / no limit)
 M[K[[0;32m  OK  [0m] Finished [0;1;39matomic-update-ca-trust.se…[0menerate CA certificate trust store.
-[K[0;21;32maudit: type=1130 audit(1798749914.886:57): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=atomic-update-ca-trust comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
-[0;21;32maudit: type=1334 audit(1798749915.029:58): prog-id=70 op=LOAD[0m
+[K[0;21;32maudit: type=1130 audit(1798772156.297:57): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=atomic-update-ca-trust comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
+[0;21;32maudit: type=1334 audit(1798772156.369:58): prog-id=70 op=LOAD[0m
          Starting [0;1;39msystemd-resolved.service[0m - Network Name Resolution...
          Starting [0;1;39msystemd-tmpfiles-setup.se…[0mate System Files and Directories...
-[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (1 of 2) Job systemd-resolved.servi…tart running (2min 37s / 3min 20s)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (1 of 2) Job systemd-resolved.servi…tart running (2min 37s / 3min 20s)
-M[K[[0;32m  OK  [0m] Started [0;1;39msystemd-resolved.service[0m - Network Name Resolution.
-[K[0;21;32maudit: type=1130 audit(1798749917.820:59): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-resolved comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
+[[0;32m  OK  [0m] Started [0;1;39msystemd-resolved.service[0m - Network Name Resolution.
+[0;21;32maudit: type=1130 audit(1798772157.413:59): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-resolved comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
 [[0;32m  OK  [0m] Reached target [0;1;39mnss-lookup.target[0m - Host and Network Name Lookups.
-[    [0;31m*[0;1;31m*[0m] Job systemd-tmpfiles-setup.service/start running (2min 40s / no limit)
-M[K[     [0;31m*[0m] Job systemd-tmpfiles-setup.service/start running (2min 40s / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] Job systemd-tmpfiles-setup.service/start running (2min 41s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job systemd-tmpfiles-setup.service/start running (2min 41s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job systemd-tmpfiles-setup.service/start running (2min 42s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job systemd-tmpfiles-setup.service/start running (2min 42s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job systemd-tmpfiles-setup.service/start running (2min 42s / no limit)
-M[K[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup.se…[0mreate System Files and Directories.
-[K[0;21;32maudit: type=1130 audit(1798749922.810:60): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-tmpfiles-setup comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup.se…[0mreate System Files and Directories.
+[0;21;32maudit: type=1130 audit(1798772159.072:60): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=systemd-tmpfiles-setup comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'[0m
          Mounting [0;1;39mvar-lib-nfs-rpc_pipefs.mount[0m - RPC Pipe File System...
          Starting [0;1;39mauditd.service[0m - Security Audit Logging Service...
          Starting [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache...
          Starting [0;1;39msystemd-journal-catalog-u…ervice[0m - Rebuild Journal Catalog...
-[0;21;32maudit: type=1305 audit(1798749923.767:61): op=set audit_enabled=1 old=1 auid=4294967295 ses=4294967295 subj=system_u:system_r:auditd_t:s0 res=1[0m
-[0;21;32maudit: type=1300 audit(1798749923.767:61): arch=c00000b7 syscall=206 success=yes exit=60 a0=3 a1=ffffed536f50 a2=3c a3=0 items=0 ppid=1638 pid=1642 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="auditd" exe="/usr/bin/auditd" subj=system_u:system_r:auditd_t:s0 key=(null)[0m
-[0;21;32maudit: type=1327 audit(1798749923.767:61): proctitle="/usr/bin/auditd"[0m
+[0;21;32maudit: type=1305 audit(1798772159.665:61): op=set audit_enabled=1 old=1 auid=4294967295 ses=4294967295 subj=system_u:system_r:auditd_t:s0 res=1[0m
+[0;21;32maudit: type=1300 audit(1798772159.665:61): arch=c00000b7 syscall=206 success=yes exit=60 a0=3 a1=ffffe2726c10 a2=3c a3=0 items=0 ppid=1640 pid=1644 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="auditd" exe="/usr/bin/auditd" subj=system_u:system_r:auditd_t:s0 key=(null)[0m
+[0;21;32maudit: type=1327 audit(1798772159.665:61): proctitle="/usr/bin/auditd"[0m
 [[0;32m  OK  [0m] Started [0;1;39mauditd.service[0m - Security Audit Logging Service.
          Starting [0;1;39maudit-rules.service[0m - Load Audit Rules...
-         Starting [0;1;39msystemd-update-utmp.servi…[0mord System Boot/Shutdown in UTMP...
 [0;21;39mRPC: Registered named UNIX socket transport module.[0m
 [0;21;39mRPC: Registered udp transport module.[0m
+         Starting [0;1;39msystemd-update-utmp.servi…[0mord System Boot/Shutdown in UTMP...
 [0;21;39mRPC: Registered tcp transport module.[0m
 [0;21;39mRPC: Registered tcp-with-tls transport module.[0m
 [0;21;39mRPC: Registered tcp NFSv4.1 backchannel transport module.[0m
@@ -1190,41 +1032,19 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x5,0x0)
 [[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-catalog-u….service[0m - Rebuild Journal Catalog.
 [[0;32m  OK  [0m] Finished [0;1;39msystemd-update-utmp.servi…[0mecord System Boot/Shutdown in UTMP.
 [[0;32m  OK  [0m] Finished [0;1;39maudit-rules.service[0m - Load Audit Rules.
-[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (2min 48s / no limit)
-M[K[[0m[0;31m*     [0m] Job ldconfig.service/start running (2min 49s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (2min 49s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (2min 50s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (2min 50s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (2min 51s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (2min 51s / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (2min 52s / no limit)
-M[K[     [0;31m*[0m] Job ldconfig.service/start running (2min 52s / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (2min 53s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (2min 53s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (2min 54s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (2min 54s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (2min 55s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (2min 55s / no limit)
-M[K[[0m[0;31m*     [0m] Job ldconfig.service/start running (2min 56s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (2min 56s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (2min 57s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (2min 57s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (2min 58s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (2min 58s / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (2min 59s / no limit)
-M[K[     [0;31m*[0m] Job ldconfig.service/start running (2min 59s / no limit)
-M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (3min / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (3min / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (3min 1s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (3min 1s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (3min 2s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (3min 2s / no limit)
-M[K[[0m[0;31m*     [0m] Job ldconfig.service/start running (3min 3s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (3min 3s / no limit)
-M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (3min 4s / no limit)
-M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (3min 4s / no limit)
-M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (3min 5s / no limit)
-M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (3min 5s / no limit)
+[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (1min 16s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (1min 16s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (1min 17s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (1min 17s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (1min 18s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (1min 18s / no limit)
+M[K[[0m[0;31m*     [0m] Job ldconfig.service/start running (1min 19s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job ldconfig.service/start running (1min 19s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job ldconfig.service/start running (1min 20s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job ldconfig.service/start running (1min 20s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job ldconfig.service/start running (1min 21s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job ldconfig.service/start running (1min 21s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] Job ldconfig.service/start running (1min 22s / no limit)
 M[K[[0;32m  OK  [0m] Finished [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache.
 [K         Starting [0;1;39msystemd-update-done.service[0m - Update is Completed...
 [[0;32m  OK  [0m] Finished [0;1;39msystemd-update-done.service[0m - Update is Completed.
@@ -1274,174 +1094,51 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x5,0x0)
          Starting [0;1;39mswitcheroo-control.servic…[0mSwitcheroo Control Proxy service...
          Starting [0;1;39mudisks2.service[0m - Disk Manager...
          Starting [0;1;39mupower.service[0m - Daemon for power management...
+         Starting [0;1;39mxora-steady.service[0m - Notice when XORA stopped suddenly...
 [[0;32m  OK  [0m] Finished [0;1;39mdracut-shutdown.service[0m - Restore /run/initramfs on shutdown.
 [[0;32m  OK  [0m] Finished [0;1;39mfedora-kinoite-plasmalogi…[0mc/shadow & /etc/gshadow on Kinoite.
 [[0;32m  OK  [0m] Finished [0;1;39mlvm-devices-import.service[0m - Create lvm system.devices.
+[[0;32m  OK  [0m] Started [0;1;39mrtkit-daemon.service[0m - RealtimeKit Scheduling Policy Service.
 [[0;32m  OK  [0m] Finished [0;1;39mauthselect-apply-changes.service[0m - Apply authselect changes.
 [[0;32m  OK  [0m] Started [0;1;39mchronyd.service[0m - NTP client/server.
-[[0;32m  OK  [0m] Finished [0;1;39mssh-host-keys-migration.s…[0mpdate OpenSSH host key permissions.
 [[0;32m  OK  [0m] Finished [0;1;39msshd-keygen@ecdsa.service[0m…penSSH ecdsa Server Key Generation.
-[[0;32m  OK  [0m] Started [0;1;39mrtkit-daemon.service[0m - RealtimeKit Scheduling Policy Service.
+[[0;32m  OK  [0m] Finished [0;1;39msshd-keygen@ed25519.servi…[0mnSSH ed25519 Server Key Generation.
+[0;21;39mEXT4-fs (vda2): re-mounted 394dd614-56a9-430e-b60b-b18d252b533a r/w.[0m
+[[0;32m  OK  [0m] Finished [0;1;39mssh-host-keys-migration.s…[0mpdate OpenSSH host key permissions.
+[[0;32m  OK  [0m] Started [0;1;39mswitcheroo-control.service[0m - Switcheroo Control Proxy service.
 [[0;32m  OK  [0m] Reached target [0;1;39mnss-user-lookup.target[0m - User and Group Name Lookups.
          Starting [0;1;39maccounts-daemon.service[0m - Accounts Service...
-         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
-[[0;32m  OK  [0m] Finished [0;1;39msshd-keygen@ed25519.servi…[0mnSSH ed25519 Server Key Generation.
-[0;21;39mEXT4-fs (vda2): re-mounted b09d4984-9d2b-4953-8d9d-426d7d464e6e r/w.[0m
-[[0;32m  OK  [0m] Started [0;1;39mswitcheroo-control.service[0m - Switcheroo Control Proxy service.
-[[0;32m  OK  [0m] Finished [0;1;39mrpm-ostree-fix-shadow-mod…[0mUpdate permissions for /etc/shadow.
          Starting [0;1;39mpolkit.service[0m - Authorization Manager...
          Starting [0;1;39msystemd-hostnamed.service[0m - Hostname Service...
+         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
+[[0;32m  OK  [0m] Finished [0;1;39mrpm-ostree-fix-shadow-mod…[0mUpdate permissions for /etc/shadow.
+[[0;32m  OK  [0m] Finished [0;1;39mxora-steady.service[0m - Notice when XORA stopped suddenly.
 [[0;32m  OK  [0m] Finished [0;1;39mflatpak-add-fedora-repos.…[0m - Add Fedora flatpak repositories.
 [[0;32m  OK  [0m] Finished [0;1;39msshd-keygen@rsa.service[0m - OpenSSH rsa Server Key Generation.
-[[0;32m  OK  [0m] Started [0;1;39msystemd-logind.service[0m - User Login Management.
 [[0;32m  OK  [0m] Reached target [0;1;39msshd-keygen.target[0m.
-[    [0;31m*[0;1;31m*[0m] (7 of 7) Job upower.service/start running (3min 22s / 3min 53s)
-M[K[[0;32m  OK  [0m] Finished [0;1;39mbootloader-update.service[0m - Update bootloader on boot.
-[K[[0;32m  OK  [0m] Started [0;1;39msystemd-hostnamed.service[0m - Hostname Service.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-hostnamed.service[0m - Hostname Service.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-logind.service[0m - User Login Management.
+[[0;32m  OK  [0m] Finished [0;1;39mbootloader-update.service[0m - Update bootloader on boot.
 [[0;32m  OK  [0m] Started [0;1;39mpolkit.service[0m - Authorization Manager.
 [[0;32m  OK  [0m] Started [0;1;39maccounts-daemon.service[0m - Accounts Service.
-[[0;32m  OK  [0m] Listening on [0;1;39msystemd-rfkill.socket[0m…ll Switch Status /dev/rfkill Watch.
          Starting [0;1;39mNetworkManager-dispatcher…[0manager Script Dispatcher Service...
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-rfkill.socket[0m…ll Switch Status /dev/rfkill Watch.
 [[0;32m  OK  [0m] Started [0;1;39mNetworkManager.service[0m - Network Manager.
 [[0;32m  OK  [0m] Reached target [0;1;39mnetwork.target[0m - Network.
          Starting [0;1;39mNetworkManager-wait-onlin…ce[0m - Network Manager Wait Online...
          Starting [0;1;39msshd.service[0m - OpenSSH server daemon...
          Starting [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions...
 [[0;32m  OK  [0m] Started [0;1;39mudisks2.service[0m - Disk Manager.
-[[0;32m  OK  [0m] Started [0;1;39mupower.service[0m - Daemon for power management.
 [[0;32m  OK  [0m] Started [0;1;39mNetworkManager-dispatcher.…[0m Manager Script Dispatcher Service.
-[[0;32m  OK  [0m] Started [0;1;39msshd.service[0m - OpenSSH server daemon.
 [[0;32m  OK  [0m] Finished [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions.
          Starting [0;1;39mplymouth-quit-wait.servic…[0md until boot process finishes up...
          Starting [0;1;39mplymouth-quit.service[0m - Terminate Plymouth Boot Screen...
-[!p]104\[0m[?7h[1G[0J[6n[32766;32766H[6n[!p]104\[0m[?7h[1G[0J[6n[32766;32766H[6n]3008;start=50db5c71897f4822a604f5d7b6b4d39f;user=root;hostname=xora;machineid=c2de3ddc7c804b20b0d20cb1af323f51;bootid=3c838d591dcd45b280ea9b9a193c08a2;pid=1879;pidfdid=4557;comm=(agetty);servicename=serial-getty@ttyAMA0.service;invocationid=21be40679a614d3eaa4cf909bcab868e;type=service\P+q6E616D65\
+[[0;32m  OK  [0m] Started [0;1;39msshd.service[0m - OpenSSH server daemon.
+[[0;32m  OK  [0m] Started [0;1;39mupower.service[0m - Daemon for power management.
+[!p]104\[0m[?7h[1G[0J[6n[32766;32766H[6n[!p]104\[0m[?7h[1G[0J[6n[32766;32766H[6n]3008;start=7a33df2d94c945d9aa29f4d2a52e9889;user=root;hostname=xora;machineid=a29310043e194c6182b0442f34e0256f;bootid=a25d2e9fda0a442387f864688a2d335e;pid=1876;pidfdid=8678;comm=(agetty);servicename=serial-getty@ttyAMA0.service;invocationid=e9843f73c7fb478aa50bb0b4532836c4;type=service\P+q6E616D65\
 XORA OS (preview)
 Kernel 7.3.10-200.fc44.aarch64 on aarch64 (ttyAMA0)
 
 Try contacting this VM's SSH server via 'ssh vsock%4294967295' from host.
 
-xora login: [ 7235.067722] rcu: INFO: rcu_preempt detected stalls on CPUs/tasks:
-[ 7235.072786] rcu: 	Tasks blocked on level-0 rcu_node (CPUs 0-3): P9892/1:b..l
-[ 7235.073861] rcu: 	(detected by 2, t=60007 jiffies, g=583409, q=7748 ncpus=4)
-[ 7235.074310] task:nearby          state:R  running task     stack:0     pid:9892  tgid:9892  ppid:8256   task_flags:0x400000 flags:0x00000000
-[ 7235.075121] Call trace:
-[ 7235.075489]  __switch_to+0x10c/0x1e8 (T)
-[ 7235.076438]  __schedule+0x2ac/0x748
-[ 7235.076608]  preempt_schedule_notrace+0x54/0xe0
-[ 7235.076796]  dynamic_preempt_schedule_notrace+0x18/0x30
-[ 7235.076963]  __mem_cgroup_charge+0xac/0x130
-[ 7235.077142]  alloc_anon_folio+0x344/0x4e0
-[ 7235.077546]  do_anonymous_page+0xd8/0x5c0
-[ 7235.077699]  handle_pte_fault+0x244/0x280
-[ 7235.077836]  __handle_mm_fault+0x1e8/0x560
-[ 7235.078129]  handle_mm_fault+0xc4/0x330
-[ 7235.078433]  do_page_fault+0x2a0/0x860
-[ 7235.078602]  do_translation_fault+0x4c/0xa0
-[ 7235.078741]  do_mem_abort+0x48/0x98
-[ 7235.078870]  el0_da+0x48/0x1a0
-[ 7235.078990]  el0t_64_sync_handler+0xd0/0xe8
-[ 7235.079250]  el0t_64_sync+0x1b0/0x1b8
-[10710.090984] rcu: INFO: rcu_preempt detected stalls on CPUs/tasks:
-[10710.094844] rcu: 	Tasks blocked on level-0 rcu_node (CPUs 0-3): P8278/1:b..l
-[10710.095837] rcu: 	(detected by 3, t=60005 jiffies, g=692773, q=71651 ncpus=4)
-[10710.096364] task:xora-hu:disk$0  state:R  running task     stack:0     pid:8278  tgid:8256  ppid:2417   task_flags:0x40044c flags:0x00000018
-[10710.097547] Call trace:
-[10710.097793]  __switch_to+0x10c/0x1e8 (T)
-[10710.098443]  __schedule+0x2ac/0x748
-[10710.098632]  preempt_schedule_common+0x28/0x50
-[10710.098794]  preempt_schedule+0x30/0x50
-[10710.098935]  dynamic_preempt_schedule+0x18/0x30
-[10710.099108]  _raw_spin_unlock+0x38/0x50
-[10710.099262]  zap_pte_range+0x240/0x810
-[10710.099404]  __zap_vma_range+0x198/0x478
-[10710.099544]  unmap_vmas+0x88/0x1a0
-[10710.099677]  exit_mmap+0xe8/0x460
-[10710.099827]  __mmput+0x38/0x148
-[10710.099962]  mmput+0x74/0x90
-[10710.100134]  exit_mm+0xe0/0x178
-[10710.100465]  do_exit+0x190/0x408
-[10710.100773]  do_group_exit+0x38/0xb8
-[10710.100933]  get_signal+0x9c8/0xa10
-[10710.101082]  arch_do_signal_or_restart+0x9c/0x738
-[10710.101258]  exit_to_user_mode_loop+0x13c/0x238
-[10710.101689]  el0_svc+0x15c/0x198
-[10710.101844]  el0t_64_sync_handler+0xa0/0xe8
-[10710.101994]  el0t_64_sync+0x1b0/0x1b8
-[10973.176722] rcu: INFO: rcu_preempt detected stalls on CPUs/tasks:
-[10973.180376] rcu: 	Tasks blocked on level-0 rcu_node (CPUs 0-3): P8278/1:b..l
-[10973.181830] rcu: 	(detected by 1, t=60009 jiffies, g=693037, q=3707 ncpus=4)
-[10973.182406] task:xora-hu:disk$0  state:R  running task     stack:0     pid:8278  tgid:8256  ppid:2417   task_flags:0x40044c flags:0x00000018
-[10973.183376] Call trace:
-[10973.183737]  __switch_to+0x10c/0x1e8 (T)
-[10973.184406]  __schedule+0x2ac/0x748
-[10973.184905]  preempt_schedule_common+0x28/0x50
-[10973.185116]  preempt_schedule+0x30/0x50
-[10973.185261]  dynamic_preempt_schedule+0x18/0x30
-[10973.185416]  _raw_spin_unlock+0x38/0x50
-[10973.185745]  zap_pte_range+0x240/0x810
-[10973.186078]  __zap_vma_range+0x198/0x478
-[10973.186237]  unmap_vmas+0x88/0x1a0
-[10973.186366]  exit_mmap+0xe8/0x460
-[10973.186808]  __mmput+0x38/0x148
-[10973.186964]  mmput+0x74/0x90
-[10973.187108]  exit_mm+0xe0/0x178
-[10973.187238]  do_exit+0x190/0x408
-[10973.187363]  do_group_exit+0x38/0xb8
-[10973.187510]  get_signal+0x9c8/0xa10
-[10973.187643]  arch_do_signal_or_restart+0x9c/0x738
-[10973.187807]  exit_to_user_mode_loop+0x13c/0x238
-[10973.187980]  el0_svc+0x15c/0x198
-[10973.188111]  el0t_64_sync_handler+0xa0/0xe8
-[10973.188242]  el0t_64_sync+0x1b0/0x1b8
-[11251.613288] rcu: INFO: rcu_preempt detected stalls on CPUs/tasks:
-[11251.616846] rcu: 	Tasks blocked on level-0 rcu_node (CPUs 0-3): P8278/1:b..l
-[11251.618318] rcu: 	(detected by 3, t=60007 jiffies, g=693081, q=2123 ncpus=4)
-[11251.618893] task:xora-hu:disk$0  state:R  running task     stack:0     pid:8278  tgid:8256  ppid:2417   task_flags:0x40044c flags:0x00000018
-[11251.619584] Call trace:
-[11251.620037]  __switch_to+0x10c/0x1e8 (T)
-[11251.620817]  __schedule+0x2ac/0x748
-[11251.621114]  preempt_schedule_common+0x28/0x50
-[11251.621289]  preempt_schedule+0x30/0x50
-[11251.621427]  dynamic_preempt_schedule+0x18/0x30
-[11251.621577]  _raw_spin_unlock+0x38/0x50
-[11251.621931]  zap_pte_range+0x240/0x810
-[11251.622235]  __zap_vma_range+0x198/0x478
-[11251.622394]  unmap_vmas+0x88/0x1a0
-[11251.622526]  exit_mmap+0xe8/0x460
-[11251.622854]  __mmput+0x38/0x148
-[11251.623177]  mmput+0x74/0x90
-[11251.623345]  exit_mm+0xe0/0x178
-[11251.623480]  do_exit+0x190/0x408
-[11251.623604]  do_group_exit+0x38/0xb8
-[11251.624071]  get_signal+0x9c8/0xa10
-[11251.624255]  arch_do_signal_or_restart+0x9c/0x738
-[11251.624433]  exit_to_user_mode_loop+0x13c/0x238
-[11251.624591]  el0_svc+0x15c/0x198
-[11251.624728]  el0t_64_sync_handler+0xa0/0xe8
-[11251.624877]  el0t_64_sync+0x1b0/0x1b8
-[11405.993363] rcu: INFO: rcu_preempt detected stalls on CPUs/tasks:
-[11405.996989] rcu: 	Tasks blocked on level-0 rcu_node (CPUs 0-3): P8278/1:b..l
-[11405.998586] rcu: 	(detected by 0, t=60007 jiffies, g=693101, q=11339 ncpus=4)
-[11405.999128] task:xora-hu:disk$0  state:R  running task     stack:0     pid:8278  tgid:8256  ppid:2417   task_flags:0x40044c flags:0x00000018
-[11405.999982] Call trace:
-[11406.000261]  __switch_to+0x10c/0x1e8 (T)
-[11406.000841]  __schedule+0x2ac/0x748
-[11406.000992]  preempt_schedule_common+0x28/0x50
-[11406.001185]  preempt_schedule+0x30/0x50
-[11406.001338]  dynamic_preempt_schedule+0x18/0x30
-[11406.001490]  _raw_spin_unlock+0x38/0x50
-[11406.001634]  zap_pte_range+0x240/0x810
-[11406.001774]  __zap_vma_range+0x198/0x478
-[11406.001913]  unmap_vmas+0x88/0x1a0
-[11406.002099]  exit_mmap+0xe8/0x460
-[11406.002367]  __mmput+0x38/0x148
-[11406.002621]  mmput+0x74/0x90
-[11406.003134]  exit_mm+0xe0/0x178
-[11406.003380]  do_exit+0x190/0x408
-[11406.003529]  do_group_exit+0x38/0xb8
-[11406.003668]  get_signal+0x9c8/0xa10
-[11406.003803]  arch_do_signal_or_restart+0x9c/0x738
-[11406.004065]  exit_to_user_mode_loop+0x13c/0x238
-[11406.004467]  el0_svc+0x15c/0x198
-[11406.004637]  el0t_64_sync_handler+0xa0/0xe8
-[11406.005175]  el0t_64_sync+0x1b0/0x1b8
+xora login: 
