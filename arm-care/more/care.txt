@@ -1,0 +1,31 @@
+== Notification Center ==
+PASS  the clock is XORA's
+== Nearby ==
+PASS  sees someone nearby
+PASS  Quick Share is on too
+FAIL  a Word file arrives as a PDF (wanted: PDF document; got: /tmp/ben/in/*: cannot open `/tmp/ben/in/*' (No such file or directory))
+FAIL  accepting puts it in Downloads (wanted: from ben; got: cat: /var/home/xora/Downloads/photo.txt: No such file or directory)
+PASS  nothing runs once Nearby is closed
+== Settings and Get Apps ==
+PASS  the list is there
+PASS  gets an app
+FAIL  it's installed (wanted: fr.handbrake.ghb; got: org.onlyoffice.desktopeditors)
+FAIL  removes it (wanted: was removed; got: {"ok": false, "message": "That couldn't be removed."})
+== Migration ==
+PASS  looks at a Mac folder
+PASS  saves the report in Documents
+PASS  says what a file is without opening it
+== Windows Apps ==
+PASS  nothing of it is here until added
+PASS  an .exe opens with it
+SKIP  double-clicking an .exe in Files offers Windows Apps (needs real clicks or a real screen)
+PASS  the button adds it
+SKIP  what was double-clicked then opens (needs real clicks or a real screen)
+FAIL  the installed app runs (wanted: notepad++; got: )
+PASS  nothing runs when no Windows app is open
+PASS  removes cleanly
+PASS  leaves nothing behind
+PASS  Speed Test scores this computer
+PASS  Speed Test times start-up
+SKIP  Speed Test times opening Files (needs real clicks or a real screen)
+PASS  Speed Test leaves nothing running
