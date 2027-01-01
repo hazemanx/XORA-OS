@@ -1,0 +1,11 @@
+== A real update, and going back ==
+INFO  the published image is public (real computers can update)
+PASS  finds the new version
+PASS  installed, waiting for a restart
+PASS  not swapped in under the user
+FAIL  new version is running (wanted: yes; got: )
+FAIL  files are still there (wanted: ruined it; got: )
+FAIL  Keep This Version keeps it (wanted: true; got: )
+FAIL  going back is set (wanted: "goingBack": true; got: )
+FAIL  previous version is running again (wanted: no; got: )
+FAIL  files survived going back (wanted: ruined it; got: )
