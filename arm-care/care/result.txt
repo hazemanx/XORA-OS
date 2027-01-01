@@ -1,0 +1,83 @@
+c974b8cdd3788776dde207bece914f38d11c03f1e95d318825b213985a9d2fa7
+Removed '/etc/systemd/system/multi-user.target.wants/plasma-setup.service'.
+afbdbcceb442651317a30b875748ffbd0d4fb0347254799e1e31125d299d266a
+Created symlink '/etc/systemd/system/plasma-setup.service' → '/dev/null'.
+xora:x:1000:1000::/var/home/xora:/bin/bash
+signed in after 1084 s
+Created symlink '/etc/systemd/system/xora-first-boot-apps.timer' → '/dev/null'.
+● grub-boot-success.service loaded failed failed Mark boot as successful
+● plasma-ksplash.service    loaded failed failed Splash screen shown during boot
+               total        used        free      shared  buff/cache   available
+Mem:            5888        1951        2896          47        1244        3937
+== Nothing installs by itself ==
+PASS  every compiled piece is in the system
+PASS  rpm-ostreed-automatic.timer is off
+PASS  flatpak-system-update.timer is off
+PASS  bootc-fetch-apply-updates.timer is off
+PASS  automatic updates start off
+PASS  the daily look is on
+== Software Update ==
+PASS  finds its own version
+SKIP  cancelled password changes nothing (needs real clicks or a real screen)
+PASS  password turns automatic on
+PASS  turning it off is one click
+== Backups ==
+PASS  sees the drive
+PASS  uses the chosen drive
+PASS  first backup finished
+PASS  second backup
+PASS  keeps every date
+PASS  old backup still lists the deleted photo
+PASS  brings back a deleted photo
+PASS  brings back an old version
+PASS  the old version is right
+PASS  the photo is whole
+PASS  today's file wasn't touched
+PASS  nothing stays running after a backup
+== Phone files straight to the drive ==
+PASS  tools are in
+PASS  no phone, no surprise
+PASS  copies new photos
+PASS  copies only new ones
+PASS  then the next one
+PASS  nothing kept on this computer
+PASS  Android goes there too
+== Free up space on the phone ==
+PASS  says how much
+PASS  moves only old photos
+PASS  new photos and other files stay
+PASS  they're on the drive
+== Archive ==
+PASS  moved off this computer
+PASS  it's on the drive
+INFO  room on this computer: 21905 MB before, 22858 MB after
+PASS  the space really is free
+== Locked backups ==
+PASS  open before
+PASS  recovery key saved to print
+PASS  screen says locked
+PASS  nobody gets in without a password
+PASS  the password opens it
+PASS  the recovery key opens it
+PASS  a wrong password doesn't
+PASS  still backs up by itself, no password asked
+PASS  older backups are still there
+PASS  set a new password
+PASS  the old password stops working
+PASS  a new computer sees the old backups
+PASS  and is asked for the password
+PASS  the recovery key alone lets it in
+PASS  and brings a file back
+PASS  the file is right
+== After locking, a month of thinning out, and a clean-up ==
+PASS  back up and clean up
+PASS  the archive is still there and comes back
+PASS  every file is identical
+PASS  a photo deleted from the phone is still on the drive
+PASS  delete an archive
+INFO  most memory a backup used: 65 MB (ceiling 250)
+PASS  backups stay light on memory
+PASS  no index kept on this computer
+PASS  says the drive is gone
+PASS  asks for the drive
+60 passed, 0 failed, 66 min

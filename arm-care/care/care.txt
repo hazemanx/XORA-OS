@@ -30,22 +30,16 @@ PASS  copies new photos
 PASS  copies only new ones
 PASS  then the next one
 PASS  nothing kept on this computer
-FAIL  Android goes there too (wanted: Test Phone: 3 new; got: Test Phone: stopped after 0)
+PASS  Android goes there too
 == Free up space on the phone ==
-FAIL  says how much (wanted: "count": 2, "size": 5000000; got: {"ok": true, "count": 0, "size": 0})
-FAIL  moves only old photos (wanted: 2 photos and videos are now only on your drive; got: {"ok": false, "message": "No photos found.", "count": 0, "freed": 0})
-FAIL  new photos and other files stay (wanted: IMG_1.jpg IMG_2.jpg notes-old.txt; got: )
-FAIL  they're on the drive (wanted: OLD_1.mp4; got: XORA Backups: your files, on a drive you choose, with a history.
-
-  backup status                 one line of JSON
-  backup drives                 drives that could hold the backup
-  backup found UUID             backups on it that other computers made
-  backup choose UUID            use this drive, backups open to anyone who has it
-  backup lock [UUID]            lock the backups (and use this dr)
+PASS  says how much
+PASS  moves only old photos
+PASS  new photos and other files stay
+PASS  they're on the drive
 == Archive ==
 PASS  moved off this computer
 PASS  it's on the drive
-INFO  room on this computer: 21902 MB before, 22856 MB after
+INFO  room on this computer: 21905 MB before, 22858 MB after
 PASS  the space really is free
 == Locked backups ==
 PASS  open before
@@ -70,7 +64,7 @@ PASS  the archive is still there and comes back
 PASS  every file is identical
 PASS  a photo deleted from the phone is still on the drive
 PASS  delete an archive
-INFO  most memory a backup used: 66 MB (ceiling 250)
+INFO  most memory a backup used: 65 MB (ceiling 250)
 PASS  backups stay light on memory
 PASS  no index kept on this computer
 PASS  says the drive is gone
