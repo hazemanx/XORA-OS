@@ -15,7 +15,7 @@ page migration Migration; shot 1-start
 page check "Check This Computer"; shot 2-usb
 mkdir -p /var/lib/xora; page drive "Drive Lock"; shot 0-drive-open 820x520
 echo '{"ok": true, "locked": true, "firstStart": false, "recovery": false}' > /var/lib/xora/drive.json; page drive "Drive Lock"; shot 0-drive 820x520
-xdotool key Tab; for _ in 1 2 3 4 5; do xdotool key Tab; done; xdotool mousemove 320 375 click 1; sleep 2; shot 0-drive-key 820x520
+xdotool mousemove 320 306 click 1; sleep 2; shot 0-drive-key 820x520; xdotool mousemove 280 257 click 1; sleep 2; xdotool type 12345678; sleep 1; shot 0-drive-check 820x520
 /usr/libexec/xora/migrate look /w/pc; page migration Migration; shot 3-report
 /usr/libexec/xora/migrate need Discord on > /dev/null; /usr/libexec/xora/migrate need "QuickBooks Desktop" on > /dev/null; sleep 5; shot 3a-dont-switch
 /usr/libexec/xora/migrate need "QuickBooks Desktop" off > /dev/null; python3 - <<'PY'
