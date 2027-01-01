@@ -4,7 +4,7 @@
 #   start.sh OUTDIR IMAGE
 set -uo pipefail
 mkdir -p "$1"; OUT="$(realpath "$1")"; BASE="$2"
-. tests/steady/vm.sh
+sed "s/-device virtio-gpu-pci,xres/-device $([[ $(uname -m) == aarch64 ]] \&\& echo virtio-gpu-pci || echo virtio-vga),xres/" tests/steady/vm.sh > /tmp/vm.sh; . /tmp/vm.sh
 SLOW=1; [[ $A == aarch64 ]] && SLOW=8
 H=/usr/libexec/xora/drive-lock
 cat > /tmp/Lock <<F
@@ -47,7 +47,7 @@ echo "== 2. The welcome screens"
 W=tests/iso/wizard.txt; (( SLOW > 1 )) && W=tests/iso/wizard-slow.txt; sleep 20
 tour $W || bad "the welcome screens"
 sleep $((30 * SLOW)); state; vm 'getent passwd 1000; ls /boot/*.key; journalctl -b --no-pager | grep -iE "avc.*(denied)|drive-lock|xorapass" | tail -20'
-state | grep -q '"firstStart": false' && ok "the drive has the password from the welcome screens" || { shot 2-stuck; bad "the drive never got the password"; exit 1; }
+state | grep -q '"firstStart": false' && ok "the drive has the password from the welcome screens" || { shot 2-stuck; vm "ps axfo user:12,pid,etime,cmd | grep -v \"\\[\" | tail -40; journalctl -b --no-pager | grep -iE \"setup|locale|polkit|kauth|dbus|denied\" | grep -v bootupctl | tail -60"; bad "the drive never got the password"; exit 1; }
 vm '! test -e /boot/xora-first-start.key' && ok "the one-time key is gone" || bad "the one-time key is still there"
 echo "== 3. Every start after that"
 B="$(boot_id)"; vm systemctl reboot; asks 3-asks || exit 1; { say wrong-one; sleep $((12 * SLOW)); shot 3-wrong; vm true && bad "a wrong password let it start" || ok "a wrong password doesn't open it"; }
