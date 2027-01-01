@@ -1,0 +1,20 @@
+c974b8cdd3788776dde207bece914f38d11c03f1e95d318825b213985a9d2fa7
+Removed '/etc/systemd/system/multi-user.target.wants/plasma-setup.service'.
+d5e23b29330270dd3832eef264bfd01f621b82e133f960504acab76088bebd1f
+Created symlink '/etc/systemd/system/plasma-setup.service' → '/dev/null'.
+xora:x:1000:1000::/var/home/xora:/bin/bash
+signed in after 1158 s
+fedora	system,oci
+flathub	system
+cat: /var/lib/xora/first-boot-apps.done: No such file or directory
+● xora-first-boot-apps.timer masked inactive dead xora-first-boot-apps.timer
+● grub-boot-success.service loaded failed failed Mark boot as successful
+● plasma-ksplash.service    loaded failed failed Splash screen shown during boot
+               total        used        free      shared  buff/cache   available
+Mem:            5888        1810         485          50        3830        4078
+== Get Apps ==
+PASS  the list is there
+PASS  gets an app
+PASS  it's installed
+PASS  removes it
+4 passed, 0 failed, 77 min
