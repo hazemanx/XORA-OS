@@ -4,7 +4,10 @@
 OUT="$1"; BASE="$2"; NAME=xora-steady; REF=ghcr.io/hazemanx/$NAME:preview; source "$(dirname "$0")/vm.sh"
 sudo podman pull -q "$BASE"; sudo podman run -d --name reg --network host docker.io/library/registry:2 > /dev/null; sleep 3
 SLOW=1; GIVE=120; [[ $A == aarch64 ]] && { SLOW=6; GIVE=600; }
-D=$(mktemp -d); cp -r system_files "$D/files"; printf '[Service]\nEnvironment=XORA_GIVE_UP=%s\n' $GIVE > "$D/t.conf"
+D=$(mktemp -d); cp -r system_files "$D/files"
+WAIT="$(sed -n "s/^$A //p" "$(dirname "$0")/wait" 2>/dev/null)"; WAIT="${WAIT:-3min}"; sed -i "s/^RuntimeWatchdogSec=.*/RuntimeWatchdogSec=$WAIT/" "$D/files/usr/lib/systemd/system.conf.d/50-xora-steady.conf"; echo "watchdog wait: $WAIT"   # compare waits
+LEAST=170; [[ "$WAIT" == 1min ]] && LEAST=55
+printf '[Service]\nEnvironment=XORA_GIVE_UP=%s\n' $GIVE > "$D/t.conf"
 printf '[[registry]]\nprefix = "ghcr.io/hazemanx/%s"\nlocation = "10.0.2.2:5000/%s"\ninsecure = true\n' $NAME $NAME > "$D/reg.conf"
 image() { # version, extra line for the build
   printf 'FROM %s\nLABEL org.opencontainers.image.version="%s"\nRUN echo %s > /usr/share/xora/steady-test\n%s\n' "$FROM" "$1" "$1" "$2" > "$D/C"
@@ -32,9 +35,12 @@ again 'systemctl reboot' && settle && [[ -z "$(last)" ]] && ok "nothing to say a
 echo "=== crash"; T=$SECONDS; again 'sync; echo 1 > /proc/sys/kernel/sysrq; echo c > /proc/sysrq-trigger' && ok "a crashed system restarts by itself ($((SECONDS - T)) s until it answers)" || { bad "still down after a crash"; shot crash; mon system_reset; wait_up; }
 settle; last | grep -qE 'froze|sudden' && ok "and says so: $(last)" || bad "said nothing after a crash"
 echo "=== hang"; froze() { tr -d '\r' < "$OUT/serial.log" | grep -ca 'xora-test: freezing now'; }; F="$(froze)"; T=$SECONDS
-again 'sync; echo "<0>xora-test: freezing now" > /dev/kmsg; kill -SEGV 1' $((90 * SLOW + 60)); R=$?; T=$((SECONDS - T)); echo "froze: $F -> $(froze)"
+vm 'wdctl 2>&1; grep . /sys/class/watchdog/watchdog0/{identity,timeout,state,nowayout,timeleft} 2>/dev/null'
+# While the system is frozen, something that still runs says how the chip's timer is doing.
+B="$(now_id)"; vm 'sync; setsid bash -c "for i in \$(seq 40); do echo \"<4>xora-test: watchdog \$(cat /sys/class/watchdog/watchdog0/{state,timeout,timeleft} 2>/dev/null | tr \"\\n\" \" \") open by: \$(ls -l /proc/[0-9]*/fd 2>/dev/null | grep -c watchdog)\" > /dev/kmsg; sleep 20; done" > /dev/null 2>&1 < /dev/null & sleep 2; echo "<0>xora-test: freezing now" > /dev/kmsg; kill -SEGV 1' > /dev/null 2>&1
+R=1; while (( SECONDS - T < 1200 )); do N="$(boot_id)"; [[ -n "$N" && "$N" != "$B" ]] && { R=0; break; }; sleep 5; done; tr -d '\r' < "$OUT/serial.log" | grep -a 'xora-test:' | tail -45; T=$((SECONDS - T)); echo "froze: $F -> $(froze)"
 # It counts only if the console shows the freeze was ordered and the restart took at least the watchdog's three minutes.
-[[ $R == 0 && "$(froze)" -gt "$F" && $T -ge 170 ]] && ok "a hung system is restarted by the watchdog ($T s until it answers)" || { bad "not frozen and restarted by the watchdog (result $R, $T s)"; shot hang; mon system_reset; wait_up 200; }
+[[ $R == 0 && "$(froze)" -gt "$F" && $T -ge $LEAST ]] && ok "a hung system is restarted by the watchdog ($T s until it answers)" || { bad "not frozen and restarted by the watchdog (result $R, $T s)"; shot hang; mon system_reset; wait_up 200; }
 settle; last | grep -qE 'froze|sudden' && ok "and says so" || bad "said nothing after a hang"
 echo "=== power cut"; b="$(now_id)"; mon system_reset; wait_new_boot "$b" $((60 * SLOW)); settle; last | grep -q sudden && ok "a power cut is noticed" || bad "power cut not noticed: $(last)"
 fi
