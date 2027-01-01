@@ -1,0 +1,21 @@
+systemd-cryptsetup
+lrwxrwxrwx   1 root     root           48 Jan  1  1970 etc/systemd/system/cryptsetup-pre.target.wants/xora-first-start.service -> /usr/lib/systemd/system/xora-first-start.service
+-rwxr-xr-x   1 root     root        94952 Jan  1  1970 usr/bin/systemd-cryptsetup
+-rw-r--r--   1 root     root          380 Jan  1  1970 usr/lib/systemd/system/xora-first-start.service
+lrwxrwxrwx   1 root     root           28 Jan  1  1970 usr/lib/systemd/systemd-cryptsetup -> ../../bin/systemd-cryptsetup
+-rwxr-xr-x   1 root     root          801 Jan  1  1970 usr/libexec/xora-first-start
+-rw------- 1 root root 246350992 Jan  1 18:34 /usr/lib/modules/7.3.6-200.fc44.x86_64/initramfs.img
+Traceback (most recent call last):
+  File "/usr/libexec/xora/drive-lock", line 300, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "/usr/libexec/xora/drive-lock", line 266, in main
+    install(*a[1:4])
+    ~~~~~~~^^^^^^^^^
+  File "/usr/libexec/xora/drive-lock", line 237, in install
+    os.makedirs(VAR, mode=0o700, exist_ok=True)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen os>", line 226, in makedirs
+  File "<frozen os>", line 236, in makedirs
+OSError: [Errno 30] Read-only file system: '/target/ostree/deploy/default/var/lib/xora'
+FAIL  drive-lock install
