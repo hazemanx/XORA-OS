@@ -18,7 +18,7 @@ sudo podman run --rm localhost/xora-locked bash -c 'lsinitrd /usr/lib/modules/*/
 
 # The disk, as the installer leaves it.
 truncate -s 30G disk.raw
-sgdisk -n1:0:+600M -t1:ef00 -n2:0:+2G -t2:8300 -n3:0:0 -t3:8305 disk.raw > /dev/null; L="$(sudo losetup -Pf --show disk.raw)"; sleep 2
+sgdisk -n1:0:+600M -t1:ef00 -n2:0:+2G -t2:8300 -n4:0:+1M -t4:ef02 -n3:0:0 -t3:8305 disk.raw > /dev/null; L="$(sudo losetup -Pf --show disk.raw)"; sleep 2
 head -c 32 /dev/urandom | base64 -w0 | sudo tee /run/xora-drive-key > /dev/null
 sudo cryptsetup -q luksFormat --type luks2 --pbkdf-memory 262144 --key-file /run/xora-drive-key "${L}p3"
 LU="$(sudo cryptsetup luksUUID "${L}p3")"; sudo cryptsetup open --key-file /run/xora-drive-key "${L}p3" "luks-$LU"; P="/dev/mapper/luks-$LU"
