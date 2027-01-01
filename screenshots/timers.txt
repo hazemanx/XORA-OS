@@ -1,23 +1,23 @@
 + ssh -q -i test/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 xora@localhost 'systemctl --user list-timers --all --no-pager; systemctl list-timers --all --no-pager'
-NEXT                         LEFT LAST                              PASSED UNIT                         ACTIVATES
-Fri 2027-01-01 06:25:06 UTC 12min Fri 2027-01-01 06:09:49 UTC 2min 31s ago xora-phone-sync.timer        xora-phone-sync.service
-Fri 2027-01-01 06:27:18 UTC 14min -                                      - xora-update-check.timer      xora-update-check.service
-Sat 2027-01-02 05:47:38 UTC   23h Fri 2027-01-01 05:47:38 UTC    24min ago systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
--                               - -                                      - flatpak-user-update.timer    -
--                               - Fri 2027-01-01 05:44:38 UTC    27min ago grub-boot-success.timer      grub-boot-success.service
--                               - -                                      - xora-backup.timer            xora-backup.service
+NEXT                         LEFT LAST                           PASSED UNIT                         ACTIVATES
+Fri 2027-01-01 07:59:38 UTC  5min Fri 2027-01-01 07:43:17 UTC 10min ago xora-phone-sync.timer        xora-phone-sync.service
+Fri 2027-01-01 08:17:29 UTC 23min -                                   - xora-update-check.timer      xora-update-check.service
+Sat 2027-01-02 07:37:50 UTC   23h Fri 2027-01-01 07:37:50 UTC 16min ago systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
+-                               - -                                   - flatpak-user-update.timer    -
+-                               - Fri 2027-01-01 07:35:00 UTC 19min ago grub-boot-success.timer      grub-boot-success.service
+-                               - -                                   - xora-backup.timer            xora-backup.service
 
 6 timers listed.
 NEXT                             LEFT LAST                           PASSED UNIT                         ACTIVATES
-Fri 2027-01-01 19:58:26 UTC       13h -                                   - rpm-ostree-countme.timer     rpm-ostree-countme.service
-Sat 2027-01-02 00:00:00 UTC       17h -                                   - unbound-anchor.timer         unbound-anchor.service
-Sat 2027-01-02 00:01:30 UTC       17h -                                   - logrotate.timer              logrotate.service
-Sat 2027-01-02 05:53:04 UTC       23h Fri 2027-01-01 05:53:04 UTC 19min ago systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
-Sun 2027-01-03 01:00:00 UTC 1 day 18h -                                   - raid-check.timer             raid-check.service
-Mon 2027-01-04 01:36:24 UTC    2 days -                                   - fstrim.timer                 fstrim.service
+Fri 2027-01-01 20:25:13 UTC       12h -                                   - rpm-ostree-countme.timer     rpm-ostree-countme.service
+Sat 2027-01-02 00:00:00 UTC       16h -                                   - unbound-anchor.timer         unbound-anchor.service
+Sat 2027-01-02 00:13:34 UTC       16h -                                   - logrotate.timer              logrotate.service
+Sat 2027-01-02 07:43:17 UTC       23h Fri 2027-01-01 07:43:17 UTC 10min ago systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
+Sun 2027-01-03 01:00:00 UTC 1 day 17h -                                   - raid-check.timer             raid-check.service
+Mon 2027-01-04 00:52:09 UTC    2 days -                                   - fstrim.timer                 fstrim.service
 -                                   - -                                   - dnf-makecache.timer          dnf-makecache.service
 -                                   - -                                   - flatpak-system-update.timer  -
 -                                   - -                                   - rpm-ostreed-automatic.timer  -
--                                   - Fri 2027-01-01 05:40:38 UTC 31min ago xora-first-boot-apps.timer   xora-first-boot-apps.service
+-                                   - Fri 2027-01-01 07:30:59 UTC 23min ago xora-first-boot-apps.timer   xora-first-boot-apps.service
 
 10 timers listed.
