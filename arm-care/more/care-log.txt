@@ -1,2 +1,24 @@
+{"ok": true}
+{"ok": true}
+asked: nobody
+{"ok": true, "name": "xora", "always": true, "people": [{"id": "ls:89DB040ECE51F26CCD168E2793CF3D757987D6D4E91CE778ECEB7DB515B1000E", "name": "Ben's phone", "kind": "computer", "ip": "10.0.2.15", "ways": {"ls": "ls:89DB040ECE51F26CCD168E2793CF3D757987D6D4E91CE778ECEB7DB515B1000E"}, "keys": ["ls:89DB040ECE51F26CCD168E2793CF3D757987D6D4E91CE778ECEB7DB515B1000E"]}], "jobs": [{"id": "ef2b0ff4bf01", "way": "out", "who": "Ben's phone", "person": "ls:89DB040ECE51F26CCD168E2793CF3D757987D6D4E91CE778ECEB7DB515B1000E", "state": "failed", "done": 0, "total": 0, "files": ["letter.docx"], "message": "The file couldn't be converted to PDF. If it needs a password, open it first and save a copy without one."}], "online": true, "quickshare": true}
+{"ok": true, "name": "Ben's phone", "always": true, "people": [{"id": "ls:CA1CC91AD226CC6B94A0A2E4FBE3539A785D7E7990907E493DF84802EEB776B2", "name": "xora", "kind": "computer", "ip": "10.0.2.15", "ways": {"ls": "ls:CA1CC91AD226CC6B94A0A2E4FBE3539A785D7E7990907E493DF84802EEB776B2"}, "keys": ["ls:CA1CC91AD226CC6B94A0A2E4FBE3539A785D7E7990907E493DF84802EEB776B2"]}], "jobs": [], "online": true, "quickshare": false}
+back to: ls:CA1CC91AD226CC6B94A0A2E4FBE3539A785D7E7990907E493DF84802EEB776B2
+{"ok": false, "message": "Nearby isn't running."}
+{"ok": true, "name": "Ben's phone", "always": true, "people": [], "jobs": [{"id": "d756ad2984ef", "way": "out", "who": "xora", "person": "ls:CA1CC91AD226CC6B94A0A2E4FBE3539A785D7E7990907E493DF84802EEB776B2", "state": "failed", "done": 0, "total": 9, "files": ["photo.txt"], "message": "xora said no."}], "online": true, "quickshare": false}
+{"ok": false, "message": "Nearby isn't running."}
+{"ok": true, "message": "Windows Apps is ready. Double-click any .exe or .msi to open it."}
 {"ok": false, "kind": "installer", "code": 5, "message": "Nothing was installed."}
+{"ok": true, "supported": true, "installed": true, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 2606657536, "cost": "400 MB to download and 2.5 GB", "apps": []}
+Jan 01 10:55:16 xora systemd[1276]: Started run-p1450-i394.service - [systemd-run] /usr/libexec/xora/windows-apps status.
+Jan 01 10:58:46 xora systemd[1706]: Started run-p1802-i12711.service - [systemd-run] /usr/libexec/xora/windows-apps install.
+Jan 01 10:58:58 xora systemd[1706]: Stopping run-p1802-i12711.service - [systemd-run] /usr/libexec/xora/windows-apps install...
+Jan 01 10:58:59 xora systemd[1706]: Stopped run-p1802-i12711.service - [systemd-run] /usr/libexec/xora/windows-apps install.
+Jan 01 11:00:01 xora systemd[1863]: Started run-p1885-i8706.service - [systemd-run] /usr/libexec/xora/windows-apps status.
+Jan 01 11:00:21 xora systemd[1863]: Started run-p1926-i548.service - [systemd-run] /usr/libexec/xora/windows-apps status.
+Jan 01 11:03:32 xora systemd[2100]: Started run-p2122-i8786.service - [systemd-run] /usr/libexec/xora/windows-apps install.
+Jan 01 11:27:42 xora systemd[2100]: Started run-p2335-i8834.service - [systemd-run] /usr/libexec/xora/windows-apps open /var/home/xora/Downloads/npp.8.9.9.Installer.x64.exe /S.
+Jan 01 11:29:02 xora systemd[2100]: Started run-p2416-i8851.service - [systemd-run] /usr/libexec/xora/windows-apps run notepad 0 /var/home/xora/Documents/notes.txt.
+Jan 01 11:29:09 xora windows-apps[2445]: {"ok": false}
+Jan 01 12:12:02 xora systemd[6720]: Started run-p6741-i5714.service - [systemd-run] /usr/libexec/xora/windows-apps status.
 {"ok": true}

@@ -5,21 +5,23 @@ PASS  sees someone nearby
 PASS  Quick Share is on too
 FAIL  a Word file arrives as a PDF (wanted: PDF document; got: /tmp/ben/in/*: cannot open `/tmp/ben/in/*' (No such file or directory))
 FAIL  accepting puts it in Downloads (wanted: from ben; got: cat: /var/home/xora/Downloads/photo.txt: No such file or directory)
-PASS  nothing runs once Nearby is closed
+FAIL  nothing runs once Nearby is closed (wanted: none; got: 7518
+7524
+7579)
 == Settings and Get Apps ==
 PASS  the list is there
-PASS  gets an app
-FAIL  it's installed (wanted: fr.handbrake.ghb; got: org.onlyoffice.desktopeditors)
+FAIL  gets an app (wanted: "ok": true; got: Failed to connect to user scope bus via local transport: $DBUS_SESSION_BUS_ADDRESS and $XDG_RUNTIME_DIR not defined (consider using --machine=<user>@.host --user to connect to bus of other user))
+FAIL  it's installed (wanted: org.gimp.GIMP; got: )
 FAIL  removes it (wanted: was removed; got: {"ok": false, "message": "That couldn't be removed."})
 == Migration ==
 PASS  looks at a Mac folder
-PASS  saves the report in Documents
+FAIL  saves the report in Documents (wanted: Saved as XORA report.html; got: {"ok": false, "message": "There's no report yet."})
 PASS  says what a file is without opening it
 == Windows Apps ==
 PASS  nothing of it is here until added
 PASS  an .exe opens with it
 SKIP  double-clicking an .exe in Files offers Windows Apps (needs real clicks or a real screen)
-PASS  the button adds it
+FAIL  the button adds it (wanted: "busy": true; got: {"ok": true, "supported": true, "installed": false, "busy": false, "step": "", "part": 0, "error": "", "engineSize": 0, "cost": "400 MB to download and 2.5 GB", "apps": []})
 SKIP  what was double-clicked then opens (needs real clicks or a real screen)
 FAIL  the installed app runs (wanted: notepad++; got: )
 PASS  nothing runs when no Windows app is open
