@@ -34,6 +34,10 @@ useradd -m other; echo 'other:x' > /dev/null
 auth() { printf '%s\0' "$2" | PAM_USER="$1" PAM_TYPE=auth $H signed-in; }
 auth ana 'from settings 3'; yes_ "catches up at the next sign-in" opens 'from settings 3'; no_ "and drops the old one" opens 'typed in terminal 9'
 auth ana 'from settings 3'; [[ "$(slots)" == 2 ]] && ok "signing in again changes nothing" || bad "$(slots) keys"
+# The whole way, through each sign-in's own rules.
+ls -l /etc/pam.d/postlogin; for svc in plasmalogin login; do
+usermod -p "$(openssl passwd -6 "by way of $svc")" ana; python3 /w/tests/drive/signin.py $svc ana "by way of $svc"; yes_ "signing in with $svc reaches the drive" opens "by way of $svc"; done
+usermod -p "$(openssl passwd -6 'from settings 3')" ana; auth ana 'from settings 3'
 K="$($H newkey | python3 -c 'import json,sys;print(json.load(sys.stdin)["key"])')"; echo "key looks like $(sed 's/[0-9A-Z]/#/g' <<< "$K")"
 printf '%s\n%s\n' "$K" WRONGEND | { $H recovery || true; } | grep -q "doesn't match" && ok "the end has to match" || bad "recovery check"; no_ "nothing was added yet" opens "$K"
 E8="$(tail -c 10 <<< "$K")"; printf '%s\n%s\n' "$K" "${E8,,}" | $H recovery; yes_ "the recovery key opens it" opens "$K"
