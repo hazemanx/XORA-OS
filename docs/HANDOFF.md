@@ -514,3 +514,5 @@ On for everyone, new installs only. T decided this, and the Dell Latitude 7455 a
 - Not done: ARM run; a real install from a USB stick (`installer/lock-drive.py` and the %post in `installer/xora.ks` are written, never run); update and go back on a locked computer; the prompt's words, logo and keyboard layout; the recovery key page's second and third steps haven't been looked at.
 - After a change in Settings, the old password still opens the drive until the next sign-in, and unlocking the screen doesn't count as one.
 - Never push this to `arm`, `screenshots` or `main` until all of that passes.
+- `iso-lock.yml` builds the USB stick from `drive-lock` and installs it locked. `iso-try.yml` ignores its `promote` input and always publishes `:preview` when it passes, so never call it from a test branch.
+- Recovery key page: every step looked at, January 1. The start-up prompt's words and logo need our own start-up screen theme, which waits for T's go on the Fedora logo.

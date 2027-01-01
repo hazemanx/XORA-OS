@@ -34,7 +34,7 @@ Column {
         visible: page.s.ok === true && page.step === 0
         Title { width: parent.width; text: page.s.locked ? "This computer is locked" : "This computer's drive isn't locked" }
         Body { width: parent.width
-            text: page.s.locked ? "If it's lost or stolen, nobody can read your files without your password. You type the password when the computer starts, and it's always the same one you sign in with."
+            text: page.s.locked ? "If it's lost or stolen, nobody can read your files without your password. You type the password when the computer starts, and it's the same one you sign in with. If you change it in Settings, sign out and back in so the start-up password changes too."
                                 : "XORA locks the drive when it's installed. This one was set up before that, or the disk was divided up by hand. To lock it, back up your files and install XORA again." }
     }
     Panel {
@@ -54,7 +54,7 @@ Column {
             width: parent.width; height: 56; radius: 12; color: Qt.rgba(0, 0, 0, 0.35)
             TextEdit { anchors.centerIn: parent; readOnly: true; selectByMouse: true; text: page.key; color: "white"; font.family: "monospace"; font.pixelSize: 20; Accessible.name: "Recovery key" }
         }
-        Body { width: parent.width; text: "Use paper, and include the dashes. Keep it somewhere safe, away from this computer. Don't save it on this computer: if it won't open, you can't get to it." }
+        Body { width: parent.width; text: "Use paper. At start-up you type it exactly like this, with the capitals and the dashes. Keep it somewhere safe, and don't save it on this computer: if it won't open, you can't get to it." }
         Row {
             spacing: 10
             XButton { primary: true; enabled: page.key !== ""; text: "I Wrote It Down"; onClicked: { page.step = 2; typed.focusHere() } }
