@@ -1,34 +1,23 @@
 Installing image: docker://localhost/xora-locked:latest
-Digest: sha256:eaf530192de17324dce585c1837247790fc6b7ece00d4ac79f81c0b09171ff64
+Digest: sha256:8acdc3fc3cf8b93abcc0d4ce5845684e3ad7ad8189b91b4eca90bd160e9fb3c7
 Initializing ostree layout
 layers already present: 0; layers needed: 131 (8.3 GB)
-Deploying container image...done (46 seconds)
+Deploying container image...done (45 seconds)
 Injected: etc/tmpfiles.d/bootc-root-ssh.conf
 Bootloader: grub
 Installing bootloader via bootupd
-Installing for i386-pc platform.
-/usr/sbin/grub2-install: warning: ../grub-core/partmap/gpt.c:gpt_partition_map_embed:194:this GPT partition label contains no BIOS Boot Partition; embedding won't be possible.
-/usr/sbin/grub2-install: warning: Embedding is not possible.  GRUB can only be installed in this setup by using blocklists.  However, blocklists are UNRELIABLE and their use is discouraged..
-/usr/sbin/grub2-install: error: will not proceed with blocklists.
-error: boot data installation failed: installing component BIOS to device /dev/loop0: installing GRUB on /dev/loop0: Failed to run "/usr/sbin/grub2-install" "--target" "i386-pc" "--boot-directory" "/boot" "--modules" "mdraid1x part_gpt" "/dev/loop0"
-error: Installing to filesystem: Installing bootloader: Failed to run command: Command {
-    program: "bootupctl",
-    args: [
-        "bootupctl",
-        "backend",
-        "install",
-        "--write-uuid",
-        "--filesystem",
-        "/sysroot",
-        "/",
-    ],
-    env: CommandEnv {
-        clear: true,
-        vars: {
-            "PATH": Some(
-                "/bin:/usr/bin:/sbin:/usr/sbin:/usr/local/bin:/usr/local/sbin",
-            ),
-        },
-    },
-    create_pidfd: false,
-}
+Added 01_users.cfg
+Added 10_blscfg.cfg
+Added 14_menu_show_once.cfg
+Added 30_uefi-firmware.cfg
+Added 41_custom.cfg
+Installed: grub.cfg
+Installed: bootuuid.cfg
+Installed: "EFI/fedora/grub.cfg"
+Installed: "EFI/fedora/bootuuid.cfg"
+Trimming root
+Finalizing filesystem root
+Trimming boot
+boot: 1.6 GiB (1755987968 bytes) trimmed
+Finalizing filesystem boot
+Installation complete!
