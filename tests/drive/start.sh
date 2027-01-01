@@ -4,7 +4,7 @@
 #   start.sh OUTDIR IMAGE
 set -uo pipefail
 mkdir -p "$1"; OUT="$(realpath "$1")"; BASE="$2"
-sed "s/-device virtio-gpu-pci,xres/-device $([[ $(uname -m) == aarch64 ]] \&\& echo virtio-gpu-pci || echo virtio-vga),xres/" tests/steady/vm.sh > /tmp/vm.sh; . /tmp/vm.sh
+sed "s/-device virtio-gpu-pci,xres/-device $([[ $(uname -m) == aarch64 ]] && echo virtio-gpu-pci || echo virtio-vga),xres/" tests/steady/vm.sh > /tmp/vm.sh; . /tmp/vm.sh
 SLOW=1; [[ $A == aarch64 ]] && SLOW=8
 H=/usr/libexec/xora/drive-lock
 cat > /tmp/Lock <<F
