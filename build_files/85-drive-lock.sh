@@ -27,9 +27,13 @@ for n in ("passwd",):
     s = s.rstrip("\n") + f"\npassword    optional      pam_exec.so quiet expose_authtok {H} follow\n"
     open(p, "w").write(s); print(f"== {p}\n{s}")
 # Signing in: catches a change made in Settings, which never shows the new password to PAM.
-p = path("postlogin"); p = os.path.realpath(p); s = open(p).read()
-s += f"auth        optional                   pam_exec.so quiet expose_authtok {H} signed-in\n"
-open(p, "w").write(s); print(f"== {p}\n{s}")
+# In each sign-in's own file: "postlogin", which they share, is written again
+# on the computer itself and would lose it.
+for n in ("plasmalogin", "login"):
+    p = path(n); s = open(p).read()
+    s, k = re.subn(r"^(auth\s+include\s+postlogin.*)$", rf"\1\nauth        optional      pam_exec.so quiet expose_authtok {H} signed-in", s, flags=re.M)
+    assert k == 1, f"{p} looks different:\n{s}"
+    open(p, "w").write(s); print(f"== {p}\n{s}")
 PY
 # One narrow permission, see the file. -n: nothing is running here to load it into.
 semodule -n -i "$(dirname "$0")/parts/xora-drive.cil"
