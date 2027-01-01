@@ -4,9 +4,10 @@ on:
   workflow_dispatch:
   push:
     branches: [drive-lock]
-    paths: ['.github/workflows/drive.yml', 'tests/drive/**', 'build_files/85-drive-lock.sh', 'system_files/usr/libexec/xora/drive-lock', 'system_files/usr/bin/xorapass', 'system_files/usr/lib/dracut/**']
+    paths: ['.github/workflows/drive.yml', 'tests/drive/**', 'build_files/parts/start-files.sh', 'build_files/85-drive-lock.sh', 'system_files/usr/libexec/xora/drive-lock', 'system_files/usr/bin/xorapass', 'system_files/usr/lib/dracut/**']
 permissions:
-  contents: read
+  contents: write
+  packages: read
 jobs:
   keys:
     strategy:
@@ -22,3 +23,32 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - run: sudo podman pull -q ghcr.io/hazemanx/xora-os-${{ matrix.image }}:preview
       - run: sudo podman run --rm --privileged --tmpfs /run -v $PWD:/w:ro ghcr.io/hazemanx/xora-os-${{ matrix.image }}:preview bash /w/tests/drive/keys.sh
+  start:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04, image: pc}
+          - {os: ubuntu-24.04-arm, image: arm}
+    name: start ${{ matrix.image }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - id: want    # tests/drive/chips says which ones to start
+        run: grep -qw ${{ matrix.image }} tests/drive/chips && echo go=yes >> "$GITHUB_OUTPUT" || true
+      - if: steps.want.outputs.go
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq qemu-system-arm qemu-system-x86 qemu-efi-aarch64 ovmf qemu-utils socat imagemagick tesseract-ocr cryptsetup-bin gdisk btrfs-progs dosfstools
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet
+      - if: steps.want.outputs.go
+        run: bash tests/drive/start.sh out "ghcr.io/hazemanx/xora-os-${{ matrix.image }}:preview" 2>&1 | tee out.txt; R="${PIPESTATUS[0]}"; mkdir -p out; cp out.txt out/result.txt; exit "$R"
+        shell: bash
+      - if: always() && steps.want.outputs.go
+        run: |
+          for n in 1 2 3 4 5; do
+            B=$(mktemp -d); git clone -q --depth 1 --branch ci-logs "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" "$B"
+            rm -rf "$B/drive/${{ matrix.image }}"; mkdir -p "$B/drive"; cp -r out "$B/drive/${{ matrix.image }}"
+            git -C "$B" add -A; git -C "$B" -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "drive ${{ matrix.image }}" || true
+            git -C "$B" push -q origin ci-logs && exit 0; sleep $((n * 5))
+          done

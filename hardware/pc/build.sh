@@ -22,3 +22,6 @@ assert b"Fedora Secure Boot" in d or b"fedoraca" in d or b"Fedora Project" in d,
 PY
 install -m 0755 "${NEW}" "/usr/lib/modules/${KVER}/vmlinuz"
 rm -rf "${W}"
+
+# The step that opens a locked drive on its very first start.
+bash /ctx/parts/start-files.sh
