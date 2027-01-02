@@ -64,14 +64,22 @@ jobs:
         with:
           name: arm-boot
           path: shots
+      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+        with: {cosign-release: 'v3.1.4'}
       - name: Make this the version ARM computers update to
+        env:
+          COSIGN_PRIVATE_KEY: ${{ secrets.SIGNING_SECRET }}
+          COSIGN_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
         run: |
           R=ghcr.io/hazemanx/xora-os-arm
           echo "${{ github.token }}" | sudo podman login ghcr.io -u "${{ github.actor }}" --password-stdin
-          sudo podman tag localhost/xora-os-radxa:latest "$R:preview"
-          for n in 1 2 3; do sudo podman push -q "$R:preview" && break; sleep 20; done
+          echo "${{ github.token }}" | cosign login ghcr.io -u "${{ github.actor }}" --password-stdin
+          echo "${{ github.token }}" | skopeo login ghcr.io -u "${{ github.actor }}" --password-stdin
+          sudo podman tag localhost/xora-os-radxa:latest "$R:candidate"
+          for n in 1 2 3; do sudo podman push -q "$R:candidate" && break; sleep 20; done
+          bash .github/scripts/publish-signed.sh "$R" candidate preview
           # A computer asks without signing in, so check exactly that.
-          sudo podman logout ghcr.io; skopeo inspect --no-tags "docker://$R:preview" | jq '{Name,Digest,Created,Labels:.Labels["os.xora.whatsnew"]}'
+          sudo podman logout ghcr.io; skopeo logout ghcr.io; skopeo inspect --no-tags "docker://$R:preview" | jq '{Name,Digest,Created,Labels:.Labels["os.xora.whatsnew"]}'
       # What changed since the last build that passed, and which part did it.
       - name: Build report
         if: always()

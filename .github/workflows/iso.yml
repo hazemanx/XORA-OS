@@ -89,6 +89,7 @@ jobs:
   try:
     needs: build
     uses: ./.github/workflows/iso-try.yml
+    secrets: inherit
     with:
       run: ${{ github.run_id }}
       promote: true

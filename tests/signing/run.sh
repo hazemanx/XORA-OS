@@ -17,7 +17,7 @@ cat > $W/in.sh <<'X'
 bash /k/parts/signing.sh > /tmp/log 2>&1 || cat /tmp/log
 printf '[[registry]]\nprefix = "ghcr.io/hazemanx"\nlocation = "localhost:5000"\ninsecure = true\n' > /etc/containers/registries.conf.d/99-test.conf
 echo
-cat /etc/containers/registries.d/*.yaml | grep -v '#'; curl -s localhost:5000/v2/xora-os-test/tags/list; skopeo --debug copy docker://ghcr.io/hazemanx/xora-os-test:signed dir:/tmp/o1 2>&1 | grep -iE 'sigstore|attach|signature|lookaside' | head -20
+printf "docker:\n  localhost:5000:\n    use-sigstore-attachments: true\n" > /etc/containers/registries.d/99-test.yaml     # the pretend server needs saying so too
 # The same helper bootc uses to fetch updates.
 for t in unsigned stranger signed spare wrongname; do
   rm -rf /tmp/o; if skopeo copy docker://ghcr.io/hazemanx/xora-os-test:$t dir:/tmp/o > /tmp/e 2>&1; then echo "$t: taken"; else echo "$t: refused, $(tail -1 /tmp/e | cut -c1-260)"; fi

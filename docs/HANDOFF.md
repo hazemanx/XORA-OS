@@ -403,8 +403,8 @@ real AirDrop study (OpenDrop) with a lawyer's check.
 - Features are add-ons from git repos; the base stays minimal.
 - Apple's discipline and refinement, not Apple's look. Study macOS/Windows
   behavior, never their code.
-- No cloud, no accounts, no keychain. Copy ideas, never code, from GPL/closed projects.
-- Signing (cosign) paused until a public release.
+- No cloud, no accounts. Copy ideas, never code, from GPL/closed projects.
+- Signing moves up: before anyone else tests (T, January 2). Was paused until the public release.
 - Commit only to `screenshots`; ask before main. Ask before building when T is
   just brainstorming.
 
@@ -532,3 +532,14 @@ On for everyone, new installs only. T decided this, and the Dell Latitude 7455 a
 - A laptop's own chip files: `installer/files/usr/libexec/xora/laptop-files` runs when the ARM stick starts, reads from the device tree which files the laptop wants, copies them from its Windows (read-only; BitLocker only when Windows left the key in the clear), and the installer puts them in `/etc/firmware` (`firmware_class.path` in kargs.d). "Install XORA" warns first if any are missing. `qcom_q6v5_pas` stays out of the start-up files so it loads once /etc is there. BitLocker can't be tested without a real laptop.
 - KWallet's checksum isn't standard SHA-1 (it reads words in the computer's own byte order). `kwallet_sum` was checked against KDE's own code.
 - The welcome screens have a "What should this device be called?" step now; the USB test walks through it.
+
+## Security plan (T said yes to all of it, January 2, 5:49 am: "make it as secure as possible")
+In this order, on branch `secure` (made from `drive-lock`), merged only after the lock and after asking T:
+1. Finish the drive lock.
+2. Signed updates. `build_files/parts/signing.sh` makes XORA refuse anything from ghcr.io/hazemanx not signed by one of two keys (a working one and an offline spare). `.github/scripts/publish-signed.sh` signs before the tag moves, in `arm.yml` and `iso-try.yml`. Off until `build_files/keys/xora.pub` and `xora-spare.pub` exist. T has to keep the private keys: never in the repo, never in chat.
+3. One password for big changes. Done in `05-xora-password.rules`: adding software to the system, where apps come from, firewall, Thunderbolt, and installing an update yourself. Fedora let any program of the signed-in person do the first without asking. Still to do: installing apps for everyone (Discover, and `get-apps`, which installs quietly and would fail without a way to ask), new users.
+   Also in `86-safe.sh`: a XORA firewall zone (Fedora leaves ports 1025 to 65535 open), programs can't look inside each other, ten wrong passwords means a two-minute wait.
+4. XORA's own keychain, replacing the old "no keychain" rule: no account or cloud, stronger encryption than KWallet's Blowfish, each app only its own passwords.
+5. App permissions: files, camera, microphone.
+6. An outside security check before anything is sold.
+The kernel stays Linux. From XNU we take the idea only: risky parts walled off from each other.

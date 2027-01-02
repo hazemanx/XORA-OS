@@ -60,6 +60,8 @@ jobs:
             git -C /tmp/b add -A; git -C /tmp/b -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "iso: run ${GITHUB_RUN_NUMBER}" || true
             git -C /tmp/b push -q origin ci-logs && exit 0; sleep $((n * 5))
           done; exit 1
+      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+        with: {cosign-release: 'v3.1.4'}
       - name: Make this the preview version computers update to
         # When only the test changed, still fine: the newest ISO was made from
         # the candidate, unless a newer ISO build has pushed another one since.
@@ -67,8 +69,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TRIED: ${{ steps.which.outputs.run }}
+          COSIGN_PRIVATE_KEY: ${{ secrets.SIGNING_SECRET }}
+          COSIGN_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
         run: |
           NEWEST="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/iso.yml/runs?per_page=1" --jq '.workflow_runs[0].id')"
           [[ "${NEWEST}" == "${TRIED}" ]] || { echo "a newer ISO build is under way; not publishing"; exit 0; }
           echo "${{ github.token }}" | skopeo login ghcr.io -u "${{ github.actor }}" --password-stdin
-          skopeo copy --all "docker://${REPO}:preview-candidate" "docker://${REPO}:preview"
+          echo "${{ github.token }}" | cosign login ghcr.io -u "${{ github.actor }}" --password-stdin
+          bash .github/scripts/publish-signed.sh "${REPO}" preview-candidate preview
