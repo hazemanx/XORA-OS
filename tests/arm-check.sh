@@ -15,6 +15,10 @@ want /usr/lib/xora/scrcpy/scrcpy "Android mirroring"
 want /usr/libexec/xora/xora-hub "Software Update, Backups, Phone"
 want /usr/bin/restic "Backup engine"
 want /usr/bin/ifuse "iPhone by cable"
+want /usr/libexec/openssh/sftp-server "XORA Drive: file helper (openssh-server)"
+want /usr/bin/bwrap "XORA Drive: the wall around it"
+want /usr/bin/sshfs "XORA Drive: shows it as a folder"
+want /usr/bin/fusermount3 "XORA Drive: lets go of it"
 miss="$(ldd /usr/lib/xora/scrcpy/scrcpy /usr/libexec/xora/xora-hub | grep "not found")"
 [[ -z "$miss" ]] || { echo "NO   missing libraries: $miss"; bad=1; }
 /usr/lib/xora/scrcpy/scrcpy --version 2>&1 | head -1 || true

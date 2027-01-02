@@ -83,6 +83,16 @@ On a throwaway branch, in both the PC and ARM images:
 
 **Pass:** it works on both chips. Copying runs at 60 MB/s or better on a wired gigabit link, or the report says which part is the limit. Python's TLS is the first suspect.
 
+### Stage 0 result, 2027-01-01 (throwaway branch `xora-shared-drive-proof`, `tests/shared-proof`)
+
+PC passed, in a container and on a real XORA system with SELinux enforcing, started as a user service. ARM is still running.
+- All four programs are in the PC image already; no new packages. `openssh-server` owns `sftp-server` and nothing else needs it, so a trim could remove it: `tests/arm-check.sh` now guards all four.
+- Both ends on one virtual PC: reads 448 MB/s, writes 209 MB/s. A gigabit cable tops out near 117, so the cable should be the limit there, not Python's TLS. Not yet measured over a real cable.
+- Jumping around: 8 ms for 1 MB from a random place. Video jumps work.
+- Memory with one device connected: 30 MB sharing side, 23 MB plus 10 MB for `sshfs` on the other.
+- Look only, a hidden `XORA Backup`, strangers and a wrong computer: all refused. `sshfs` won't follow a link that leaves the drive.
+- Two things the code must do: give the helper a one-line `/etc/passwd` inside the wall (`sftp-server` stops without one), and use one loop per connection (a TLS connection can't be read and written from two threads at once).
+
 ## Stage 1: Trusted Devices
 
 **Identity.** Make an Ed25519 key and certificate with `openssl` the first time it's needed. Folder 0700, key 0600. Don't reuse Nearby's: that one is announced to everyone on the network. Leave this folder out of Backups and Migration, or two computers end up with the same identity.
