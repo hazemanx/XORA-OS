@@ -24,6 +24,7 @@ ln -sfn /usr/lib/systemd/system/graphical.target /etc/systemd/system/default.tar
 # start-up partition a one-time one for the very first start. Only when XORA
 # locked the drive itself; a disk someone divided up by hand is left as they made it.
 %post --nochroot --erroronfail --log=/tmp/xora-drive.log
+set -x    # paths only, never the key itself
 [ -s /run/xora-drive-key ] || exit 0
 up="$(findmnt -nro SOURCE --target /mnt/sysimage | sed 's/\[.*//' | head -n1)"
 dev="/dev/$(lsblk -nrso NAME,FSTYPE "$up" | awk '$2=="crypto_LUKS"{print $1; exit}')"

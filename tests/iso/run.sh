@@ -106,7 +106,8 @@ poweroff
 %include /usr/share/xora/installer/xora.ks
 EOF
 for p in $(pidof qemu-ga); do echo -1000 > /proc/$p/oom_score_adj; done
-mkdir -p /run/t; systemd-run --quiet --unit=xt bash -c "dbus-run-session -- anaconda --cmdline --kickstart /var/tmp/test.ks > /run/t/out 2>&1; echo \$? > /run/t/rc"'
+mkdir -p /run/t; '"${LOCKED:+$(printf 'base64 -d <<< %s > /var/tmp/xora.ks; sed -i "s#^%%include.*#%%include /var/tmp/xora.ks#" /var/tmp/test.ks; systemd-run --quiet --unit=xl bash -c "while sleep 1; do cmp -s /tmp/xora-drive.log /run/t/seen || { cp /tmp/xora-drive.log /run/t/seen; { echo XORADRIVE; cat /run/t/seen; findmnt -rno TARGET,SOURCE,OPTIONS | grep /mnt/; } > /dev/ttyS0; }; done 2> /dev/null";' "$(sed "s|@TRACK@|ghcr.io/hazemanx/xora-os-pc:preview|g" installer/xora.ks | base64 -w0)")}"'
+systemd-run --quiet --unit=xt bash -c "dbus-run-session -- anaconda --cmdline --kickstart /var/tmp/test.ks > /run/t/out 2>&1; echo \$? > /run/t/rc"'
 T0=$SECONDS; GONE=0; RC=none; PEAK=0
 while kill -0 "$(cat "${W}/pid")" 2> /dev/null && (( SECONDS - T0 < 2400 * (SLOW > 1 ? 3 : 1) )); do
     sleep 15
@@ -126,7 +127,7 @@ if [[ -n "${LOCKED:-}" ]]; then    # only readable with the one-time key the ins
   P="$(lsblk -nrpo NAME,FSTYPE /dev/nbd0 | awk '$2=="crypto_LUKS"{print $1; exit}')"
   [[ -n "$P" ]] && ok "the installer locked the drive" || bad "the drive isn't locked"
   mkdir -p "${W}/b"; for p in /dev/nbd0p*; do sudo mount -o ro,noload "$p" "${W}/b" 2> /dev/null || continue; sudo test -s "${W}/b/xora-first-start.key" && sudo cp "${W}/b/xora-first-start.key" "${W}/once"; sudo cat "${W}"/b/loader/entries/*.conf 2> /dev/null | grep ^options; sudo umount "${W}/b"; done
-  sudo cryptsetup open --readonly --key-file "${W}/once" "$P" xl && ok "the one-time key opens it" || bad "no working one-time key"
+  sudo cryptsetup open --readonly --key-file "${W}/once" "$P" xl && ok "the one-time key opens it" || { bad "no working one-time key"; sed -n "/XORADRIVE/,\$p" "${OUT}/serial-usb.log" | tail -60; exit 1; }
 fi
 { sudo lsblk -o NAME,SIZE,FSTYPE,LABEL /dev/nbd0
   mkdir -p "${W}/m"; for p in /dev/nbd0p* /dev/mapper/xl; do
@@ -154,7 +155,7 @@ if [[ -f "${HERE}/wizard.txt" ]]; then
     vm 60 'loginctl list-sessions --no-legend | grep -E "^ *[0-9a-z]+ +1000 +[a-z]+ +seat0 .*user"' && ok "account made in the welcome screens, and the desktop is up" || bad "didn't reach the desktop on the installed computer"
     nap 60; shot 9-installed-desktop
 fi
-if [[ -n "${LOCKED:-}" ]]; then
+if [[ -n "${LOCKED:-}" ]] && vm 15 true; then
     echo "== 6. The lock, from now on"
     vm 60 '/usr/libexec/xora/drive-lock status; ls -lZ /var/lib/xora/drive /boot/*.key; cat /proc/cmdline; journalctl -b --no-pager | grep -E "xora-drive|avc.*denied" | tail -20' | tee "${OUT}/lock.txt"
     grep -q '"firstStart": false' "${OUT}/lock.txt" && ok "the drive has the password from the welcome screens" || bad "the drive never got the password"
