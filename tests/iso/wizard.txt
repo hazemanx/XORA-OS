@@ -1,12 +1,12 @@
 # The welcome screens on a freshly installed computer. Next sits at 954,735.
 key ret
-wait 3
+wait 8
 shot 8a-language
 click 954 735
-wait 3
+wait 8
 shot 8b-keyboard
 click 954 735
-wait 3
+wait 8
 click 783 500
 type Test Person
 click 783 572
@@ -16,7 +16,7 @@ type xora-test-1
 wait 2
 shot 8c-about-you
 click 954 735
-wait 3
+wait 8
 shot 8d-time
 click 954 735
 wait 4

@@ -109,6 +109,11 @@ autopart --type=btrfs --noswap
 rootpw --lock
 poweroff
 %include '"${KS:-/usr/share/xora/installer/xora.ks}"'
+# Only on this test computer: its helper may look at everything.
+%post
+mkdir -p /etc/systemd/system/qemu-guest-agent.service.d
+printf "[Service]\nSELinuxContext=system_u:system_r:unconfined_service_t:s0\n" > /etc/systemd/system/qemu-guest-agent.service.d/test.conf
+%end
 EOF
 for p in $(pidof qemu-ga); do echo -1000 > /proc/$p/oom_score_adj; done
 mkdir -p /run/t; systemd-run --quiet --unit=xt bash -c "dbus-run-session -- anaconda --cmdline --kickstart /var/tmp/test.ks > /run/t/out 2>&1; echo \$? > /run/t/rc"'

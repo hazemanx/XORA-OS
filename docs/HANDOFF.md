@@ -516,3 +516,6 @@ On for everyone, new installs only. T decided this, and the Dell Latitude 7455 a
 - Never push this to `arm`, `screenshots` or `main` until all of that passes.
 - `iso-lock.yml` builds the USB stick from `drive-lock` and installs it locked. `iso-try.yml` ignores its `promote` input and always publishes `:preview` when it passes, so never call it from a test branch.
 - Recovery key page: every step looked at, January 1. The start-up prompt's words and logo need our own start-up screen theme, which waits for T's go on the Fedora logo.
+- FOUND January 1: every USB install so far, PC included, ended with "The installer will now terminate" after XORA was copied. Fedora's default layout adds /home and /var, which a bootc install never mounts, and the folder name was missing. Fixed on `drive-lock` (installer/files profile `default_partitioning`, `--stateroot=default`); must also reach `screenshots` and `arm`. The test now fails on any installer error.
+- The locked USB install worked on a pretend PC (run 53234580602): the welcome screens' password opened the drive after a restart.
+- T's idea, NOT to be built yet: a XORA server (Xserve-like, bring your own drives, slot-loading CD/DVD), perhaps with Nextcloud inside.
