@@ -173,7 +173,8 @@ if [[ -n "${LOCKED:-}" ]] && vm 15 true; then
     printf 'type not-this-one\nwait 1\nkey ret\nwait 12\nshot 10a-wrong\n' > "${W}/t"; drive "${W}/t"; vm 15 true && bad "a wrong password opened it" || ok "a wrong password is refused"
     printf 'type xora-test-1\nwait 1\nkey ret\n' > "${W}/t"; drive "${W}/t"
     answer 240 && [[ "$(vm 30 'cat /proc/sys/kernel/random/boot_id')" != "$B" ]] && ok "the right password opens it" || bad "the right password didn't open it"
-    nap 30; shot 11-after
+    nap 30; printf 'type xora-test-1\nwait 1\nkey ret\n' > "${W}/t"; drive "${W}/t"; nap 45; shot 11-after
+    vm 60 'loginctl list-sessions --no-legend | grep -E "^ *[0-9a-z]+ +1000 +[a-z]+ +seat0 .*user"' && ok "signing in reaches the desktop on the locked computer" || bad "no desktop after the lock"
 fi
 stop
 [[ "$(sha256sum < "${W}/old.img")" == "${OLD}" ]] && ok "the old drive is byte for byte the same, after all of this" || bad "something changed on the old drive"
