@@ -11,7 +11,7 @@ fun put(image, y, z) {
     s = Sprite(image); s.SetPosition(Window.GetX() + global.W / 2 - image.GetWidth() / 2, Window.GetY() + y - image.GetHeight() / 2, z);
     return s;
 }
-put(pic("mark"), H * 0.42, 1);
+mark = put(pic("mark"), H * 0.42, 1);      // a picture nobody holds on to disappears
 
 // --- the line ---
 track = pic("track"); bar = pic("bar"); lineY = H * 0.66;
