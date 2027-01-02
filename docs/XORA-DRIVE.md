@@ -85,9 +85,10 @@ On a throwaway branch, in both the PC and ARM images:
 
 ### Stage 0 result, 2027-01-01 (throwaway branch `xora-shared-drive-proof`, `tests/shared-proof`)
 
-PC passed, in a container and on a real XORA system with SELinux enforcing, started as a user service. ARM is still running.
-- All four programs are in the PC image already; no new packages. `openssh-server` owns `sftp-server` and nothing else needs it, so a trim could remove it: `tests/arm-check.sh` now guards all four.
+**Passed on PC and ARM**, in a container and on a full XORA system (virtual) with SELinux enforcing, started as a user service.
+- All four programs are in both images already; no new packages. `openssh-server` owns `sftp-server` and nothing else needs it, so a trim could remove it: `tests/arm-check.sh` now guards all four.
 - Both ends on one virtual PC: reads 448 MB/s, writes 209 MB/s. A gigabit cable tops out near 117, so the cable should be the limit there, not Python's TLS. Not yet measured over a real cable.
+- ARM: reads 383 MB/s and writes 488 MB/s on a real ARM processor, in the container. The full ARM system is emulated, so its 4 MB/s says nothing about real speed; it was checked for correctness only.
 - Jumping around: 8 ms for 1 MB from a random place. Video jumps work.
 - Memory with one device connected: 30 MB sharing side, 23 MB plus 10 MB for `sshfs` on the other.
 - Look only, a hidden `XORA Backup`, strangers and a wrong computer: all refused. `sshfs` won't follow a link that leaves the drive.
