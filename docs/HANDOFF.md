@@ -520,3 +520,5 @@ On for everyone, new installs only. T decided this, and the Dell Latitude 7455 a
 - The locked USB install worked on a pretend PC (run 53234580602): the welcome screens' password opened the drive after a restart.
 - T's idea, NOT to be built yet: a XORA server (Xserve-like, bring your own drives, slot-loading CD/DVD), perhaps with Nextcloud inside.
 - Locked USB install, January 1, 11 pm (run 53243053048, fresh ISO): installer finishes without an error, drive locked, welcome password becomes the drive's, wrong password refused, right one opens it. Two FAIL lines in that run are the test's own timing; the sign-in check was added after.
+- Black screen on ARM, found January 2: ARM boards name a serial port as their console, so the start-up password prompt went there and the display stayed off. `kargs.d/30-xora-screen.toml` sends it to the display (ARM only). The start test now reads the prompt off the screen. The 7455 needs its own check: `msm` is left out of the ARM start-up files.
+- The welcome screens have a "What should this device be called?" step now; the USB test walks through it.
