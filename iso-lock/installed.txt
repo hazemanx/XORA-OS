@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/home/runner/work/XORA-OS/XORA-OS/tests/iso/qga.py", line 131, in <module>
+    sys.exit(main(sys.argv))
+             ^^^^^^^^^^^^^^
+  File "/home/runner/work/XORA-OS/XORA-OS/tests/iso/qga.py", line 123, in main
+    return run(argv[2], int(argv[3]), argv[4])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/XORA-OS/XORA-OS/tests/iso/qga.py", line 76, in run
+    agent = Agent(path)
+            ^^^^^^^^^^^
+  File "/home/runner/work/XORA-OS/XORA-OS/tests/iso/qga.py", line 37, in __init__
+    reply = self.recv()
+            ^^^^^^^^^^^
+  File "/home/runner/work/XORA-OS/XORA-OS/tests/iso/qga.py", line 46, in recv
+    chunk = self.sock.recv(65536)
+            ^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: timed out
