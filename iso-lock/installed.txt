@@ -1,6 +1,6 @@
 SecureBoot enabled
 graphical.target
-lrwxrwxrwx. 1 root root 40 Jan  1 23:16 /etc/systemd/system/default.target -> /usr/lib/systemd/system/graphical.target
+lrwxrwxrwx. 1 root root 40 Jan  2 00:21 /etc/systemd/system/default.target -> /usr/lib/systemd/system/graphical.target
 apiVersion: org.containers.bootc/v1
 kind: BootcHost
 metadata:
@@ -48,7 +48,7 @@ Legend: LOAD   → Reflects whether the unit definition was properly loaded.
 
 #
 # /etc/fstab
-# Created by anaconda on Sat Jan  2 04:16:37 2027
+# Created by anaconda on Sat Jan  2 05:21:47 2027
 #
 # Accessible filesystems, by reference, are maintained under '/dev/disk/'.
 # See man pages fstab(5), findfs(8), mount(8) and/or blkid(8) for more info.
@@ -57,26 +57,26 @@ Legend: LOAD   → Reflects whether the unit definition was properly loaded.
 # units generated from this file.
 #
 # Updated by bootc-fstab-edit.service
-UUID=dd6e2297-18d7-4c13-8ae6-985507c32049 / btrfs subvol=root,compress=zstd:1,x-systemd.device-timeout=0,ro 0 0
-UUID=c6f70563-fd2f-4626-aa73-ad6aa7344668 /boot ext4 defaults 1 2
-UUID=88A3-9855 /boot/efi vfat umask=0077,shortname=winnt 0 2
-Startup finished in 910ms (kernel) + 3.035s (initrd) + 6.814s (userspace) = 10.761s 
-graphical.target reached after 6.798s in userspace.
+UUID=f1945b8a-e40a-4fa7-9688-75d713be499c / btrfs subvol=root,compress=zstd:1,x-systemd.device-timeout=0,ro 0 0
+UUID=266cab1c-ad8d-4cf9-b8c5-360776b2e3b9 /boot ext4 defaults 1 2
+UUID=7EF0-5E01 /boot/efi vfat umask=0077,shortname=winnt 0 2
+Startup finished in 836ms (kernel) + 3.134s (initrd) + 6.390s (userspace) = 10.361s 
+graphical.target reached after 6.375s in userspace.
                total        used        free      shared  buff/cache   available
-Mem:            7884        1303        2150          92        4812        6581
-Swap:           7883           0        7883
+Mem:            7886        1344        2028          74        4874        6542
+Swap:           7885           0        7885
 Filesystem                                             Size  Used Avail Use% Mounted on
 composefs                                               32M   32M     0 100% /
-/dev/mapper/luks-a6d1e404-d1d7-4633-8012-ef1992aa4029   58G  7.5G   49G  14% /var
+/dev/mapper/luks-57c42f05-15e3-4242-bb82-8b2e1469d4b7   58G  7.5G   49G  14% /var
 /dev/vda2                                              2.0G  252M  1.6G  14% /boot
--rw-r--r--. 1 root root 48 Jan  1 23:20 /etc/plasma-setup-done
+-rw-r--r--. 1 root root 48 Jan  2 00:25 /etc/plasma-setup-done
 unbound:x:963:963:Unbound DNS resolver:/var/lib/unbound:/sbin/nologin
 usbmuxd:x:113:113:usbmuxd user:/:/usr/sbin/nologin
 vboxadd:x:962:1::/var/run/vboxadd:/usr/sbin/nologin
 testperson
-SESSION UID USER        SEAT  LEADER CLASS         TTY  IDLE SINCE
-      3 967 plasmalogin -     3357   manager-early -    no   -
-     c1 967 plasmalogin seat0 3344   greeter       tty1 no   -
+SESSION  UID USER       SEAT  LEADER CLASS   TTY  IDLE SINCE
+      4 1000 testperson seat0 4008   user    tty2 no   -
+      5 1000 testperson -     4015   manager -    no   -
 
 2 sessions listed.
 NAME="XORA OS"

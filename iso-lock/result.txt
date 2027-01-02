@@ -1,17 +1,16 @@
-ok    starts from USB (answered about 31 s after power-on)
+ok    starts from USB (answered about 30 s after power-on)
 SecureBoot enabled
 ok    Secure Boot is on, and XORA starts with it
 ok    desktop opens by itself, no password
-FAIL  clicking didn't make a report
 ok    Check This Computer reads the old Windows drive and gets everything right
 ok    the installer opens
 ok    the installer finished without an error
-note  install took 451 s, memory peak 3573 MB
+note  install took 418 s, memory peak 3436 MB
 ok    the installer locked the drive
 ok    the one-time key opens it
 ok    XORA is on the disk and gets updates from its own source
 ok    the installed computer starts by itself (Secure Boot on)
-FAIL  didn't reach the desktop on the installed computer
+ok    account made in the welcome screens, and the desktop is up
 ok    the drive has the password from the welcome screens
 ok    asks for the password at start-up
 ok    a wrong password is refused

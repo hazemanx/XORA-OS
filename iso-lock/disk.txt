@@ -5,19 +5,19 @@ nbd0       60G
 └─nbd0p3 57.4G crypto_LUKS 
   └─xl   57.4G btrfs       anaconda
 == /dev/nbd0p1
-/tmp/tmp.gUWA0XBm0z/m/EFI/fedora/grubia32.efi
-/tmp/tmp.gUWA0XBm0z/m/EFI/fedora/grubx64.efi
-/tmp/tmp.gUWA0XBm0z/m/EFI/fedora/mmia32.efi
-/tmp/tmp.gUWA0XBm0z/m/EFI/fedora/shimia32.efi
-/tmp/tmp.gUWA0XBm0z/m/EFI/fedora/mmx64.efi
-/tmp/tmp.gUWA0XBm0z/m/EFI/fedora/shim.efi
-/tmp/tmp.gUWA0XBm0z/m/EFI/fedora/shimx64.efi
-/tmp/tmp.gUWA0XBm0z/m/EFI/BOOT/fbia32.efi
-/tmp/tmp.gUWA0XBm0z/m/EFI/BOOT/fbx64.efi
-14M	/tmp/tmp.gUWA0XBm0z/m
+/tmp/tmp.iJFjRomZqm/m/EFI/fedora/grubia32.efi
+/tmp/tmp.iJFjRomZqm/m/EFI/fedora/grubx64.efi
+/tmp/tmp.iJFjRomZqm/m/EFI/fedora/mmia32.efi
+/tmp/tmp.iJFjRomZqm/m/EFI/fedora/shimia32.efi
+/tmp/tmp.iJFjRomZqm/m/EFI/fedora/mmx64.efi
+/tmp/tmp.iJFjRomZqm/m/EFI/fedora/shim.efi
+/tmp/tmp.iJFjRomZqm/m/EFI/fedora/shimx64.efi
+/tmp/tmp.iJFjRomZqm/m/EFI/BOOT/fbia32.efi
+/tmp/tmp.iJFjRomZqm/m/EFI/BOOT/fbx64.efi
+14M	/tmp/tmp.iJFjRomZqm/m
 == /dev/nbd0p2
-252M	/tmp/tmp.gUWA0XBm0z/m
+252M	/tmp/tmp.iJFjRomZqm/m
 == /dev/mapper/xl
 [origin]
 container-image-reference=ostree-unverified-registry:ghcr.io/hazemanx/xora-os-pc:preview
-7.5G	/tmp/tmp.gUWA0XBm0z/m
+7.5G	/tmp/tmp.iJFjRomZqm/m
