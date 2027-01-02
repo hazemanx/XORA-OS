@@ -1,0 +1,4 @@
+# ARM boards name a service port as their main screen. Without this the password
+# prompt at start-up goes there, and the person sits in front of a black display.
+kargs = ["console=tty0", "plymouth.ignore-serial-consoles"]
+match-architectures = ["aarch64"]

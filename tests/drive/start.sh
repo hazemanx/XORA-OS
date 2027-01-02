@@ -7,6 +7,7 @@ mkdir -p "$1"; OUT="$(realpath "$1")"; BASE="$2"
 sed "s/-device virtio-gpu-pci,xres/-device $([[ $(uname -m) == aarch64 ]] && echo virtio-gpu-pci || echo virtio-vga),xres/" tests/steady/vm.sh > /tmp/vm.sh; . /tmp/vm.sh
 SLOW=1; [[ $A == aarch64 ]] && SLOW=8
 H=/usr/libexec/xora/drive-lock
+wait_new_boot() { local t=$SECONDS b; while (( SECONDS - t < 300 * (SLOW > 1 ? 5 : 1) )); do b="$(boot_id)"; [[ -n "$b" && "$b" != "$1" ]] && return 0; sleep 5; done; return 1; }
 cat > /tmp/Lock <<F
 FROM $BASE
 COPY system_files/usr /usr
@@ -38,7 +39,8 @@ tour() { python3 .github/scripts/vmctl.py "$1" "$OUT"; local r=$?; for f in "$OU
 say() { printf 'wait 1\ntype %s\nwait 1\nkey ret\n' "$1" > /tmp/say; tour /tmp/say; }
 state() { vm $H status; }
 asks() {    # $1 name: the computer waits for a password instead of starting
-  sleep $((35 * SLOW)); shot "$1"; if vm true; then bad "it started without asking"; return 1; fi; ok "asks for the password at start-up"; }
+  printf 'wait %s\nreach %s passphrase|password|luks\n' $((20 * SLOW)) $((120 * SLOW)) > /tmp/ask; tour /tmp/ask && ok "the question is on the screen" || bad "nothing on the screen asks for the password"
+  shot "$1"; if vm true; then bad "it started without asking"; return 1; fi; ok "asks for the password at start-up"; }
 
 echo "== 1. The very first start"
 power_on; wait_up $((20 * SLOW)) && ok "opens by itself the first time" || { shot 1-stuck; bad "the first start never finished"; exit 1; }
