@@ -106,7 +106,7 @@ poweroff
 %include /usr/share/xora/installer/xora.ks
 EOF
 for p in $(pidof qemu-ga); do echo -1000 > /proc/$p/oom_score_adj; done
-mkdir -p /run/t; '"${LOCKED:+$(printf 'base64 -d <<< %s > /var/tmp/xora.ks; sed -i "s#^%%include.*#%%include /var/tmp/xora.ks#" /var/tmp/test.ks; systemd-run --quiet --unit=xl bash -c "while sleep 1; do cmp -s /tmp/xora-drive.log /run/t/seen || { cp /tmp/xora-drive.log /run/t/seen; { echo XORADRIVE; cat /run/t/seen; findmnt -rno TARGET,SOURCE,OPTIONS | grep /mnt/; } > /dev/ttyS0; }; done 2> /dev/null";' "$(sed "s|@TRACK@|ghcr.io/hazemanx/xora-os-pc:preview|g" installer/xora.ks | base64 -w0)")}"'
+mkdir -p /run/t; '"${LOCKED:+$(printf 'base64 -d <<< %s > /var/tmp/xora.ks; sed -i "s#^%%include.*#%%include /var/tmp/xora.ks#" /var/tmp/test.ks; systemd-run --quiet --unit=xl bash -c "while sleep 1; do grep -q "will now terminate" /run/t/out || [ -s /tmp/xora-drive.log ] || continue; sleep 4; { echo XORADRIVE; cat /tmp/xora-drive.log; echo == out; tail -n 40 /run/t/out; echo == anaconda; grep -vE "DEBUG|DBG" /tmp/anaconda.log | tail -n 60; echo == program; tail -n 60 /tmp/program.log; echo == avc; journalctl -b --no-pager | grep -i "avc.*denied" | tail -n 10; } > /dev/ttyS0; break; done 2> /dev/null";' "$(sed "s|@TRACK@|ghcr.io/hazemanx/xora-os-pc:preview|g" installer/xora.ks | base64 -w0)")}"'
 systemd-run --quiet --unit=xt bash -c "dbus-run-session -- anaconda --cmdline --kickstart /var/tmp/test.ks > /run/t/out 2>&1; echo \$? > /run/t/rc"'
 T0=$SECONDS; GONE=0; RC=none; PEAK=0
 while kill -0 "$(cat "${W}/pid")" 2> /dev/null && (( SECONDS - T0 < 2400 * (SLOW > 1 ? 3 : 1) )); do
@@ -127,7 +127,7 @@ if [[ -n "${LOCKED:-}" ]]; then    # only readable with the one-time key the ins
   P="$(lsblk -nrpo NAME,FSTYPE /dev/nbd0 | awk '$2=="crypto_LUKS"{print $1; exit}')"
   [[ -n "$P" ]] && ok "the installer locked the drive" || bad "the drive isn't locked"
   mkdir -p "${W}/b"; for p in /dev/nbd0p*; do sudo mount -o ro,noload "$p" "${W}/b" 2> /dev/null || continue; sudo test -s "${W}/b/xora-first-start.key" && sudo cp "${W}/b/xora-first-start.key" "${W}/once"; sudo cat "${W}"/b/loader/entries/*.conf 2> /dev/null | grep ^options; sudo umount "${W}/b"; done
-  sudo cryptsetup open --readonly --key-file "${W}/once" "$P" xl && ok "the one-time key opens it" || { bad "no working one-time key"; sed -n "/XORADRIVE/,\$p" "${OUT}/serial-usb.log" | tail -60; exit 1; }
+  sudo cryptsetup open --readonly --key-file "${W}/once" "$P" xl && ok "the one-time key opens it" || { bad "no working one-time key"; sed -n "/XORADRIVE/,\$p" "${OUT}/serial-usb.log" | cut -c1-400 | tail -230; exit 1; }
 fi
 { sudo lsblk -o NAME,SIZE,FSTYPE,LABEL /dev/nbd0
   mkdir -p "${W}/m"; for p in /dev/nbd0p* /dev/mapper/xl; do
