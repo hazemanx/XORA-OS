@@ -7,7 +7,9 @@
 rm -rf /mnt/sysroot/boot/efi/EFI/fedora
 %end
 
-bootc --source-imgref=containers-storage:@TRACK@ --target-imgref=@TRACK@
+# --stateroot: the folder XORA lives in on the disk. Without the name, the
+# installer looks for it in the wrong place and ends with an error.
+bootc --stateroot=default --source-imgref=containers-storage:@TRACK@ --target-imgref=@TRACK@
 
 # quiet rhgb: a calm start instead of scrolling text (Esc still shows it).
 bootloader --append "rootflags=compress=zstd:1 quiet rhgb"

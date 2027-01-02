@@ -94,6 +94,7 @@ vm 60 'tail -40 /tmp/anaconda.log; echo; pkill -f "anaconda|liveinst"; sleep 5; 
 echo "== 3. Install"
 if [[ -n "${LOCKED:-}" ]]; then    # this branch's own closing steps, and its notes
     vm 60 "mkdir -p /run/t; base64 -d > /var/tmp/watch.sh <<< $(base64 -w0 "${HERE}/watch.sh"); systemd-run --quiet --unit=xl bash /var/tmp/watch.sh /dev/ttyS0"
+    vm 60 "base64 -d > /etc/anaconda/profile.d/xora.conf <<< $(base64 -w0 installer/files/etc/anaconda/profile.d/xora.conf)"
     KS=/var/tmp/xora.ks; vm 60 "base64 -d > ${KS} <<< $(sed 's|@TRACK@|ghcr.io/hazemanx/xora-os-pc:preview|g' installer/xora.ks | base64 -w0)"
 fi
 vm 60 'cat > /var/tmp/test.ks <<EOF
@@ -111,14 +112,15 @@ poweroff
 EOF
 for p in $(pidof qemu-ga); do echo -1000 > /proc/$p/oom_score_adj; done
 mkdir -p /run/t; systemd-run --quiet --unit=xt bash -c "dbus-run-session -- anaconda --cmdline --kickstart /var/tmp/test.ks > /run/t/out 2>&1; echo \$? > /run/t/rc"'
-T0=$SECONDS; GONE=0; RC=none; PEAK=0
+T0=$SECONDS; GONE=0; RC=none; PEAK=0; GAVEUP=""
 while kill -0 "$(cat "${W}/pid")" 2> /dev/null && (( SECONDS - T0 < 2400 * (SLOW > 1 ? 3 : 1) )); do
     sleep 15
     if S="$(vm 40 'cat /run/t/rc 2>/dev/null || echo running; free -m | awk "/^Mem:/{print \$3}"; tail -n1 /run/t/out | cut -c1-110' 2>/dev/null)"; then
         GONE=0; RC="$(sed -n 1p <<< "$S")"; M="$(sed -n 2p <<< "$S")"; (( ${M:-0} > PEAK )) && PEAK=$M
-        echo "$((SECONDS - T0))s mem ${M} MB: $(sed -n 3p <<< "$S")"; [[ "${RC}" != running ]] && { sleep 40; break; }
+        echo "$((SECONDS - T0))s mem ${M} MB: $(sed -n 3p <<< "$S")"; grep -q "will now terminate" <<< "$S" && GAVEUP=1; [[ "${RC}" != running ]] && { sleep 40; break; }
     else GONE=$((GONE + 1)); (( GONE > 5 )) && { RC=ended; break; }; fi
 done
+[[ -z "${GAVEUP}" ]] && ok "the installer finished without an error" || bad "the installer ended with an error"
 note "install took $((SECONDS - T0)) s, memory peak ${PEAK} MB"
 kill -0 "$(cat "${W}/pid")" 2> /dev/null && { shot 5-after-install; bad "the install didn't finish by itself"
 vm 60 'tail -150 /run/t/out; echo ----; cat /tmp/anaconda.log /tmp/program.log 2>/dev/null | tail -300' > "${OUT}/install.log" 2>&1; }
