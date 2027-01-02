@@ -4,12 +4,12 @@ lrwxrwxrwx   1 root     root           48 Jan  1  1970 etc/systemd/system/sysini
 -rw-r--r--   1 root     root          380 Jan  1  1970 usr/lib/systemd/system/xora-first-start.service
 lrwxrwxrwx   1 root     root           28 Jan  1  1970 usr/lib/systemd/systemd-cryptsetup -> ../../bin/systemd-cryptsetup
 -rwxr-xr-x   1 root     root          802 Jan  1  1970 usr/libexec/xora-first-start
--rw------- 1 root root 246354233 Jan  2 05:11 /usr/lib/modules/7.3.6-200.fc44.x86_64/initramfs.img
-drive locked: 5c736073-c97f-42d8-b9e9-77a79e754877
-options root=UUID=b36d36de-4861-436a-8cab-d1d715930e4a rootflags=subvol=/ rw boot=UUID=5b94b8ce-3076-4c89-a2e7-b002c3a9b81e panic=10 rd.shell=0 rd.emergency=reboot systemd.wants=sshd.service systemd.mask=xora-first-boot-apps.timer quiet rhgb rd.luks.uuid=luks-5c736073-c97f-42d8-b9e9-77a79e754877 ostree=/ostree/boot.1/default/d4df210cadf04d28d26a1bfc4c4b382db292df663839129f20fa2d110179fdad/0
+-rw------- 1 root root 246246219 Jan  2 06:07 /usr/lib/modules/7.3.6-200.fc44.x86_64/initramfs.img
+drive locked: 82a3b5b7-49c1-468d-b83b-82c2610061b6
+options root=UUID=a9a66397-3179-4471-b1d2-064ef27d758a rootflags=subvol=/ rw boot=UUID=8017168e-d039-4747-9c5d-b99794262cdc panic=10 rd.shell=0 rd.emergency=reboot rd.luks.options=tries=0,discard systemd.wants=sshd.service systemd.mask=xora-first-boot-apps.timer quiet rhgb rd.luks.uuid=luks-82a3b5b7-49c1-468d-b83b-82c2610061b6 ostree=/ostree/boot.1/default/fe5c37946a2d0310e9ea71ab63e4a14073ec27a9556681a7ed3569147bb89bca/0
 == 1. The very first start
 ok    opens by itself the first time
-BOOT_IMAGE=(hd0,gpt2)/boot/ostree/default-d4df210cadf04d28d26a1bfc4c4b382db292df663839129f20fa2d110179fdad/vmlinuz-7.3.6-200.fc44.x86_64 root=UUID=b36d36de-4861-436a-8cab-d1d715930e4a rootflags=subvol=/ rw boot=UUID=5b94b8ce-3076-4c89-a2e7-b002c3a9b81e panic=10 rd.shell=0 rd.emergency=reboot systemd.wants=sshd.service systemd.mask=xora-first-boot-apps.timer quiet rhgb rd.luks.uuid=luks-5c736073-c97f-42d8-b9e9-77a79e754877 ostree=/ostree/boot.1/default/d4df210cadf04d28d26a1bfc4c4b382db292df663839129f20fa2d110179fdad/0
+BOOT_IMAGE=(hd0,gpt2)/boot/ostree/default-fe5c37946a2d0310e9ea71ab63e4a14073ec27a9556681a7ed3569147bb89bca/vmlinuz-7.3.6-200.fc44.x86_64 root=UUID=a9a66397-3179-4471-b1d2-064ef27d758a rootflags=subvol=/ rw boot=UUID=8017168e-d039-4747-9c5d-b99794262cdc panic=10 rd.shell=0 rd.emergency=reboot rd.luks.options=tries=0,discard systemd.wants=sshd.service systemd.mask=xora-first-boot-apps.timer quiet rhgb rd.luks.uuid=luks-82a3b5b7-49c1-468d-b83b-82c2610061b6 ostree=/ostree/boot.1/default/fe5c37946a2d0310e9ea71ab63e4a14073ec27a9556681a7ed3569147bb89bca/0
 Enforcing
 NAME                                          FSTYPE      MOUNTPOINTS
 sr0                                                       
@@ -18,19 +18,19 @@ vda
 ├─vda1                                        vfat        
 ├─vda2                                        ext4        /boot
 ├─vda3                                        crypto_LUKS 
-│ └─luks-5c736073-c97f-42d8-b9e9-77a79e754877 btrfs       /var
+│ └─luks-82a3b5b7-49c1-468d-b83b-82c2610061b6 btrfs       /var
 │                                                         /sysroot/ostree/deploy/default/var
 │                                                         /sysroot
 │                                                         /etc
 └─vda4                                                    
--rw------- 1 root root ? 44 Jan  2 05:13 /boot/xora-first-start.key
+-rw------- 1 root root ? 44 Jan  2 06:12 /boot/xora-first-start.key
 
 /var/lib/xora/drive:
 total 8
--rw------- 1 root root ?  64 Jan  2 05:13 key
--rw------- 1 root root ? 113 Jan  2 05:13 state.json
-Startup finished in 1.248s (kernel) + 3.527s (initrd) + 5.088s (userspace) = 9.864s 
-graphical.target reached after 5.087s in userspace.
+-rw------- 1 root root ?  64 Jan  2 06:12 key
+-rw------- 1 root root ? 113 Jan  2 06:12 state.json
+Startup finished in 917ms (kernel) + 3.706s (initrd) + 6.382s (userspace) = 11.006s 
+graphical.target reached after 6.309s in userspace.
 {"ok": true, "locked": true, "firstStart": true, "recovery": false, "behind": []}
 ok    waiting for the first password
 == 2. The welcome screens
@@ -71,21 +71,21 @@ ok    waiting for the first password
 {"ok": true, "locked": true, "firstStart": false, "recovery": false, "behind": []}
 testperson:x:1000:1000:Test Person:/var/home/testperson:/bin/bash
 ls: cannot access '/boot/*.key': No such file or directory
-Jan 02 05:13:37 xora audit[2421]: AVC avc:  denied  { getattr } for  pid=2421 comm="bootupctl" path="/sysroot/.bootc-aleph.json" dev="dm-0" ino=214295 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:default_t:s0 tclass=file permissive=1
-Jan 02 05:13:37 xora audit[2421]: AVC avc:  denied  { read } for  pid=2421 comm="bootupctl" name=".bootc-aleph.json" dev="dm-0" ino=214295 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:default_t:s0 tclass=file permissive=1
-Jan 02 05:13:37 xora audit[2421]: AVC avc:  denied  { open } for  pid=2421 comm="bootupctl" path="/sysroot/.bootc-aleph.json" dev="dm-0" ino=214295 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:default_t:s0 tclass=file permissive=1
-Jan 02 05:13:37 xora audit[2421]: AVC avc:  denied  { read } for  pid=2421 comm="bootupctl" name="bootupd-state.json" dev="vda2" ino=362 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=file permissive=1
-Jan 02 05:13:37 xora audit[2421]: AVC avc:  denied  { open } for  pid=2421 comm="bootupctl" path="/boot/bootupd-state.json" dev="vda2" ino=362 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=file permissive=1
-Jan 02 05:13:37 xora audit[2421]: AVC avc:  denied  { getattr } for  pid=2421 comm="bootupctl" path="/boot/bootupd-state.json" dev="vda2" ino=362 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=file permissive=1
-Jan 02 05:13:37 xora audit[2487]: AVC avc:  denied  { getattr } for  pid=2487 comm="systemd-logind" path="/boot/efi" dev="vda2" ino=12 scontext=system_u:system_r:systemd_logind_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=dir permissive=0
-Jan 02 05:15:22 ip-10-0-2-15.us-west-2.compute.internal systemd[1]: Started run-p3598-i9183.scope - [systemd-run] /usr/bin/env PAM_USER=testperson /usr/libexec/xora/drive-lock follow.
+Jan 02 06:13:03 xora audit[2433]: AVC avc:  denied  { getattr } for  pid=2433 comm="bootupctl" path="/sysroot/.bootc-aleph.json" dev="dm-0" ino=213829 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:default_t:s0 tclass=file permissive=1
+Jan 02 06:13:03 xora audit[2433]: AVC avc:  denied  { read } for  pid=2433 comm="bootupctl" name=".bootc-aleph.json" dev="dm-0" ino=213829 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:default_t:s0 tclass=file permissive=1
+Jan 02 06:13:03 xora audit[2433]: AVC avc:  denied  { open } for  pid=2433 comm="bootupctl" path="/sysroot/.bootc-aleph.json" dev="dm-0" ino=213829 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:default_t:s0 tclass=file permissive=1
+Jan 02 06:13:03 xora audit[2433]: AVC avc:  denied  { read } for  pid=2433 comm="bootupctl" name="bootupd-state.json" dev="vda2" ino=362 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=file permissive=1
+Jan 02 06:13:03 xora audit[2433]: AVC avc:  denied  { open } for  pid=2433 comm="bootupctl" path="/boot/bootupd-state.json" dev="vda2" ino=362 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=file permissive=1
+Jan 02 06:13:03 xora audit[2433]: AVC avc:  denied  { getattr } for  pid=2433 comm="bootupctl" path="/boot/bootupd-state.json" dev="vda2" ino=362 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=file permissive=1
+Jan 02 06:13:03 xora audit[2478]: AVC avc:  denied  { getattr } for  pid=2478 comm="systemd-logind" path="/boot/efi" dev="vda2" ino=12 scontext=system_u:system_r:systemd_logind_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=dir permissive=0
+Jan 02 06:14:52 xora systemd[1]: Started run-p3594-i9163.scope - [systemd-run] /usr/bin/env PAM_USER=testperson /usr/libexec/xora/drive-lock follow.
 ok    the drive has the password from the welcome screens
 ok    the one-time key is gone
 == 3. Every start after that
 > wait 20
 > reach 120 passphrase|password|luks
-  there after 1 s
-ok    the question is on the screen
+  STUCK. On the screen: 
+FAIL  nothing on the screen asks for the password
 ok    asks for the password at start-up
 > wait 1
 > type wrong-one
@@ -97,49 +97,79 @@ ok    a wrong password doesn't open it
 > wait 1
 > key ret
 ok    the sign-in password opens it
-Startup finished in 1.064s (kernel) + 1min 8.127s (initrd) + 3.875s (userspace) = 1min 13.067s 
-graphical.target reached after 3.801s in userspace.
+Startup finished in 860ms (kernel) + 3min 12.982s (initrd) + 4.638s (userspace) = 3min 18.480s 
+graphical.target reached after 4.585s in userspace.
+ok    straight to the desktop, without asking again
+Jan 02 06:19:52 xora xora-drive[1998]: testperson opened the drive and is signed in
+total 4
+-rw-r--r--. 1 root root system_u:object_r:xdm_var_run_t:s0 57 Jan  2 06:19 plasmalogin.conf
+Jan 02 06:19:52 xora audit[2011]: AVC avc:  denied  { getattr } for  pid=2011 comm="systemd-logind" path="/boot/efi" dev="vda2" ino=12 scontext=system_u:system_r:systemd_logind_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=dir permissive=0
+Jan 02 06:19:52 xora plasmalogin-helper[2154]: pam_kwallet5(plasmalogin-autologin:auth): pam_kwallet5: pam_sm_authenticate
+Jan 02 06:19:52 xora audit[2154]: AUDIT1100 pid=2154 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:authentication grantors=pam_permit,pam_systemd_loadkey acct="testperson" exe="/usr/libexec/plasmalogin-helper" hostname=? addr=? terminal=? res=success'
+Jan 02 06:19:52 xora plasmalogin-helper[2154]: pam_kwallet5(plasmalogin-autologin:setcred): pam_kwallet5: pam_sm_setcred
+Jan 02 06:19:52 xora audit[2154]: AUDIT1103 pid=2154 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:setcred grantors=pam_permit,pam_systemd_loadkey acct="testperson" exe="/usr/libexec/plasmalogin-helper" hostname=? addr=? terminal=? res=success'
+Jan 02 06:19:52 xora plasmalogin-helper[2154]: pam_unix(plasmalogin-autologin:session): session opened for user testperson(uid=1000) by testperson(uid=0)
+Jan 02 06:19:52 xora plasmalogin-helper[2154]: pam_kwallet5(plasmalogin-autologin:session): pam_kwallet5: pam_sm_open_session
+Jan 02 06:19:52 xora plasmalogin-helper[2210]: pam_kwallet5: final socket path: /run/user/1000/kwallet5.socket
+Jan 02 06:19:52 xora audit[2154]: AUDIT1105 pid=2154 uid=0 auid=1000 ses=1 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_keyinit,pam_namespace,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_kwallet5,pam_umask,pam_lastlog2 acct="testperson" exe="/usr/libexec/plasmalogin-helper" hostname=xora addr=? terminal=/dev/tty1 res=success'
+Jan 02 06:19:53 xora systemd[2166]: Started plasma-kwallet-pam.service - Unlock kwallet from pam credentials.
+Jan 02 06:19:53 xora pam_kwallet_init[2315]: 2027/01/02 06:19:53 socat[2315] W address is opened in read-write mode but only supports read-only
 == 4. Password changed in Settings, caught at the sign-in screen
 {"ok": true, "locked": true, "firstStart": false, "recovery": false, "behind": ["testperson"]}
+Connection to localhost closed by remote host.
+> wait 20
+> reach 120 passphrase|password|luks
+  STUCK. On the screen: 
+FAIL  nothing on the screen asks for the password
+ok    asks for the password at start-up
+> wait 1
+> type xora-test-1
+> wait 1
+> key ret
+ok    the old password opens the drive, but doesn't sign in
 > wait 1
 > type changed-one-2
 > wait 1
 > key ret
 ok    the drive caught up at sign-in
-11    0 root       -     3829 manager-early -    no -
-12    0 root       -     3885 user          -    no -
- 8 1000 testperson seat0 2554 user          tty2 no -
- 9 1000 testperson -     3223 manager       -    no -
-Jan 02 05:18:18 xora audit[1946]: AVC avc:  denied  { getattr } for  pid=1946 comm="systemd-logind" path="/boot/efi" dev="vda2" ino=12 scontext=system_u:system_r:systemd_logind_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=dir permissive=0
-Jan 02 05:18:18 xora plasmalogin-helper[2081]: pam_unix(plasmalogin-greeter:session): session opened for user plasmalogin(uid=967) by (uid=0)
-Jan 02 05:18:45 xora plasmalogin-helper[2554]: pam_kwallet5(plasmalogin:auth): pam_kwallet5: pam_sm_authenticate
-Jan 02 05:18:56 ip-10-0-2-15.us-west-2.compute.internal xora-drive[2557]: the drive has testperson's password
-Jan 02 05:18:56 ip-10-0-2-15.us-west-2.compute.internal audit[2554]: AUDIT1100 pid=2554 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:authentication grantors=pam_unix,pam_exec acct="testperson" exe="/usr/libexec/plasmalogin-helper" hostname=? addr=? terminal=? res=success'
-Jan 02 05:18:56 ip-10-0-2-15.us-west-2.compute.internal plasmalogin-helper[2554]: pam_kwallet5(plasmalogin:setcred): pam_kwallet5: pam_sm_setcred
-Jan 02 05:18:56 ip-10-0-2-15.us-west-2.compute.internal plasmalogin-helper[2554]: pam_unix(plasmalogin:session): session opened for user testperson(uid=1000) by testperson(uid=0)
-Jan 02 05:18:56 ip-10-0-2-15.us-west-2.compute.internal plasmalogin-helper[2554]: pam_kwallet5(plasmalogin:session): pam_kwallet5: pam_sm_open_session
-Jan 02 05:18:56 ip-10-0-2-15.us-west-2.compute.internal plasmalogin-helper[3248]: pam_kwallet5: final socket path: /run/user/1000/kwallet5.socket
-Jan 02 05:19:01 ip-10-0-2-15.us-west-2.compute.internal plasmalogin-helper[2081]: pam_unix(plasmalogin-greeter:session): session closed for user plasmalogin
+10    0 root       -     3867 user          -    no -
+ 6 1000 testperson seat0 2451 user          tty2 no -
+ 7 1000 testperson -     3203 manager       -    no -
+ 9    0 root       -     3798 manager-early -    no -
+Jan 02 06:23:41 xora xora-drive[1896]: the sign-in screen asks: that wasn't one person's sign-in password
+Jan 02 06:23:42 xora audit[1911]: AVC avc:  denied  { getattr } for  pid=1911 comm="systemd-logind" path="/boot/efi" dev="vda2" ino=12 scontext=system_u:system_r:systemd_logind_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=dir permissive=0
+Jan 02 06:23:42 xora plasmalogin-helper[2044]: pam_unix(plasmalogin-greeter:session): session opened for user plasmalogin(uid=967) by (uid=0)
+Jan 02 06:25:01 xora plasmalogin-helper[2451]: pam_kwallet5(plasmalogin:auth): pam_kwallet5: pam_sm_authenticate
+Jan 02 06:25:13 xora xora-drive[2454]: the drive has testperson's password
+Jan 02 06:25:14 xora audit[2451]: AUDIT1100 pid=2451 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:authentication grantors=pam_unix,pam_exec acct="testperson" exe="/usr/libexec/plasmalogin-helper" hostname=? addr=? terminal=? res=success'
+Jan 02 06:25:14 xora plasmalogin-helper[2451]: pam_kwallet5(plasmalogin:setcred): pam_kwallet5: pam_sm_setcred
+Jan 02 06:25:14 xora plasmalogin-helper[2451]: pam_unix(plasmalogin:session): session opened for user testperson(uid=1000) by testperson(uid=0)
+Jan 02 06:25:14 xora plasmalogin-helper[2451]: pam_kwallet5(plasmalogin:session): pam_kwallet5: pam_sm_open_session
+Jan 02 06:25:14 xora plasmalogin-helper[3227]: pam_kwallet5: final socket path: /run/user/1000/kwallet5.socket
+Jan 02 06:25:19 xora plasmalogin-helper[2044]: pam_unix(plasmalogin-greeter:session): session closed for user plasmalogin
 ok    a change in Terminal reaches the drive
 == 5. The recovery key
 {"ok": true, "message": "Your recovery key is ready. Keep it somewhere safe, away from this computer."}
+Connection to localhost closed by remote host.
 > wait 20
 > reach 120 passphrase|password|luks
-  there after 1 s
-ok    the question is on the screen
+  STUCK. On the screen: 
+FAIL  nothing on the screen asks for the password
 ok    asks for the password at start-up
 > wait 1
-> type FTDT-ZT2Y-J4BK-ZXES-2WXK-1XER
+> type AJDN-S7CM-CFG5-XWHW-8VS1-VH7C
 > wait 1
 > key ret
 ok    the recovery key opens it
+ok    after the recovery key, the sign-in screen still asks
 > wait 20
 > reach 120 passphrase|password|luks
-  there after 1 s
-ok    the question is on the screen
+  STUCK. On the screen: 
+FAIL  nothing on the screen asks for the password
 ok    asks for the password at start-up
 > wait 1
 > type changed-one-2
 > wait 1
 > key ret
 ok    the changed password opens it
+ok    and signs in with it
