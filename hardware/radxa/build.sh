@@ -33,12 +33,10 @@ done
 # Board descriptions for other chip makers' boards.
 find "/usr/lib/modules/${KVER}/dtb" -mindepth 1 -maxdepth 1 ! -name rockchip ! -name qcom -exec rm -rf {} +
 # Rebuild the start-up files without the drivers for those graphics chips.
-OLD="$(stat -c %s "/usr/lib/modules/${KVER}/initramfs.img")"
-DRACUT_NO_XATTR=1 dracut --force --no-hostonly --reproducible --add ostree --zstd \
-    --omit-drivers "nouveau amdgpu radeon i915 xe msm" \
-    --kver "${KVER}" "/usr/lib/modules/${KVER}/initramfs.img"
-chmod 0600 "/usr/lib/modules/${KVER}/initramfs.img"
-echo "start-up files: $((OLD/1000000)) MB -> $(($(stat -c %s "/usr/lib/modules/${KVER}/initramfs.img")/1000000)) MB"
+# Qualcomm's (msm) stays in: a laptop has to show the password question this early.
+XORA_LEAVE_OUT="nouveau amdgpu radeon i915 xe" bash /ctx/parts/start-files.sh
+# Snapdragon laptops: recognise the model at start-up.
+bash /ctx/parts/arm-laptops.sh
 # The files have to match the driver: a Radeon or Adreno chip without them shows
 # only a basic picture. (The driver also names chips that aren't out yet, so a
 # few missing ones are normal; the ones checked here are on sale.)

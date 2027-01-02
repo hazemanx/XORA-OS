@@ -11,12 +11,13 @@ wait_new_boot() { local t=$SECONDS b; while (( SECONDS - t < 300 * (SLOW > 1 ? 5
 REF=ghcr.io/hazemanx/xora-locked:preview      # only on this machine: a pretend update server
 sudo podman run -d --name reg --network host docker.io/library/registry:2 > /dev/null
 publish() { sudo podman push -q --tls-verify=false "$1" localhost:5000/xora-locked:preview; }
+MAKE="bash /tmp/w/start-files.sh"; [[ $A == aarch64 ]] && MAKE="XORA_LEAVE_OUT='nouveau amdgpu radeon i915 xe' bash /tmp/w/start-files.sh && bash /tmp/w/parts/arm-laptops.sh"
 cat > /tmp/Lock <<F
 FROM $BASE
 COPY system_files/usr /usr
 COPY build_files/85-drive-lock.sh build_files/parts/start-files.sh /tmp/w/
 COPY build_files/parts /tmp/w/parts
-RUN bash /tmp/w/85-drive-lock.sh && bash /tmp/w/start-files.sh && rm -rf /tmp/w
+RUN bash /tmp/w/85-drive-lock.sh && $MAKE && rm -rf /tmp/w
 RUN printf '[[registry]]\nprefix = "ghcr.io/hazemanx/xora-locked"\nlocation = "10.0.2.2:5000/xora-locked"\ninsecure = true\n' > /etc/containers/registries.conf.d/99-test.conf; echo one > /usr/share/xora/lock-test
 F
 sudo podman build -q -t localhost/xora-locked -f /tmp/Lock . > "$OUT/build.txt" 2>&1 || { tail -40 "$OUT/build.txt"; bad "the image didn't build"; exit 1; }
