@@ -1,0 +1,30 @@
+# Stage 0 of XORA Drive (docs/XORA-DRIVE.md): does the route work? Publishes only results.
+name: Shared drive proof
+on:
+  push:
+    branches: [xora-shared-drive-proof]
+permissions: {contents: write, packages: read}
+jobs:
+  proof:
+    strategy:
+      fail-fast: false
+      matrix: {include: [{os: ubuntu-24.04, chip: pc}, {os: ubuntu-24.04-arm, chip: arm}]}
+    name: ${{ matrix.chip }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -yq qemu-system-arm qemu-system-x86 qemu-efi-aarch64 ovmf qemu-utils socat imagemagick > /dev/null
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet; sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - run: |
+          set +e; bash tests/shared-proof/run.sh out "ghcr.io/hazemanx/xora-os-${{ matrix.chip }}:preview" 2>&1 | tee out.txt; R="${PIPESTATUS[0]}"; cp out.txt out/result.txt; exit "$R"
+        shell: bash
+      - if: always()
+        run: |
+          for n in 1 2 3 4 5; do
+            B=$(mktemp -d); git clone -q --depth 1 --branch ci-logs "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" "$B"
+            rm -rf "$B/shared-proof/${{ matrix.chip }}"; mkdir -p "$B/shared-proof"; cp -r out "$B/shared-proof/${{ matrix.chip }}"
+            git -C "$B" add -A; git -C "$B" -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "shared proof ${{ matrix.chip }}" || true
+            git -C "$B" push -q origin ci-logs && exit 0; sleep $((n * 5))
+          done
