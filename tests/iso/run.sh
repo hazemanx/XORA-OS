@@ -92,6 +92,10 @@ if [[ -f "${HERE}/installer.txt" ]]; then drive "${HERE}/installer.txt"; fi
 vm 60 'tail -40 /tmp/anaconda.log; echo; pkill -f "anaconda|liveinst"; sleep 5; pkill -9 -f "anaconda|liveinst"; rm -rf /run/anaconda /tmp/anaconda*.log; true' > "${OUT}/installer-open.txt" 2>&1
 
 echo "== 3. Install"
+if [[ -n "${LOCKED:-}" ]]; then    # this branch's own closing steps, and its notes
+    vm 60 "mkdir -p /run/t; base64 -d > /var/tmp/watch.sh <<< $(base64 -w0 "${HERE}/watch.sh"); systemd-run --quiet --unit=xl bash /var/tmp/watch.sh /dev/ttyS0"
+    KS=/var/tmp/xora.ks; vm 60 "base64 -d > ${KS} <<< $(sed 's|@TRACK@|ghcr.io/hazemanx/xora-os-pc:preview|g' installer/xora.ks | base64 -w0)"
+fi
 vm 60 'cat > /var/tmp/test.ks <<EOF
 cmdline
 lang en_US.UTF-8
@@ -103,11 +107,10 @@ clearpart --all --initlabel --drives=vda
 autopart --type=btrfs --noswap
 rootpw --lock
 poweroff
-%include /usr/share/xora/installer/xora.ks
+%include '"${KS:-/usr/share/xora/installer/xora.ks}"'
 EOF
 for p in $(pidof qemu-ga); do echo -1000 > /proc/$p/oom_score_adj; done
-mkdir -p /run/t; '"${LOCKED:+$(printf 'base64 -d <<< %s > /var/tmp/xora.ks; sed -i "s#^%%include.*#%%include /var/tmp/xora.ks#" /var/tmp/test.ks; systemd-run --quiet --unit=xl bash -c "while sleep 1; do grep -q "will now terminate" /run/t/out || [ -s /tmp/xora-drive.log ] || continue; sleep 4; { echo XORADRIVE; cat /tmp/xora-drive.log; echo == out; tail -n 40 /run/t/out; echo == anaconda; grep -vE "DEBUG|DBG" /tmp/anaconda.log | tail -n 60; echo == program; tail -n 60 /tmp/program.log; echo == avc; journalctl -b --no-pager | grep -i "avc.*denied" | tail -n 10; } > /dev/ttyS0; break; done 2> /dev/null";' "$(sed "s|@TRACK@|ghcr.io/hazemanx/xora-os-pc:preview|g" installer/xora.ks | base64 -w0)")}"'
-systemd-run --quiet --unit=xt bash -c "dbus-run-session -- anaconda --cmdline --kickstart /var/tmp/test.ks > /run/t/out 2>&1; echo \$? > /run/t/rc"'
+mkdir -p /run/t; systemd-run --quiet --unit=xt bash -c "dbus-run-session -- anaconda --cmdline --kickstart /var/tmp/test.ks > /run/t/out 2>&1; echo \$? > /run/t/rc"'
 T0=$SECONDS; GONE=0; RC=none; PEAK=0
 while kill -0 "$(cat "${W}/pid")" 2> /dev/null && (( SECONDS - T0 < 2400 * (SLOW > 1 ? 3 : 1) )); do
     sleep 15
