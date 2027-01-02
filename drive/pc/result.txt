@@ -1,9 +1,9 @@
 Trying to pull docker.io/library/registry:2...
 Getting image source signatures
 Copying blob sha256:6d464ea18732475d5c3591f1eba3ee96a974808791a5fe103ea1c33199f2eb74
-Copying blob sha256:bbbdd6c6894b7d41bab22098e3a0fff77de4a231f5b407224ead5b3f26cc4ff3
-Copying blob sha256:8e82f80af0de06ae95429a79d00ae7e98c0f5ded5555a06c024757d81371a742
 Copying blob sha256:44cf07d57ee4424189f012074a59110ee2065adfdde9c7d9826bebdffce0a885
+Copying blob sha256:8e82f80af0de06ae95429a79d00ae7e98c0f5ded5555a06c024757d81371a742
+Copying blob sha256:bbbdd6c6894b7d41bab22098e3a0fff77de4a231f5b407224ead5b3f26cc4ff3
 Copying blob sha256:3493bf46cdec3b8ecbb96c0b1cd7fc5f90964306b7c55a0136dac0beeaa627f9
 Copying config sha256:26b2eb03618e749084668eaff68cff8f81dda12d06ac641be7a6398b82a6f25b
 Writing manifest to image destination
@@ -13,12 +13,12 @@ lrwxrwxrwx   1 root     root           48 Jan  1  1970 etc/systemd/system/sysini
 -rw-r--r--   1 root     root          380 Jan  1  1970 usr/lib/systemd/system/xora-first-start.service
 lrwxrwxrwx   1 root     root           28 Jan  1  1970 usr/lib/systemd/systemd-cryptsetup -> ../../bin/systemd-cryptsetup
 -rwxr-xr-x   1 root     root          802 Jan  1  1970 usr/libexec/xora-first-start
--rw------- 1 root root 246246219 Jan  2 06:45 /usr/lib/modules/7.3.6-200.fc44.x86_64/initramfs.img
-drive locked: f659822e-1673-4405-a561-08ac62867161
-options root=UUID=025b9965-f651-4fc4-888b-84ee0e759f42 rootflags=subvol=/ rw boot=UUID=ccbeae2d-60f6-4896-a3b2-3a21c0acbd8d panic=10 rd.shell=0 rd.emergency=reboot rd.luks.options=tries=0,discard systemd.wants=sshd.service systemd.mask=xora-first-boot-apps.timer quiet rhgb rd.luks.uuid=luks-f659822e-1673-4405-a561-08ac62867161 ostree=/ostree/boot.1/default/fe5c37946a2d0310e9ea71ab63e4a14073ec27a9556681a7ed3569147bb89bca/0
+-rw------- 1 root root 246246219 Jan  2 07:27 /usr/lib/modules/7.3.6-200.fc44.x86_64/initramfs.img
+drive locked: 2571b0c1-b1ff-4ef2-8443-72de836c7eeb
+options root=UUID=e61ebf57-0816-45e6-8de3-a1fd0a221d48 rootflags=subvol=/ rw boot=UUID=2a2e16e8-e257-43f6-830a-5f003e34f85a panic=10 rd.shell=0 rd.emergency=reboot rd.luks.options=tries=0,discard systemd.wants=sshd.service systemd.mask=xora-first-boot-apps.timer quiet rhgb rd.luks.uuid=luks-2571b0c1-b1ff-4ef2-8443-72de836c7eeb ostree=/ostree/boot.1/default/fe5c37946a2d0310e9ea71ab63e4a14073ec27a9556681a7ed3569147bb89bca/0
 == 1. The very first start
 ok    opens by itself the first time
-BOOT_IMAGE=(hd0,gpt2)/boot/ostree/default-fe5c37946a2d0310e9ea71ab63e4a14073ec27a9556681a7ed3569147bb89bca/vmlinuz-7.3.6-200.fc44.x86_64 root=UUID=025b9965-f651-4fc4-888b-84ee0e759f42 rootflags=subvol=/ rw boot=UUID=ccbeae2d-60f6-4896-a3b2-3a21c0acbd8d panic=10 rd.shell=0 rd.emergency=reboot rd.luks.options=tries=0,discard systemd.wants=sshd.service systemd.mask=xora-first-boot-apps.timer quiet rhgb rd.luks.uuid=luks-f659822e-1673-4405-a561-08ac62867161 ostree=/ostree/boot.1/default/fe5c37946a2d0310e9ea71ab63e4a14073ec27a9556681a7ed3569147bb89bca/0
+BOOT_IMAGE=(hd0,gpt2)/boot/ostree/default-fe5c37946a2d0310e9ea71ab63e4a14073ec27a9556681a7ed3569147bb89bca/vmlinuz-7.3.6-200.fc44.x86_64 root=UUID=e61ebf57-0816-45e6-8de3-a1fd0a221d48 rootflags=subvol=/ rw boot=UUID=2a2e16e8-e257-43f6-830a-5f003e34f85a panic=10 rd.shell=0 rd.emergency=reboot rd.luks.options=tries=0,discard systemd.wants=sshd.service systemd.mask=xora-first-boot-apps.timer quiet rhgb rd.luks.uuid=luks-2571b0c1-b1ff-4ef2-8443-72de836c7eeb ostree=/ostree/boot.1/default/fe5c37946a2d0310e9ea71ab63e4a14073ec27a9556681a7ed3569147bb89bca/0
 Enforcing
 NAME                                          FSTYPE      MOUNTPOINTS
 sr0                                                       
@@ -27,19 +27,19 @@ vda
 ├─vda1                                        vfat        
 ├─vda2                                        ext4        /boot
 ├─vda3                                        crypto_LUKS 
-│ └─luks-f659822e-1673-4405-a561-08ac62867161 btrfs       /var
+│ └─luks-2571b0c1-b1ff-4ef2-8443-72de836c7eeb btrfs       /var
 │                                                         /sysroot/ostree/deploy/default/var
 │                                                         /sysroot
 │                                                         /etc
 └─vda4                                                    
--rw------- 1 root root ? 44 Jan  2 06:52 /boot/xora-first-start.key
+-rw------- 1 root root ? 44 Jan  2 07:34 /boot/xora-first-start.key
 
 /var/lib/xora/drive:
 total 8
--rw------- 1 root root ?  64 Jan  2 06:52 key
--rw------- 1 root root ? 113 Jan  2 06:52 state.json
-Startup finished in 915ms (kernel) + 4.258s (initrd) + 9.547s (userspace) = 14.720s 
-graphical.target reached after 9.546s in userspace.
+-rw------- 1 root root ?  64 Jan  2 07:34 key
+-rw------- 1 root root ? 113 Jan  2 07:34 state.json
+Startup finished in 1.378s (kernel) + 5.544s (initrd) + 12.319s (userspace) = 19.242s 
+graphical.target reached after 12.317s in userspace.
 {"ok": true, "locked": true, "firstStart": true, "recovery": false, "behind": []}
 ok    waiting for the first password
 == 2. The welcome screens
@@ -80,14 +80,14 @@ ok    waiting for the first password
 {"ok": true, "locked": true, "firstStart": false, "recovery": false, "behind": []}
 testperson:x:1000:1000:Test Person:/var/home/testperson:/bin/bash
 ls: cannot access '/boot/*.key': No such file or directory
-Jan 02 06:52:24 xora audit[2341]: AVC avc:  denied  { getattr } for  pid=2341 comm="bootupctl" path="/sysroot/.bootc-aleph.json" dev="dm-0" ino=213869 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:default_t:s0 tclass=file permissive=1
-Jan 02 06:52:24 xora audit[2341]: AVC avc:  denied  { read } for  pid=2341 comm="bootupctl" name=".bootc-aleph.json" dev="dm-0" ino=213869 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:default_t:s0 tclass=file permissive=1
-Jan 02 06:52:24 xora audit[2341]: AVC avc:  denied  { open } for  pid=2341 comm="bootupctl" path="/sysroot/.bootc-aleph.json" dev="dm-0" ino=213869 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:default_t:s0 tclass=file permissive=1
-Jan 02 06:52:24 xora audit[2341]: AVC avc:  denied  { read } for  pid=2341 comm="bootupctl" name="bootupd-state.json" dev="vda2" ino=362 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=file permissive=1
-Jan 02 06:52:24 xora audit[2341]: AVC avc:  denied  { open } for  pid=2341 comm="bootupctl" path="/boot/bootupd-state.json" dev="vda2" ino=362 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=file permissive=1
-Jan 02 06:52:24 xora audit[2341]: AVC avc:  denied  { getattr } for  pid=2341 comm="bootupctl" path="/boot/bootupd-state.json" dev="vda2" ino=362 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=file permissive=1
-Jan 02 06:52:24 xora audit[2400]: AVC avc:  denied  { getattr } for  pid=2400 comm="systemd-logind" path="/boot/efi" dev="vda2" ino=12 scontext=system_u:system_r:systemd_logind_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=dir permissive=0
-Jan 02 06:54:10 xora systemd[1]: Started run-p3519-i9129.scope - [systemd-run] /usr/bin/env PAM_USER=testperson /usr/libexec/xora/drive-lock follow.
+Jan 02 07:35:12 xora audit[2383]: AVC avc:  denied  { getattr } for  pid=2383 comm="bootupctl" path="/sysroot/.bootc-aleph.json" dev="dm-0" ino=213869 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:default_t:s0 tclass=file permissive=1
+Jan 02 07:35:12 xora audit[2383]: AVC avc:  denied  { read } for  pid=2383 comm="bootupctl" name=".bootc-aleph.json" dev="dm-0" ino=213869 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:default_t:s0 tclass=file permissive=1
+Jan 02 07:35:12 xora audit[2383]: AVC avc:  denied  { open } for  pid=2383 comm="bootupctl" path="/sysroot/.bootc-aleph.json" dev="dm-0" ino=213869 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:default_t:s0 tclass=file permissive=1
+Jan 02 07:35:12 xora audit[2383]: AVC avc:  denied  { read } for  pid=2383 comm="bootupctl" name="bootupd-state.json" dev="vda2" ino=362 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=file permissive=1
+Jan 02 07:35:12 xora audit[2383]: AVC avc:  denied  { open } for  pid=2383 comm="bootupctl" path="/boot/bootupd-state.json" dev="vda2" ino=362 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=file permissive=1
+Jan 02 07:35:12 xora audit[2383]: AVC avc:  denied  { getattr } for  pid=2383 comm="bootupctl" path="/boot/bootupd-state.json" dev="vda2" ino=362 scontext=system_u:system_r:bootupd_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=file permissive=1
+Jan 02 07:35:13 xora audit[2438]: AVC avc:  denied  { getattr } for  pid=2438 comm="systemd-logind" path="/boot/efi" dev="vda2" ino=12 scontext=system_u:system_r:systemd_logind_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=dir permissive=0
+Jan 02 07:36:55 xora systemd[1]: Started run-p3564-i8993.scope - [systemd-run] /usr/bin/env PAM_USER=testperson /usr/libexec/xora/drive-lock follow.
 ok    the drive has the password from the welcome screens
 ok    the one-time key is gone
 == 3. Every start after that
@@ -115,25 +115,51 @@ ok    a wrong password doesn't open it
 > wait 1
 > key ret
 ok    the sign-in password opens it
-Startup finished in 893ms (kernel) + 1min 52.012s (initrd) + 5.350s (userspace) = 1min 58.256s 
-graphical.target reached after 5.288s in userspace.
-FAIL  saved passwords stayed closed
+Startup finished in 1.295s (kernel) + 1min 53.348s (initrd) + 6.711s (userspace) = 2min 1.354s 
+graphical.target reached after 6.684s in userspace.
+testperson      2326 /usr/bin/ksecretd --pam-login 8 9
+total 8
+drwxr-xr-x. 1 testperson testperson  54 Jan  2 07:40 .
+drwxr-xr-x. 1 testperson testperson 256 Jan  2 07:37 ..
+-rw-------. 1 testperson testperson  60 Jan  2 07:40 kdewallet.kwl
+-rw-------. 1 testperson testperson  56 Jan  2 07:37 kdewallet.salt
+b false
+as 1 "kdewallet"
+o "/org/freedesktop/secrets/collection/kdewallet"
+├─ /MainApplication
+├─ /ksecretd
+└─ /org
+  ├─ /org/freedesktop
+  │ ├─ /org/freedesktop/portal
+  │ │ └─ /org/freedesktop/portal/desktop
+  │ └─ /org/freedesktop/secrets
+  │   ├─ /org/freedesktop/secrets/aliases
+  │   │ └─ /org/freedesktop/secrets/aliases/default
+  │   ├─ /org/freedesktop/secrets/collection
+  │   │ └─ /org/freedesktop/secrets/collection/kdewallet
+  │   └─ /org/freedesktop/secrets/session
+  │     └─ /org/freedesktop/secrets/session/1
+  └─ /org/kde
+    └─ /org/kde/ksecretd
+/org/freedesktop/secrets/aliases/default b false
+/org/freedesktop/secrets/collection/kdewallet b false
+ok    saved passwords are open too
 ok    straight to the desktop, without asking again
-Jan 02 06:57:55 xora xora-drive[2123]: testperson opened the drive and is signed in
+Jan 02 07:40:41 xora xora-drive[2116]: testperson opened the drive and is signed in
 total 4
--rw-r--r--. 1 root root system_u:object_r:xdm_var_run_t:s0 57 Jan  2 06:57 plasmalogin.conf
-Jan 02 06:57:56 xora audit[2136]: AVC avc:  denied  { getattr } for  pid=2136 comm="systemd-logind" path="/boot/efi" dev="vda2" ino=12 scontext=system_u:system_r:systemd_logind_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=dir permissive=0
-Jan 02 06:57:56 xora plasmalogin-helper[2279]: pam_kwallet5(plasmalogin-autologin:auth): pam_kwallet5: pam_sm_authenticate
-Jan 02 06:57:56 xora audit[2279]: AUDIT1100 pid=2279 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:authentication grantors=pam_permit,pam_systemd_loadkey acct="testperson" exe="/usr/libexec/plasmalogin-helper" hostname=? addr=? terminal=? res=success'
-Jan 02 06:57:56 xora plasmalogin-helper[2279]: pam_kwallet5(plasmalogin-autologin:setcred): pam_kwallet5: pam_sm_setcred
-Jan 02 06:57:56 xora audit[2279]: AUDIT1103 pid=2279 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:setcred grantors=pam_permit,pam_systemd_loadkey acct="testperson" exe="/usr/libexec/plasmalogin-helper" hostname=? addr=? terminal=? res=success'
-Jan 02 06:57:56 xora plasmalogin-helper[2279]: pam_unix(plasmalogin-autologin:session): session opened for user testperson(uid=1000) by testperson(uid=0)
-Jan 02 06:57:56 xora plasmalogin-helper[2279]: pam_kwallet5(plasmalogin-autologin:session): pam_kwallet5: pam_sm_open_session
-Jan 02 06:57:56 xora plasmalogin-helper[2330]: pam_kwallet5: final socket path: /run/user/1000/kwallet5.socket
-Jan 02 06:57:56 xora audit[2279]: AUDIT1105 pid=2279 uid=0 auid=1000 ses=1 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_keyinit,pam_namespace,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_kwallet5,pam_umask,pam_lastlog2 acct="testperson" exe="/usr/libexec/plasmalogin-helper" hostname=xora addr=? terminal=/dev/tty1 res=success'
-Jan 02 06:57:57 xora systemd[2295]: Started plasma-kwallet-pam.service - Unlock kwallet from pam credentials.
-Jan 02 06:57:57 xora pam_kwallet_init[2440]: 2027/01/02 06:57:57 socat[2440] W address is opened in read-write mode but only supports read-only
-Jan 02 06:58:51 xora systemd[2295]: Started dbus-:1.3-org.kde.kwalletd6@0.service.
+-rw-r--r--. 1 root root system_u:object_r:xdm_var_run_t:s0 57 Jan  2 07:40 plasmalogin.conf
+Jan 02 07:40:42 xora audit[2130]: AVC avc:  denied  { getattr } for  pid=2130 comm="systemd-logind" path="/boot/efi" dev="vda2" ino=12 scontext=system_u:system_r:systemd_logind_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=dir permissive=0
+Jan 02 07:40:42 xora plasmalogin-helper[2269]: pam_kwallet5(plasmalogin-autologin:auth): pam_kwallet5: pam_sm_authenticate
+Jan 02 07:40:42 xora audit[2269]: AUDIT1100 pid=2269 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:authentication grantors=pam_permit,pam_systemd_loadkey acct="testperson" exe="/usr/libexec/plasmalogin-helper" hostname=? addr=? terminal=? res=success'
+Jan 02 07:40:42 xora plasmalogin-helper[2269]: pam_kwallet5(plasmalogin-autologin:setcred): pam_kwallet5: pam_sm_setcred
+Jan 02 07:40:42 xora audit[2269]: AUDIT1103 pid=2269 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:setcred grantors=pam_permit,pam_systemd_loadkey acct="testperson" exe="/usr/libexec/plasmalogin-helper" hostname=? addr=? terminal=? res=success'
+Jan 02 07:40:42 xora plasmalogin-helper[2269]: pam_unix(plasmalogin-autologin:session): session opened for user testperson(uid=1000) by testperson(uid=0)
+Jan 02 07:40:42 xora plasmalogin-helper[2269]: pam_kwallet5(plasmalogin-autologin:session): pam_kwallet5: pam_sm_open_session
+Jan 02 07:40:43 xora plasmalogin-helper[2325]: pam_kwallet5: final socket path: /run/user/1000/kwallet5.socket
+Jan 02 07:40:43 xora audit[2269]: AUDIT1105 pid=2269 uid=0 auid=1000 ses=1 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_selinux,pam_loginuid,pam_selinux,pam_keyinit,pam_namespace,pam_keyinit,pam_limits,pam_systemd,pam_unix,pam_kwallet5,pam_umask,pam_lastlog2 acct="testperson" exe="/usr/libexec/plasmalogin-helper" hostname=xora addr=? terminal=/dev/tty1 res=success'
+Jan 02 07:40:43 xora systemd[2288]: Started plasma-kwallet-pam.service - Unlock kwallet from pam credentials.
+Jan 02 07:40:43 xora pam_kwallet_init[2428]: 2027/01/02 07:40:43 socat[2428] W address is opened in read-write mode but only supports read-only
+Jan 02 07:41:36 xora systemd[2288]: Started dbus-:1.3-org.kde.kwalletd6@0.service.
 == 4. Password changed in Settings, caught at the sign-in screen
 {"ok": true, "locked": true, "firstStart": false, "recovery": false, "behind": ["testperson"]}
 ok    the screen asks for the password
@@ -148,77 +174,47 @@ ok    the old password opens the drive, but doesn't sign in
 > wait 1
 > key ret
 ok    the drive caught up at sign-in
-10    0 root       -     3625 user          -    no -
- 6 1000 testperson seat0 2428 user          tty2 no -
- 7 1000 testperson -     2956 manager       -    no -
- 9    0 root       -     3570 manager-early -    no -
-Jan 02 06:59:44 xora xora-drive[1870]: the sign-in screen asks: that wasn't one person's sign-in password
-Jan 02 06:59:44 xora audit[1881]: AVC avc:  denied  { getattr } for  pid=1881 comm="systemd-logind" path="/boot/efi" dev="vda2" ino=12 scontext=system_u:system_r:systemd_logind_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=dir permissive=0
-Jan 02 06:59:44 xora plasmalogin-helper[2022]: pam_unix(plasmalogin-greeter:session): session opened for user plasmalogin(uid=967) by (uid=0)
-Jan 02 07:01:01 xora plasmalogin-helper[2428]: pam_kwallet5(plasmalogin:auth): pam_kwallet5: pam_sm_authenticate
-Jan 02 07:01:12 xora xora-drive[2431]: the drive has testperson's password
-Jan 02 07:01:12 xora audit[2428]: AUDIT1100 pid=2428 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:authentication grantors=pam_unix,pam_exec acct="testperson" exe="/usr/libexec/plasmalogin-helper" hostname=? addr=? terminal=? res=success'
-Jan 02 07:01:12 xora plasmalogin-helper[2428]: pam_kwallet5(plasmalogin:setcred): pam_kwallet5: pam_sm_setcred
-Jan 02 07:01:12 xora plasmalogin-helper[2428]: pam_unix(plasmalogin:session): session opened for user testperson(uid=1000) by testperson(uid=0)
-Jan 02 07:01:12 xora plasmalogin-helper[2428]: pam_kwallet5(plasmalogin:session): pam_kwallet5: pam_sm_open_session
-Jan 02 07:01:12 xora plasmalogin-helper[2981]: pam_kwallet5: final socket path: /run/user/1000/kwallet5.socket
-Jan 02 07:01:18 xora plasmalogin-helper[2022]: pam_unix(plasmalogin-greeter:session): session closed for user plasmalogin
+10    0 root       -     3866 user          -    no -
+ 6 1000 testperson seat0 2412 user          tty2 no -
+ 7 1000 testperson -     3196 manager       -    no -
+ 9    0 root       -     3810 manager-early -    no -
+Jan 02 07:42:29 xora xora-drive[1851]: the sign-in screen asks: that wasn't one person's sign-in password
+Jan 02 07:42:29 xora audit[1862]: AVC avc:  denied  { getattr } for  pid=1862 comm="systemd-logind" path="/boot/efi" dev="vda2" ino=12 scontext=system_u:system_r:systemd_logind_t:s0 tcontext=system_u:object_r:unlabeled_t:s0 tclass=dir permissive=0
+Jan 02 07:42:30 xora plasmalogin-helper[2004]: pam_unix(plasmalogin-greeter:session): session opened for user plasmalogin(uid=967) by (uid=0)
+Jan 02 07:43:46 xora plasmalogin-helper[2412]: pam_kwallet5(plasmalogin:auth): pam_kwallet5: pam_sm_authenticate
+Jan 02 07:43:57 xora xora-drive[2415]: the drive has testperson's password
+Jan 02 07:43:57 xora audit[2412]: AUDIT1100 pid=2412 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:xdm_t:s0-s0:c0.c1023 msg='op=PAM:authentication grantors=pam_unix,pam_exec acct="testperson" exe="/usr/libexec/plasmalogin-helper" hostname=? addr=? terminal=? res=success'
+Jan 02 07:43:57 xora plasmalogin-helper[2412]: pam_kwallet5(plasmalogin:setcred): pam_kwallet5: pam_sm_setcred
+Jan 02 07:43:58 xora plasmalogin-helper[2412]: pam_unix(plasmalogin:session): session opened for user testperson(uid=1000) by testperson(uid=0)
+Jan 02 07:43:58 xora plasmalogin-helper[2412]: pam_kwallet5(plasmalogin:session): pam_kwallet5: pam_sm_open_session
+Jan 02 07:43:58 xora plasmalogin-helper[3221]: pam_kwallet5: final socket path: /run/user/1000/kwallet5.socket
+Jan 02 07:44:03 xora plasmalogin-helper[2004]: pam_unix(plasmalogin-greeter:session): session closed for user plasmalogin
 ok    a change in Terminal reaches the drive
-== 5. The recovery key
-{"ok": true, "message": "Your recovery key is ready. Keep it somewhere safe, away from this computer."}
-ok    the screen asks for the password
-ok    and waits for it
-> wait 1
-> type HNYS-RJQ8-TZK4-6X6D-BX4B-VN8Z
-> wait 1
-> key ret
-ok    the recovery key opens it
-ok    after the recovery key, the sign-in screen still asks
-ok    the screen asks for the password
-ok    and waits for it
-> wait 1
-> type changed-one-2
-> wait 1
-> key ret
-ok    the changed password opens it
-ok    and signs in with it
-== 6. An update, and going back
-{"phase":"done","message":"","finished":1798874127}
-apiVersion: org.containers.bootc/v1
-kind: BootcHost
-metadata:
-  name: host
-spec:
-  image:
-    image: ghcr.io/hazemanx/xora-locked:preview
-    transport: registry
-  bootOrder: default
-status:
-  staged:
-    image:
-      image:
-        image: ghcr.io/hazemanx/xora-locked:preview
-        transport: registry
-      version: two
-      timestamp: 2027-01-02T07:10:28.530560163Z
-      imageDigest: sha256:304d455f9972172fcb96f7c5dac7f6bcd85879d08f2e7c116eee263c73c8877a
-      architecture: amd64
-    cachedUpdate: null
-ok    the screen asks for the password
-ok    and waits for it
-> wait 1
-> type changed-one-2
-> wait 1
-> key ret
-ok    the same password opens it after an update
-ok    and signs in
-{"ok": true, "locked": true, "firstStart": false, "recovery": true, "behind": []}
-Next boot: rollback deployment
-ok    the screen asks for the password
-ok    and waits for it
-> wait 1
-> type changed-one-2
-> wait 1
-> key ret
-ok    and after going back
-ok    and signs in
+-- saved passwords, signed in the usual way
+testperson      3222 /usr/bin/ksecretd --pam-login 8 9
+total 8
+drwxr-xr-x. 1 testperson testperson  54 Jan  2 07:40 .
+drwxr-xr-x. 1 testperson testperson 256 Jan  2 07:37 ..
+-rw-------. 1 testperson testperson  60 Jan  2 07:40 kdewallet.kwl
+-rw-------. 1 testperson testperson  56 Jan  2 07:37 kdewallet.salt
+b false
+as 1 "kdewallet"
+o "/org/freedesktop/secrets/collection/kdewallet"
+├─ /MainApplication
+├─ /ksecretd
+└─ /org
+  ├─ /org/freedesktop
+  │ ├─ /org/freedesktop/portal
+  │ │ └─ /org/freedesktop/portal/desktop
+  │ └─ /org/freedesktop/secrets
+  │   ├─ /org/freedesktop/secrets/aliases
+  │   │ └─ /org/freedesktop/secrets/aliases/default
+  │   ├─ /org/freedesktop/secrets/collection
+  │   │ └─ /org/freedesktop/secrets/collection/kdewallet
+  │   └─ /org/freedesktop/secrets/session
+  │     └─ /org/freedesktop/secrets/session/1
+  └─ /org/kde
+    └─ /org/kde/ksecretd
+/org/freedesktop/secrets/aliases/default b true
+/org/freedesktop/secrets/collection/kdewallet b true
+FAIL  saved passwords stayed closed
