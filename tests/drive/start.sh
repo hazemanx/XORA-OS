@@ -8,12 +8,16 @@ sed "s/-device virtio-gpu-pci,xres/-device $([[ $(uname -m) == aarch64 ]] && ech
 SLOW=1; [[ $A == aarch64 ]] && SLOW=8
 H=/usr/libexec/xora/drive-lock
 wait_new_boot() { local t=$SECONDS b; while (( SECONDS - t < 300 * (SLOW > 1 ? 5 : 1) )); do b="$(boot_id)"; [[ -n "$b" && "$b" != "$1" ]] && return 0; sleep 5; done; return 1; }
+REF=ghcr.io/hazemanx/xora-locked:preview      # only on this machine: a pretend update server
+sudo podman run -d --name reg --network host docker.io/library/registry:2 > /dev/null
+publish() { sudo podman push -q --tls-verify=false "$1" localhost:5000/xora-locked:preview; }
 cat > /tmp/Lock <<F
 FROM $BASE
 COPY system_files/usr /usr
 COPY build_files/85-drive-lock.sh build_files/parts/start-files.sh /tmp/w/
 COPY build_files/parts /tmp/w/parts
 RUN bash /tmp/w/85-drive-lock.sh && bash /tmp/w/start-files.sh && rm -rf /tmp/w
+RUN printf '[[registry]]\nprefix = "ghcr.io/hazemanx/xora-locked"\nlocation = "10.0.2.2:5000/xora-locked"\ninsecure = true\n' > /etc/containers/registries.conf.d/99-test.conf; echo one > /usr/share/xora/lock-test
 F
 sudo podman build -q -t localhost/xora-locked -f /tmp/Lock . > "$OUT/build.txt" 2>&1 || { tail -40 "$OUT/build.txt"; bad "the image didn't build"; exit 1; }
 sudo podman run --rm localhost/xora-locked bash -c 'lsinitrd /usr/lib/modules/*/initramfs.img | grep -E "xora-first-start|systemd-cryptsetup$"; ls -l /usr/lib/modules/*/initramfs.img'
@@ -27,7 +31,7 @@ LU="$(sudo cryptsetup luksUUID "${L}p3")"; sudo cryptsetup open --key-file /run/
 sudo mkfs.vfat -F32 "${L}p1" > /dev/null; sudo mkfs.ext4 -q "${L}p2"; sudo mkfs.btrfs -q -f "$P"
 sudo mkdir -p /mnt/x; sudo mount -o compress=zstd:1 "$P" /mnt/x; sudo mkdir /mnt/x/boot; sudo mount "${L}p2" /mnt/x/boot; sudo mkdir /mnt/x/boot/efi; sudo mount "${L}p1" /mnt/x/boot/efi
 sudo podman run --rm --privileged --pid=host --security-opt label=type:unconfined_t -v /dev:/dev -v /run/udev:/run/udev -v /var/lib/containers:/var/lib/containers -v "$PWD:/out" -v /mnt/x:/target localhost/xora-locked \
-    bootc install to-filesystem --generic-image --skip-fetch-check --root-ssh-authorized-keys /out/test/key.pub \
+    bootc install to-filesystem --generic-image --target-imgref "$REF" --skip-fetch-check --root-ssh-authorized-keys /out/test/key.pub \
     --karg systemd.wants=sshd.service --karg systemd.mask=xora-first-boot-apps.timer --karg quiet --karg rhgb --karg "rd.luks.uuid=luks-$LU" /target > "$OUT/install.txt" 2>&1 || { tail -30 "$OUT/install.txt"; bad "the install failed"; exit 1; }
 sudo mount -o remount,rw /mnt/x; sudo mount -o remount,rw /mnt/x/boot     # bootc leaves them read-only
 V="$(sudo find /mnt/x/ostree/deploy -maxdepth 2 -name var -type d | head -1)"
@@ -40,8 +44,12 @@ desktop() { vm 'loginctl list-sessions --no-legend | grep -E "^ *[0-9a-z]+ +1000
 say() { printf 'wait 1\ntype %s\nwait 1\nkey ret\n' "$1" > /tmp/say; tour /tmp/say; }
 state() { vm $H status; }
 asks() {    # $1 name: the computer waits for a password instead of starting
-  printf 'wait %s\nreach %s passphrase|password|luks\n' $((20 * SLOW)) $((120 * SLOW)) > /tmp/ask; tour /tmp/ask && ok "the question is on the screen" || bad "nothing on the screen asks for the password"
-  shot "$1"; if vm true; then bad "it started without asking"; return 1; fi; ok "asks for the password at start-up"; }
+  local i t=$SECONDS; sleep $((20 * SLOW))      # what's on the screen, read like a person would
+  while (( SECONDS - t < 140 * SLOW )); do
+    mon "screendump /tmp/s.ppm"; sleep 2; convert /tmp/s.ppm -crop 320x80+560+570 +repage -colorspace gray -level 8%,60% -resize 300% -negate /tmp/o.png
+    tesseract /tmp/o.png - --psm 6 2> /dev/null | grep -q "your password" && { i=yes; break; }; sleep 5; done
+  shot "$1"; [[ -n "${i:-}" ]] && ok "the screen asks for the password" || bad "nothing on the screen asks for the password"
+  if vm true; then bad "it started without asking"; return 1; fi; ok "and waits for it"; }
 
 echo "== 1. The very first start"
 power_on; wait_up $((20 * SLOW)) && ok "opens by itself the first time" || { shot 1-stuck; bad "the first start never finished"; exit 1; }
@@ -55,8 +63,9 @@ state | grep -q '"firstStart": false' && ok "the drive has the password from the
 vm '! test -e /boot/xora-first-start.key' && ok "the one-time key is gone" || bad "the one-time key is still there"
 echo "== 3. Every start after that"
 B="$(boot_id)"; vm systemctl reboot; asks 3-asks || exit 1; { say wrong-one; sleep $((12 * SLOW)); shot 3-wrong; vm true && bad "a wrong password let it start" || ok "a wrong password doesn't open it"; }
+for i in 2 3 4; do say "wrong-$i"; sleep $((12 * SLOW)); done; shot 3-forgot
 say xora-test-1; wait_new_boot "$B" $((40 * SLOW)) && ok "the sign-in password opens it" || { shot 3-stuck; bad "the right password didn't start it"; exit 1; }
-vm systemd-analyze; sleep $((40 * SLOW)); shot 3-desktop; desktop && ok "straight to the desktop, without asking again" || bad "asked for the password a second time"
+vm systemd-analyze; sleep $((40 * SLOW)); shot 3-desktop; [[ "$(vm 'runuser -u testperson -- env DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus busctl --user call org.kde.kwalletd6 /modules/kwalletd6 org.kde.KWallet isOpen s kdewallet')" == "b true" ]] && ok "saved passwords are open too" || bad "saved passwords stayed closed"; desktop && ok "straight to the desktop, without asking again" || bad "asked for the password a second time"
 vm 'journalctl -b -t xora-drive --no-pager; ls -lZ /run/xora-sign-in; journalctl -b --no-pager | grep -iE "avc.*denied|loadkey|autologin|kwallet" | grep -v bootupctl | tail -20'
 echo "== 4. Password changed in Settings, caught at the sign-in screen"
 U="$(vm 'id -nu 1000')"; vm "usermod -p '$(openssl passwd -6 changed-one-2)' $U"; state
@@ -73,4 +82,14 @@ B="$(boot_id)"; vm systemctl reboot; asks 5-asks || exit 1; sleep 200; say "$K";
 sleep $((40 * SLOW)); desktop && bad "the recovery key signed someone in" || ok "after the recovery key, the sign-in screen still asks"
 B="$(boot_id)"; vm systemctl reboot; asks 6-asks || exit 1; say changed-one-2; wait_new_boot "$B" $((40 * SLOW)) && ok "the changed password opens it" || { shot 6-stuck; bad "the changed password didn't open it"; }
 sleep $((40 * SLOW)); shot 6-desktop; desktop && ok "and signs in with it" || bad "the changed password didn't sign in"
+echo "== 6. An update, and going back"
+printf 'FROM localhost/xora-locked\nLABEL org.opencontainers.image.version="two"\nCOPY build_files/parts/start-files.sh /tmp/w/\nRUN echo two > /usr/share/xora/lock-test; bash /tmp/w/start-files.sh && rm -rf /tmp/w\n' > /tmp/Two
+sudo podman build -q -t localhost/xora-locked-two -f /tmp/Two . >> "$OUT/build.txt" 2>&1 && publish localhost/xora-locked-two || bad "the update didn't build"
+running() { [[ "$(vm cat /usr/share/xora/lock-test)" == "$1" ]]; }
+vm 'systemctl start xora-update.service; cat /run/xora-update.json; bootc status | head -20'
+B="$(boot_id)"; vm systemctl reboot; asks 7-asks || exit 1; say changed-one-2; wait_new_boot "$B" $((40 * SLOW)) || { shot 7-stuck; bad "the update didn't start"; exit 1; }
+running two && ok "the same password opens it after an update" || bad "the update isn't running"; sleep $((40 * SLOW)); desktop && ok "and signs in" || bad "no sign-in after the update"; state
+vm '/usr/libexec/xora/update-root rollback'
+B="$(boot_id)"; vm systemctl reboot; asks 8-asks || exit 1; say changed-one-2; wait_new_boot "$B" $((40 * SLOW)) || { shot 8-stuck; bad "going back didn't start"; exit 1; }
+running one && ok "and after going back" || bad "going back didn't happen"; sleep $((40 * SLOW)); desktop && ok "and signs in" || bad "no sign-in after going back"
 exit $BAD
