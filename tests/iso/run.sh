@@ -111,8 +111,7 @@ poweroff
 %include '"${KS:-/usr/share/xora/installer/xora.ks}"'
 # Only on this test computer: its helper may look at everything.
 %post
-mkdir -p /etc/systemd/system/qemu-guest-agent.service.d
-printf "[Service]\nSELinuxContext=system_u:system_r:unconfined_service_t:s0\n" > /etc/systemd/system/qemu-guest-agent.service.d/test.conf
+sed "s#^ExecStart=#ExecStart=/usr/bin/env #" /usr/lib/systemd/system/qemu-guest-agent.service > /etc/systemd/system/qemu-guest-agent.service
 %end
 EOF
 for p in $(pidof qemu-ga); do echo -1000 > /proc/$p/oom_score_adj; done
