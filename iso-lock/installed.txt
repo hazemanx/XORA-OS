@@ -1,45 +1,17 @@
-SecureBoot enabled
-  UNIT LOAD ACTIVE SUB DESCRIPTION
-
-0 loaded units listed.
-
-#
-# /etc/fstab
-# Created by anaconda on Sat Jan  2 02:30:17 2027
-#
-# Accessible filesystems, by reference, are maintained under '/dev/disk/'.
-# See man pages fstab(5), findfs(8), mount(8) and/or blkid(8) for more info.
-#
-# After editing this file, run 'systemctl daemon-reload' to update systemd
-# units generated from this file.
-#
-# Updated by bootc-fstab-edit.service
-UUID=02c1ed31-2819-4bd2-a1f7-51d7c780e39e / btrfs subvol=root,compress=zstd:1,x-systemd.device-timeout=0,ro 0 0
-UUID=71575b74-0377-4556-a5b2-7c9f582fcb3f /boot ext4 defaults 1 2
-UUID=FB8A-26AF /boot/efi vfat umask=0077,shortname=winnt 0 2
-               total        used        free      shared  buff/cache   available
-Mem:            7886        1284        2065          92        4889        6602
-Swap:           7885           0        7885
-Filesystem                                             Size  Used Avail Use% Mounted on
-composefs                                               32M   32M     0 100% /
-/dev/mapper/luks-dc91f5fc-aa1c-4baa-91f1-2a9c4ea50f00   58G  7.5G   49G  14% /var
-/dev/vda2                                              2.0G  252M  1.6G  14% /boot
--rw-r--r--. 1 root root 48 Jan  1 21:32 /etc/plasma-setup-done
-unbound:x:963:963:Unbound DNS resolver:/var/lib/unbound:/sbin/nologin
-usbmuxd:x:113:113:usbmuxd user:/:/usr/sbin/nologin
-vboxadd:x:962:1::/var/run/vboxadd:/usr/sbin/nologin
-testperson
-SESSION UID USER        SEAT  LEADER CLASS         TTY  IDLE SINCE
-      3 967 plasmalogin -     3407   manager-early -    no   -
-     c1 967 plasmalogin seat0 3364   greeter       tty1 no   -
-
-2 sessions listed.
-NAME="XORA OS"
-VERSION="44.20261204.0 (Kinoite)"
-RELEASE_TYPE=stable
-ID=fedora
-Failed to get default target: Access denied
-ls: cannot access '/etc/systemd/system/default.target': Permission denied
-/usr/bin/bash: line 1: bootc: command not found
-Failed to get timestamp properties: Access denied
-/usr/bin/bash: line 1: hostname: command not found
+Traceback (most recent call last):
+  File "/home/runner/work/XORA-OS/XORA-OS/tests/iso/qga.py", line 131, in <module>
+    sys.exit(main(sys.argv))
+             ^^^^^^^^^^^^^^
+  File "/home/runner/work/XORA-OS/XORA-OS/tests/iso/qga.py", line 123, in main
+    return run(argv[2], int(argv[3]), argv[4])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/XORA-OS/XORA-OS/tests/iso/qga.py", line 76, in run
+    agent = Agent(path)
+            ^^^^^^^^^^^
+  File "/home/runner/work/XORA-OS/XORA-OS/tests/iso/qga.py", line 37, in __init__
+    reply = self.recv()
+            ^^^^^^^^^^^
+  File "/home/runner/work/XORA-OS/XORA-OS/tests/iso/qga.py", line 46, in recv
+    chunk = self.sock.recv(65536)
+            ^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: timed out

@@ -1,5 +1,0 @@
-/var/lib/xora/drive:
-total 0
--????????? ? ? ? ? ?            ? key
--????????? ? ? ? ? ?            ? state.json
-BOOT_IMAGE=(hd0,gpt2)/boot/ostree/default-62a19bc35056ee8ca438507f1723d65c2b908de72f13070441755ba8a1675562/vmlinuz-7.3.6-200.fc44.x86_64 root=UUID=02c1ed31-2819-4bd2-a1f7-51d7c780e39e rootflags=subvol=/root rw boot=UUID=71575b74-0377-4556-a5b2-7c9f582fcb3f panic=10 rd.shell=0 rd.emergency=reboot rootflags=compress=zstd:1 quiet rhgb rd.luks.uuid=luks-dc91f5fc-aa1c-4baa-91f1-2a9c4ea50f00 ostree=/ostree/boot.1/default/62a19bc35056ee8ca438507f1723d65c2b908de72f13070441755ba8a1675562/0
