@@ -1,0 +1,11 @@
+#!/bin/bash
+# "Install XORA" on the USB stick. Says so first if this laptop would lose
+# something that only its Windows has.
+W="$(/usr/libexec/xora/laptop-files warn)"
+if [[ -n "$W" ]]; then
+    kdialog --title "Before you install" --icon /usr/share/xora/xora-mark.svg \
+        --yes-label "Go Back" --no-label "Install Without Them" --yesno "$W" && exit 0
+    # Closing the window is not a yes.
+    [[ $? == 1 ]] || exit 0
+fi
+exec liveinst

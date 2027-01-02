@@ -34,7 +34,8 @@ done
 find "/usr/lib/modules/${KVER}/dtb" -mindepth 1 -maxdepth 1 ! -name rockchip ! -name qcom -exec rm -rf {} +
 # Rebuild the start-up files without the drivers for those graphics chips.
 # Qualcomm's (msm) stays in: a laptop has to show the password question this early.
-XORA_LEAVE_OUT="nouveau amdgpu radeon i915 xe" bash /ctx/parts/start-files.sh
+# The sound and battery chips (q6v5) wait for the real drive: their files are there.
+XORA_LEAVE_OUT="nouveau amdgpu radeon i915 xe qcom_q6v5_pas" bash /ctx/parts/start-files.sh
 # Snapdragon laptops: recognise the model at start-up.
 bash /ctx/parts/arm-laptops.sh
 # The files have to match the driver: a Radeon or Adreno chip without them shows

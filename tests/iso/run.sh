@@ -71,6 +71,7 @@ nap 35; shot 2-welcome
 vm 60 'pgrep -af live-welcome\|kdialog; free -m; df -h /run /var/tmp; cat /etc/anaconda/profile.d/xora.conf | head -5; systemctl --failed --no-pager' > "${OUT}/live.txt" 2>&1
 vm 60 'pkill kdialog; true'; sleep 3; shot 3-try-it
 
+if [[ -z "${ONLY_INSTALL:-}" ]]; then
 echo "== 1b. Check This Computer"
 U='uid=$(id -u liveuser); runuser -u liveuser -- env XDG_RUNTIME_DIR=/run/user/$uid DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$uid/bus systemd-run --user --quiet --collect'
 if (( SLOW > 1 )); then sed -E "s/^wait .*/wait 60/" "${HERE}/check.txt" > "${W}/check.txt"; else cp "${HERE}/check.txt" "${W}/"; fi
@@ -91,11 +92,18 @@ grep -q anaconda "${OUT}/installer-processes.txt" && ok "the installer opens" ||
 if [[ -f "${HERE}/installer.txt" ]]; then drive "${HERE}/installer.txt"; fi
 vm 60 'tail -40 /tmp/anaconda.log; echo; pkill -f "anaconda|liveinst"; sleep 5; pkill -9 -f "anaconda|liveinst"; rm -rf /run/anaconda /tmp/anaconda*.log; true' > "${OUT}/installer-open.txt" 2>&1
 
+fi   # ONLY_INSTALL
+ARCH=pc; if [[ "$(uname -m)" == aarch64 ]]; then ARCH=arm
+echo "== 2b. A laptop that needs files from its Windows"
+vm 60 'cat /run/xora-laptop/state.json; systemctl is-enabled xora-laptop-files; cat /proc/device-tree/model'
+vm 200 'mkdir -p /var/tmp/tree/gpu; printf "qcom/x1e80100/xora/test/xoratest.mbn\0" > /var/tmp/tree/gpu/firmware-name; XORA_TREE=/var/tmp/tree /usr/libexec/xora/laptop-files collect; /usr/libexec/xora/laptop-files warn; command -v dislocker-fuse' | tee "${OUT}/laptop.txt"
+grep -q '"missing": \[\]' "${OUT}/laptop.txt" && ok "its own chip files are copied from Windows" || bad "the chip files weren't copied from Windows"
+fi
 echo "== 3. Install"
 if [[ -n "${LOCKED:-}" ]]; then    # this branch's own closing steps, and its notes
     vm 60 "mkdir -p /run/t; base64 -d > /var/tmp/watch.sh <<< $(base64 -w0 "${HERE}/watch.sh"); systemd-run --quiet --unit=xl bash /var/tmp/watch.sh /dev/ttyS0"
     vm 60 "base64 -d > /etc/anaconda/profile.d/xora.conf <<< $(base64 -w0 installer/files/etc/anaconda/profile.d/xora.conf)"
-    KS=/var/tmp/xora.ks; vm 60 "base64 -d > ${KS} <<< $(sed 's|@TRACK@|ghcr.io/hazemanx/xora-os-pc:preview|g' installer/xora.ks | base64 -w0)"
+    KS=/var/tmp/xora.ks; vm 60 "base64 -d > ${KS} <<< $(sed "s|@TRACK@|ghcr.io/hazemanx/xora-os-${ARCH}:preview|g" installer/xora.ks | base64 -w0)"
 fi
 vm 60 'cat > /var/tmp/test.ks <<EOF
 cmdline
@@ -117,7 +125,7 @@ EOF
 for p in $(pidof qemu-ga); do echo -1000 > /proc/$p/oom_score_adj; done
 mkdir -p /run/t; systemd-run --quiet --unit=xt bash -c "dbus-run-session -- anaconda --cmdline --kickstart /var/tmp/test.ks > /run/t/out 2>&1; echo \$? > /run/t/rc"'
 T0=$SECONDS; GONE=0; RC=none; PEAK=0; GAVEUP=""
-while kill -0 "$(cat "${W}/pid")" 2> /dev/null && (( SECONDS - T0 < 2400 * (SLOW > 1 ? 3 : 1) )); do
+while kill -0 "$(cat "${W}/pid")" 2> /dev/null && (( SECONDS - T0 < 2400 * (SLOW > 1 ? 5 : 1) )); do
     sleep 15
     if S="$(vm 40 'cat /run/t/rc 2>/dev/null || echo running; free -m | awk "/^Mem:/{print \$3}"; tail -n1 /run/t/out | cut -c1-110' 2>/dev/null)"; then
         GONE=0; RC="$(sed -n 1p <<< "$S")"; M="$(sed -n 2p <<< "$S")"; (( ${M:-0} > PEAK )) && PEAK=$M
@@ -141,16 +149,19 @@ fi
 { sudo lsblk -o NAME,SIZE,FSTYPE,LABEL /dev/nbd0
   mkdir -p "${W}/m"; for p in /dev/nbd0p* /dev/mapper/xl; do
     [[ -b "$p" ]] || continue
-    if sudo mount -o ro "$p" "${W}/m" 2>/dev/null; then echo "== $p"; sudo find "${W}/m" -maxdepth 4 \( -name '*.origin' -o -name '*.efi' -o -path '*loader/entries*' \) ; sudo find "${W}/m" -maxdepth 6 -name '*.origin' -exec cat {} +; sudo du -sh "${W}/m"; sudo umount "${W}/m"; fi; done
+    if sudo mount -o ro "$p" "${W}/m" 2>/dev/null; then echo "== $p"; sudo find "${W}/m" -maxdepth 4 \( -name '*.origin' -o -name '*.efi' -o -path '*loader/entries*' \); sudo find "${W}/m" -name 'xoratest.mbn' -path '*etc/firmware*' ; sudo find "${W}/m" -maxdepth 6 -name '*.origin' -exec cat {} +; sudo du -sh "${W}/m"; sudo umount "${W}/m"; fi; done
 } > "${OUT}/disk.txt" 2>&1
 sudo cryptsetup close xl 2> /dev/null; sudo qemu-nbd -d /dev/nbd0 > /dev/null; sleep 2
 cat "${OUT}/disk.txt"
 grep -qE 'xora-os-(pc|arm):preview' "${OUT}/disk.txt" && ok "XORA is on the disk and gets updates from its own source" || bad "no XORA install found on the disk"
 
+[[ $ARCH == arm ]] && { grep -q "etc/firmware/qcom/x1e80100/xora/test/xoratest.mbn" "${OUT}/disk.txt" && ok "and they're on the new computer" || bad "the chip files didn't reach the new computer"; }
+
 echo "== 5. Unplug the USB and start the computer"
 start disk
 for i in 1 2 3 4 5 6 7 8; do sleep 5; shot "6-first-start-${i}"; done
 answer $((240 * SLOW)) && ok "the installed computer starts by itself (Secure Boot on)" || bad "the installed computer didn't answer"
+[[ -n "${UNTIL_START:-}" ]] && { nap 20; shot 7-first-screen; vm 90 "cat /proc/cmdline; systemctl --failed --no-pager" | tee "${OUT}/installed.txt"; exit "${BAD}"; }
 if (( SLOW > 1 )); then   # emulated: the setup screens need about ten minutes to appear
     for _ in $(seq 60); do vm 60 'loginctl list-sessions --no-legend | grep seat0' && break; sleep 20; done; sleep 900
 fi

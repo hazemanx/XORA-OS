@@ -1,0 +1,92 @@
+---
+# The ARM USB stick with the lock and the laptop step, tried for real: builds
+# XORA and the stick from this branch and installs it on a pretend ARM computer.
+# Publishes nothing computers update to. The installed system's own start and
+# password tests are in drive.yml; this stops once it has started.
+name: Locked install check, ARM
+on:
+  workflow_dispatch:
+  push:
+    branches: [drive-lock]
+    paths: ['.github/workflows/iso-lock-arm.yml', 'installer/**']
+concurrency:
+  group: iso-lock-arm
+  cancel-in-progress: true
+env:
+  REPO: ghcr.io/hazemanx/xora-os-arm
+permissions:
+  contents: write
+  packages: read
+  actions: read
+jobs:
+  build:
+    name: Build the ARM ISO
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Roomier, compressed storage for the images
+        run: |
+          df -h; sudo rm -rf /usr/local/lib/android /opt/ghc /usr/share/dotnet /opt/hostedtoolcache /usr/share/swift || true
+          command -v mkfs.btrfs || { sudo apt-get update; sudo apt-get install -y btrfs-progs; }
+          D=/mnt; [[ "$(df --output=avail / | tail -1)" -gt "$(df --output=avail /mnt | tail -1)" ]] && D=/
+          sudo truncate -s 90G "${D%/}/st.img"; sudo mkfs.btrfs -q -f -m single -d single "${D%/}/st.img"
+          sudo podman system reset --force || true
+          sudo mkdir -p /mnt/st /var/lib/containers/storage
+          sudo mount -o loop,compress-force=zstd:2,discard=async,noatime "${D%/}/st.img" /mnt/st
+          sudo mkdir -p /mnt/st/storage /mnt/st/tmp /mnt/st/out; sudo chmod 1777 /mnt/st/tmp /mnt/st/out
+          sudo mount --bind /mnt/st/storage /var/lib/containers/storage
+          echo "TMPDIR=/mnt/st/tmp" >> "$GITHUB_ENV"; df -h
+      - name: Build the live system for the USB drive
+        run: |
+          B=quay.io/fedora-remix-atomic-desktops-preview/kde:44
+          for n in 1 2 3; do sudo podman pull -q $B && break; sleep 10; done
+          sudo -E podman build --build-arg HARDWARE=radxa -t "${REPO}:lock-test" -f Containerfile.arm . 2>&1 | tail -n 60; test "${PIPESTATUS[0]}" = 0
+          sudo podman run --rm "${REPO}:lock-test" bash -c 'ls -l /usr/lib/modules/*/{vmlinuz,initramfs.img}; du -sm /usr --exclude=/usr/etc'
+          sudo podman run --rm -v "$PWD/tests/arm-check.sh:/check.sh:ro" "${REPO}:lock-test" bash /check.sh
+          sudo podman run --rm -v "$PWD/tests/arm-size.sh:/s.sh:ro" "${REPO}:lock-test" bash /s.sh || echo "SIZE: see above"
+          sudo -E podman build --pull=never --cap-add sys_admin --security-opt label=disable \
+            --build-arg BASE_IMAGE="${REPO}:lock-test" --build-arg PAYLOAD="${REPO}:lock-test" \
+            --build-arg TRACK="${REPO}:preview" -t localhost/xora-live installer/ 2>&1 | tail -n 200
+          test "${PIPESTATUS[0]}" = 0
+      - name: Make the ISO
+        id: iso
+        uses: ublue-os/titanoboa@cb43b4bd9a015fa70dd12a92668fb8d928128416
+        with:
+          image-ref: localhost/xora-live:latest
+          iso-dest: XORA-OS-ARM.iso
+      - name: Name and fingerprint
+        env:
+          MADE: ${{ steps.iso.outputs.iso-dest }}
+        run: |
+          [[ "${MADE}" -ef XORA-OS-ARM.iso ]] || mv "${MADE}" XORA-OS-ARM.iso
+          ls -lh XORA-OS-ARM.iso; sha256sum XORA-OS-ARM.iso | tee XORA-OS-ARM.iso.sha256
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: {name: xora-lock-test-arm, path: XORA-OS-ARM.iso, compression-level: 0, if-no-files-found: error, retention-days: 7}
+  try:
+    name: Use it on a pretend ARM computer
+    needs: build
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: |
+          sudo apt-get update; sudo apt-get install -y qemu-system-arm qemu-efi-aarch64 qemu-utils imagemagick tesseract-ocr ntfs-3g python3-hivex attr cryptsetup-bin
+          sudo chmod 666 /dev/kvm 2>/dev/null || true; ls -l /dev/kvm /usr/share/AAVMF || true; nproc; free -g; df -h
+      - uses: actions/download-artifact@v8
+        with:
+          name: xora-lock-test-arm
+          path: iso
+      - name: Start, install, start
+        env: {LOCKED: "1", ONLY_INSTALL: "1", UNTIL_START: "1"}
+        run: bash tests/iso/run.sh "$(find iso -name '*.iso' | head -1)" shots
+      - name: Keep the pictures where they can be read
+        if: always()
+        run: |
+          mkdir -p shots; echo "run ${GITHUB_RUN_ID} sha ${GITHUB_SHA}" > shots/run.txt; rm -f shots/*.ppm
+          for n in 1 2 3 4 5; do
+            rm -rf /tmp/b; git clone -q --depth 1 --branch ci-logs "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" /tmp/b
+            rm -rf /tmp/b/iso-lock-arm; cp -r shots /tmp/b/iso-lock-arm
+            git -C /tmp/b add -A; git -C /tmp/b -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "iso-lock-arm: run ${GITHUB_RUN_NUMBER}" || true
+            git -C /tmp/b push -q origin ci-logs && exit 0; sleep $((n * 5))
+          done; exit 1

@@ -2,7 +2,7 @@
 Type=Application
 Name=Install XORA
 Comment=Put XORA on this computer
-Exec=liveinst
+Exec=/usr/libexec/xora/live-install
 Icon=/usr/share/xora/xora-mark.svg
 Terminal=false
 Categories=System;

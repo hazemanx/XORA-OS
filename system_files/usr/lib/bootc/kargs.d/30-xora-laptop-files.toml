@@ -1,0 +1,4 @@
+# Where a laptop's own chip files are, if the installer copied any. They have to be
+# in /etc: the sound and battery chips ask for theirs before /var is there.
+kargs = ["firmware_class.path=/etc/firmware"]
+match-architectures = ["aarch64"]

@@ -1,0 +1,14 @@
+[Unit]
+Description=Copy this laptop's own chip files from its Windows
+ConditionPathExists=/proc/device-tree/model
+After=systemd-udev-settle.service
+Wants=systemd-udev-settle.service
+Before=plasmalogin.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/xora/laptop-files collect
+TimeoutStartSec=120
+
+[Install]
+WantedBy=multi-user.target

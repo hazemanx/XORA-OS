@@ -5,6 +5,6 @@ kdialog --title "Welcome to XORA" --icon /usr/share/xora/xora-mark.svg \
     --yes-label "Install XORA" --no-label "Check This Computer" --cancel-label "Try It First" \
     --yesnocancel "<b>XORA is running from your USB drive.</b><br><br>Check which of your apps and files will work here, look around, or put XORA on this computer now. Nothing on this computer changes until you choose a disk and confirm.<br><br>Anything you do while trying it is gone after a restart."
 case $? in
-    0) exec liveinst ;;
+    0) exec /usr/libexec/xora/live-install ;;
     1) exec /usr/libexec/xora/xora-hub check ;;
 esac

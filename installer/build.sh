@@ -36,7 +36,12 @@ cat /etc/plasmalogin.conf
 touch /etc/plasma-setup-done        # no "create your account" on the stick
 
 cp -rv /src/files/. /
-chmod 0755 /usr/libexec/xora/live-*
+chmod 0755 /usr/libexec/xora/live-* /usr/libexec/xora/laptop-files
+if [[ "$(uname -m)" == aarch64 ]]; then
+    dnf5 -y install dislocker fuse-dislocker ntfs-3g || dnf5 -y install dislocker ntfs-3g
+    command -v dislocker-fuse
+    systemctl enable xora-laptop-files.service
+fi
 install -D -m 0644 /src/livesys-session-extra /var/lib/livesys/livesys-session-extra
 echo "XORA release $(rpm -E %fedora)" > /etc/system-release
 

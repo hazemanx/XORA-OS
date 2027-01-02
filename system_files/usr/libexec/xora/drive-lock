@@ -22,7 +22,7 @@ is anything of the person's to protect.
 
 Lose the password and the recovery key, and the files are gone. XORA can't help.
 """
-import ctypes, fcntl, grp, hashlib, json, os, pwd, re, secrets, stat, subprocess, sys, syslog, tempfile
+import ctypes, fcntl, grp, hashlib, json, os, pwd, re, secrets, stat, struct, subprocess, sys, syslog, tempfile
 
 VAR = "/var/lib/xora/drive"
 MINE, STATE = os.path.join(VAR, "key"), os.path.join(VAR, "state.json")
@@ -206,6 +206,25 @@ def follow(only_if_changed=False):
     return 0                                    # never in the way of signing in
 
 
+def kwallet_sum(data):
+    """KWallet's checksum: SHA-1, but it reads the words back to front on our computers."""
+    M, n = 0xffffffff, len(data)
+    data += b"\x80" + bytes((55 - n) % 64 or (64 if n % 64 == 55 else 0)) + (n * 8).to_bytes(8, "big")
+    H = [0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476, 0xc3d2e1f0]
+    for at in range(0, len(data), 64):
+        w = list(struct.unpack_from("<16I", data, at))
+        for i in range(16, 80):
+            x = w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16]
+            w.append((x << 1 | x >> 31) & M)
+        a, b, c, d, e = H
+        for i in range(80):
+            f, k = ((d ^ b & (c ^ d), 0x5a827999) if i < 20 else (b ^ c ^ d, 0x6ed9eba1) if i < 40 else
+                    (b & c | d & (b | c), 0x8f1bbcdc) if i < 60 else (b ^ c ^ d, 0xca62c1d6))
+            a, b, c, d, e = ((a << 5 | a >> 27) + f + e + k + w[i]) & M, a, (b << 30 | b >> 2) & M, c, d
+        H = [(x + y) & M for x, y in zip(H, (a, b, c, d, e))]
+    return struct.pack("<5I", *H)
+
+
 def rewrap(old, new, data):
     """A saved-passwords file (KWallet's own format), from one key to another."""
     if data[:12] != b"KWALLET\n\r\0\r\n" or data[12:16] != bytes((0, 1, 3, 2)):    # Blowfish CBC, PBKDF2
@@ -234,7 +253,7 @@ def rewrap(old, new, data):
             g.gcry_cipher_close(h)
     clear = run(g.gcry_cipher_decrypt, old, body)
     n = int.from_bytes(clear[8:12], "big")
-    if n > len(clear) - 32 or hashlib.sha1(clear[12:12 + n]).digest() != clear[-20:]:
+    if n > len(clear) - 32 or kwallet_sum(clear[12:12 + n]) != clear[-20:]:
         return None                             # not its key: leave it alone
     done = run(g.gcry_cipher_encrypt, new, clear)
     return head + done if run(g.gcry_cipher_decrypt, new, done) == clear else None
@@ -256,13 +275,14 @@ def wallet_as_them(u, password, old):
     new = hashlib.pbkdf2_hmac("sha512", password, salt, 50000, 56)
     if old and old != new:
         again = rewrap(old, new, data)
-        if again:
-            fd, tmp = tempfile.mkstemp(dir=d)
-            with os.fdopen(fd, "wb") as f:
-                f.write(again)
-                f.flush()
-                os.fsync(f.fileno())
-            os.replace(tmp, path)
+        if not again:
+            return b"no"
+        fd, tmp = tempfile.mkstemp(dir=d)
+        with os.fdopen(fd, "wb") as f:
+            f.write(again)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
     return new
 
 
@@ -303,6 +323,9 @@ def wallet(name, password):
     with os.fdopen(r, "rb") as f:
         new = f.read()
     os.waitpid(child, 0)
+    if new == b"no":
+        say(f"{name}'s saved passwords couldn't move to the new password")
+        os.unlink(kept)                         # start over with whatever opens them from now on
     if len(new) == 56 and new != old:
         fd, tmp = tempfile.mkstemp(dir=VAR)
         with os.fdopen(fd, "wb") as f:

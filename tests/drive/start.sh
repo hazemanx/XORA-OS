@@ -11,7 +11,7 @@ wait_new_boot() { local t=$SECONDS b; while (( SECONDS - t < 300 * (SLOW > 1 ? 5
 REF=ghcr.io/hazemanx/xora-locked:preview      # only on this machine: a pretend update server
 sudo podman run -d --name reg --network host docker.io/library/registry:2 > /dev/null
 publish() { sudo podman push -q --tls-verify=false "$1" localhost:5000/xora-locked:preview; }
-MAKE="bash /tmp/w/start-files.sh"; [[ $A == aarch64 ]] && MAKE="XORA_LEAVE_OUT='nouveau amdgpu radeon i915 xe' bash /tmp/w/start-files.sh && bash /tmp/w/parts/arm-laptops.sh"
+MAKE="bash /tmp/w/start-files.sh"; [[ $A == aarch64 ]] && MAKE="XORA_LEAVE_OUT='nouveau amdgpu radeon i915 xe qcom_q6v5_pas' bash /tmp/w/start-files.sh && bash /tmp/w/parts/arm-laptops.sh"
 cat > /tmp/Lock <<F
 FROM $BASE
 COPY system_files/usr /usr
@@ -94,7 +94,7 @@ sudo podman build -q -t localhost/xora-locked-two -f /tmp/Two . >> "$OUT/build.t
 running() { [[ "$(vm cat /usr/share/xora/lock-test)" == "$1" ]]; }
 vm 'systemctl start xora-update.service; cat /run/xora-update.json; bootc status | head -20'
 B="$(boot_id)"; vm systemctl reboot; asks 7-asks || exit 1; say changed-one-2; wait_new_boot "$B" $((40 * SLOW)) || { shot 7-stuck; bad "the update didn't start"; exit 1; }
-running two && ok "the same password opens it after an update" || bad "the update isn't running"; sleep $((40 * SLOW)); desktop && ok "and signs in" || bad "no sign-in after the update"; state
+running two && ok "the same password opens it after an update" || bad "the update isn't running"; sleep $((40 * SLOW)); desktop && ok "and signs in" || { bad "no sign-in after the update"; shot 7-no-sign-in; vm 'systemctl status xora-sign-in plasmalogin --no-pager | cat; systemd-analyze; systemctl list-jobs --no-pager; journalctl -b --no-pager -o short-monotonic | grep -E "xora|plasmalogin|cryptsetup|avc" | cut -c1-200 | tail -70'; }; state
 vm '/usr/libexec/xora/update-root rollback'
 B="$(boot_id)"; vm systemctl reboot; asks 8-asks || exit 1; say changed-one-2; wait_new_boot "$B" $((40 * SLOW)) || { shot 8-stuck; bad "going back didn't start"; exit 1; }
 running one && ok "and after going back" || bad "going back didn't happen"; sleep $((40 * SLOW)); desktop && ok "and signs in" || bad "no sign-in after going back"

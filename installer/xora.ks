@@ -22,6 +22,11 @@ systemctl get-default || :
 ln -sfn /usr/lib/systemd/system/graphical.target /etc/systemd/system/default.target
 %end
 
+# A laptop's own chip files, copied from its Windows when the stick started.
+%post --nochroot --log=/tmp/xora-laptop.log
+for d in /mnt/sysimage/ostree/deploy/default/deploy/*.0; do [ -d "$d" ] && /usr/libexec/xora/laptop-files keep "$d"; done
+%end
+
 # The lock's last step, from outside the new system: it gets its own key, and the
 # start-up partition a one-time one for the very first start. Only when XORA
 # locked the drive itself; a disk someone divided up by hand is left as they made it.

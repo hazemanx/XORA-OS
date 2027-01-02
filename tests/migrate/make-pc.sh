@@ -9,6 +9,8 @@ mkntfs -q -F -f -L "Windows" "${IMG}"
 sudo ntfs-3g "${IMG}" "${M}" -o streams_interface=none
 sudo mkdir -p "${M}/Windows/System32/config" "${M}/Program Files/WindowsApps/5319275A.WhatsAppDesktop_2.2.0.0_x64__cv1g1gvanyjgm" \
     "${M}/Program Files/WindowsApps/Microsoft.VCLibs.140.00_14.0.0.0_x64__8wekyb3d8bbwe" "${M}/Users/Public/Documents" "${M}/Users/Default"
+# A laptop maker's own chip file, where Windows keeps it.
+sudo mkdir -p "${M}/Windows/System32/DriverStore/FileRepository/xora_test.inf_arm64"; echo chip | sudo tee "${M}/Windows/System32/DriverStore/FileRepository/xora_test.inf_arm64/XoraTest.mbn" > /dev/null
 S="${M}/Users/Sam"
 sudo mkdir -p "${S}"/{Documents/Shop/2025,Pictures/Beach,Music,Videos,Downloads,AppData/Local/Big,OneDrive/Work}
 w() { sudo dd if=/dev/urandom of="$1" bs=1024 count="$2" status=none; }
