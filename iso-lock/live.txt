@@ -1,9 +1,9 @@
-1827 /bin/bash /usr/libexec/xora/live-welcome
-2006 kdialog --title Welcome to XORA --icon /usr/share/xora/xora-mark.svg --yes-label Install XORA --no-label Check This Computer --cancel-label Try It First --yesnocancel <b>XORA is running from your USB drive.</b><br><br>Check which of your apps and files will work here, look around, or put XORA on this computer now. Nothing on this computer changes until you choose a disk and confirm.<br><br>Anything you do while trying it is gone after a restart.
-2086 /usr/bin/bash -c pgrep -af live-welcome\|kdialog; free -m; df -h /run /var/tmp; cat /etc/anaconda/profile.d/xora.conf | head -5; systemctl --failed --no-pager
+1794 /bin/bash /usr/libexec/xora/live-welcome
+2020 kdialog --title Welcome to XORA --icon /usr/share/xora/xora-mark.svg --yes-label Install XORA --no-label Check This Computer --cancel-label Try It First --yesnocancel <b>XORA is running from your USB drive.</b><br><br>Check which of your apps and files will work here, look around, or put XORA on this computer now. Nothing on this computer changes until you choose a disk and confirm.<br><br>Anything you do while trying it is gone after a restart.
+2100 /usr/bin/bash -c pgrep -af live-welcome\|kdialog; free -m; df -h /run /var/tmp; cat /etc/anaconda/profile.d/xora.conf | head -5; systemctl --failed --no-pager
                total        used        free      shared  buff/cache   available
-Mem:            7886        1333        5274         119        1631        6553
-Swap:           7885           0        7885
+Mem:            7884        1328        5254         119        1653        6555
+Swap:           7883           0        7883
 Filesystem      Size  Used Avail Use% Mounted on
 tmpfs           1.6G   73M  1.5G   5% /run
 tmpfs           3.9G     0  3.9G   0% /var/tmp

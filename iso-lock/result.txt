@@ -6,7 +6,7 @@ FAIL  clicking didn't make a report
 ok    Check This Computer reads the old Windows drive and gets everything right
 ok    the installer opens
 ok    the installer finished without an error
-note  install took 532 s, memory peak 3461 MB
+note  install took 451 s, memory peak 3573 MB
 ok    the installer locked the drive
 ok    the one-time key opens it
 ok    XORA is on the disk and gets updates from its own source
@@ -16,4 +16,5 @@ ok    the drive has the password from the welcome screens
 ok    asks for the password at start-up
 ok    a wrong password is refused
 ok    the right password opens it
+ok    signing in reaches the desktop on the locked computer
 ok    the old drive is byte for byte the same, after all of this
