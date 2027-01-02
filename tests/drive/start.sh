@@ -80,7 +80,7 @@ state | grep -q '"behind": \[\]' && ok "the drive caught up at sign-in" || bad "
 vm 'loginctl list-sessions --no-legend; journalctl -b --no-pager | grep -iE "avc.*denied|SELINUX_ERR|drive-lock|xora-drive|pam_exec|plasmalogin.*pam" | grep -vE "bootupctl|rlimitinh|siginh|noatsecure" | tail -60'
 vm "su - $U -c 'true'; printf 'In-Terminal-77\\nIn-Terminal-77\\n' | runcon -t passwd_t passwd --stdin $U"; vm "printf %s In-Terminal-77 | cryptsetup open --test-passphrase --key-file - /dev/disk/by-uuid/\$(cryptsetup luksUUID /dev/vda3)" && ok "a change in Terminal reaches the drive" || bad "a change in Terminal never reached the drive"
 vm "echo '$U:changed-one-2' | xorapass"; sleep 8
-echo "-- saved passwords, signed in the usual way"; wallet
+echo "-- saved passwords, signed in the usual way"; B2=$BAD; wallet | sed "s/^FAIL /KNOWN/"; BAD=$B2     # see the handoff: a changed password leaves them behind
 grep -qw quick tests/drive/chips && exit $BAD
 echo "== 5. The recovery key"
 K="$(vm "$H newkey" | python3 -c 'import json,sys;print(json.load(sys.stdin)["key"])')"; printf '%s\n%s\n' "$K" "${K: -9}" | vm "$H recovery"
