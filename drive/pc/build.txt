@@ -4,6 +4,7 @@
 + python3 -
 ++ dirname /tmp/w/85-drive-lock.sh
 + semodule -n -i /tmp/w/parts/xora-drive.cil
+libsemanage.semanage_rename: WARNING: rename(/etc/selinux/targeted/active, /etc/selinux/targeted/previous) failed: Invalid cross-device link, fall back to non-atomic semanage_copy_dir_flags()
 + semodule -l
 + grep -x xora-drive
 + matchpathcon /usr/libexec/xora/drive-lock
@@ -18,7 +19,7 @@
 + dracut --force --no-hostonly --reproducible --add ostree --zstd --kver 7.3.6-200.fc44.x86_64 /usr/lib/modules/7.3.6-200.fc44.x86_64/initramfs.img
 dracut[E]: No '/dev/log' or 'logger' included for syslog logging
 dracut-install: ERROR: installing '/root'
-dracut[E]: FAILED: /usr/lib/dracut/dracut-install -D /var/tmp/dracut.duamPdm/initramfs -f /root
+dracut[E]: FAILED: /usr/lib/dracut/dracut-install -D /var/tmp/dracut.dc0QB3E/initramfs -f /root
 + chmod 0600 /usr/lib/modules/7.3.6-200.fc44.x86_64/initramfs.img
 ++ lsinitrd /usr/lib/modules/7.3.6-200.fc44.x86_64/initramfs.img
 + [[ Image: /usr/lib/modules/7.3.6-200.fc44.x86_64/initramfs.img: 235M
@@ -5093,4 +5094,4 @@ dracut cmdline:
  rd.driver.pre=btrfs == *xora-first-start.service* ]]
 ++ stat -c %s /usr/lib/modules/7.3.6-200.fc44.x86_64/initramfs.img
 + echo 'start-up files: 244 MB -> 246 MB'
-7030781af9b9f3d6e94935a8e875ec4b55ff62d03636331d1feb3218d57e39a2
+58f9a5466a4bf3b992405969cd5a51b8ccd087e6cd113b1947fdc534ed4b831b
