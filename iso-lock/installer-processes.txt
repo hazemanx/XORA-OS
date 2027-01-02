@@ -3,8 +3,8 @@
 2712 /usr/bin/bash /usr/libexec/anaconda/cockpit-coproc-wrapper.sh 127.0.0.1
 2727 dbus-daemon --print-address --syslog --config-file=/usr/share/anaconda/dbus/anaconda-bus.conf
 2730 python3 -m pyanaconda.modules.boss
-2753 python3 -m pyanaconda.modules.storage
-2755 python3 -m pyanaconda.modules.users
+2747 python3 -m pyanaconda.modules.services
+2751 python3 -m pyanaconda.modules.storage
 2757 python3 -m pyanaconda.modules.network
-2765 python3 -m pyanaconda.modules.security
-2767 python3 -m pyanaconda.modules.timezone
+2761 python3 -m pyanaconda.modules.users
+2763 python3 -m pyanaconda.modules.timezone

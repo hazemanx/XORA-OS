@@ -1,0 +1,10 @@
+{"ok": true, "locked": true, "firstStart": false, "recovery": false, "behind": []}
+/var/lib/xora/drive:
+total 8
+-rw-------. 1 root root system_u:object_r:var_lib_t:s0  64 Jan  1 22:52 key
+-rw-------. 1 root root system_u:object_r:var_lib_t:s0 230 Jan  1 22:56 state.json
+BOOT_IMAGE=(hd0,gpt2)/boot/ostree/default-62a19bc35056ee8ca438507f1723d65c2b908de72f13070441755ba8a1675562/vmlinuz-7.3.6-200.fc44.x86_64 root=UUID=0d0f6ea8-08b3-451d-abe8-3045931127c3 rootflags=subvol=/root rw boot=UUID=c945e21c-9c25-493f-bcaf-3194c205c5d2 panic=10 rd.shell=0 rd.emergency=reboot rootflags=compress=zstd:1 quiet rhgb rd.luks.uuid=luks-6ffc7283-e1fe-498b-b728-828e99873999 ostree=/ostree/boot.1/default/62a19bc35056ee8ca438507f1723d65c2b908de72f13070441755ba8a1675562/0
+Jan 01 22:56:09 xora xora-drive[2825]: the drive has testperson's password
+Jan 01 22:56:34 xora audit[4011]: AVC avc:  denied  { mac_admin } for  pid=4011 comm="chcon" capability=33  scontext=system_u:system_r:unconfined_service_t:s0 tcontext=system_u:system_r:unconfined_service_t:s0 tclass=capability2 permissive=0
+Jan 01 22:56:34 xora audit[4012]: AVC avc:  denied  { mac_admin } for  pid=4012 comm="chcon" capability=33  scontext=system_u:system_r:unconfined_service_t:s0 tcontext=system_u:system_r:unconfined_service_t:s0 tclass=capability2 permissive=0
+Jan 01 22:57:37 xora qemu-ga[1914]: info: guest-exec called: "/usr/bin/bash -c /usr/libexec/xora/drive-lock status; ls -lZ /var/lib/xora/drive /boot/*.key; cat /proc/cmdline; journalctl -b --no-pager | grep -E "xora-drive|avc.*denied" | tail -20"

@@ -1,17 +1,86 @@
-Traceback (most recent call last):
-  File "/home/runner/work/XORA-OS/XORA-OS/tests/iso/qga.py", line 131, in <module>
-    sys.exit(main(sys.argv))
-             ^^^^^^^^^^^^^^
-  File "/home/runner/work/XORA-OS/XORA-OS/tests/iso/qga.py", line 123, in main
-    return run(argv[2], int(argv[3]), argv[4])
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/XORA-OS/XORA-OS/tests/iso/qga.py", line 76, in run
-    agent = Agent(path)
-            ^^^^^^^^^^^
-  File "/home/runner/work/XORA-OS/XORA-OS/tests/iso/qga.py", line 37, in __init__
-    reply = self.recv()
-            ^^^^^^^^^^^
-  File "/home/runner/work/XORA-OS/XORA-OS/tests/iso/qga.py", line 46, in recv
-    chunk = self.sock.recv(65536)
-            ^^^^^^^^^^^^^^^^^^^^^
-TimeoutError: timed out
+SecureBoot enabled
+graphical.target
+lrwxrwxrwx. 1 root root 40 Jan  1 22:52 /etc/systemd/system/default.target -> /usr/lib/systemd/system/graphical.target
+apiVersion: org.containers.bootc/v1
+kind: BootcHost
+metadata:
+  name: host
+spec:
+  image:
+    image: ghcr.io/hazemanx/xora-os-pc:preview
+    transport: registry
+  bootOrder: default
+status:
+  staged: null
+  booted:
+    image:
+      image:
+        image: ghcr.io/hazemanx/xora-os-pc:preview
+        transport: registry
+      version: '44.20270102'
+      timestamp: 2027-01-02T02:50:48.271858238Z
+      imageDigest: sha256:aa0db037925efcefceaf71d71cbcefd18013dc2e665dd53f5271ba092e669a35
+      architecture: amd64
+    cachedUpdate: null
+    incompatible: false
+    pinned: false
+    softRebootCapable: true
+    downloadOnly: false
+    store: ostreeContainer
+    ostree:
+      stateroot: default
+      checksum: 359dc3c0e3d3d8a35625ef3a361796a5fcd3c93ef35839031b2f48d95e8a51a3
+      deploySerial: 0
+    composefs: null
+  rollback: null
+  rollbackQueued: false
+  type: bootcHost
+  usrOverlay: null
+  readOnly: false
+  UNIT                       LOAD   ACTIVE SUB    DESCRIPTION
+● systemd-remount-fs.service loaded failed failed Remount Root and Kernel File Systems
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+1 loaded units listed.
+
+#
+# /etc/fstab
+# Created by anaconda on Sat Jan  2 03:52:44 2027
+#
+# Accessible filesystems, by reference, are maintained under '/dev/disk/'.
+# See man pages fstab(5), findfs(8), mount(8) and/or blkid(8) for more info.
+#
+# After editing this file, run 'systemctl daemon-reload' to update systemd
+# units generated from this file.
+#
+# Updated by bootc-fstab-edit.service
+UUID=0d0f6ea8-08b3-451d-abe8-3045931127c3 / btrfs subvol=root,compress=zstd:1,x-systemd.device-timeout=0,ro 0 0
+UUID=c945e21c-9c25-493f-bcaf-3194c205c5d2 /boot ext4 defaults 1 2
+UUID=298B-7CD8 /boot/efi vfat umask=0077,shortname=winnt 0 2
+Startup finished in 1.011s (kernel) + 3.444s (initrd) + 7.810s (userspace) = 12.265s 
+graphical.target reached after 7.809s in userspace.
+               total        used        free      shared  buff/cache   available
+Mem:            7886        1319        2136          92        4801        6567
+Swap:           7885           0        7885
+Filesystem                                             Size  Used Avail Use% Mounted on
+composefs                                               32M   32M     0 100% /
+/dev/mapper/luks-6ffc7283-e1fe-498b-b728-828e99873999   58G  7.5G   49G  14% /var
+/dev/vda2                                              2.0G  252M  1.6G  14% /boot
+-rw-r--r--. 1 root root 48 Jan  1 22:55 /etc/plasma-setup-done
+unbound:x:963:963:Unbound DNS resolver:/var/lib/unbound:/sbin/nologin
+usbmuxd:x:113:113:usbmuxd user:/:/usr/sbin/nologin
+vboxadd:x:962:1::/var/run/vboxadd:/usr/sbin/nologin
+testperson
+SESSION UID USER        SEAT  LEADER CLASS         TTY  IDLE SINCE
+      3 967 plasmalogin -     2968   manager-early -    no   -
+     c1 967 plasmalogin seat0 2955   greeter       tty1 no   -
+
+2 sessions listed.
+NAME="XORA OS"
+VERSION="44.20261204.0 (Kinoite)"
+RELEASE_TYPE=stable
+ID=fedora
+xora
