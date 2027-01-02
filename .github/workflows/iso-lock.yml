@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [drive-lock]
-    paths: ['.github/workflows/iso-lock.yml', 'installer/**', 'tests/iso/run.sh']
+    paths: ['.github/workflows/iso-lock.yml', 'installer/**', 'tests/iso/**']
 concurrency:
   group: iso-lock
   cancel-in-progress: true
