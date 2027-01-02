@@ -1,9 +1,17 @@
 name: Look
 on: {push: {branches: [xora-start-look]}}
-permissions: {contents: read, packages: read}
+permissions: {contents: write}
 jobs:
   look:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - run: sudo podman run --rm -v "$PWD:/w:ro" ghcr.io/hazemanx/xora-os-pc:preview bash -c 'bash /w/tests/drive/look.sh; echo; dnf5 -y -q install plymouth-plugin-script 2>&1 | tail -3; ls -la /usr/lib64/plymouth; strings /usr/lib64/plymouth/script.so | grep -E "^(Plymouth|Window|Image|Sprite|Math)|Capslock|fun |= " | head -80; find /usr/share/plymouth/themes -type f | head -60'
+      - run: |
+          pip3 install --break-system-packages -q pillow || sudo apt-get install -yq python3-pil
+          U="$(grep -A1 'curl.*Manrope' build_files/40-look.sh | grep -oE 'https://[^ "]+')"; curl -fsSL --retry 5 -o M.ttf "$U"; mkdir -p out
+          T=system_files/usr/share/plymouth/themes/xora; python3 build_files/start-screen/draw.py M.ttf $T; cp $T/*.png out/
+          sudo docker run --rm -t --privileged -v "$PWD:/w" -w /w quay.io/fedora/fedora:44 bash -c 'dnf5 -y -q install plymouth plymouth-scripts plymouth-plugin-script plymouth-plugin-label plymouth-devel xorg-x11-server-Xvfb ImageMagick xdotool > /dev/null 2>&1; ls /usr/lib64/plymouth/renderers; bash tests/start-screen/try.sh out/try'
+      - if: always()
+        run: |
+          B=$(mktemp -d); git clone -q --depth 1 --branch ci-logs "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" "$B"; rm -rf "$B/start-screen"; sudo cp -r out "$B/start-screen"; sudo chown -R "$(id -u)" "$B/start-screen"
+          git -C "$B" add -A; git -C "$B" -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "start screen"; git -C "$B" push -q origin ci-logs
