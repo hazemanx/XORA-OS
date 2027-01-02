@@ -1,5 +1,5 @@
 #!/bin/bash
-# Facts about how signing in is put together, for working on the lock.
-for f in /etc/pam.d/plasmalogin* /usr/lib/pam.d/plasmalogin* /etc/pam.d/kde* /usr/lib/pam.d/kde* /etc/pam.d/password-auth; do [[ -e "$f" ]] && { echo "== $f"; cat "$f"; }; done
-grep -E "plasmalogin|plasma-login" /etc/selinux/targeted/contexts/files/file_contexts* | head
-rpm -q setools-console selinux-policy-targeted plasma-login-manager pam
+# Which graphics drivers the start-up files carry: the password prompt needs one.
+K="$(ls /usr/lib/modules | head -1)"; lsinitrd "/usr/lib/modules/$K/initramfs.img" > /tmp/l
+echo "== start-up files on $(uname -m)"; grep -oE "drivers/(gpu/drm|phy|video|usb/host|hid|platform)/[^ ]*\.ko" /tmp/l | sort | head -90
+grep -cE "plymouth" /tmp/l; grep -E "^CONFIG_DRM_(SIMPLEDRM|VIRTIO_GPU|MSM|ROCKCHIP|FBDEV_EMULATION)=" "/usr/lib/modules/$K/config"; ls /usr/lib/bootc/kargs.d; cat /usr/lib/bootc/kargs.d/*; cat /usr/share/plymouth/plymouthd.defaults
