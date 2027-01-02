@@ -1,0 +1,64 @@
+// XORA's start-up screen: the mark, then either a thin line that fills up, or
+// one box for the password. The pictures come from build_files/start-screen.
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
+W = Window.GetWidth(); H = Window.GetHeight();
+// The pictures are twice the size they need on a 1080-line display.
+k = H / 2160; if (k < 0.4) k = 0.4;
+
+fun pic(name) { i = Image(name + ".png"); return i.Scale(i.GetWidth() * global.k, i.GetHeight() * global.k); }
+fun put(image, y, z) {
+    s = Sprite(image); s.SetPosition(Window.GetX() + global.W / 2 - image.GetWidth() / 2, Window.GetY() + y - image.GetHeight() / 2, z);
+    return s;
+}
+mark = put(pic("mark"), H * 0.42, 1);      // a picture nobody holds on to disappears
+
+// --- the line ---
+track = pic("track"); bar = pic("bar"); lineY = H * 0.66;
+trackS = put(track, lineY, 1); barS = put(bar, lineY, 2); barS.SetOpacity(0); trackS.SetOpacity(0);
+asking = 0; filled = 0; starting = Plymouth.GetMode() == "boot";
+fun line(p) {
+    if (global.asking || !global.starting) { global.trackS.SetOpacity(0); global.barS.SetOpacity(0); return; }
+    if (p < global.filled) p = global.filled;          // it never goes backwards
+    if (p > 1) p = 1;
+    global.filled = p;
+    w = Math.Int(global.bar.GetWidth() * p);
+    global.trackS.SetOpacity(1);
+    if (w > global.bar.GetHeight()) { global.barS.SetImage(global.bar.Crop(0, 0, w, global.bar.GetHeight())); global.barS.SetOpacity(1); }
+}
+Plymouth.SetBootProgressFunction(fun (time, progress) { line(progress); });
+
+// --- the password ---
+fieldY = H * 0.66; hintY = fieldY + 76 * k;
+field = put(pic("field"), fieldY, 1); enter = put(pic("enter"), fieldY, 2);
+again = put(pic("again"), hintY, 2); forgot = put(pic("forgot"), hintY, 2); caps = put(pic("caps"), hintY, 2);
+dot = pic("dot"); MOST = 20;
+for (n = 0; n < MOST; n++) { dots[n] = Sprite(dot); dots[n].SetOpacity(0); }
+typed = 0; tries = 0;
+fun hints() {
+    c = Plymouth.GetCapslockState();
+    global.caps.SetOpacity(global.asking && c);
+    global.again.SetOpacity(global.asking && !c && global.tries > 0 && global.tries < 3);
+    global.forgot.SetOpacity(global.asking && !c && global.tries >= 3);
+}
+fun box(on) {
+    global.field.SetOpacity(on); if (!on) global.enter.SetOpacity(0);
+    if (!on) for (n = 0; n < global.MOST; n++) global.dots[n].SetOpacity(0);
+}
+box(0); hints();
+Plymouth.SetDisplayPasswordFunction(fun (prompt, count) {
+    if (!global.asking) {
+        if (global.typed > 0) global.tries++;           // asked again: the last one was wrong
+        global.asking = 1; line(0); box(1);
+    }
+    global.typed = count; show = count; if (show > global.MOST) show = global.MOST;
+    global.enter.SetOpacity(count == 0);
+    step = global.dot.GetWidth() * 1.6; x = Window.GetX() + global.W / 2 - (show * step - step + global.dot.GetWidth()) / 2;
+    for (n = 0; n < global.MOST; n++) {
+        global.dots[n].SetOpacity(n < show);
+        global.dots[n].SetPosition(x + n * step, Window.GetY() + global.fieldY - global.dot.GetHeight() / 2, 3);
+    }
+    hints();
+});
+Plymouth.SetDisplayNormalFunction(fun () { if (global.asking) { global.asking = 0; box(0); hints(); line(global.filled); } });
+Plymouth.SetRefreshFunction(fun () { if (global.asking) hints(); });

@@ -6,6 +6,8 @@
                                same one (new password on the input, PAM_USER)
   drive-lock signed-in         PAM, after a correct password: catch up if it was
                                changed in a way "follow" couldn't see
+  drive-lock opened-by         at start-up: whose password opened the drive? If it's
+                               also their sign-in password, they're signed in
   drive-lock newkey            make up a recovery key (nothing is changed)
   drive-lock recovery          use it: key, then its last 8 typed back, one a line
   drive-lock forget USER       an account is gone: its password stops opening the drive
@@ -20,7 +22,7 @@ is anything of the person's to protect.
 
 Lose the password and the recovery key, and the files are gone. XORA can't help.
 """
-import fcntl, hashlib, json, os, pwd, re, secrets, stat, subprocess, sys, syslog, tempfile
+import ctypes, fcntl, hashlib, json, os, pwd, re, secrets, stat, subprocess, sys, syslog, tempfile
 
 VAR = "/var/lib/xora/drive"
 MINE, STATE = os.path.join(VAR, "key"), os.path.join(VAR, "state.json")
@@ -203,6 +205,42 @@ def follow(only_if_changed=False):
     return 0                                    # never in the way of signing in
 
 
+def typed_at_start():
+    """What was typed at start-up, which the system keeps in memory for a moment."""
+    k = ctypes.CDLL("libkeyutils.so.1", use_errno=True)
+    k.keyctl_search.restype = k.keyctl_read.restype = ctypes.c_long
+    key = k.keyctl_search(-4, b"user", b"cryptsetup", 0)        # -4: the system's own keyring
+    if key < 0:
+        return None
+    b = ctypes.create_string_buffer(4096)
+    n = k.keyctl_read(key, b, 4096)
+    tried = b.raw[:max(0, min(n, 4096))].rstrip(b"\0").split(b"\0")     # wrong tries come first
+    return tried[-1] or None
+
+
+def stored(name):
+    with open("/etc/shadow") as f:
+        return next((p[1] for p in (l.split(":") for l in f) if p[0] == name), "")
+
+
+def opened_by():
+    s, typed = load(), typed_at_start()
+    if not s or not typed:
+        return 0
+    c = ctypes.CDLL("libcrypt.so.2").crypt
+    c.restype = ctypes.c_char_p
+    who = [n for n in s["people"] if person(n) and len(h := stored(n).encode()) > 12 and c(typed, h) == h]
+    if len(who) != 1:       # the recovery key, an old password, or two people with the same one
+        say("the sign-in screen asks: that wasn't one person's sign-in password")
+        return 0
+    os.makedirs("/run/xora-sign-in", mode=0o755, exist_ok=True)
+    with open("/run/xora-sign-in/plasmalogin.conf", "w") as f:
+        f.write(f"[Autologin]\nUser={who[0]}\nSession=plasma\nRelogin=false\n")
+    subprocess.run(["restorecon", "-R", "/run/xora-sign-in"], stderr=subprocess.DEVNULL)
+    say(f"{who[0]} opened the drive and is signed in")
+    return 0
+
+
 def plain(t):
     return re.sub(r"[\s-]", "", t).upper().translate(str.maketrans("OIL", "011"))
 
@@ -279,14 +317,14 @@ def main(a):
         print(json.dumps(status()))
         return 0
     if not os.path.isdir(VAR):
-        if what in ("follow", "signed-in", "forget"):
+        if what in ("follow", "signed-in", "opened-by", "forget"):
             return 0
     else:
         hold = os.open(VAR, os.O_RDONLY)
         fcntl.flock(hold, fcntl.LOCK_EX)
-    if what in ("follow", "signed-in"):
+    if what in ("follow", "signed-in", "opened-by"):
         try:
-            return follow(what == "signed-in")
+            return opened_by() if what == "opened-by" else follow(what == "signed-in")
         except Exception as e:                  # a fault here must never stop someone signing in
             print("drive-lock:", repr(e), file=sys.stderr)
             say(f"fault: {type(e).__name__}")

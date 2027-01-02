@@ -1,0 +1,3 @@
+# A wrong password just asks again, as often as needed. (Otherwise the computer
+# restarts after three.) discard: the SSD may tidy up behind deleted files.
+kargs = ["rd.luks.options=tries=0,discard"]

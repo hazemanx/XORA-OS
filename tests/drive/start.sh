@@ -36,6 +36,7 @@ sudo cat /mnt/x/boot/loader/entries/*.conf | grep options
 sudo umount -R /mnt/x; sudo cryptsetup close "luks-$LU"; sudo losetup -d "$L"; sudo chown "$(id -u)" disk.raw
 
 tour() { python3 .github/scripts/vmctl.py "$1" "$OUT"; local r=$?; for f in "$OUT"/*.ppm; do [[ -e "$f" ]] && convert "$f" "${f%.ppm}.png" && rm -f "$f"; done; rm -f "$OUT/.look"; return $r; }
+desktop() { vm 'loginctl list-sessions --no-legend | grep -E "^ *[0-9a-z]+ +1000 +[a-z]+ +seat0 .*user"' > /dev/null; }
 say() { printf 'wait 1\ntype %s\nwait 1\nkey ret\n' "$1" > /tmp/say; tour /tmp/say; }
 state() { vm $H status; }
 asks() {    # $1 name: the computer waits for a password instead of starting
@@ -55,9 +56,12 @@ vm '! test -e /boot/xora-first-start.key' && ok "the one-time key is gone" || ba
 echo "== 3. Every start after that"
 B="$(boot_id)"; vm systemctl reboot; asks 3-asks || exit 1; { say wrong-one; sleep $((12 * SLOW)); shot 3-wrong; vm true && bad "a wrong password let it start" || ok "a wrong password doesn't open it"; }
 say xora-test-1; wait_new_boot "$B" $((40 * SLOW)) && ok "the sign-in password opens it" || { shot 3-stuck; bad "the right password didn't start it"; exit 1; }
-vm systemd-analyze
+vm systemd-analyze; sleep $((40 * SLOW)); shot 3-desktop; desktop && ok "straight to the desktop, without asking again" || bad "asked for the password a second time"
+vm 'journalctl -b -t xora-drive --no-pager; ls -lZ /run/xora-sign-in; journalctl -b --no-pager | grep -iE "avc.*denied|loadkey|autologin|kwallet" | grep -v bootupctl | tail -20'
 echo "== 4. Password changed in Settings, caught at the sign-in screen"
 U="$(vm 'id -nu 1000')"; vm "usermod -p '$(openssl passwd -6 changed-one-2)' $U"; state
+B="$(boot_id)"; vm systemctl reboot; asks 4-asks || exit 1; say xora-test-1; wait_new_boot "$B" $((40 * SLOW)) || { shot 4-stuck; bad "the old password didn't open the drive"; exit 1; }
+sleep $((40 * SLOW)); desktop && bad "the old password signed them in" || ok "the old password opens the drive, but doesn't sign in"
 sleep $((20 * SLOW)); shot 4-sign-in; say changed-one-2; sleep $((25 * SLOW)); shot 4-signed-in
 state | grep -q '"behind": \[\]' && ok "the drive caught up at sign-in" || bad "the drive didn't catch up"
 vm 'loginctl list-sessions --no-legend; journalctl -b --no-pager | grep -iE "avc.*denied|SELINUX_ERR|drive-lock|xora-drive|pam_exec|plasmalogin.*pam" | grep -vE "bootupctl|rlimitinh|siginh|noatsecure" | tail -60'
@@ -65,6 +69,8 @@ vm "su - $U -c 'true'; printf 'In-Terminal-77\\nIn-Terminal-77\\n' | runcon -t p
 vm "echo '$U:changed-one-2' | xorapass"; sleep 8
 echo "== 5. The recovery key"
 K="$(vm "$H newkey" | python3 -c 'import json,sys;print(json.load(sys.stdin)["key"])')"; printf '%s\n%s\n' "$K" "${K: -9}" | vm "$H recovery"
-B="$(boot_id)"; vm systemctl reboot; asks 5-asks || exit 1; say "$K"; wait_new_boot "$B" $((40 * SLOW)) && ok "the recovery key opens it" || { shot 5-stuck; bad "the recovery key didn't open it"; exit 1; }
+B="$(boot_id)"; vm systemctl reboot; asks 5-asks || exit 1; sleep 200; say "$K"; wait_new_boot "$B" $((40 * SLOW)) && ok "the recovery key opens it" || { shot 5-stuck; bad "the recovery key didn't open it"; exit 1; }
+sleep $((40 * SLOW)); desktop && bad "the recovery key signed someone in" || ok "after the recovery key, the sign-in screen still asks"
 B="$(boot_id)"; vm systemctl reboot; asks 6-asks || exit 1; say changed-one-2; wait_new_boot "$B" $((40 * SLOW)) && ok "the changed password opens it" || { shot 6-stuck; bad "the changed password didn't open it"; }
+sleep $((40 * SLOW)); shot 6-desktop; desktop && ok "and signs in with it" || bad "the changed password didn't sign in"
 exit $BAD

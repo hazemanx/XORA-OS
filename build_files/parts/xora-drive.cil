@@ -20,3 +20,11 @@
 (allow passwd_t unconfined_t (process (transition siginh rlimitinh)))
 (allow unconfined_t xora_drive_exec_t (file (entrypoint getattr open read execute map ioctl lock)))
 (typetransition passwd_t xora_drive_exec_t process unconfined_t)
+
+; Started by the system at start-up, to see whose password opened the drive, and
+; what it leaves for the sign-in screen to read.
+(allow init_t xora_drive_exec_t (file (getattr open read execute map)))
+(allow init_t unconfined_service_t (process (transition siginh rlimitinh noatsecure)))
+(typetransition init_t xora_drive_exec_t process unconfined_service_t)
+(filecon "/run/xora-sign-in" any (system_u object_r xdm_var_run_t ((s0) (s0))))
+(filecon "/run/xora-sign-in/.*" any (system_u object_r xdm_var_run_t ((s0) (s0))))

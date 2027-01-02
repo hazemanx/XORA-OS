@@ -34,7 +34,17 @@ for n in ("plasmalogin", "login"):
     s, k = re.subn(r"^(auth\s+include\s+postlogin.*)$", rf"\1\nauth        optional      pam_exec.so quiet expose_authtok {H} signed-in", s, flags=re.M)
     assert k == 1, f"{p} looks different:\n{s}"
     open(p, "w").write(s); print(f"== {p}\n{s}")
+# One password: whoever opened the drive is signed in, and their saved passwords open too.
+p = path("plasmalogin-autologin"); s = open(p).read()
+s, k = re.subn(r"^(auth\s+include\s+postlogin.*)$", r"auth        optional      pam_systemd_loadkey.so\n-auth       optional      pam_kwallet5.so\n\1", s, flags=re.M)
+assert k == 1, f"{p} looks different:\n{s}"
+open(p, "w").write(s); print(f"== {p}\n{s}")
 PY
+systemctl enable xora-sign-in.service
+# XORA's own start-up screen (build_files/start-screen draws its pictures).
+dnf5 -y install --setopt=install_weak_deps=False plymouth-plugin-script
+plymouth-set-default-theme xora
+[[ "$(plymouth-set-default-theme)" == xora ]]
 # One narrow permission, see the file. -n: nothing is running here to load it into.
 semodule -n -i "$(dirname "$0")/parts/xora-drive.cil"
 semodule -l | grep -x xora-drive

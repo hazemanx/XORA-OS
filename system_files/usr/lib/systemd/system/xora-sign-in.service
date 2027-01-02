@@ -1,0 +1,15 @@
+[Unit]
+Description=Sign in the person whose password opened the drive
+ConditionPathExists=/var/lib/xora/drive/state.json
+After=local-fs.target
+Before=plasmalogin.service
+
+[Service]
+Type=oneshot
+# The password typed at start-up stays in memory for two and a half minutes.
+KeyringMode=shared
+ExecStart=/usr/libexec/xora/drive-lock opened-by
+TimeoutStartSec=20
+
+[Install]
+WantedBy=graphical.target
