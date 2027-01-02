@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<zone>
+  <short>XORA</short>
+  <description>Nothing on the network can reach this computer, except for sending files nearby, the phone link and screen mirroring. Everything this computer asks for itself still works.</description>
+  <service name="dhcpv6-client"/>
+  <service name="samba-client"/>
+  <service name="kdeconnect"/>
+  <service name="xora-nearby"/>
+  <service name="xora-mirror"/>
+  <forward/>
+</zone>

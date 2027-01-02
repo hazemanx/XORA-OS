@@ -3,7 +3,7 @@ name: Signed updates check
 on:
   push:
     branches: [secure]
-    paths: ['.github/workflows/signing.yml', 'tests/signing/**', 'build_files/parts/signing.sh']
+    paths: ['.github/workflows/signing.yml', 'tests/signing/**', 'build_files/parts/signing.sh', 'build_files/86-safe.sh', 'system_files/usr/share/polkit-1/**', 'system_files/usr/lib/firewalld/**', 'system_files/usr/lib/sysctl.d/**']
 permissions: {contents: read, packages: read}
 jobs:
   check:
@@ -14,5 +14,7 @@ jobs:
       - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
         with: {cosign-release: 'v3.1.4'}
       - run: sudo podman pull -q ghcr.io/hazemanx/xora-os-pc:preview
-      - run: sudo podman run --rm -v $PWD:/w:ro ghcr.io/hazemanx/xora-os-pc:preview bash /w/tests/signing/look.sh
+      - run: sudo podman run --rm --privileged -v $PWD:/w:ro ghcr.io/hazemanx/xora-os-pc:preview bash /w/tests/signing/safe.sh
+        if: always()
       - run: sudo env "PATH=$PATH" bash tests/signing/run.sh ghcr.io/hazemanx/xora-os-pc:preview
+        if: always()
