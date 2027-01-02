@@ -1,12 +1,18 @@
 [Unit]
 Description=Sign in the person whose password opened the drive
 ConditionPathExists=/var/lib/xora/drive/state.json
+# As soon as the drive is open, not after everything else: a slow start, like the
+# first one after an update, must not outlast the password's stay in memory.
+DefaultDependencies=no
+RequiresMountsFor=/var/lib/xora/drive /etc
 After=local-fs.target
-Before=plasmalogin.service
+Before=plasmalogin.service shutdown.target
+Conflicts=shutdown.target
 
 [Service]
 Type=oneshot
-# The password typed at start-up stays in memory for two and a half minutes.
+# The password typed at start-up stays in memory for two and a half minutes, and a few
+# more once we know whose it is (drive-lock), so their saved passwords open too.
 KeyringMode=shared
 ExecStart=/usr/libexec/xora/drive-lock opened-by
 TimeoutStartSec=20

@@ -80,14 +80,14 @@ state | grep -q '"behind": \[\]' && ok "the drive caught up at sign-in" || bad "
 vm 'loginctl list-sessions --no-legend; journalctl -b --no-pager | grep -iE "avc.*denied|SELINUX_ERR|drive-lock|xora-drive|pam_exec|plasmalogin.*pam" | grep -vE "bootupctl|rlimitinh|siginh|noatsecure" | tail -60'
 vm "su - $U -c 'true'; printf 'In-Terminal-77\\nIn-Terminal-77\\n' | runcon -t passwd_t passwd --stdin $U"; vm "printf %s In-Terminal-77 | cryptsetup open --test-passphrase --key-file - /dev/disk/by-uuid/\$(cryptsetup luksUUID /dev/vda3)" && ok "a change in Terminal reaches the drive" || bad "a change in Terminal never reached the drive"
 vm "echo '$U:changed-one-2' | xorapass"; sleep 8
-echo "-- saved passwords, signed in the usual way"; B2=$BAD; wallet | sed "s/^FAIL /KNOWN/"; BAD=$B2     # see the handoff: a changed password leaves them behind
+echo "-- saved passwords, signed in the usual way"; wallet; vm "ls -l /var/lib/xora/drive; journalctl -b -t xora-drive --no-pager | grep -i saved"
 grep -qw quick tests/drive/chips && exit $BAD
 echo "== 5. The recovery key"
 K="$(vm "$H newkey" | python3 -c 'import json,sys;print(json.load(sys.stdin)["key"])')"; printf '%s\n%s\n' "$K" "${K: -9}" | vm "$H recovery"
 B="$(boot_id)"; vm systemctl reboot; asks 5-asks || exit 1; sleep 200; say "$K"; wait_new_boot "$B" $((40 * SLOW)) && ok "the recovery key opens it" || { shot 5-stuck; bad "the recovery key didn't open it"; exit 1; }
 sleep $((40 * SLOW)); desktop && bad "the recovery key signed someone in" || ok "after the recovery key, the sign-in screen still asks"
 B="$(boot_id)"; vm systemctl reboot; asks 6-asks || exit 1; say changed-one-2; wait_new_boot "$B" $((40 * SLOW)) && ok "the changed password opens it" || { shot 6-stuck; bad "the changed password didn't open it"; }
-sleep $((40 * SLOW)); shot 6-desktop; desktop && ok "and signs in with it" || bad "the changed password didn't sign in"
+sleep $((40 * SLOW)); shot 6-desktop; desktop && { ok "and signs in with it"; wallet; } || bad "the changed password didn't sign in"
 echo "== 6. An update, and going back"
 printf 'FROM localhost/xora-locked\nLABEL org.opencontainers.image.version="two"\nCOPY build_files/parts/start-files.sh /tmp/w/\nRUN echo two > /usr/share/xora/lock-test; bash /tmp/w/start-files.sh && rm -rf /tmp/w\n' > /tmp/Two
 sudo podman build -q -t localhost/xora-locked-two -f /tmp/Two . >> "$OUT/build.txt" 2>&1 && publish localhost/xora-locked-two || bad "the update didn't build"
