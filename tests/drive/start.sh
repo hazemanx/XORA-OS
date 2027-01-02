@@ -43,6 +43,9 @@ sudo umount -R /mnt/x; sudo cryptsetup close "luks-$LU"; sudo losetup -d "$L"; s
 tour() { python3 .github/scripts/vmctl.py "$1" "$OUT"; local r=$?; for f in "$OUT"/*.ppm; do [[ -e "$f" ]] && convert "$f" "${f%.ppm}.png" && rm -f "$f"; done; rm -f "$OUT/.look"; return $r; }
 desktop() { vm 'loginctl list-sessions --no-legend | grep -E "^ *[0-9a-z]+ +1000 +[a-z]+ +seat0 .*user"' > /dev/null; }
 say() { printf 'wait 1\ntype %s\nwait 1\nkey ret\n' "$1" > /tmp/say; tour /tmp/say; }
+wallet() {    # can apps read the saved passwords without a question?
+  vm 'U="runuser -u testperson -- env DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus busctl --user"; ps -eo user:12,pid,cmd | grep -E "ksecretd|kwalletd" | grep -v grep; ls -la /home/testperson/.local/share/kwalletd; $U call org.kde.kwalletd6 /modules/kwalletd6 org.kde.KWallet isOpen s kdewallet; $U call org.kde.kwalletd6 /modules/kwalletd6 org.kde.KWallet wallets; $U call org.freedesktop.secrets /org/freedesktop/secrets org.freedesktop.Secret.Service ReadAlias s default; $U tree org.freedesktop.secrets; for c in $($U tree --list org.freedesktop.secrets | grep -E "collection/[^/]+$|aliases/default$"); do echo "$c $($U get-property org.freedesktop.secrets $c org.freedesktop.Secret.Collection Locked)"; done' 2>&1 | tee /tmp/wallet
+  grep -qE "(collection|aliases)/.* b false" /tmp/wallet && ok "saved passwords are open too" || bad "saved passwords stayed closed"; }
 state() { vm $H status; }
 asks() {    # $1 name: the computer waits for a password instead of starting
   local i t=$SECONDS; sleep $((20 * SLOW))      # what's on the screen, read like a person would
@@ -66,7 +69,7 @@ echo "== 3. Every start after that"
 B="$(boot_id)"; vm systemctl reboot; asks 3-asks || exit 1; { say wrong-one; sleep $((12 * SLOW)); shot 3-wrong; vm true && bad "a wrong password let it start" || ok "a wrong password doesn't open it"; }
 for i in 2 3 4; do say "wrong-$i"; sleep $((12 * SLOW)); done; shot 3-forgot
 say xora-test-1; wait_new_boot "$B" $((40 * SLOW)) && ok "the sign-in password opens it" || { shot 3-stuck; bad "the right password didn't start it"; exit 1; }
-vm systemd-analyze; sleep $((40 * SLOW)); shot 3-desktop; [[ "$(vm 'runuser -u testperson -- env DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus busctl --user call org.kde.kwalletd6 /modules/kwalletd6 org.kde.KWallet isOpen s kdewallet')" == "b true" ]] && ok "saved passwords are open too" || bad "saved passwords stayed closed"; desktop && ok "straight to the desktop, without asking again" || bad "asked for the password a second time"
+vm systemd-analyze; sleep $((40 * SLOW)); shot 3-desktop; wallet; desktop && ok "straight to the desktop, without asking again" || bad "asked for the password a second time"
 vm 'journalctl -b -t xora-drive --no-pager; ls -lZ /run/xora-sign-in; journalctl -b --no-pager | grep -iE "avc.*denied|loadkey|autologin|kwallet" | grep -v bootupctl | tail -20'
 echo "== 4. Password changed in Settings, caught at the sign-in screen"
 U="$(vm 'id -nu 1000')"; vm "usermod -p '$(openssl passwd -6 changed-one-2)' $U"; state
@@ -77,6 +80,8 @@ state | grep -q '"behind": \[\]' && ok "the drive caught up at sign-in" || bad "
 vm 'loginctl list-sessions --no-legend; journalctl -b --no-pager | grep -iE "avc.*denied|SELINUX_ERR|drive-lock|xora-drive|pam_exec|plasmalogin.*pam" | grep -vE "bootupctl|rlimitinh|siginh|noatsecure" | tail -60'
 vm "su - $U -c 'true'; printf 'In-Terminal-77\\nIn-Terminal-77\\n' | runcon -t passwd_t passwd --stdin $U"; vm "printf %s In-Terminal-77 | cryptsetup open --test-passphrase --key-file - /dev/disk/by-uuid/\$(cryptsetup luksUUID /dev/vda3)" && ok "a change in Terminal reaches the drive" || bad "a change in Terminal never reached the drive"
 vm "echo '$U:changed-one-2' | xorapass"; sleep 8
+echo "-- saved passwords, signed in the usual way"; wallet
+grep -qw quick tests/drive/chips && exit $BAD
 echo "== 5. The recovery key"
 K="$(vm "$H newkey" | python3 -c 'import json,sys;print(json.load(sys.stdin)["key"])')"; printf '%s\n%s\n' "$K" "${K: -9}" | vm "$H recovery"
 B="$(boot_id)"; vm systemctl reboot; asks 5-asks || exit 1; sleep 200; say "$K"; wait_new_boot "$B" $((40 * SLOW)) && ok "the recovery key opens it" || { shot 5-stuck; bad "the recovery key didn't open it"; exit 1; }
