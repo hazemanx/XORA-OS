@@ -1,0 +1,65 @@
+51df406bc34f92ba1fd00f8c96f44a165110426f48bdacd009d5e3f1d910a614
+== 0. In the image
+yes   /usr/libexec/openssh/sftp-server from openssh-server, 86416 bytes
+yes   /usr/bin/bwrap from bubblewrap, 90696 bytes
+yes   /usr/bin/sshfs from fuse-sshfs, 89056 bytes
+yes   /usr/bin/fusermount3 from fuse3, 40520 bytes
+yes   /usr/bin/openssl from openssl, 999664 bytes
+3.14.10 OpenSSL 3.5.9 29 Sep 2026
+disabled
+needed by, openssh-server: no package requires openssh-server 
+needed by, bubblewrap: ostree-libs-2026.4-1.fc44.x86_64 flatpak-libs-1.18.6-1.fc44.x86_64 glycin-loaders-2.1.5-1.fc44.x86_64 flatpak-1.18.6-1.fc44.x86_64 
+needed by, fuse-sshfs: kde-connect-26.08.3-1.fc44.x86_64 
+needed by, fuse3: gocryptfs-2.6.1-5.fc44.x86_64 fuse-sshfs-3.7.6-1.fc44.x86_64 open-vm-tools-13.1.0-2.fc44.x86_64 fuse-overlayfs-1.17-1.fc44.x86_64 
+== 1. In a container (speed: everything on one machine)
+== container: x86_64, 4 processors, Disabled, crun (unconfined)
+(no user services here, started directly)
+ok    the drive opens as a normal folder
+ok    odd names work
+ok    XORA Backup looks empty
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+PermissionError: [Errno 1] Operation not permitted: '/var/tmp/tmp.Zb3mMCIkYT/m/sneaky'
+      a link that leaves says: 
+/w/inside.sh: line 25: /var/tmp/tmp.Zb3mMCIkYT/m/new.txt: Permission denied
+ok    can't write in Look only
+speed read 457 MB/s
+ok    2000 MB arrives identical
+jumping around: 1 MB from a random place takes 3 ms, slowest 4 ms
+ok    a video skips around, 212 ms a jump with starting the player
+memory share side, our part: 19 MB
+memory open side, our part: 17 MB
+memory sftp-server: 0 MB
+memory sshfs: 2 MB
+ok    a stranger is refused
+ok    the wrong computer is noticed
+speed write 535 MB/s
+ok    writing works when allowed, identical
+/w/inside.sh: line 56: /var/tmp/tmp.Zb3mMCIkYT/m/XORA Backup/new: Operation not permitted
+ok    can't write into XORA Backup
+== 2. On a real XORA computer
+Enforcing
+== computer: x86_64, 4 processors, Enforcing, unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
+ok    the drive opens as a normal folder
+ok    odd names work
+ok    XORA Backup looks empty
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+PermissionError: [Errno 1] Operation not permitted: '/var/tmp/tmp.jNL1hPGLJy/m/sneaky'
+      a link that leaves says: 
+/var/tmp/w/inside.sh: line 25: /var/tmp/tmp.jNL1hPGLJy/m/new.txt: Permission denied
+ok    can't write in Look only
+speed read 448 MB/s
+ok    2000 MB arrives identical
+jumping around: 1 MB from a random place takes 8 ms, slowest 17 ms
+ok    a video skips around, 228 ms a jump with starting the player
+memory share side, our part: 30 MB
+memory open side, our part: 23 MB
+memory sftp-server: 0 MB
+memory sshfs: 10 MB
+ok    a stranger is refused
+ok    the wrong computer is noticed
+speed write 209 MB/s
+ok    writing works when allowed, identical
+/var/tmp/w/inside.sh: line 56: /var/tmp/tmp.jNL1hPGLJy/m/XORA Backup/new: Operation not permitted
+ok    can't write into XORA Backup
